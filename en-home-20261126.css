@@ -1007,3 +1007,10 @@ html[data-direction][data-case-layout="reveal"].standalone-english .home-page .w
 @media(prefers-reduced-motion:reduce){
  html[data-case-presentation="open"] .home-page .work .case-card > .project-rim{transition:none!important;}
 }
+
+/* Desktop rhythm: add breathing room only between consecutive homepage cases. */
+@media (min-width: 851px) and (hover: hover) and (pointer: fine) {
+ html[data-direction].standalone-english .home-page #cases-panel > .case-card:has(+ .case-card) {
+  margin-bottom: 80px !important;
+ }
+}

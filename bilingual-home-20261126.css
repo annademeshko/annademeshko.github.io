@@ -1045,3 +1045,10 @@ html[data-direction].bilingual-home[data-theme="light"]{
   font-size:clamp(34px,8.5vw,70px)!important;
  }
 }
+
+/* Desktop rhythm: add breathing room only between consecutive homepage cases. */
+@media (min-width: 851px) and (hover: hover) and (pointer: fine) {
+ html[data-direction].bilingual-home .home-page #cases-panel > .case-card:has(+ .case-card) {
+  margin-bottom: 80px !important;
+ }
+}
