@@ -1049,6 +1049,6 @@ html[data-direction].bilingual-home[data-theme="light"]{
 /* Desktop rhythm: add breathing room only between consecutive homepage cases. */
 @media (min-width: 851px) and (hover: hover) and (pointer: fine) {
  html[data-direction].bilingual-home .home-page #cases-panel > .case-card:has(+ .case-card) {
-  margin-bottom: 80px !important;
+  margin-bottom: 104px !important;
  }
 }
