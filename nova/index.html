@@ -7,9 +7,19 @@
   <title>NOVA · Anna Demeshko</title>
   <link rel="canonical" href="https://annademeshko.com/nova/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="/themes.css?v=20261102-bilingual-cases">
-  <link rel="stylesheet" href="../nova.css">
+  <link rel="stylesheet" href="https://annademeshko.com/styles.css?v=20261028-1">
+    <link rel="stylesheet" href="https://annademeshko.com/nova.css?v=20260928-3">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  
+  
     <style>
       .case-summary { box-sizing: border-box; width: min(680px, 100%); margin: 8px 0 56px; }
       .case-summary-table { margin: 0; }
@@ -131,7 +141,8 @@
 <link rel="stylesheet" href="/en-home-20261126.css?v=22">
 <link rel="stylesheet" href="/bilingual-home-20261126.css?v=1">
 
-<link rel="stylesheet" href="/case-flow-20261203.css?v=1">
+<link rel="stylesheet" href="/case-editorial-20261203.css?v=1">
+<link rel="stylesheet" href="/case-flow-20261203.css?v=2">
 </head>
 <body>
   <div class="site-controls">
@@ -153,7 +164,7 @@
 
         <section class="case-summary" aria-label="Summary">
           <dl class="case-summary-table">
-            <div class="case-summary-line"><dt>Role</dt><dd>Worked through requirements and constraints with the PM and analyst. Designed the flow from sign-up and identity checks to the first deposit and game launch, including errors and resuming progress; prepared a testable prototype and designs for development.</dd></div>
+            <div class="case-summary-line"><dt>Role</dt><dd>Product Designer · Sole designer on the team</dd></div>
             <div class="case-summary-line"><dt>Team</dt><dd>6 people: me (designer), PM, analyst, 2 iOS developers, QA</dd></div>
             <div class="case-summary-line"><dt>Product</dt><dd>iGaming, mobile app, UK market, NDA</dd></div>
             <div class="case-summary-line"><dt>Result</dt><dd>Return to the game without losing progress. The chosen game stays with the player through sign-up and identity checks; recovery paths cover 11 edge cases. Handed off to development. Metrics under NDA.</dd></div>
@@ -170,36 +181,23 @@
   </section>
 
   <div class="study-stack">
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">Context</p>
-      <p>In the UK, a player can’t just sign up and play: the law requires identity verification, deposit limits and player-protection rules. Every one of those steps is a point where a new user might drop off.</p>
-      <p>The challenge was to guide players through these steps without it feeling like a compliance funnel.</p>
-      <div class="nova-intro-questions">
-        <div class="nova-intro-question"><span>01</span><strong>How do we preserve intent while asking for regulated setup?</strong></div>
-        <div class="nova-intro-question"><span>02</span><strong>What happens when verification is not instant?</strong></div>
-        <div class="nova-intro-question"><span>03</span><strong>How does the user recover without starting over?</strong></div>
-      </div>
-    </section>
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">Research</p>
-      <ul class="research-findings">
-        <li><strong>Requirements from the PM and analyst.</strong> We worked through scenarios and product constraints together.</li>
-        <li><strong>UK market rules.</strong> Identity checks, deposit limits and player protection defined the required steps.</li>
-        <li><strong>Competitor review.</strong> I looked at how other UK iGaming apps handle sign-up and identity checks.</li>
-        <li><strong>Clickable prototype test.</strong> We checked whether people could get from the chosen game to launch.</li>
-      </ul>
-    </section>
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">Key decisions</p>
-      <p><strong>The chosen game throughout, not a separate sign-up funnel.</strong> Players always see why they’re going through the checks, and after the deposit they land straight in the game.</p>
-      <p><strong>Saved progress, not sign-up in one go.</strong> If someone leaves, they pick up where they left off.</p>
-      <p><strong>Optional deposit, not a required step.</strong> Players can finish sign-up without adding money.</p>
-    </section>
-  </div>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">About the product</h2>
+<p>NOVA is a placeholder name for a real mobile iGaming product for the UK market. The company name and client information are protected by an NDA.</p><p>The audience for this journey is new players who need to create an account and complete mandatory checks before accessing a game.</p>
+</section>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">Business problem</h2>
+<p>Between choosing a game and launching it, users must register and verify their identity. If the process is interrupted or the verification status is unclear, they may not complete registration.</p><ul class="case-editorial-points"><li><strong>Loss of context</strong> — users lose sight of why they started registering.</li>
+<li><strong>Interrupted verification</strong> — waiting or errors need a clear route to resume.</li>
+<li><strong>Regulatory constraints</strong> — mandatory checks and player protection cannot be removed to shorten the journey.</li></ul><p><strong>Business goal:</strong> reduce drop-off during mandatory registration steps while keeping deposits voluntary.</p>
+</section>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">Design process</h2>
+<p>I was responsible for registration, identity verification, deposits and returning to the selected game. I worked with the PM and analyst, prepared a prototype and handed the designs over to developers.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Clarified requirements and constraints</h3><p>With the PM and analyst, I identified mandatory steps and reviewed approaches used by other UK iGaming products.</p></div></li>
+<li><div class="case-step-copy"><h3>Preserved the user’s original goal</h3><p>I designed registration around the chosen game and saved progress between sessions so users would not have to repeat completed steps.</p></div></li>
+<li><div class="case-step-copy"><h3>Designed recovery paths</h3><p>I covered 11 edge cases, from manual document verification to form and payment errors and resuming an interrupted session. Each has a clear next action.</p></div></li>
+<li><div class="case-step-copy"><h3>Tested the journey in a prototype</h3><p>The team checked the journey from selecting a game to launching it. I prepared the designs for development. Product metrics are protected by an NDA.</p></div></li></ol>
+</section>
+</div>
 
-  
-
-  <section class="nova-flow nova-reveal">
+        <section class="nova-flow nova-reveal">
     <div class="nova-flow-head study-block">
       <p class="eyebrow">Key screens</p>
       <p>I built the shortest successful path first, then added errors, waiting and leaving mid-flow.</p>

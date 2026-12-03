@@ -1015,8 +1015,8 @@ html[data-direction].bilingual-home .home-page .intro-photo-wrap{
 html[data-direction].bilingual-home .home-page .split-heading h2{
  font-size:clamp(44px,7.4vw,112px)!important;
 }
-html[data-direction].bilingual-home[lang="ru"] .home-page .split-heading h2,
-html[data-direction].bilingual-home[lang="ru"] .home-page .concepts-heading{
+html[data-direction].bilingual-home[lang] .home-page .split-heading h2,
+html[data-direction].bilingual-home[lang] .home-page .concepts-heading{
  font-family:Arial,system-ui,sans-serif!important;letter-spacing:-.055em!important;
 }
 html[data-direction].bilingual-home .home-page .works{display:block!important;}

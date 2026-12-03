@@ -7,8 +7,17 @@
     <title>CoPilot: AI vulnerability triage</title>
   <link rel="canonical" href="https://annademeshko.com/copilot/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
-    <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="/themes.css?v=20261102-bilingual-cases">
+    <link rel="stylesheet" href="/styles.css">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     <style>
       .case-summary { box-sizing: border-box; width: min(680px, 100%); margin: 8px 0 56px; }
       .case-summary-table { margin: 0; }
@@ -223,7 +232,8 @@
 <link rel="stylesheet" href="/en-home-20261126.css?v=22">
 <link rel="stylesheet" href="/bilingual-home-20261126.css?v=1">
 
-<link rel="stylesheet" href="/case-flow-20261203.css?v=1">
+<link rel="stylesheet" href="/case-editorial-20261203.css?v=1">
+<link rel="stylesheet" href="/case-flow-20261203.css?v=2">
 </head>
   <body>
     <div class="site-controls">
@@ -245,7 +255,7 @@
 
         <section class="case-summary" aria-label="Summary">
           <dl class="case-summary-table">
-            <div class="case-summary-line"><dt>Role</dt><dd>Worked through analyst workflows with analysts and the PM. Designed AI check setup, processing status and finding review, including states, errors and expert actions; handed the design off to developers.</dd></div>
+            <div class="case-summary-line"><dt>Role</dt><dd>Product Designer · Sole designer on the team</dd></div>
             <div class="case-summary-line"><dt>Team</dt><dd>9 people: me (designer), PM, analyst, 2 frontend, 2 backend, 2 QA</dd></div>
             <div class="case-summary-line"><dt>Product</dt><dd>AppSec Solutions, cybersecurity, B2B SaaS, web</dd></div>
             <div class="case-summary-line"><dt>Outcome</dt><dd>≈60% less time spent triaging scans: from 6–8 to 2–3 hours; around two-thirds of findings closed without reviewing code. In production.</dd></div>
@@ -265,41 +275,23 @@
         </figure>
 
         <div class="study-stack">
-          <section class="study-block">
-            <p class="eyebrow">Context</p>
-            <p>After every scan an analyst received hundreds of findings, and triaging a single scan took 6–8 hours.</p>
-            <p>AI could speed this up, but only if the interface answers three questions at any moment:</p>
-            <div class="copilot-question-lines" aria-label="Key questions">
-              <div class="copilot-question-line"><span>01</span><strong>What is happening right now?</strong></div>
-              <div class="copilot-question-line"><span>02</span><strong>How much can I trust the result?</strong></div>
-              <div class="copilot-question-line"><span>03</span><strong>What should I do next?</strong></div>
-            </div>
-          </section>
-
-          <section class="study-block">
-            <p class="eyebrow">Research</p>
-            <p>I held regular calls with analysts and walked through scenarios with the PM. Key findings:</p>
-            <ul class="research-findings">
-              <li><strong>No status, no trust.</strong> An expert needs to see which stage a check is at and where it failed.</li>
-              <li><strong>A prediction is easy to mistake for a verdict.</strong> The AI's assessment and the human decision must be clearly separated.</li>
-              <li><strong>Hundreds of findings, limited expert time.</strong> The evidence for a decision has to live in one place.</li>
-            </ul>
-          </section>
-
-          <section class="study-block">
-            <p class="eyebrow">Key decisions</p>
-            <p><strong>Several signals, not one badge.</strong> Prediction, Match and each engine's results are shown separately, so the analyst checks the logic instead of taking the conclusion on faith. Any disagreement between signals is visible at once.</p>
-            <p><strong>A choice of check depth, not always a full analysis.</strong> Fast triage and deep review are different jobs, so before starting a check the analyst can run the full pipeline or individual engines.</p>
-            <p><strong>A human makes the final call, not an auto-close threshold.</strong> Auto-closing can't be defended in an audit, and a single false negative means a missed real vulnerability.</p>
-          </section>
-
-          <section class="study-block">
-            <p class="eyebrow">Shared ecosystem design system</p>
-            <p>CoPilot was designed using the shared AppSec Solutions design system. I reused existing components, semantic tokens and interaction patterns, integrating AI-specific triage into the established interface logic. This supports a consistent experience across products and component reuse in development.</p>
-          </section>
-        </div>
-
-        
+<section class="study-block case-editorial-section"><h2 class="eyebrow">About the product</h2>
+<p>AppSec Solutions develops enterprise application security products. CoPilot helps security specialists review scanner reports and distinguish real vulnerabilities from false positives using three AI engines.</p><ul class="case-editorial-points"><li><strong>AppSec analysts</strong> — review findings and make decisions on them.</li>
+<li><strong>Security leads</strong> — monitor review speed and the quality of expert decisions.</li></ul>
+</section>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">Business problem</h2>
+<p>Reviewing a single scan took 6–8 hours. Hundreds of findings required manual verification, so specialists spent valuable time investigating false positives.</p><ul class="case-editorial-points"><li><strong>Operational cost</strong> — routine checks limit the number of reports the team can process.</li>
+<li><strong>Risk of error</strong> — automatically closing findings can leave real vulnerabilities undetected.</li>
+<li><strong>Auditability</strong> — experts need to explain the reasoning behind each decision.</li></ul><p><strong>Business goal:</strong> increase the security team's throughput without losing control over decisions.</p>
+</section>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">Design process</h2>
+<p>I was the sole designer on the team, responsible for AI check setup, processing monitoring, finding review and expert actions.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Defined criteria with the team</h3><p>Through discussions with analysts and the PM, I identified three requirements: visible processing status, explainable results and a clear next action.</p></div></li>
+<li><div class="case-step-copy"><h3>Separated AI predictions from expert verdicts</h3><p>Rather than a single score, I displayed Prediction, Match and each engine’s results separately. Analysts can see discrepancies and assess the evidence. The final decision remains with the expert because the cost of an error is a missed vulnerability.</p></div></li>
+<li><div class="case-step-copy"><h3>Designed different levels of analysis</h3><p>A full check is not always necessary. I designed individual engine selection, status for each stage and access to partial results after a failure, allowing analysts to continue without waiting for the entire report to be checked again.</p></div></li>
+<li><div class="case-step-copy"><h3>Systematised interface states</h3><p>I defined eight states and shared rules across processing, reports and individual findings. I handed the designs over to developers, including errors and actions that affect future scans.</p></div></li>
+<li><div class="case-step-copy"><h3>Shared ecosystem design system</h3><p>CoPilot was designed using the shared AppSec Solutions design system. I reused existing components, semantic tokens and interaction patterns, integrating AI-specific triage into the established interface logic. This supports a consistent experience across products and component reuse in development.</p></div></li></ol>
+</section>
+</div>
 
         <div class="study-stack">
           <section class="study-block">

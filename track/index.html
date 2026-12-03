@@ -7,8 +7,17 @@
     <title>Track 2.0: security dashboards redesign</title>
   <link rel="canonical" href="https://annademeshko.com/track/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
-    <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="/themes.css?v=20261102-bilingual-cases">
+    <link rel="stylesheet" href="/styles.css">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     <style>
       .case-summary { box-sizing: border-box; width: min(680px, 100%); margin: 8px 0 56px; }
       .case-summary-table { margin: 0; }
@@ -142,7 +151,8 @@
 <link rel="stylesheet" href="/en-home-20261126.css?v=22">
 <link rel="stylesheet" href="/bilingual-home-20261126.css?v=1">
 
-<link rel="stylesheet" href="/case-flow-20261203.css?v=1">
+<link rel="stylesheet" href="/case-editorial-20261203.css?v=1">
+<link rel="stylesheet" href="/case-flow-20261203.css?v=2">
 </head>
   <body>
     <div class="site-controls">
@@ -163,7 +173,7 @@
 
         <section class="case-summary" aria-label="Summary">
           <dl class="case-summary-table">
-            <div class="case-summary-line"><dt>Role</dt><dd>Audited the first version and reorganised the dashboards around priority risks. Designed role-based templates, shared filters, widget selection and settings, widget states and the path from charts to details.</dd></div>
+            <div class="case-summary-line"><dt>Role</dt><dd>Product Designer · UX audit and redesign concept</dd></div>
             <div class="case-summary-line"><dt>Product</dt><dd>Cybersecurity, B2B, web app</dd></div>
             <div class="case-summary-line"><dt>Result</dt><dd>A dashboard in 10 seconds, not a minute (redesign concept target). Role-based templates, priority vulnerabilities on the first screen, and one click from a chart to the list of issues to fix. Not measured in production.</dd></div>
           </dl>
@@ -172,55 +182,26 @@
         <img class="study-image" loading="eager" decoding="async" src="../assets/track/v2/01-dashboard.webp" alt="Redesigned Track dashboard with KPIs, severity split, weekly trend, applications and policies">
 
         <div class="study-stack">
-          <section class="study-block">
-            <p class="eyebrow">What Track is</p>
-            <p>Most of a modern app isn’t written by the team that ships it. It’s built from open-source libraries pulled from npm, Maven, PyPI and other registries, and any of them can bring in a known vulnerability, malicious code or a license the company isn’t allowed to use.</p>
-            <p>Track protects that supply chain. It checks every dependency, including the ones that come in indirectly, and works as a firewall in front of the company’s internal repositories: risky packages get blocked or quarantined before they reach a build. The dashboards are where the team sees how all of this is going.</p>
-          </section>
-
-          <section class="study-block">
-            <p class="eyebrow">Who uses it</p>
-            <ul>
-              <li><strong>AppSec engineers</strong> triage vulnerabilities and decide what gets fixed first.</li>
-              <li><strong>DevOps and DevSecOps engineers</strong> look after the repositories and make sure a block doesn’t break someone’s build.</li>
-              <li><strong>Security leads</strong> watch policies, violations and fix times, and report to the business.</li>
-            </ul>
-          </section>
-
-          <section class="study-block">
-            <p class="eyebrow">A few terms</p>
-            <ul>
-              <li><strong>CVE:</strong> the public ID of a known vulnerability.</li>
-              <li><strong>Severity:</strong> how bad it is, from Critical down to Info.</li>
-              <li><strong>KEV:</strong> a public list of vulnerabilities attackers are already using. If something is on it, it should be fixed now.</li>
-              <li><strong>MTTR:</strong> how long it takes, on average, to fix a problem once it’s found.</li>
-            </ul>
-          </section>
-
-          <section class="study-block">
-            <p class="eyebrow">What wasn’t working</p>
-            <p>The first version did its main job: each role could set up its own view in about a minute. But when I went through it the way an AppSec engineer would, a few things kept getting in the way.</p>
-            <ul>
-              <li><strong>Lots of numbers, no priorities.</strong> The dashboard said there were 25,648 vulnerabilities, but not which ones mattered today.</li>
-              <li><strong>Every widget had its own filters.</strong> Two charts next to each other could cover different periods, so you couldn’t compare them.</li>
-              <li><strong>Blocks looked like incidents.</strong> A blocked package means the firewall did its job, yet it was shown in alarm red.</li>
-              <li><strong>Dead ends.</strong> The empty screen didn’t say where to start, and the expanded view was just a bigger chart with nothing to do next.</li>
-              <li><strong>No states.</strong> Loading, a failed data source and missing permissions weren’t designed, so the dashboard could look broken.</li>
-            </ul>
-          </section>
-
-          <section class="study-block">
-            <p class="eyebrow">Goal</p>
-            <p>Keep the flexibility people liked, but make the dashboard answer “what do we fix first?” in a few seconds and take you straight to the fix.</p>
-          </section>
-
-          <section class="study-block">
-            <p class="eyebrow">Shared ecosystem design system</p>
-            <p>The Track redesign builds on the shared AppSec Solutions design system. I retained the ecosystem’s core components, semantic tokens and interaction patterns, adapting them to dashboards and widgets. This supports consistency across products and makes the interface easier to evolve.</p>
-          </section>
-        </div>
-
-        
+<section class="study-block case-editorial-section"><h2 class="eyebrow">About the product</h2>
+<p>Track is an enterprise product for software supply chain security. It checks libraries and their dependencies, identifies vulnerabilities and blocks risky packages before an application is built.</p><ul class="case-editorial-points"><li><strong>AppSec engineers</strong> — decide which vulnerabilities to fix first.</li>
+<li><strong>DevOps and DevSecOps engineers</strong> — monitor repositories and the impact of blocks on builds.</li>
+<li><strong>Security leads</strong> — monitor policies, remediation deadlines and report to the business.</li></ul>
+</section>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">Business problem</h2>
+<p>The first version let users build a personalised dashboard, but did not help them move quickly from statistics to decisions. My UX audit identified five obstacles.</p><ul class="case-editorial-points"><li><strong>No priorities</strong> — 25,648 vulnerabilities were displayed, but it was unclear which required immediate action.</li>
+<li><strong>Inconsistent data</strong> — widgets could cover different time periods.</li>
+<li><strong>False alarms</strong> — a successful block of a dangerous package looked like an incident.</li>
+<li><strong>Dead ends</strong> — there was no quick route from a chart to the list of issues.</li>
+<li><strong>Missing states</strong> — loading, data-source failures and missing permissions were not accounted for.</li></ul><p><strong>Business goal:</strong> help teams address priority risks faster and track remediation deadlines (SLAs).</p>
+</section>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">Design process</h2>
+<p>I independently audited the first version and developed the redesign concept, covering the dashboard, widget library, settings and paths to detailed information.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Defined success criteria</h3><p>The target was to reduce dashboard setup from one minute to ten seconds, surface actively exploited vulnerabilities and let users reach the issue list without reconfiguring filters.</p></div></li>
+<li><div class="case-step-copy"><h3>Retained flexibility without unnecessary setup</h3><p>I proposed ready-made templates for three roles instead of requiring manual setup. Users can still change their widgets and settings.</p></div></li>
+<li><div class="case-step-copy"><h3>Connected metrics to actions</h3><p>Shared filters make the data comparable. I prioritised critical and actively exploited vulnerabilities, remediation deadlines and access to the issue list.</p></div></li>
+<li><div class="case-step-copy"><h3>Designed system states</h3><p>I designed loading, empty data, error and missing-permission states. After launch, I would evaluate drill-downs into issue details and SLA adherence. The concept was not measured in production.</p></div></li>
+<li><div class="case-step-copy"><h3>Shared ecosystem design system</h3><p>The Track redesign builds on the shared AppSec Solutions design system. I retained the ecosystem’s core components, semantic tokens and interaction patterns, adapting them to dashboards and widgets. This supports consistency across products and makes the interface easier to evolve.</p></div></li></ol>
+</section>
+</div>
 
         <!-- 1. Overview -->
         <section class="case-part">
