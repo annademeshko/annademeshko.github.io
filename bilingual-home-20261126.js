@@ -15,7 +15,7 @@
  ];
  const data=ru?russian:english;
  const mk=(tag,cl,txt)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(txt)el.textContent=txt;return el};
- const h=document.querySelector('.selected-cases-heading')||work.querySelector('h2')||mk('h2');h.textContent=ru?'Избранные кейсы':'Selected work';
+ const h=document.querySelector('.selected-cases-heading')||work.querySelector('h2')||mk('h2');h.textContent=ru?'Избранные проекты':'Selected work';
  const header=mk('div','split-heading');header.append(h,mk('span','split-count','2024–2026 / 04'));work.prepend(header);
  [...work.querySelectorAll('.case-card')].forEach((card,i)=>{
  const d=data[i],old=card.querySelector('.case-copy'),image=card.querySelector(':scope > .case-cover, :scope > .case-texture-frame'),logo=old.querySelector('.case-logo').cloneNode(true);
