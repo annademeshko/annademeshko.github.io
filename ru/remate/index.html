@@ -84,6 +84,20 @@
 <link rel="stylesheet" href="/en-home-20261126.css?v=22">
 <link rel="stylesheet" href="/bilingual-home-20261126.css?v=1">
 
+<style id="case-editorial-spacing-20261203">
+.case-page .case-study { gap: 48px; }
+.case-page .case-study > .study-stack { gap: 56px; }
+.case-page .case-study .study-block { gap: 12px; }
+.case-page .case-study .study-block h2.eyebrow { margin: 0; font-family: inherit; }
+.case-page .case-study > :is(figure,.remate-phones,.remate-motion,.nova-pair,.nova-flow,.copilot-states-grid,.study-image) { margin-block: 0; }
+.case-page .case-study figcaption { margin-top: 12px; }
+.case-page .case-study .nova-story-copy { margin-bottom: 24px; }
+@media (max-width: 640px) {
+  .case-page .case-study { gap: 32px; }
+  .case-page .case-study > .study-stack { gap: 40px; }
+  .case-page .case-study .study-block { gap: 10px; }
+}
+</style>
 </head>
   <body>
     <div class="site-controls">
@@ -114,7 +128,7 @@
 
         <section class="case-summary" aria-label="Кратко" data-lang="ru">
           <dl class="case-summary-table">
-            <div class="case-summary-line"><dt>Роль</dt><dd>Участвовала в исследовании игроков и спроектировала сценарии поиска игры, бронирования корта, раздельной оплаты и приглашения друзей. Подготовила интерфейсы для передачи в разработку.</dd></div>
+            <div class="case-summary-line"><dt>Роль</dt><dd>Senior Product Designer · продукт с нуля (0 → 1)</dd></div>
             <div class="case-summary-line"><dt>Команда</dt><dd>7 человек: 2 дизайнера (я и ещё один), PM, аналитик, 2 разработчика iOS, QA</dd></div>
             <div class="case-summary-line"><dt>Продукт</dt><dd>Приложение для iOS: падел, теннис и пиклбол, B2C, Испания</dd></div>
             <div class="case-summary-line"><dt>Результат</dt><dd>Игра без организации в чатах: подбор соперников по уровню, сбор состава и раздельная оплата в одном сценарии. Продукт передан в разработку.</dd></div>
@@ -123,7 +137,7 @@
 
         <section class="case-summary" aria-label="Summary" data-lang="en">
           <dl class="case-summary-table">
-            <div class="case-summary-line"><dt>Role</dt><dd>Contributed to player research and designed the flows for finding games, booking courts, splitting payments and inviting friends. Prepared the interfaces for developer handoff.</dd></div>
+            <div class="case-summary-line"><dt>Role</dt><dd>Senior Product Designer · 0-to-1 product</dd></div>
             <div class="case-summary-line"><dt>Team</dt><dd>7 people: 2 designers (me and one more), PM, analyst, 2 iOS developers, QA</dd></div>
             <div class="case-summary-line"><dt>Product</dt><dd>iOS app: padel, tennis and pickleball, B2C, Spain</dd></div>
             <div class="case-summary-line"><dt>Result</dt><dd>Games without group-chat logistics: skill matching, filling the roster and splitting costs in one flow. Handed off to development.</dd></div>
@@ -137,57 +151,29 @@
         </figure>
 
         <div class="study-stack">
-          <section class="study-block">
-            <p class="eyebrow"><span data-lang="ru">Контекст</span><span data-lang="en">Context</span></p>
-            <p>
-              <span data-lang="ru">Игра собирается в чатах, корт оплачивает один человек, а уровень соперников выясняется только на корте.</span>
-              <span data-lang="en">Games are arranged in group chats, one person pays for the court, and opponents’ level only becomes clear on court.</span>
-            </p>
-            <p>
-              <span data-lang="ru">Мы хотели снять с игрока всю организацию: найти игру своего уровня, собрать состав и честно поделить оплату.</span>
-              <span data-lang="en">We wanted to take all the organising off the player: find a game at your level, fill the roster and split the cost fairly.</span>
-            </p>
-          </section>
-
           <section class="study-block" data-lang="ru">
-            <p class="eyebrow">Исследование</p>
-            <p>Источники: чаты игроков, отзывы на приложения конкурентов, разговоры фаундеров с игроками и наши интервью.</p>
-            <ul class="research-findings">
-              <li><strong>Интервью с 8 игроками</strong>, по двое из каждой группы: новички, постоянные игроки, организаторы игр и клубы.</li>
-              <li><strong>Отзывы на Playtomic</strong>, главного конкурента в Испании. Частая жалоба: непонятен уровень будущего соперника.</li>
-            </ul>
+            <h2 class="eyebrow">О продукте</h2>
+            <p>Remate — мобильный B2C-продукт для рынка Испании, который объединяет игроков в падел, теннис и пиклбол с доступными кортами. Это новый продукт (0 → 1): команда проектировала не просто сервис бронирования, а способ регулярно находить партнёров и организовывать игры.</p><p>Основные пользователи — новички и регулярные игроки, организаторы матчей и клубы. Игроку важно быстро найти подходящую компанию; организатору — собрать полный состав; клубу — чтобы доступные слоты превращались в бронирования.</p>
           </section>
-
           <section class="study-block" data-lang="en">
-            <p class="eyebrow">Research</p>
-            <p>Sources: player group chats, reviews of competitor apps, the founders’ conversations with players and our own interviews.</p>
-            <ul class="research-findings">
-              <li><strong>Interviews with 8 players</strong>, two from each group: beginners, regular players, game organisers and clubs.</li>
-              <li><strong>Reviews of Playtomic</strong>, the main competitor in Spain. A common complaint: you can’t tell your future opponent’s level.</li>
-            </ul>
+            <h2 class="eyebrow">About the product</h2>
+            <p>Remate is a new consumer iOS product for Spain that connects padel, tennis and pickleball players with available courts. The goal is to make finding partners and organising games a repeatable experience, rather than simply offering court booking.</p><p>The audience includes beginners, regular players, match organisers and clubs. Players need suitable opponents, organisers need full rosters, and clubs need their available slots to turn into bookings.</p>
           </section>
-
-          <section class="study-block">
-            <p class="eyebrow"><span data-lang="ru">Три проблемы</span><span data-lang="en">Three problems</span></p>
-            <div class="copilot-question-lines remate-problems" aria-label="Product problems">
-              <div class="copilot-question-line"><span>01</span><strong><span data-lang="ru">Найти людей своего уровня</span><span data-lang="en">Finding people at your level</span></strong><p><span data-lang="ru">Друзья заняты, случайный соперник не того уровня.</span><span data-lang="en">Friends are busy, random opponents are at the wrong level.</span></p></div>
-              <div class="copilot-question-line"><span>02</span><strong><span data-lang="ru">Деньги между игроками</span><span data-lang="en">Money between players</span></strong><p><span data-lang="ru">Один платит за всех, неявка бьёт по его кошельку.</span><span data-lang="en">One person pays for everyone and absorbs no-shows.</span></p></div>
-              <div class="copilot-question-line"><span>03</span><strong><span data-lang="ru">Уровень «на глаз»</span><span data-lang="en">Level by guesswork</span></strong><p><span data-lang="ru">Неравная игра не приводит к повторной.</span><span data-lang="en">An uneven game doesn't lead to a second one.</span></p></div>
-            </div>
-          </section>
-
           <section class="study-block" data-lang="ru">
-            <p class="eyebrow">Ключевые решения</p>
-            <p><strong>Игра в центре, а не корт.</strong> Корт, оплата и уровень стали свойствами игры, поэтому любой путь заканчивается одинаково: ты в составе, место оплачено.</p>
-            <p><strong>Холд, а не списание сразу.</strong> Пока состав не собран, деньги не списываются, и записаться к незнакомым людям не страшно.</p>
-            <p><strong>App Clip, а не обязательная установка.</strong> Друг платит свою часть по ссылке, а скачать приложение ему предлагают уже потом.</p>
+            <h2 class="eyebrow">Проблема бизнеса</h2>
+            <p>Если люди продолжают договариваться в чатах, приложение не становится местом, где реально организуют игру. Для бизнеса важны не только установки, но и состоявшиеся игры, оплаченные бронирования и возвращение игроков.</p><ul class="research-findings"><li><strong>Низкая предсказуемость состава.</strong> Сложно найти людей своего уровня и заполнить все места — игра может не состояться.</li><li><strong>Финансовый риск организатора.</strong> Один человек оплачивает корт за всех и несёт риск неявки. Это барьер для бронирования с незнакомыми людьми.</li><li><strong>Неравные матчи.</strong> Если уровень соперников не подходит, у игроков меньше причин возвращаться.</li></ul><p><strong>Цель:</strong> довести игрока от намерения сыграть до полного состава и оплаты своей доли, а затем дать повод вернуться. Это гипотеза продукта, а не измеренный результат после запуска.</p>
           </section>
-
           <section class="study-block" data-lang="en">
-            <p class="eyebrow">Key decisions</p>
-            <p><strong>The game at the centre, not the court.</strong> The court, payment and level became properties of the game, so every path ends the same way: you’re in, your spot is paid.</p>
-            <p><strong>A hold, not an instant charge.</strong> Nothing is charged until the roster is full, so joining strangers feels safe.</p>
-            <p><strong>An App Clip, not a required install.</strong> A friend pays their share from a link and is offered the app only afterwards.</p>
+            <h2 class="eyebrow">Business problem</h2>
+            <p>If players keep organising matches in group chats, the app does not become the place where games actually happen. The business needs completed games, paid bookings and returning players, not just installs.</p><ul class="research-findings"><li><strong>Uncertain rosters.</strong> Finding compatible players and filling every spot is difficult, so games may not happen.</li><li><strong>Financial risk.</strong> One organiser pays for everyone and absorbs no-shows, creating friction when booking with strangers.</li><li><strong>Uneven matches.</strong> Mismatched skill levels give players fewer reasons to return.</li></ul><p><strong>Goal:</strong> turn the intention to play into a full roster and individually paid spots, then give players a reason to return. This is a product hypothesis, not a measured post-launch outcome.</p>
+          </section>
+          <section class="study-block" data-lang="ru">
+            <h2 class="eyebrow">Реализация</h2>
+            <p><strong>1. От исследования к критериям решения.</strong> Я участвовала в интервью и анализе чатов игроков, отзывов на Playtomic и разговоров фаундеров с аудиторией. В исследовании было 8 участников из четырёх групп: новички, регулярные игроки, организаторы и представители клубов. Из этого материала выделили три препятствия: подбор уровня, сбор состава и расчёт между игроками.</p><p><strong>2. Определение границ моей ответственности.</strong> В команде было два дизайнера, PM, аналитик, iOS-разработчики и QA. Моя зона — сценарии поиска и вступления в игру, бронирования, раздельной оплаты и приглашения друзей. Я переводила потребности игроков в структуру интерфейса и правила взаимодействия, затем подготовила эти решения к передаче в разработку.</p><p><strong>3. Выбор продуктовой модели.</strong> Ключевым критерием стал не факт бронирования корта, а вероятность того, что игра действительно состоится. Поэтому центральным объектом стала игра: уровень, время, состав и цена за место видны до принятия решения. Бронирование корта осталось отдельной точкой входа, но ведёт к тому же результату.</p><p><strong>4. Проработка рисков и роста.</strong> Вместо полной оплаты организатором спроектировала холд индивидуальной доли до заполнения состава. Вместо обязательной установки для приглашённого — App Clip с оплатой по ссылке. Эти решения направлены на снижение барьера участия и конверсию приглашений, а не просто на сокращение числа экранов.</p><p><strong>5. Подготовка к разработке.</strong> Проработала интерфейсы основных сценариев, состояния оплаты, правила формирования состава и варианты бронирования. Эффективность решений после запуска предстоит проверить по доле полностью собранных игр, конверсии приглашений в оплату и повторным матчам.</p>
+          </section>
+          <section class="study-block" data-lang="en">
+            <h2 class="eyebrow">Design process</h2>
+            <p><strong>1. Research into decision criteria.</strong> I contributed to interviews and analysis of group chats, Playtomic reviews and founders’ conversations with players. Research included eight participants across four groups: beginners, regular players, organisers and club representatives. We identified three barriers: skill matching, filling rosters and collecting payments.</p><p><strong>2. My ownership.</strong> The team included two designers, a PM, an analyst, iOS engineers and QA. I owned the design work for finding and joining games, booking courts, splitting payments and inviting friends. I translated player needs into interface structures and interaction rules, then prepared the designs for handoff.</p><p><strong>3. Product model.</strong> The key criterion was not whether a court was booked, but whether a game could actually happen. I put the game at the centre, with skill level, time, roster and price per spot visible before committing. Court booking remained another entry point to the same outcome.</p><p><strong>4. Risk and growth.</strong> I designed individual payment holds until the roster fills instead of asking the organiser to pay in full, and an App Clip that lets invited friends pay from a link before installing. The intent was to reduce participation friction and improve invite conversion, not simply shorten the flow.</p><p><strong>5. Handoff and evaluation.</strong> I prepared the core interfaces, payment states, roster rules and booking variations for development. After launch, the proposed measures are full-roster rate, invite-to-payment conversion and repeat games.</p>
           </section>
         </div>
 
@@ -229,8 +215,8 @@
               <span data-lang="en">Games feed</span>
             </strong></p>
             <p>
-              <span data-lang="ru">На главном экране открытые игры под твой уровень и район. В карточке время, цена за человека и свободные места.</span>
-              <span data-lang="en">Home shows open games for your level and area. Each card has the time, the price per person and the free spots.</span>
+              <span data-lang="ru">Чтобы игрок мог решить, подходит ли ему матч, ещё до открытия карточки, я вынесла в ленту уровень, время, цену за человека и свободные места. Это сокращает неопределённость перед вступлением в игру.</span>
+              <span data-lang="en">To help players decide before opening a game, I surfaced skill level, time, price per person and available spots in the feed, reducing uncertainty before joining.</span>
             </p>
           </section>
         </div>
@@ -258,8 +244,8 @@
               <span data-lang="en">Onboarding without extra questions</span>
             </strong></p>
             <p>
-              <span data-lang="ru">Вход без пароля (Apple, Google или код на почту) и только вопросы, которые влияют на ленту.</span>
-              <span data-lang="en">Passwordless sign-in (Apple, Google or an email code) and only the questions that shape the feed.</span>
+              <span data-lang="ru">Я оставила в онбординге только данные, необходимые для релевантной ленты, и вход без пароля. Компромисс: стартовый уровень определяется по короткому опросу, а точность повышается на основании подтверждённых результатов матчей.</span>
+              <span data-lang="en">I kept onboarding focused on information needed for a relevant feed, with passwordless sign-in. The trade-off is an initial level based on a short questionnaire that becomes more accurate with confirmed match scores.</span>
             </p>
           </section>
         </div>
@@ -328,8 +314,8 @@
               <span data-lang="en">Payment without risk</span>
             </strong></p>
             <p>
-              <span data-lang="ru">Сначала Apple Pay, карта как запасной путь, правила видны прямо на экране оплаты. Второе место для друга добавляется в один тап.</span>
-              <span data-lang="en">Apple Pay first, a card as the fallback, and the rules right on the payment screen. A second spot for a friend takes one tap.</span>
+              <span data-lang="ru">Я разделила обязательство занять место и фактическое списание денег: холд снижает риск для отдельного игрока, а правила до оплаты объясняют, когда игра считается подтверждённой. Apple Pay — быстрый способ оплаты, карта — альтернативный.</span>
+              <span data-lang="en">I separated committing to a spot from the actual charge: a hold reduces individual risk, and rules shown before payment explain when a game is confirmed. Apple Pay is the fast option, with a card as an alternative.</span>
             </p>
           </section>
         </div>
@@ -434,8 +420,8 @@
               <span data-lang="en">Inviting friends</span>
             </strong></p>
             <p>
-              <span data-lang="ru">Каждая запись заканчивается ссылкой для друзей.</span>
-              <span data-lang="en">Every booking ends with a link for friends.</span>
+              <span data-lang="ru">Приглашение — часть формирования состава, а не отдельная маркетинговая функция. App Clip позволяет другу оплатить место без обязательной установки приложения. Гипотеза: меньше лишних шагов — выше вероятность заполнить матч.</span>
+              <span data-lang="en">Inviting friends is part of filling the roster, not a separate marketing feature. An App Clip lets a friend pay without a mandatory install. The hypothesis is that fewer extra steps will help more games fill up.</span>
             </p>
           </section>
         </div>
