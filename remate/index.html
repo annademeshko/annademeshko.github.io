@@ -134,15 +134,28 @@
 <style id="case-editorial-spacing-20261203">
 .case-page .case-study { gap: 48px; }
 .case-page .case-study > .study-stack { gap: 56px; }
-.case-page .case-study .study-block { gap: 12px; }
-.case-page .case-study .study-block h2.eyebrow { margin: 0; font-family: inherit; }
+.case-page .case-study .study-block,
+.case-page .case-study .study-note { gap: 8px; }
+.case-page .case-study .study-block > h2.eyebrow {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--muted);
+}
+.case-page .case-study .study-block > :is(p.eyebrow,.copilot-section-heading) {
+  margin: 0;
+  padding: 0;
+}
+.case-page .case-study .case-part > h2 { padding: 0; }
 .case-page .case-study > :is(figure,.remate-phones,.remate-motion,.nova-pair,.nova-flow,.copilot-states-grid,.study-image) { margin-block: 0; }
 .case-page .case-study figcaption { margin-top: 12px; }
-.case-page .case-study .nova-story-copy { margin-bottom: 24px; }
+.case-page .case-study .nova-story-copy { margin-bottom: 32px; }
 @media (max-width: 640px) {
   .case-page .case-study { gap: 32px; }
   .case-page .case-study > .study-stack { gap: 40px; }
-  .case-page .case-study .study-block { gap: 10px; }
+  .case-page .case-study .study-block,
+  .case-page .case-study .study-note { gap: 8px; }
+  .case-page .case-study .nova-story-copy { margin-bottom: 24px; }
 }
 </style>
 </head>
