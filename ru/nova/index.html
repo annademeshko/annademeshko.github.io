@@ -106,6 +106,35 @@
   .case-page .case-study .study-note { gap: 8px; }
   .case-page .case-study .nova-story-copy { margin-bottom: 24px; }
 }
+
+/* Editorial hierarchy: compact headings, separated arguments. */
+.case-page .case-study .case-editorial-section { gap: 12px; }
+.case-page .case-study .case-editorial-section > h2.eyebrow {
+  padding: 0; margin: 0; color: var(--heading); font-size: 20px; font-weight: 600; line-height: 1.3;
+}
+.case-page .case-study .case-editorial-points {
+  margin: 0; padding: 0 0 0 18px; display: grid; gap: 8px;
+}
+.case-page .case-study .case-editorial-points > li { margin: 0; padding: 0; }
+.case-page .case-study .case-editorial-steps {
+  list-style: none; counter-reset: editorial-step; display: grid; gap: 20px; padding: 0; margin: 4px 0 0;
+}
+.case-page .case-study .case-editorial-steps > li {
+  counter-increment: editorial-step; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; margin: 0; padding: 0;
+}
+.case-page .case-study .case-editorial-steps > li::before {
+  content: counter(editorial-step, decimal-leading-zero); font-size: 13px; font-weight: 500; color: var(--muted); line-height: 24px; font-variant-numeric: tabular-nums;
+}
+.case-page .case-study .case-step-copy { display: grid; gap: 4px; min-width: 0; }
+.case-page .case-study .case-step-copy h3 {
+  font: inherit; font-weight: 600; color: var(--heading); padding: 0; margin: 0; line-height: 1.4;
+}
+.case-page .case-study .case-step-copy p { margin: 0; }
+@media(max-width:640px) {
+  .case-page .case-study .case-editorial-section > h2.eyebrow {font-size: 18px;}
+  .case-page .case-study .case-editorial-steps {gap: 16px;}
+  .case-page .case-study .case-editorial-steps > li {grid-template-columns: 24px minmax(0,1fr); gap: 8px;}
+}
 </style>
 </head>
 <body>
@@ -145,19 +174,21 @@
   </section>
 
   <div class="study-stack">
-          <section class="study-block">
-            <h2 class="eyebrow">О продукте</h2>
-            <p>NOVA — условное название реального мобильного iGaming-продукта для рынка Великобритании. Пользователи — новые игроки, которым нужно создать аккаунт, пройти проверку личности и выполнить обязательные требования продукта. Название компании и данные клиента не раскрываются по NDA.</p>
-          </section>
-          <section class="study-block">
-            <h2 class="eyebrow">Проблема бизнеса</h2>
-            <p>Пользователь приходит с намерением запустить конкретную игру, но между выбором и доступом к ней стоят обязательные проверки. Каждый дополнительный шаг и непонятный статус могут приводить к незавершённой регистрации и обращениям в поддержку.</p><p>Бизнес-задача — уменьшить потери на обязательных этапах активации, не обходя требования проверки личности и защиты игрока. Внесение денег должно оставаться добровольным.</p>
-          </section>
-          <section class="study-block">
-            <h2 class="eyebrow">Реализация</h2>
-            <p><strong>1. Требования и ограничения.</strong> Вместе с PM и аналитиком я разобрала правила рынка и сценарии проверки. Изучила конкурентов, чтобы определить обязательные шаги и точки, где пользователь может потерять контекст.</p><p><strong>2. Архитектура сценария.</strong> Я спроектировала путь вокруг выбранной игры, а не отдельной формы регистрации. Сохранила прогресс между сессиями: пользователь видит завершённые шаги и может продолжить без повторного ввода.</p><p><strong>3. Проработка исключений.</strong> После успешного пути я описала 11 нештатных ситуаций, включая ручную проверку, отклонение документа, ошибки формы и оплаты. Для каждой определила следующее действие. Пополнение оставила необязательным, чтобы не принуждать игрока вносить деньги.</p><p><strong>4. Проверка и передача.</strong> Подготовила кликабельный прототип; проверяли прохождение пути от выбранной игры до запуска. Затем передала сценарии и состояния в разработку. Продуктовые метрики не раскрываются по NDA.</p>
-          </section>
-        </div>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">О продукте</h2>
+<p>NOVA — условное название мобильного iGaming-продукта для Великобритании. Кейс основан на реальном проекте; название компании и данные клиента защищены NDA.</p><p>Основная аудитория этого сценария — новые игроки, которым необходимо создать аккаунт и пройти обязательные проверки перед доступом к игре.</p>
+</section>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">Проблема</h2>
+<p>Между выбором игры и её запуском пользователь проходит регистрацию и проверку личности. Если процесс прерывается или результат проверки непонятен, он может не завершить регистрацию.</p><ul class="case-editorial-points"><li><strong>Потеря контекста</strong> — пользователь забывает, ради чего начал регистрацию.</li>
+<li><strong>Прерванная проверка</strong> — ожидание или ошибка требуют понятного способа продолжить.</li>
+<li><strong>Регуляторные ограничения</strong> — нельзя сокращать путь за счёт обязательных проверок или защиты игрока.</li></ul><p><strong>Бизнес-цель:</strong> снизить потери на обязательных этапах регистрации, сохранив добровольность пополнения счёта.</p>
+</section>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">Реализация</h2>
+<p>Я отвечала за дизайн регистрации, проверки личности, пополнения и возврата к выбранной игре. Работала с PM и аналитиком, подготовила прототип и передала интерфейсы в разработку.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Разобрала требования и ограничения</h3><p>С PM и аналитиком определила обязательные шаги и изучила подходы других британских iGaming-продуктов.</p></div></li>
+<li><div class="case-step-copy"><h3>Сохранила цель пользователя</h3><p>Выстроила регистрацию вокруг выбранной игры. Предусмотрела сохранение прогресса между сессиями, чтобы не заставлять пользователя проходить завершённые этапы заново.</p></div></li>
+<li><div class="case-step-copy"><h3>Спроектировала выход из ошибок</h3><p>Проработала 11 нештатных ситуаций: от ручной проверки документов до ошибок формы, оплаты и возврата в прерванный процесс. Для каждой определила следующее действие.</p></div></li>
+<li><div class="case-step-copy"><h3>Проверила сценарий на прототипе</h3><p>Команда проверяла прохождение пути от выбранной игры до запуска. Подготовила дизайн к передаче в разработку. Продуктовые метрики не раскрываются по NDA.</p></div></li></ol>
+</section>
+</div>
 
         <section class="nova-flow nova-reveal">
     <div class="nova-flow-head study-block">

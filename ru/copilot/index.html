@@ -204,6 +204,35 @@
   .case-page .case-study .study-note { gap: 8px; }
   .case-page .case-study .nova-story-copy { margin-bottom: 24px; }
 }
+
+/* Editorial hierarchy: compact headings, separated arguments. */
+.case-page .case-study .case-editorial-section { gap: 12px; }
+.case-page .case-study .case-editorial-section > h2.eyebrow {
+  padding: 0; margin: 0; color: var(--heading); font-size: 20px; font-weight: 600; line-height: 1.3;
+}
+.case-page .case-study .case-editorial-points {
+  margin: 0; padding: 0 0 0 18px; display: grid; gap: 8px;
+}
+.case-page .case-study .case-editorial-points > li { margin: 0; padding: 0; }
+.case-page .case-study .case-editorial-steps {
+  list-style: none; counter-reset: editorial-step; display: grid; gap: 20px; padding: 0; margin: 4px 0 0;
+}
+.case-page .case-study .case-editorial-steps > li {
+  counter-increment: editorial-step; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; margin: 0; padding: 0;
+}
+.case-page .case-study .case-editorial-steps > li::before {
+  content: counter(editorial-step, decimal-leading-zero); font-size: 13px; font-weight: 500; color: var(--muted); line-height: 24px; font-variant-numeric: tabular-nums;
+}
+.case-page .case-study .case-step-copy { display: grid; gap: 4px; min-width: 0; }
+.case-page .case-study .case-step-copy h3 {
+  font: inherit; font-weight: 600; color: var(--heading); padding: 0; margin: 0; line-height: 1.4;
+}
+.case-page .case-study .case-step-copy p { margin: 0; }
+@media(max-width:640px) {
+  .case-page .case-study .case-editorial-section > h2.eyebrow {font-size: 18px;}
+  .case-page .case-study .case-editorial-steps {gap: 16px;}
+  .case-page .case-study .case-editorial-steps > li {grid-template-columns: 24px minmax(0,1fr); gap: 8px;}
+}
 </style>
 </head>
   <body>
@@ -246,19 +275,22 @@
         </figure>
 
         <div class="study-stack">
-          <section class="study-block">
-            <h2 class="eyebrow">О продукте</h2>
-            <p>AppSec Solutions разрабатывает корпоративные продукты для безопасности приложений. CoPilot — AI-инструмент триажа уязвимостей: он анализирует отчёты сканеров с помощью RL-модели, LLM и Advice service и помогает отличить реальные угрозы от ложных срабатываний.</p><p>Основные пользователи — AppSec-аналитики и эксперты по безопасности. Они разбирают находки, принимают решение по каждой из них и должны объяснять его при аудите. Для руководителей команд важны скорость обработки и контролируемость решений.</p>
-          </section>
-          <section class="study-block">
-            <h2 class="eyebrow">Проблема бизнеса</h2>
-            <p>Один скан содержал сотни находок и занимал у аналитика 6–8 часов. Ручной триаж ограничивал пропускную способность команды: дорогое экспертное время уходило на повторяющиеся проверки, а реальные уязвимости конкурировали за внимание с ложными срабатываниями.</p><p>Просто автоматизировать закрытие находок было недостаточно: ошибка AI могла оставить реальную угрозу незамеченной. Цель — сократить затраты времени на разбор, не лишая эксперта контроля и возможности обосновать решение.</p>
-          </section>
-          <section class="study-block">
-            <h2 class="eyebrow">Реализация</h2>
-            <p><strong>1. Исследование и критерии.</strong> Я регулярно разбирала рабочие сценарии с аналитиками и PM. Выделила три требования к интерфейсу: видимый статус обработки, объяснимость вывода AI и понятное следующее действие. Именно по ним оценивала дизайн-решения.</p><p><strong>2. Ответственность и ограничения.</strong> Как единственный дизайнер в команде из девяти человек я проектировала настройку проверки, мониторинг, разбор находок, ошибки и действия эксперта. AI давал отдельные сигналы от нескольких движков; задача дизайна состояла в том, чтобы сделать их пригодными для экспертного решения, а не скрыть за одним итоговым бейджем.</p><p><strong>3. Компромисс между скоростью и безопасностью.</strong> Я выбрала раздельное отображение Prediction, Match и результатов движков вместо единой оценки. Автозакрытие по порогу заменено решением эксперта: ошибку модели нельзя превращать в необратимое действие без контроля человека.</p><p><strong>4. Управление стоимостью и временем проверки.</strong> Полный анализ и проверка отдельными движками решают разные задачи. Поэтому я предусмотрела выбор глубины, отдельные статусы и возможность продолжить работу с частичными результатами при сбое.</p><p><strong>5. Передача в разработку.</strong> Спроектировала единую модель из восьми состояний на уровнях обработки, отчёта и находки. Это позволяет описывать логику системно, а не создавать отдельное правило для каждого экрана.</p>
-          </section>
-        </div>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">О продукте</h2>
+<p>AppSec Solutions разрабатывает корпоративные продукты для безопасности приложений. CoPilot помогает специалистам разбирать отчёты сканеров: отличать реальные уязвимости от ложных срабатываний с помощью трёх AI-движков.</p><ul class="case-editorial-points"><li><strong>AppSec-аналитики</strong> — проверяют находки и принимают решения по ним.</li>
+<li><strong>Руководители безопасности</strong> — контролируют скорость разбора и качество экспертных решений.</li></ul>
+</section>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">Проблема</h2>
+<p>Разбор одного скана занимал 6–8 часов. Сотни находок требовали ручной проверки, поэтому время специалистов уходило в том числе на ложные срабатывания.</p><ul class="case-editorial-points"><li><strong>Операционные затраты</strong> — рутинные проверки ограничивают количество отчётов, которые команда может обработать.</li>
+<li><strong>Риск ошибки</strong> — если автоматически закрывать находки, можно пропустить реальную уязвимость.</li>
+<li><strong>Аудит</strong> — эксперт должен объяснить, почему принял то или иное решение.</li></ul><p><strong>Бизнес-цель:</strong> увеличить пропускную способность команды безопасности, сохранив контроль над решениями.</p>
+</section>
+<section class="study-block case-editorial-section"><h2 class="eyebrow">Реализация</h2>
+<p>Я была единственным дизайнером в команде. Отвечала за настройку AI-проверки, мониторинг обработки, разбор находок и действия эксперта.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Определила критерии вместе с командой</h3><p>В рабочих обсуждениях с аналитиками и PM выделила три требования: прозрачный статус проверки, объяснимость результата и понятное следующее действие.</p></div></li>
+<li><div class="case-step-copy"><h3>Разделила прогноз AI и вердикт эксперта</h3><p>Вместо единой оценки показала Prediction, Match и результаты каждого движка отдельно. Аналитик видит расхождения и может проверить основания вывода. Окончательное решение остаётся за человеком, поскольку цена ошибки — пропущенная уязвимость.</p></div></li>
+<li><div class="case-step-copy"><h3>Предусмотрела разные режимы анализа</h3><p>Полная проверка не всегда нужна. Я спроектировала выбор отдельных движков, статусы каждой стадии и доступ к частичным результатам при сбое. Это позволяет продолжать работу, не ожидая повторной проверки всего отчёта.</p></div></li>
+<li><div class="case-step-copy"><h3>Систематизировала состояния</h3><p>Описала восемь состояний и общие правила для обработки, отчёта и находки. Передала дизайн в разработку, включая ошибки и действия с последствиями для следующих сканов.</p></div></li></ol>
+</section>
+</div>
 
         <section class="study-block copilot-flow-wrap">
           <p class="eyebrow">Модель сценария</p>

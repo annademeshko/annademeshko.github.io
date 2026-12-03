@@ -157,6 +157,35 @@
   .case-page .case-study .study-note { gap: 8px; }
   .case-page .case-study .nova-story-copy { margin-bottom: 24px; }
 }
+
+/* Editorial hierarchy: compact headings, separated arguments. */
+.case-page .case-study .case-editorial-section { gap: 12px; }
+.case-page .case-study .case-editorial-section > h2.eyebrow {
+  padding: 0; margin: 0; color: var(--heading); font-size: 20px; font-weight: 600; line-height: 1.3;
+}
+.case-page .case-study .case-editorial-points {
+  margin: 0; padding: 0 0 0 18px; display: grid; gap: 8px;
+}
+.case-page .case-study .case-editorial-points > li { margin: 0; padding: 0; }
+.case-page .case-study .case-editorial-steps {
+  list-style: none; counter-reset: editorial-step; display: grid; gap: 20px; padding: 0; margin: 4px 0 0;
+}
+.case-page .case-study .case-editorial-steps > li {
+  counter-increment: editorial-step; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; margin: 0; padding: 0;
+}
+.case-page .case-study .case-editorial-steps > li::before {
+  content: counter(editorial-step, decimal-leading-zero); font-size: 13px; font-weight: 500; color: var(--muted); line-height: 24px; font-variant-numeric: tabular-nums;
+}
+.case-page .case-study .case-step-copy { display: grid; gap: 4px; min-width: 0; }
+.case-page .case-study .case-step-copy h3 {
+  font: inherit; font-weight: 600; color: var(--heading); padding: 0; margin: 0; line-height: 1.4;
+}
+.case-page .case-study .case-step-copy p { margin: 0; }
+@media(max-width:640px) {
+  .case-page .case-study .case-editorial-section > h2.eyebrow {font-size: 18px;}
+  .case-page .case-study .case-editorial-steps {gap: 16px;}
+  .case-page .case-study .case-editorial-steps > li {grid-template-columns: 24px minmax(0,1fr); gap: 8px;}
+}
 </style>
 </head>
   <body>
@@ -211,31 +240,41 @@
         </figure>
 
         <div class="study-stack">
-          <section class="study-block" data-lang="ru">
-            <h2 class="eyebrow">О продукте</h2>
-            <p>Remate — мобильный B2C-продукт для рынка Испании, который объединяет игроков в падел, теннис и пиклбол с доступными кортами. Это новый продукт (0 → 1): команда проектировала не просто сервис бронирования, а способ регулярно находить партнёров и организовывать игры.</p><p>Основные пользователи — новички и регулярные игроки, организаторы матчей и клубы. Игроку важно быстро найти подходящую компанию; организатору — собрать полный состав; клубу — чтобы доступные слоты превращались в бронирования.</p>
-          </section>
-          <section class="study-block" data-lang="en">
-            <h2 class="eyebrow">About the product</h2>
-            <p>Remate is a new consumer iOS product for Spain that connects padel, tennis and pickleball players with available courts. The goal is to make finding partners and organising games a repeatable experience, rather than simply offering court booking.</p><p>The audience includes beginners, regular players, match organisers and clubs. Players need suitable opponents, organisers need full rosters, and clubs need their available slots to turn into bookings.</p>
-          </section>
-          <section class="study-block" data-lang="ru">
-            <h2 class="eyebrow">Проблема бизнеса</h2>
-            <p>Если люди продолжают договариваться в чатах, приложение не становится местом, где реально организуют игру. Для бизнеса важны не только установки, но и состоявшиеся игры, оплаченные бронирования и возвращение игроков.</p><ul class="research-findings"><li><strong>Низкая предсказуемость состава.</strong> Сложно найти людей своего уровня и заполнить все места — игра может не состояться.</li><li><strong>Финансовый риск организатора.</strong> Один человек оплачивает корт за всех и несёт риск неявки. Это барьер для бронирования с незнакомыми людьми.</li><li><strong>Неравные матчи.</strong> Если уровень соперников не подходит, у игроков меньше причин возвращаться.</li></ul><p><strong>Цель:</strong> довести игрока от намерения сыграть до полного состава и оплаты своей доли, а затем дать повод вернуться. Это гипотеза продукта, а не измеренный результат после запуска.</p>
-          </section>
-          <section class="study-block" data-lang="en">
-            <h2 class="eyebrow">Business problem</h2>
-            <p>If players keep organising matches in group chats, the app does not become the place where games actually happen. The business needs completed games, paid bookings and returning players, not just installs.</p><ul class="research-findings"><li><strong>Uncertain rosters.</strong> Finding compatible players and filling every spot is difficult, so games may not happen.</li><li><strong>Financial risk.</strong> One organiser pays for everyone and absorbs no-shows, creating friction when booking with strangers.</li><li><strong>Uneven matches.</strong> Mismatched skill levels give players fewer reasons to return.</li></ul><p><strong>Goal:</strong> turn the intention to play into a full roster and individually paid spots, then give players a reason to return. This is a product hypothesis, not a measured post-launch outcome.</p>
-          </section>
-          <section class="study-block" data-lang="ru">
-            <h2 class="eyebrow">Реализация</h2>
-            <p><strong>1. От исследования к критериям решения.</strong> Я участвовала в интервью и анализе чатов игроков, отзывов на Playtomic и разговоров фаундеров с аудиторией. В исследовании было 8 участников из четырёх групп: новички, регулярные игроки, организаторы и представители клубов. Из этого материала выделили три препятствия: подбор уровня, сбор состава и расчёт между игроками.</p><p><strong>2. Определение границ моей ответственности.</strong> В команде было два дизайнера, PM, аналитик, iOS-разработчики и QA. Моя зона — сценарии поиска и вступления в игру, бронирования, раздельной оплаты и приглашения друзей. Я переводила потребности игроков в структуру интерфейса и правила взаимодействия, затем подготовила эти решения к передаче в разработку.</p><p><strong>3. Выбор продуктовой модели.</strong> Ключевым критерием стал не факт бронирования корта, а вероятность того, что игра действительно состоится. Поэтому центральным объектом стала игра: уровень, время, состав и цена за место видны до принятия решения. Бронирование корта осталось отдельной точкой входа, но ведёт к тому же результату.</p><p><strong>4. Проработка рисков и роста.</strong> Вместо полной оплаты организатором спроектировала холд индивидуальной доли до заполнения состава. Вместо обязательной установки для приглашённого — App Clip с оплатой по ссылке. Эти решения направлены на снижение барьера участия и конверсию приглашений, а не просто на сокращение числа экранов.</p><p><strong>5. Подготовка к разработке.</strong> Проработала интерфейсы основных сценариев, состояния оплаты, правила формирования состава и варианты бронирования. Эффективность решений после запуска предстоит проверить по доле полностью собранных игр, конверсии приглашений в оплату и повторным матчам.</p>
-          </section>
-          <section class="study-block" data-lang="en">
-            <h2 class="eyebrow">Design process</h2>
-            <p><strong>1. Research into decision criteria.</strong> I contributed to interviews and analysis of group chats, Playtomic reviews and founders’ conversations with players. Research included eight participants across four groups: beginners, regular players, organisers and club representatives. We identified three barriers: skill matching, filling rosters and collecting payments.</p><p><strong>2. My ownership.</strong> The team included two designers, a PM, an analyst, iOS engineers and QA. I owned the design work for finding and joining games, booking courts, splitting payments and inviting friends. I translated player needs into interface structures and interaction rules, then prepared the designs for handoff.</p><p><strong>3. Product model.</strong> The key criterion was not whether a court was booked, but whether a game could actually happen. I put the game at the centre, with skill level, time, roster and price per spot visible before committing. Court booking remained another entry point to the same outcome.</p><p><strong>4. Risk and growth.</strong> I designed individual payment holds until the roster fills instead of asking the organiser to pay in full, and an App Clip that lets invited friends pay from a link before installing. The intent was to reduce participation friction and improve invite conversion, not simply shorten the flow.</p><p><strong>5. Handoff and evaluation.</strong> I prepared the core interfaces, payment states, roster rules and booking variations for development. After launch, the proposed measures are full-roster rate, invite-to-payment conversion and repeat games.</p>
-          </section>
-        </div>
+<section class="study-block case-editorial-section" data-lang="ru"><h2 class="eyebrow">О продукте</h2>
+<p>Remate — iOS-приложение для игроков в падел, теннис и пиклбол в Испании. Оно объединяет поиск партнёров, бронирование кортов и оплату матча. Мы создавали продукт с нуля.</p><ul class="case-editorial-points"><li><strong>Игроки</strong> — находят соперников своего уровня и присоединяются к открытым матчам.</li>
+<li><strong>Организаторы</strong> — собирают состав и распределяют оплату.</li>
+<li><strong>Клубы</strong> — получают возможность заполнять свободные слоты.</li></ul>
+</section>
+<section class="study-block case-editorial-section" data-lang="en"><h2 class="eyebrow">About the product</h2>
+<p>Remate is an iOS app for padel, tennis and pickleball players in Spain. It combines finding partners, booking courts and paying for matches. We designed the product from scratch.</p><ul class="case-editorial-points"><li><strong>Players</strong> — find opponents at their skill level and join open games.</li>
+<li><strong>Organisers</strong> — fill rosters and split payments.</li>
+<li><strong>Clubs</strong> — can fill available court slots.</li></ul>
+</section>
+<section class="study-block case-editorial-section" data-lang="ru"><h2 class="eyebrow">Проблема</h2>
+<p>Игроки организовывали матчи в чатах: отдельно искали участников, бронировали корт и собирали деньги. Для Remate это означало необходимость перенести весь процесс в продукт, а не просто предложить ещё один сервис бронирования.</p><ul class="case-editorial-points"><li><strong>Неполный состав</strong> — матч может не состояться, а бронирование — сорваться.</li>
+<li><strong>Оплата за всех</strong> — финансовый риск ложится на организатора и мешает игрокам договариваться с незнакомыми людьми.</li>
+<li><strong>Разный уровень подготовки</strong> — неудачный матч снижает желание сыграть снова.</li></ul><p><strong>Бизнес-цель:</strong> увеличить долю состоявшихся матчей и повторных бронирований. Это цели нового продукта, а не измеренные показатели.</p>
+</section>
+<section class="study-block case-editorial-section" data-lang="en"><h2 class="eyebrow">Business problem</h2>
+<p>Players organised matches in group chats, finding participants, booking courts and collecting money separately. Remate needed to bring the entire process into the product rather than offer another booking service.</p><ul class="case-editorial-points"><li><strong>Incomplete rosters</strong> — games and bookings may fall through.</li>
+<li><strong>Paying for everyone</strong> — organisers absorb financial risk, making it harder to arrange games with strangers.</li>
+<li><strong>Skill mismatches</strong> — an uneven match can discourage players from returning.</li></ul><p><strong>Business goal:</strong> increase the share of completed games and repeat bookings. These are product goals, not measured outcomes.</p>
+</section>
+<section class="study-block case-editorial-section" data-lang="ru"><h2 class="eyebrow">Реализация</h2>
+<p>В моей зоне ответственности были поиск и вступление в игру, бронирование корта, раздельная оплата и приглашения. Я участвовала в исследовании и проработала дизайн этих сценариев до передачи в разработку.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Изучила, как игроки организуют матчи</h3><p>Команда провела 8 интервью с новичками, регулярными игроками, организаторами и представителями клубов. Мы также изучили чаты, отзывы на Playtomic и материалы общения основателей с аудиторией. Выявили три ключевых барьера: уровень соперников, состав и оплата.</p></div></li>
+<li><div class="case-step-copy"><h3>Выстроила продукт вокруг матча</h3><p>Вместо каталога кортов — открытые игры с понятными уровнем, временем, составом и ценой. Так игрок может оценить, подходит ли ему матч, прежде чем бронировать место. Поиск корта сохранила как альтернативную точку входа.</p></div></li>
+<li><div class="case-step-copy"><h3>Снизила риск при оплате</h3><p>Предусмотрела резервирование суммы за место до полного сбора участников. В отличие от оплаты всего корта одним человеком, такая модель распределяет финансовое обязательство между игроками.</p></div></li>
+<li><div class="case-step-copy"><h3>Упростила приглашение друзей</h3><p>Спроектировала App Clip: приглашённый может оплатить место по ссылке без установки приложения. Это позволяет проверить гипотезу о росте конверсии приглашений и заполнении матчей.</p></div></li>
+<li><div class="case-step-copy"><h3>Подготовила дизайн к разработке</h3><p>Проработала основные сценарии, правила оплаты и формирования состава, а также состояния интерфейса. Для оценки после запуска предложены три метрики: доля полностью собранных игр, конверсия приглашения в оплату и повторные матчи.</p></div></li></ol>
+</section>
+<section class="study-block case-editorial-section" data-lang="en"><h2 class="eyebrow">Design process</h2>
+<p>My scope covered finding and joining games, court booking, split payments and invitations. I contributed to research and designed these experiences through developer handoff.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Understand how players organise games</h3><p>The team interviewed eight participants: beginners, regular players, organisers and club representatives. We also reviewed group chats, Playtomic reviews and founders’ conversations with players. Three barriers emerged: skill matching, rosters and payments.</p></div></li>
+<li><div class="case-step-copy"><h3>Put the match at the centre</h3><p>Rather than a court catalogue, I designed open games with clear skill levels, times, rosters and prices. Players can assess a match before booking a spot. Court search remains an alternative entry point.</p></div></li>
+<li><div class="case-step-copy"><h3>Reduce payment risk</h3><p>I designed a hold on each player’s share until the roster fills. Unlike one organiser paying for the entire court, this distributes the financial commitment across participants.</p></div></li>
+<li><div class="case-step-copy"><h3>Make invitations easier</h3><p>I designed an App Clip that lets invited friends pay from a link without installing the app. This supports a hypothesis about improving invite conversion and filling more games.</p></div></li>
+<li><div class="case-step-copy"><h3>Prepare for development</h3><p>I designed core scenarios, payment and roster rules, and interface states. The proposed post-launch measures are full-roster rate, invite-to-payment conversion and repeat games.</p></div></li></ol>
+</section>
+</div>
 
         <section class="study-block copilot-flow-wrap">
           <p class="eyebrow"><span data-lang="ru">Модель сценария</span><span data-lang="en">Flow model</span></p>
