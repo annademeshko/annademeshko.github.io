@@ -358,3 +358,7 @@ html[lang=ru] .aw-lab [data-lang=en],html[lang=en] .aw-lab [data-lang=ru]{displa
 html[data-theme=pink] .aw-lab .aw-headline .aw-line-second,html[data-theme=pink] .aw-lab .aw-value-lead em{color:var(--heading)!important}
 html[data-direction].bilingual-home[data-theme=pink] body .contact-dock.contact-dock--glass .dock-item::before{background:var(--matte-tile) var(--contact-neumorphic-glyph,var(--dock-glass-icon)) center / 100% 100% no-repeat!important}
 @media(max-width:520px){html[data-direction].bilingual-home .home-page .intro-copy p.intro-summary{font-size:15px;line-height:1.6}}
+
+/* Shared card entrance: time-smoothed after the final workflow stage, on every viewport. */
+.aw-lab.aw-scroll-ready .dc-system{opacity:var(--aw-dc-reveal,0);translate:0 calc((1 - var(--aw-dc-reveal,0))*16px);transition:opacity 680ms cubic-bezier(.22,1,.36,1),translate 780ms cubic-bezier(.22,1,.36,1)!important}
+@media(prefers-reduced-motion:reduce){.aw-lab.aw-scroll-ready .dc-system{opacity:1!important;translate:none!important;transition:none!important}}

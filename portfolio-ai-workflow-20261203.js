@@ -14,7 +14,7 @@ function measure(){measureRaf=0;if(media.matches){lab.classList.remove('aw-scrol
 const vh=innerHeight,desktop=innerWidth>850&&pin.offsetHeight+110<vh,pinTop=64,travel=desktop?Math.round(clamp(vh*.76,560,820)):0;
 scene.style.setProperty('--aw-travel',travel+'px');scene.style.setProperty('--aw-pin-top',pinTop+'px');scene.classList.toggle('aw-scroll-enabled',desktop);lab.classList.add('aw-scroll-ready');
 const rr=row.getBoundingClientRect(),points=stages.map(st=>{const b=st.querySelector('.aw-point').getBoundingClientRect();return{x:b.left-rr.left+b.width/2,y:b.top-rr.top+b.height/2}});
-svg.setAttribute('viewBox','0 0 '+Math.max(1,rr.width)+' '+Math.max(1,rr.height));const sceneY=docTop(scene),introY=sceneY,dcY=docTop(dc)-16*(1-Number(dc.style.getPropertyValue('--aw-dc-reveal')||0)),valueY=docTop(value)-12*(1-Number(value.style.getPropertyValue('--aw-value-reveal')||1));
+svg.setAttribute('viewBox','0 0 '+Math.max(1,rr.width)+' '+Math.max(1,rr.height));const sceneY=docTop(scene),introY=sceneY,dcY=docTop(dc)-(parseFloat(getComputedStyle(dc).translate.split(' ')[1])||0),valueY=docTop(value)-12*(1-Number(value.style.getPropertyValue('--aw-value-reveal')||1));
 const stageY=stages.map(s=>sceneY+s.getBoundingClientRect().top-pin.getBoundingClientRect().top),start=sceneY-pinTop,end=start+travel;
 geometry={vh,desktop,points,sceneY,introY,dcY,valueY,stageY,start,end,pinTop,travel};if(!raf){current=scrollY;last=0;}render(current);}
 function requestMeasure(){if(!measureRaf)measureRaf=requestAnimationFrame(measure)}
@@ -35,7 +35,7 @@ const arrive=.60;let active=Math.min(3,Math.floor(p)),phase=clamp(p-active);
 stages.forEach((st,i)=>{const v=clamp(p-i),r=clamp(v/(i===3?.90:arrive));const q=parts[i];reveal(q[0],range(r,0,.25));reveal(q[1],range(r,.13,.52));reveal(q[2],range(r,.40,.73));reveal(q[3],range(r,.62,1));});
 if(p<=0)drawStar(g.points[0],0);else if(active<3&&phase>arrive)drawMorph(g.points[active],g.points[active+1],range(phase,arrive,1));else drawStar(g.points[active],active===0?range(phase,0,.13):1);
 // Connector must stay hidden even when its natural box is already in the viewport.
-const dcVisible=range((y+vh*.92-g.dcY)/Math.max(100,vh*.18),0,1);const gate=g.desktop?range(y,g.end-8,g.end+150):range(p,3.90,4);prop(dc,'--aw-dc-reveal',(dcVisible*gate).toFixed(3));prop(value,'--aw-value-reveal',range((y+vh*.94-g.valueY)/Math.max(100,vh*.20),0,1).toFixed(3));lab.dataset.motionPhase=p.toFixed(3);
+const dcReady=p>=3.90&&y+vh*.94>=g.dcY;prop(dc,'--aw-dc-reveal',dcReady?'1':'0');prop(value,'--aw-value-reveal',range((y+vh*.94-g.valueY)/Math.max(100,vh*.20),0,1).toFixed(3));lab.dataset.motionPhase=p.toFixed(3);
 }
 function tick(t){raf=0;if(media.matches||!geometry)return;const target=scrollY,dt=last?Math.min(50,t-last):16;last=t;current+= (target-current)*(1-Math.exp(-dt/155));if(Math.abs(target-current)<.35)current=target;render(current);if(current!==target)raf=requestAnimationFrame(tick);else last=0}
 function onScroll(){if(!raf)raf=requestAnimationFrame(tick)}
