@@ -1,0 +1,56 @@
+/* Case media rhythm and responsive flow diagrams · 2026-12-03 */
+.case-page .case-study { --case-gap:48px; --case-media-extra:32px; gap:var(--case-gap); }
+.case-page .case-study > .study-stack { gap:56px; }
+.case-page .case-study .study-block,.case-page .case-study .study-note { gap:8px; }
+.case-page .case-study .study-block > h2.eyebrow,.case-page .case-study .case-part > h2 { padding:0; margin:0; }
+.case-page .case-study .case-editorial-section { gap:8px; }
+/* Add 32px only where narrative meets a visual, not within a text group. */
+.case-page .case-study > :is(.study-stack,.study-note,.case-part,.case-summary,.case-hero) + :is(figure,.study-image,.remate-phones,.remate-motion,.nova-opening,.nova-flow,.nova-pair,.nova-state-story,.nova-asyncline,.nova-kitchen,.copilot-states-grid,.portfolio-flow),
+.case-page .case-study > :is(figure,.study-image,.remate-phones,.remate-motion,.nova-opening,.nova-flow,.nova-pair,.nova-state-story,.nova-asyncline,.nova-kitchen,.copilot-states-grid,.portfolio-flow) + :is(.study-stack,.study-note,.case-part) { margin-top:var(--case-media-extra); }
+.case-page .case-study > :is(figure,.study-image,.remate-phones,.remate-motion,.nova-opening,.nova-flow,.nova-pair,.nova-state-story,.nova-asyncline,.nova-kitchen,.copilot-states-grid,.portfolio-flow) { margin-bottom:0; }
+.case-page .case-study .nova-state-story .nova-story-copy { margin-bottom:64px; }
+.case-page .case-study .nova-flow .nova-flow-head { margin-bottom:40px; }
+.case-page .case-study .copilot-sequence + .study-block { margin-top:24px; }
+.case-page .case-study .portfolio-flow { width:min(940px,100%); display:flex; flex-direction:column; gap:28px; min-width:0; }
+.case-page .case-study .pf-header { width:min(680px,100%); margin:0 auto; display:grid; gap:8px; }
+.case-page .case-study .pf-header h2 { padding:0; margin:0; color:var(--heading); font-size:20px; font-weight:600; line-height:1.3; }
+.case-page .case-study .pf-header p { color:var(--text); margin:0; }
+.case-page .case-study .pf-board { box-sizing:border-box; width:100%; min-width:0; padding:32px; border:1px solid var(--control-border); border-radius:20px; background:var(--surface); display:flex; flex-direction:column; align-items:stretch; }
+.case-page .case-study .pf-phase { display:grid; gap:12px; min-width:0; }
+.case-page .case-study .pf-phase-heading { display:flex; align-items:center; gap:8px; color:var(--text); font-size:13px; font-weight:600; line-height:1.4; }
+.case-page .case-study .pf-phase-number { font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.case-page .case-study .pf-row { display:grid; grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr) 32px minmax(0,1fr); align-items:stretch; gap:8px; }
+.case-page .case-study .pf-node { box-sizing:border-box; min-width:0; min-height:104px; padding:16px; border:1px solid var(--control-border); border-radius:12px; background:var(--bg); display:flex; flex-direction:column; justify-content:center; gap:5px; overflow-wrap:anywhere; }
+.case-page .case-study .pf-index { color:var(--muted); font-size:11px; line-height:1.2; font-variant-numeric:tabular-nums; }
+.case-page .case-study .pf-node strong,.case-page .case-study .pf-decision strong { font-size:15px; line-height:1.35; font-weight:600; color:var(--heading); }
+.case-page .case-study .pf-note { color:var(--muted); font-size:12px; line-height:1.4; }
+.case-page .case-study .pf-arrow,.case-page .case-study .pf-down { display:flex; justify-content:center; align-items:center; color:var(--muted); }
+.case-page .case-study .pf-arrow svg { width:32px; height:16px; }
+.case-page .case-study .pf-down { height:40px; }
+.case-page .case-study .pf-down svg { width:16px; height:28px; }
+.case-page .case-study .pf-decision { width:fit-content; max-width:100%; align-self:center; justify-self:center; display:flex; align-items:center; gap:9px; padding:10px 16px; border:1px solid var(--control-border); border-radius:8px; background:var(--bg); }
+.case-page .case-study .pf-diamond { display:flex; color:var(--muted); flex:none; }
+.case-page .case-study .pf-diamond svg { width:22px; height:22px; }
+.case-page .case-study .pf-fork { position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; padding-top:24px; }
+.case-page .case-study .pf-fork::before { content:""; position:absolute; top:0; left:50%; width:1px; height:12px; background:var(--control-border); }
+.case-page .case-study .pf-fork::after { content:""; position:absolute; left:calc(25% - 6px); right:calc(25% - 6px); top:12px; height:12px; border:1px solid var(--control-border); border-bottom:0; }
+.case-page .case-study .pf-branch { min-width:0; display:grid; gap:8px; align-content:start; }
+.case-page .case-study .pf-branch-label { text-align:center; font-size:12px; line-height:1.4; color:var(--muted); }
+.case-page .case-study .pf-outcome { border-color:color-mix(in srgb,var(--heading) 40%,var(--control-border)); background:color-mix(in srgb,var(--bg) 94%,var(--heading) 6%); }
+.case-page .case-study .pf-alternate { border-style:dashed; }
+@media(max-width:640px) {
+  .case-page .case-study { --case-gap:32px; --case-media-extra:24px; }
+  .case-page .case-study > .study-stack { gap:40px; }
+  .case-page .case-study .nova-state-story .nova-story-copy { margin-bottom:40px; }
+  .case-page .case-study .nova-flow .nova-flow-head { margin-bottom:32px; }
+  .case-page .case-study .portfolio-flow { gap:20px; }
+  .case-page .case-study .pf-header h2 { font-size:18px; }
+  .case-page .case-study .pf-board { padding:16px; border-radius:16px; }
+  .case-page .case-study .pf-row { grid-template-columns:1fr; gap:4px; }
+  .case-page .case-study .pf-node { min-height:72px; padding:12px; }
+  .case-page .case-study .pf-arrow { height:24px; }
+  .case-page .case-study .pf-arrow svg { transform:rotate(90deg); width:20px; }
+  .case-page .case-study .pf-fork { gap:10px; }
+  .case-page .case-study .pf-fork::after { left:calc(25% - 2.5px); right:calc(25% - 2.5px); }
+  .case-page .case-study .pf-node strong,.case-page .case-study .pf-decision strong { font-size:14px; }
+}

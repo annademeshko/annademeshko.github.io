@@ -234,6 +234,7 @@
   .case-page .case-study .case-editorial-steps > li {grid-template-columns: 24px minmax(0,1fr); gap: 8px;}
 }
 </style>
+<link rel="stylesheet" href="/case-flow-20261203.css?v=1">
 </head>
   <body>
     <div class="site-controls">
@@ -292,32 +293,7 @@
 </section>
 </div>
 
-        <section class="study-block copilot-flow-wrap">
-          <p class="eyebrow">Модель сценария</p>
-          <p>Сценарий разделён на два режима: мониторинг и разбор.</p>
-          <div class="copilot-workflow-phases" aria-label="Сценарий CoPilot">
-            <div class="copilot-workflow-phase">
-              <div class="copilot-phase-label">Мониторинг</div>
-              <div class="copilot-phase-steps">
-                <div class="copilot-phase-step"><span class="step-index">01</span><strong>Выбрать отчёт</strong></div>
-                <span class="copilot-step-arrow" aria-hidden="true">→</span>
-                <div class="copilot-phase-step"><span class="step-index">02</span><strong>Настроить проверку</strong></div>
-                <span class="copilot-step-arrow" aria-hidden="true">→</span>
-                <div class="copilot-phase-step"><span class="step-index">03</span><strong>Следить за обработкой</strong></div>
-              </div>
-            </div>
-            <div class="copilot-workflow-phase">
-              <div class="copilot-phase-label">Разбор</div>
-              <div class="copilot-phase-steps">
-                <div class="copilot-phase-step"><span class="step-index">04</span><strong>Оценить результат</strong></div>
-                <span class="copilot-step-arrow" aria-hidden="true">→</span>
-                <div class="copilot-phase-step"><span class="step-index">05</span><strong>Изучить находку</strong></div>
-                <span class="copilot-step-arrow" aria-hidden="true">→</span>
-                <div class="copilot-phase-step"><span class="step-index">06</span><strong>Принять решение</strong></div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <section class="portfolio-flow" aria-label="Схема пользовательского сценария"><header class="pf-header"><h2>Сценарий продукта</h2><p>От загрузки отчёта до экспертного решения. AI помогает оценить находку, но не заменяет вердикт аналитика.</p></header><div class="pf-board"><div class="pf-phase"><div class="pf-phase-heading"><span class="pf-phase-number">01</span><span>Проверка отчёта</span></div><div class="pf-row"><div class="pf-node "><span class="pf-index">01</span><strong>Выбрать отчёт</strong></div><span class="pf-arrow" aria-hidden="true"><svg viewBox="0 0 32 16" fill="none"><path d="M1 8h28m-6-5 6 5-6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="pf-node "><span class="pf-index">02</span><strong>Настроить движки</strong></div><span class="pf-arrow" aria-hidden="true"><svg viewBox="0 0 32 16" fill="none"><path d="M1 8h28m-6-5 6 5-6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="pf-node "><span class="pf-index">03</span><strong>Следить за обработкой</strong></div></div></div><div class="pf-down" aria-hidden="true"><svg viewBox="0 0 16 28" fill="none"><path d="M8 1v24m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pf-decision"><span class="pf-diamond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 2 10 10-10 10L2 12Z" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v6m0 3v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><strong>Проверка завершена?</strong></div><div class="pf-fork"><div class="pf-branch"><div class="pf-branch-label">Да</div><div class="pf-node pf-outcome"><strong>Результаты AI</strong><span class="pf-note">Prediction · Match · движки</span></div></div><div class="pf-branch"><div class="pf-branch-label">Сбой</div><div class="pf-node pf-alternate"><strong>Частичные результаты</strong><span class="pf-note">Причина сбоя · повторная проверка</span></div></div></div><div class="pf-down" aria-hidden="true"><svg viewBox="0 0 16 28" fill="none"><path d="M8 1v24m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pf-phase"><div class="pf-phase-heading"><span class="pf-phase-number">02</span><span>Экспертный разбор</span></div><div class="pf-row"><div class="pf-node "><span class="pf-index">04</span><strong>Оценить сигналы</strong></div><span class="pf-arrow" aria-hidden="true"><svg viewBox="0 0 32 16" fill="none"><path d="M1 8h28m-6-5 6 5-6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="pf-node "><span class="pf-index">05</span><strong>Изучить находку</strong></div><span class="pf-arrow" aria-hidden="true"><svg viewBox="0 0 32 16" fill="none"><path d="M1 8h28m-6-5 6 5-6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="pf-node pf-outcome"><span class="pf-index">06</span><strong>Решение эксперта</strong><span class="pf-note">Confirm · Reject · Ignore</span></div></div></div></div></section>
 
         <div class="study-stack">
           <section class="study-block">
