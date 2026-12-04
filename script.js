@@ -162,9 +162,10 @@
 
   const cvLinks = document.querySelectorAll("[data-cv]");
   function updateCV(lang) {
+    const bilingual = /^\/(?:ru|en)(?:\/|$)/.test(window.location.pathname);
     const href = lang === "en"
-      ? "/assets/anna-demeshko-product-designer-en-20261107.pdf"
-      : "/assets/anna-demeshko-product-designer-ru-20261103.pdf";
+      ? (bilingual ? "/assets/anna-demeshko-product-designer-en-20261204-bilingual.pdf" : "/assets/anna-demeshko-product-designer-en-20261107.pdf")
+      : (bilingual ? "/assets/anna-demeshko-product-designer-ru-20261204.pdf" : "/assets/anna-demeshko-product-designer-ru-20261103.pdf");
     cvLinks.forEach((link) => link.setAttribute("href", href));
   }
 
