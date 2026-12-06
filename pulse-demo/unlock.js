@@ -4,12 +4,6 @@ const form = document.getElementById("unlock");
 const password = document.getElementById("password");
 const submit = form.querySelector("button");
 const statusLine = document.getElementById("status");
-const gate = document.getElementById("gate");
-const frame = document.getElementById("preview");
-const workerUrl = new URL("./reader-sw.js", location.href);
-let session = null;
-let profileWindow = null;
-
 function readBundle(plaintext) {
   const manifestLength = new DataView(plaintext).getUint32(0);
   const manifest = JSON.parse(new TextDecoder().decode(new Uint8Array(plaintext, 4, manifestLength)));
@@ -48,115 +42,79 @@ async function decryptBundle(value) {
   }
 }
 
-async function identifyTab() {
-  await navigator.serviceWorker.register(workerUrl, { scope: "./", updateViaCache: "none" });
-  await navigator.serviceWorker.ready;
-  if (!navigator.serviceWorker.controller) {
-    await new Promise((resolve, reject) => {
-      const onControl = () => { clearTimeout(timer); resolve(); };
-      const timer = setTimeout(() => {
-        navigator.serviceWorker.removeEventListener("controllerchange", onControl);
-        reject(new Error("Обновите страницу и введите пароль ещё раз."));
-      }, 7000);
-      navigator.serviceWorker.addEventListener("controllerchange", onControl, { once: true });
-    });
+function renderPreview(bytes) {
+  const files = readBundle(bytes);
+  const urls = new Map();
+  const decoder = new TextDecoder();
+  const newUrl = (parts, type) => URL.createObjectURL(new Blob(parts, { type }));
+  const body = file => new Uint8Array(bytes, file.offset, file.size);
+  const source = name => decoder.decode(body(files.get(name)));
+  const resolve = value => {
+    const name = value.split(/[?#]/, 1)[0];
+    const url = urls.get(name);
+    if (!url) throw new Error("В сборке отсутствует ресурс. Свяжитесь с автором.");
+    return url;
+  };
+
+  // Images and fonts are only resolvable inside this browser document.
+  for (const [name, file] of files) {
+    if (!file.type.startsWith("text/")) urls.set(name, newUrl([body(file)], file.type));
   }
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel();
-    const timer = setTimeout(() => {
-      channel.port1.close();
-      reject(new Error("Не удалось открыть просмотр. Обновите страницу."));
-    }, 7000);
-    channel.port1.onmessage = event => {
-      clearTimeout(timer);
-      channel.port1.close();
-      resolve(event.data);
-    };
-    navigator.serviceWorker.controller.postMessage({ type: "identify" }, [channel.port2]);
-  });
-}
-
-navigator.serviceWorker?.addEventListener("message", event => {
-  if (event.source?.scriptURL !== workerUrl.href || event.data?.type !== "read") return;
-  const port = event.ports[0];
-  if (!port) return;
-  const file = session && session.secret === event.data.session && session.files.get(event.data.path);
-  if (!file) {
-    port.postMessage(null);
-  } else {
-    const body = session.bytes.slice(file.offset, file.offset + file.size);
-    port.postMessage({ type: file.type, body }, [body]);
+  const mediaUrls = Object.fromEntries(urls);
+  const bindImage = "const media = " + JSON.stringify(mediaUrls) + "; window.PulseAssetUrl = value => media[value.split(/[?#]/, 1)[0]] || 'data:,';";
+  const mediaScript = newUrl(["(() => {" + bindImage + "})();"], "text/javascript");
+  for (const [name, file] of files) {
+    if (file.type.startsWith("text/css")) {
+      const css = source(name).replace(/url\(\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'|([^)"']*))\s*\)/gi, (all, double, single, bare) => {
+        const path = (double ?? single ?? bare).trim();
+        if (path.startsWith("#") || path.startsWith("data:")) return all;
+        return 'url("' + resolve(path) + '")';
+      });
+      urls.set(name, newUrl([css], "text/css"));
+    }
+    if (file.type.startsWith("text/javascript") && name !== "viewer.js") {
+      // The prototype also constructs image paths when a section is opened.
+      const js = source(name)
+        .replace(/(<img\b[^<>]*?\bsrc=")([^"\n]+)(")/g, (all, start, path, end) =>
+          start + "'+window.PulseAssetUrl('" + path + "')+'" + end)
+        .replace(/(\bimage\.src\s*=\s*)([^;\n]+);/g, "$1window.PulseAssetUrl($2);");
+      urls.set(name, newUrl([js], "text/javascript"));
+    }
   }
-  port.close();
-});
 
-function syncAddress() {
-  if (!profileWindow) return;
-  const url = new URL(location.href);
-  url.hash = profileWindow.location.hash;
-  const device = new URL(frame.contentWindow.location.href).searchParams.get("device");
-  if (device) url.searchParams.set("device", device);
-  else url.searchParams.delete("device");
-  if (url.href !== location.href) history.replaceState(history.state, "", url);
-}
-
-function openPreview(url) {
-  return new Promise((resolve, reject) => {
-    const cleanup = () => { clearTimeout(timer); frame.removeEventListener("load", loaded); };
-    const loaded = () => {
-      if (frame.contentWindow.location.href === "about:blank") return;
-      const innerFrame = frame.contentDocument.getElementById("device-screen");
-      if (!innerFrame?.contentDocument?.getElementById("workspace")) {
-        cleanup();
-        reject(new Error("Не удалось открыть экран прототипа. Обновите страницу."));
-        return;
-      }
-      cleanup();
-      profileWindow = innerFrame.contentWindow;
-      profileWindow.addEventListener("pulse-section", syncAddress);
-      const picker = frame.contentDocument.querySelector(".device-picker");
-      picker.addEventListener("click", syncAddress);
-      picker.addEventListener("keydown", syncAddress);
-      syncAddress();
-      frame.removeAttribute("aria-busy");
-      gate.hidden = true;
-      frame.focus();
-      resolve();
-    };
-    const timer = setTimeout(() => {
-      cleanup();
-      reject(new Error("Просмотр не загрузился. Обновите страницу."));
-    }, 25000);
-    frame.addEventListener("load", loaded);
-    frame.setAttribute("aria-busy", "true");
-    frame.hidden = false;
-    frame.src = url.href;
-  });
-}
-
-function lock() {
-  if (session) new Uint8Array(session.bytes).fill(0);
-  session = null;
-  profileWindow = null;
-  frame.hidden = true;
-  frame.removeAttribute("src");
-  frame.removeAttribute("aria-busy");
-  gate.hidden = false;
-  form.reset();
-  submit.disabled = false;
-}
-
-window.addEventListener("pagehide", lock);
-window.addEventListener("hashchange", () => {
-  if (profileWindow && frame.contentWindow.location.hash !== location.hash) {
-    frame.contentWindow.location.hash = location.hash;
+  const policy = "default-src 'none'; script-src blob:; style-src blob: 'unsafe-inline'; img-src blob: data:; font-src blob:; frame-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'";
+  const meta = '<meta http-equiv="Content-Security-Policy" content="' + policy + '"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">';
+  function page(name, headScript) {
+    return source(name)
+      .replace(/<script>\s*if\(window===window\.top[\s\S]*?<\/script>/, "")
+      .replace(/\b(src|href)=(["'])([^"']*)\2/g, (all, attr, quote, ref) => {
+        if (!ref || ref.startsWith("#") || ref.startsWith("data:")) return all;
+        return attr + "=" + quote + resolve(ref) + quote;
+      })
+      .replace("<head>", "<head>" + meta + '<script src="' + headScript + '"></script>');
   }
-});
+
+  const app = newUrl([page("index.html", mediaScript)], "text/html;charset=utf-8");
+  const viewerCode = source("viewer.js");
+  const childRoute = /const entry=new URL\('index\.html',location\.href\);\s*entry\.search=location\.search;entry\.searchParams\.delete\('device'\);entry\.hash=location\.hash;/;
+  if (!childRoute.test(viewerCode)) throw new Error("Сборка просмотрщика несовместима.");
+  const viewer = viewerCode.replace(childRoute, "const entry=new URL(" + JSON.stringify(app) + ");entry.hash=location.hash;");
+  urls.set("viewer.js", newUrl([viewer], "text/javascript"));
+  const relock = newUrl([
+    "addEventListener('pagehide',e=>{if(e.persisted)document.documentElement.style.visibility='hidden'});",
+    "addEventListener('pageshow',e=>{if(e.persisted)location.reload()});"
+  ], "text/javascript");
+  const html = page("preview.html", relock).replace(/<title>[^<]*<\/title>/, "<title>Закрытый просмотр</title>");
+  new Uint8Array(bytes).fill(0);
+  document.open();
+  document.write(html);
+  document.close();
+}
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (submit.disabled) return;
-  if (!crypto.subtle || !navigator.serviceWorker) {
+  if (!crypto.subtle) {
     statusLine.textContent = "Откройте ссылку по HTTPS в актуальной версии браузера.";
     return;
   }
@@ -165,21 +123,10 @@ form.addEventListener("submit", async event => {
   const value = password.value.trim();
   password.value = "";
   try {
-    const bytes = await decryptBundle(value);
-    const files = readBundle(bytes);
-    const owner = await identifyTab();
-    const secret = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, "0")).join("");
-    session = { secret, bytes, files };
-    const url = new URL("./view/" + encodeURIComponent(owner) + "/" + secret + "/preview.html", location.href);
-    url.searchParams.set("v", "folio");
-    const device = new URL(location.href).searchParams.get("device");
-    if (["desktop", "iphone", "ipad-portrait", "ipad-landscape"].includes(device)) url.searchParams.set("device", device);
-    url.hash = location.hash;
-    await openPreview(url);
-    statusLine.textContent = "";
+    renderPreview(await decryptBundle(value));
   } catch (error) {
-    lock();
-    statusLine.textContent = error instanceof TypeError ? "Проверьте соединение и попробуйте ещё раз." : error.message;
+    submit.disabled = false;
+    statusLine.textContent = error instanceof TypeError ? "Не удалось загрузить сборку. Обновите страницу." : error.message;
     password.focus();
   }
 });
