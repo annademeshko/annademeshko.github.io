@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Закрытый просмотр</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./gate.css">
+  <script defer src="./unlock.js"></script>
+</head>
+<body>
+  <main id="gate">
+    <form id="unlock" method="post">
+      <h1>Закрытый просмотр</h1>
+      <label for="password">Пароль для доступа</label>
+      <input id="password" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="submit">Открыть прототип</button>
+      <p id="status" role="status" aria-live="polite"></p>
+      <noscript>Для просмотра включите JavaScript в браузере.</noscript>
+    </form>
+  </main>
+  <iframe id="preview" title="Интерактивный прототип" allow="clipboard-write" referrerpolicy="no-referrer" hidden></iframe>
+</body>
+</html>
