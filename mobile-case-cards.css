@@ -1,0 +1,60 @@
+@media (max-width: 640px) {
+  html[data-direction] body .home-page .work .case-card[data-mobile-outcome] {
+    grid-template-rows: auto auto auto;
+    row-gap: 16px !important;
+  }
+  html[data-direction] body .home-page .work .case-card[data-mobile-outcome] > .case-mobile-intro {
+    display: grid;
+    grid-area: 1 / 1;
+    gap: 12px;
+    min-width: 0;
+  }
+  html[data-direction] body .home-page .work .case-card[data-mobile-outcome] > .split-visual {
+    grid-area: 2 / 1;
+    order: 0;
+  }
+  html[data-direction] body .home-page .work .case-card[data-mobile-outcome] > .split-info {
+    grid-area: 3 / 1;
+    gap: 12px;
+  }
+  .case-mobile-intro .split-brand { gap: 8px; align-items: center; }
+  .case-mobile-intro .split-index { display: none; }
+  .case-mobile-intro .split-logo { width: 24px !important; height: 24px !important; border-radius: 6px; }
+  .case-mobile-intro .split-name { font-size: 15px; line-height: 20px; letter-spacing: -.025em; }
+  html[data-direction] .case-mobile-intro .split-bottom { margin: 0; padding: 0; gap: 6px; }
+  .case-mobile-intro .split-result {
+    color: var(--heading);
+    font-size: clamp(27px, 7.6vw, 34px);
+    line-height: 1.1;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  .case-mobile-intro .split-outcome { font-size: 14px; line-height: 1.45; }
+  [data-mobile-outcome] .split-info .split-meta { margin: 0; }
+  [data-mobile-outcome] .split-info .split-details,
+  [data-mobile-outcome] .split-info .split-contribution { gap: 3px; }
+  [data-mobile-outcome] .split-info .split-title {
+    font-size: 17px;
+    line-height: 1.28;
+    letter-spacing: -.02em;
+  }
+
+  /* Scale the source canvas by its width divided by the visible dashboard width. */
+  #cases-panel .case-card[data-mobile-outcome][aria-label="CoPilot"] > .split-visual > .case-cover {
+    width: 115.384615% !important; /* 2400 / 2080 */
+  }
+  #cases-panel .case-card[data-mobile-outcome][aria-label="Track"] > .split-visual > .case-cover {
+    width: 115.079365% !important; /* 2320 / 2016 */
+  }
+  #cases-panel [data-mobile-outcome] .cf3-theme { left: 8%; top: 12.9%; }
+  #cases-panel [data-mobile-outcome] .cf3-states { left: 8%; }
+  #cases-panel [data-mobile-outcome] .cf3-metric,
+  #cases-panel [data-mobile-outcome] .cf3-toast { left: auto; right: 8%; }
+
+  /* Spread NOVA's four phone screens to the edges of the text column. */
+  #cases-panel .nova-card[data-mobile-outcome] .nova-phone { width: 22.917% !important; }
+  #cases-panel .nova-card[data-mobile-outcome] .nova-phone-1 { left: 0 !important; }
+  #cases-panel .nova-card[data-mobile-outcome] .nova-phone-2 { left: 25.694% !important; }
+  #cases-panel .nova-card[data-mobile-outcome] .nova-phone-3 { left: 51.389% !important; }
+  #cases-panel .nova-card[data-mobile-outcome] .nova-phone-4 { left: auto !important; right: 0; }
+}
