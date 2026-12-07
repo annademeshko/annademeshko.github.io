@@ -237,22 +237,105 @@
 <style id="copilot-editorial-refresh">
 /* Editorial project summary. All spacing is explicit to avoid the global h2 padding. */
 .copilot-case .case-study{gap:28px}
-.copilot-case .project-overview{box-sizing:border-box;width:min(680px,100%);background:#fff;border:0;border-radius:20px;padding:26px 28px 24px;margin:0;color:var(--text);display:grid;gap:25px}
-.copilot-case .project-overview h2{color:var(--heading);font-size:18px;line-height:24px;font-weight:600;letter-spacing:-.025em;margin:0;padding:0}
-.copilot-case .project-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;margin:0}
-.copilot-case .project-overview-grid>div{min-width:0;display:grid;gap:5px;align-content:start}
-.copilot-case .project-overview-grid dt,.copilot-case .project-team>p{font-size:13px;font-weight:400;line-height:18px;color:var(--muted);margin:0;padding:0}
-.copilot-case .project-overview-grid dd{color:var(--heading);font-size:17px;font-weight:550;line-height:23px;letter-spacing:-.025em;margin:0}
-.copilot-case .project-overview-grid>div:nth-child(-n+2) dd{font-size:32px;font-weight:600;line-height:37px;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
-.copilot-case .project-team{margin:0;padding:0;border:0;display:grid;gap:12px}
-.copilot-case .project-team ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;padding:0;gap:10px;list-style:none;margin:0}
-.copilot-case .project-person{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;color:var(--text);font-size:12px;line-height:16px;margin:0}
-.copilot-case .project-person-icon{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;background:#f0f1f3;color:#555a63}
-.copilot-case .project-person-icon svg{width:23px;height:23px}
-.copilot-case .project-person--me .project-person-icon{background:color-mix(in srgb,#e92e8c 15%,transparent);color:#e92e8c}
-[data-theme="dark"] .copilot-case .project-person--me .project-person-icon{color:#ff78b8;background:color-mix(in srgb,#e92e8c 19%,transparent)}
-.copilot-case .project-person--me>span:nth-child(2){color:var(--heading);font-weight:600}
-.copilot-case .project-person small{color:var(--muted);font-size:11px;line-height:14px;margin-top:-3px}
+.copilot-case {
+  --copilot-label: #b9216e;
+  --team-tile: #e9ebee;
+  --team-ink: #555a63;
+  --designer-tile: #f9deeb;
+  --designer-ink: #a81760;
+}
+[data-theme="dark"] .copilot-case {
+  --copilot-label: #ed2e8e;
+  --team-tile: #30333a;
+  --team-ink: #c0c4cb;
+  --designer-tile: #442638;
+  --designer-ink: #ff8cc3;
+}
+/* The pink theme uses the brand swatch as its page background. */
+[data-theme="pink"] .copilot-case {
+  --copilot-label: #30061d;
+  --designer-tile: #ffd8e9;
+}
+.copilot-case .project-overview {
+  display: grid;
+  row-gap: 22px;
+}
+.copilot-case .project-overview h2,
+.copilot-case .copilot-editorial > .eyebrow,
+.copilot-case .copilot-impact .eyebrow {
+  color: var(--copilot-label);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.copilot-case .project-overview h2 {
+  margin: 0;
+  padding: 0;
+}
+.copilot-case .project-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin: 0;
+}
+.copilot-case .project-overview-grid dt {
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+.copilot-case .project-overview-grid dd {
+  margin: 0;
+  color: var(--heading);
+  font-size: 18px;
+  font-weight: 550;
+  line-height: 24px;
+  letter-spacing: -.02em;
+}
+.copilot-case .project-team h3 {
+  margin: 0 0 12px;
+  padding: 0;
+  color: var(--heading);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.copilot-case .project-team ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3.1rem, 1fr));
+  gap: 16px 10px;
+  max-width: 24rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.copilot-case .project-person {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  color: var(--text);
+  text-align: left;
+  font-size: 12px;
+  line-height: 16px;
+}
+.copilot-case .project-person-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--team-tile);
+  color: var(--team-ink);
+}
+.copilot-case .project-person-icon svg { width: 22px; height: 22px; }
+.copilot-case .project-person--me .project-person-icon {
+  background: var(--designer-tile);
+  color: var(--designer-ink);
+}
+.copilot-case .project-person--me > span:nth-child(2) { color: var(--heading); font-weight: 600; }
+.copilot-case .project-person small { color: var(--muted); font-size: 11px; line-height: 14px; margin-top: -4px; }
 .copilot-case .copilot-impact{box-sizing:border-box;width:min(680px,100%);display:grid;grid-template-columns:1fr 1.35fr;gap:24px;padding:8px 0 12px;border:0;align-items:end}
 .copilot-case .copilot-impact p{margin:0;padding:0;font-size:14px;line-height:21px}
 .copilot-case .copilot-impact .copilot-impact-value{color:var(--heading);font-size:clamp(48px,8vw,68px);font-weight:600;letter-spacing:-.075em;line-height:1.04;margin:6px 0}
@@ -262,7 +345,7 @@
 .copilot-case .copilot-impact-context>p:last-child{color:var(--muted)}
 .copilot-case .study-stack:has(.copilot-editorial){gap:0;margin:6px 0}
 .copilot-case .copilot-editorial{padding:0;gap:0;border:0}
-.copilot-case .copilot-editorial>.eyebrow{font-size:12px;line-height:17px;margin:0 0 5px;padding:0}
+.copilot-case .copilot-editorial>.eyebrow{margin:0;padding:0}
 .copilot-case .copilot-editorial h2{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:28px;color:var(--heading);margin:0 0 8px;padding:0;border:0}
 .copilot-case .copilot-editorial p:not(.eyebrow){font-size:16px;line-height:24px;margin:0;padding:0}
 .copilot-case .copilot-editorial p:not(.eyebrow)+p:not(.eyebrow){margin-top:8px}
@@ -271,29 +354,17 @@
 .copilot-case .copilot-editorial hr,.copilot-case .project-overview hr,.copilot-case .copilot-impact hr{display:none}
 @media(max-width:600px){
 .copilot-case .case-study{gap:24px}
-.copilot-case .project-overview{padding:20px;gap:20px;border-radius:16px}
-.copilot-case .project-overview-grid{gap:18px 12px}
-.copilot-case .project-overview-grid dd{font-size:15px;line-height:20px}
-.copilot-case .project-overview-grid>div:nth-child(-n+2) dd{font-size:27px;line-height:32px}
-.copilot-case .project-team ul{gap:4px}
-.copilot-case .project-person{font-size:10px;line-height:14px;gap:5px}
-.copilot-case .project-person-icon{width:38px;height:38px;border-radius:13px}
-.copilot-case .project-person-icon svg{width:19px;height:19px}
-.copilot-case .project-person small{font-size:10px}
+.copilot-case .project-overview { row-gap: 20px; }
+.copilot-case .project-overview-grid { gap: 14px 12px; }
+.copilot-case .project-overview-grid dd { font-size: 16px; line-height: 21px; }
+.copilot-case .project-person-icon { width: 40px; height: 40px; border-radius: 13px; }
+.copilot-case .project-person-icon svg { width: 20px; height: 20px; }
 .copilot-case .copilot-impact{grid-template-columns:1fr;gap:14px}
 .copilot-case .copilot-editorial h2{font-size:20px;line-height:26px}
 .copilot-case .copilot-editorial p:not(.eyebrow){font-size:15px;line-height:23px}
 }
-/* Match the editorial column exactly; keep the surface theme-aware. */
-.copilot-case .overview-column{width:min(680px,100%);align-self:center;display:block;margin:0;padding:0;min-width:0}
-.copilot-case .overview-column .project-overview{width:100%;max-width:none;margin:0;box-sizing:border-box}
-[data-theme="dark"] .copilot-case .project-overview{background:#1b1d21}
-[data-theme="dark"] .copilot-case .project-person:not(.project-person--me) .project-person-icon{background:#30333a;color:#c0c4cb}
-.copilot-case .project-person--me .project-person-icon{background:#fce7f1;color:#d9227a}
-[data-theme="dark"] .copilot-case .project-person--me .project-person-icon{background:#442638;color:#ff8cc3}
 .copilot-case figure figcaption,.copilot-case .theme-compare-caption{box-sizing:border-box;width:100%;max-width:100%;text-align:center;align-self:center;margin:10px auto 0;padding:0 6px}
 .copilot-case .copilot-sequence figure{min-width:0}
-.copilot-case .copilot-editorial>.eyebrow{margin-bottom:5px}
 </style>
 </head>
   <body>
@@ -307,7 +378,43 @@
 
     <main class="page case-page copilot-case" aria-label="CoPilot case study"><article class="case-study">
 <header class="case-hero"><h1>Reducing scan triage time without compromising security</h1><p class="case-hero-lead">CoPilot is a commercial AppSec product that uses AI to help security analysts distinguish real vulnerabilities from false positives. I owned the design from discovery to implementation review.</p><p class="case-meta">2025 · Product Designer · In production</p></header>
-<div class="study-stack overview-column"><section class="project-overview" aria-labelledby="project-overview-title"><h2 id="project-overview-title">Project overview</h2><dl class="project-overview-grid"><div><dt>Timeline</dt><dd>~1 month</dd></div><div><dt>Product team</dt><dd>5 people</dd></div><div><dt>My role</dt><dd>Sole Product Designer</dd></div><div><dt>Product type</dt><dd>B2B · AI · Cybersecurity</dd></div></dl><div class="project-team"><p>Cross-functional team</p><ul><li class="project-person project-person--me"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 6.5 4 4"/><path d="M4 20l4.8-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/><path d="m4.8 15.2 4 4"/></svg></span><span>Designer</span><small>My role</small></li><li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='5' y='5' width='14' height='16' rx='2'/><rect x='9' y='3' width='6' height='4' rx='1'/><path d='M9 11h6m-6 4h6'/></svg></span><span>PM</span></li><li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 20v-6m5 6V10m5 10v-8m5 8V5M4 10l5-5 5 3 6-5'/></svg></span><span>Analyst</span></li><li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='4' width='18' height='13' rx='2'/><path d='M12 17v4m-4 0h8M8 9l-2 2 2 2m8-4 2 2-2 2'/></svg></span><span>Frontend</span></li><li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/></svg></span><span>Backend</span></li></ul></div></section></div>
+<div class="study-stack">
+  <section class="project-overview" aria-labelledby="project-overview-title">
+    <h2 id="project-overview-title">Project overview</h2>
+    <dl class="project-overview-grid">
+      <div><dt>Timeline</dt><dd>~1 month</dd></div>
+      <div><dt>Product team</dt><dd>5 people</dd></div>
+      <div><dt>My role</dt><dd>Sole Product Designer</dd></div>
+      <div><dt>Product type</dt><dd>B2B · AI · Cybersecurity</dd></div>
+    </dl>
+    <div class="project-team">
+      <h3>Cross-functional team</h3>
+      <ul>
+        <li class="project-person project-person--me">
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 18.7 5.9 16.6 3 3l13.6 2.9 2.1 6.8"/><path d="m3.5 3.5 6.3 6.3"/><circle cx="11" cy="11" r="1.8"/><path d="m12.5 18.5 6-6L21 15l-6 6-2.5-2.5Z"/></svg></span>
+          <span>Designer</span>
+          <small>My role</small>
+        </li>
+        <li class="project-person">
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/></svg></span>
+          <span>PM</span>
+        </li>
+        <li class="project-person">
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6m5 6V10m5 10v-8m5 8V5M4 10l5-5 5 3 6-5"/></svg></span>
+          <span>Analyst</span>
+        </li>
+        <li class="project-person">
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8M8 9l-2 2 2 2m8-4 2 2-2 2"/></svg></span>
+          <span>Frontend</span>
+        </li>
+        <li class="project-person">
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+          <span>Backend</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>
 <section class="copilot-impact" aria-label="Business impact"><div><p class="eyebrow">Measured outcome</p><p class="copilot-impact-value">~60<span>%</span></p><p>Less time spent triaging a scan</p></div><div class="copilot-impact-context"><p class="copilot-impact-time">6–8h <span>→</span> 2–3h</p><p>Reported by analysts using task-tracker records before and after the new product was introduced. The combined AI workflow reduced manual review time, creating capacity for more security work.</p></div></section>
 <figure class="theme-compare-wrap">
           <div class="theme-compare" data-theme-compare>
