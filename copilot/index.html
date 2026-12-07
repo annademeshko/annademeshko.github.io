@@ -234,6 +234,9 @@
 
 <link rel="stylesheet" href="/case-editorial-20261203.css?v=1">
 <link rel="stylesheet" href="/case-flow-20261203.css?v=2">
+<style id="copilot-editorial-refresh">
+.project-overview{box-sizing:border-box;width:min(680px,100%);border:1px solid var(--control-border);border-radius:16px;padding:24px;margin:0 0 4px;color:var(--text);background:var(--surface)}.project-overview h2{color:var(--heading);font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.025em;margin:0 0 22px}.project-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin:0}.project-overview-grid dt,.project-team>p{font-size:13px;line-height:1.4;color:var(--muted);margin:0 0 6px}.project-overview-grid dd{color:var(--heading);font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:0}.project-team{margin-top:24px;padding-top:18px;border-top:1px solid var(--control-border)}.project-team ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;gap:8px;list-style:none;margin:14px 0 0}.project-person{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:var(--text);font-size:12px;line-height:1.4}.project-person-icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--heading) 5%,transparent);color:var(--muted)}.project-person-icon svg{width:21px;height:21px}.project-person--me .project-person-icon{background:#e92e8c;color:white}.project-person--me>span:nth-child(2){color:var(--heading);font-weight:600}.project-person small{color:var(--muted);font-size:11px;line-height:1.2}.copilot-impact{box-sizing:border-box;width:min(680px,100%);display:grid;grid-template-columns:1fr 1.35fr;gap:24px;padding:20px 0 24px;border-bottom:1px solid var(--control-border);align-items:end}.copilot-impact p{margin:0;font-size:14px;line-height:1.5}.copilot-impact .copilot-impact-value{color:var(--heading);font-size:clamp(48px,8vw,68px);font-weight:600;letter-spacing:-.075em;line-height:1.08;margin:6px 0}.copilot-impact-value span{font-size:.65em}.copilot-impact-context .copilot-impact-time{font-size:25px;font-weight:600;letter-spacing:-.045em;color:var(--heading);margin-bottom:8px}.copilot-impact-time span{color:var(--muted);font-weight:400}.copilot-impact-context>p:last-child{color:var(--muted)}.copilot-editorial{padding:18px 0 8px;gap:10px}.copilot-editorial h2{font-size:24px;font-weight:600;letter-spacing:-.035em;line-height:1.25;color:var(--heading);margin:0 0 4px}.copilot-editorial p{margin:0}.copilot-tradeoffs{border-top:1px solid var(--control-border);margin-top:5px}.copilot-tradeoffs p{padding:12px 0;border-bottom:1px solid var(--control-border)}@media(max-width:600px){.project-overview{padding:18px}.project-overview-grid{gap:16px 12px}.project-overview-grid dd{font-size:16px}.project-team ul{gap:4px}.project-person{font-size:10px}.project-person-icon{width:36px;height:36px}.project-person-icon svg{width:18px;height:18px}.copilot-impact{grid-template-columns:1fr;gap:14px}.copilot-editorial h2{font-size:22px}}
+</style>
 </head>
   <body>
     <div class="site-controls">
@@ -244,25 +247,11 @@
       </div>
     </div>
 
-    <main class="page case-page copilot-case" aria-label="CoPilot case study">
-      <article class="case-study">
-
-        <header class="case-hero">
-          <h1>How I cut scan triage from 6–8 to 2–3 hours with AI in CoPilot</h1>
-          <p class="case-hero-lead">CoPilot runs a security scanner report through three engines — an RL model, an LLM and an Advice service — and helps analysts quickly separate real vulnerabilities from false positives. I designed the product from brief to developer handoff.</p>
-          <p class="case-meta">2025 · Product Designer · In production · Enterprise AppSec platform</p>
-        </header>
-
-        <section class="case-summary" aria-label="Summary">
-          <dl class="case-summary-table">
-            <div class="case-summary-line"><dt>Role</dt><dd>Product Designer · Sole designer on the team</dd></div>
-            <div class="case-summary-line"><dt>Team</dt><dd>9 people: me (designer), PM, analyst, 2 frontend, 2 backend, 2 QA</dd></div>
-            <div class="case-summary-line"><dt>Product</dt><dd>AppSec Solutions, cybersecurity, B2B SaaS, web</dd></div>
-            <div class="case-summary-line"><dt>Outcome</dt><dd>≈60% less time spent triaging scans: from 6–8 to 2–3 hours; around two-thirds of findings closed without reviewing code. In production.</dd></div>
-          </dl>
-        </section>
-
-        <figure class="theme-compare-wrap">
+    <main class="page case-page copilot-case" aria-label="CoPilot case study"><article class="case-study">
+<header class="case-hero"><h1>Reducing scan triage time without compromising security</h1><p class="case-hero-lead">CoPilot is a commercial AppSec product that uses AI to help security analysts distinguish real vulnerabilities from false positives. I owned the design from discovery to implementation review.</p><p class="case-meta">2025 · Product Designer · In production</p></header>
+<section class="project-overview" aria-labelledby="project-overview-title"><h2 id="project-overview-title">Project overview</h2><dl class="project-overview-grid"><div><dt>Timeline</dt><dd>~1 month</dd></div><div><dt>Product team</dt><dd>5 people</dd></div><div><dt>My role</dt><dd>Sole Product Designer</dd></div><div><dt>Product type</dt><dd>B2B · AI · Cybersecurity</dd></div></dl><div class="project-team"><p>Cross-functional team</p><ul><li class="project-person project-person--me"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='m3 3 5.2 14 5.2-2.8 2.8-5.2L3 3Z'/><path d='m3 3 8 8m2.5 3.5 3.5 3.5 4-4-3.5-3.5'/><circle cx='11' cy='11' r='1.5'/></svg></span><span>Designer</span><small>My role</small></li><li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='5' y='5' width='14' height='16' rx='2'/><rect x='9' y='3' width='6' height='4' rx='1'/><path d='M9 11h6m-6 4h6'/></svg></span><span>Product PM</span></li><li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 20v-6m5 6V10m5 10v-8m5 8V5M4 10l5-5 5 3 6-5'/></svg></span><span>Analyst</span></li><li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='4' width='18' height='13' rx='2'/><path d='M12 17v4m-4 0h8M8 9l-2 2 2 2m8-4 2 2-2 2'/></svg></span><span>Frontend</span></li><li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/></svg></span><span>Backend</span></li></ul></div></section>
+<section class="copilot-impact" aria-label="Business impact"><div><p class="eyebrow">Measured outcome</p><p class="copilot-impact-value">~60<span>%</span></p><p>Less time spent triaging a scan</p></div><div class="copilot-impact-context"><p class="copilot-impact-time">6–8h <span>→</span> 2–3h</p><p>Reported by analysts using task-tracker records before and after the new product was introduced. The combined AI workflow reduced manual review time, creating capacity for more security work.</p></div></section>
+<figure class="theme-compare-wrap">
           <div class="theme-compare" data-theme-compare>
             <img class="compare-dark" src="/assets/copilot-v2/dark-04-report-details.webp" width="3840" height="2160" alt="CoPilot in dark theme: report list and vulnerability review" decoding="async">
             <img class="compare-light" src="/assets/copilot-v2/light-04-report-details.webp" width="3840" height="2160" alt="CoPilot in light theme: report list and vulnerability review" decoding="async">
@@ -273,195 +262,82 @@
           </div>
           <figcaption class="theme-compare-caption">Drag the slider to compare the light and dark themes. The screens below follow the site theme.</figcaption>
         </figure>
-
-        <div class="study-stack">
-<section class="study-block case-editorial-section"><h2 class="eyebrow">About the product</h2>
-<p>AppSec Solutions develops enterprise application security products. CoPilot helps security specialists review scanner reports and distinguish real vulnerabilities from false positives using three AI engines.</p><ul class="case-editorial-points"><li><strong>AppSec analysts</strong> — review findings and make decisions on them.</li>
-<li><strong>Security leads</strong> — monitor review speed and the quality of expert decisions.</li></ul>
-</section>
-<section class="study-block case-editorial-section"><h2 class="eyebrow">Business problem</h2>
-<p>Reviewing a single scan took 6–8 hours. Hundreds of findings required manual verification, so specialists spent valuable time investigating false positives.</p><ul class="case-editorial-points"><li><strong>Operational cost</strong> — routine checks limit the number of reports the team can process.</li>
-<li><strong>Risk of error</strong> — automatically closing findings can leave real vulnerabilities undetected.</li>
-<li><strong>Auditability</strong> — experts need to explain the reasoning behind each decision.</li></ul><p><strong>Business goal:</strong> increase the security team's throughput without losing control over decisions.</p>
-</section>
-<section class="study-block case-editorial-section"><h2 class="eyebrow">Design process</h2>
-<p>I was the sole designer on the team, responsible for AI check setup, processing monitoring, finding review and expert actions.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Defined criteria with the team</h3><p>Through discussions with analysts and the PM, I identified three requirements: visible processing status, explainable results and a clear next action.</p></div></li>
-<li><div class="case-step-copy"><h3>Separated AI predictions from expert verdicts</h3><p>Rather than a single score, I displayed Prediction, Match and each engine’s results separately. Analysts can see discrepancies and assess the evidence. The final decision remains with the expert because the cost of an error is a missed vulnerability.</p></div></li>
-<li><div class="case-step-copy"><h3>Designed different levels of analysis</h3><p>A full check is not always necessary. I designed individual engine selection, status for each stage and access to partial results after a failure, allowing analysts to continue without waiting for the entire report to be checked again.</p></div></li>
-<li><div class="case-step-copy"><h3>Systematised interface states</h3><p>I defined eight states and shared rules across processing, reports and individual findings. I handed the designs over to developers, including errors and actions that affect future scans.</p></div></li>
-<li><div class="case-step-copy"><h3>Shared ecosystem design system</h3><p>CoPilot was designed using the shared AppSec Solutions design system. I reused existing components, semantic tokens and interaction patterns, integrating AI-specific triage into the established interface logic. This supports a consistent experience across products and component reuse in development.</p></div></li></ol>
-</section>
-</div>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="copilot-section-heading"><span class="copilot-section-number">01</span><strong class="copilot-section-title">Control before the check starts</strong></p>
-            <p>Everything that affects the result sits in one dialog: report format, the report itself and check depth — from the full pipeline (RL → LLM → Advice) to individual engines. Each mode has a short explanation, so the choice is clear without documentation.</p>
-          </section>
-        </div>
-
-        <figure class="theme-shot">
-          <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-02-check-report-setup.webp" alt="Check report dialog: format, report and check mode">
-          <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-02-check-report-setup.webp" alt="Check report dialog: format, report and check mode">
-        </figure>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="copilot-section-heading"><span class="copilot-section-number">02</span><strong class="copilot-section-title">Making background processing visible</strong></p>
-            <p>Instead of a generic progress bar, each report has three segments — one per engine. At a glance the analyst sees where the check is, what is done and where it stopped, and knows whether to wait or step in.</p>
-            <p class="copilot-state-line">
-              <strong>Waiting</strong> · <strong>In progress</strong> · <strong>Completed</strong> · <strong>Skipped</strong> · <strong>Failed</strong> · <strong>Broken</strong>
-            </p>
-          </section>
-        </div>
-
-        <figure class="theme-shot">
-          <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-03-processing.webp" alt="CoPilot report list with processing states">
-          <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-03-processing.webp" alt="CoPilot report list with processing states">
-        </figure>
-
-        <figure class="copilot-detail-figure theme-shot">
-          <img class="copilot-crop shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-processing-states.webp" alt="Processing states: waiting, RL, LLM, Advice service, completed, failed">
-          <img class="copilot-crop shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-processing-states.webp" alt="Processing states: waiting, RL, LLM, Advice service, completed, failed">
-          <figcaption>One state model shows both the current stage and the status of each step.</figcaption>
-        </figure>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="copilot-section-heading"><span class="copilot-section-number">03</span><strong class="copilot-section-title">From a result to an investigation</strong></p>
-            <p>The report opens next to the list, so the analyst keeps the context. The panel follows a clear hierarchy:</p>
-            <ul>
-              <li>check summary: Prediction, Match and findings by type</li>
-              <li>the finding and its technical parameters</li>
-              <li>review status and the rule behind the decision</li>
-              <li>the expert's next action</li>
-            </ul>
-          </section>
-        </div>
-
-        <figure class="theme-shot">
+<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Discovery</p><h2>Where the business was losing time</h2><p>Hundreds of findings required manual verification. The business needed faster review without increasing the risk of missed vulnerabilities.</p><p>Alongside the technical brief, I interviewed analysts and explored scenarios with the team. I identified three recurring issues: context switching, fragmented evidence and difficulty verifying AI results. These became the focus of my design work.</p></section></div>
+<figure class="theme-shot">
           <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-04-report-details.webp" alt="CoPilot report: metrics, vulnerability list and an expanded finding">
           <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-04-report-details.webp" alt="CoPilot report: metrics, vulnerability list and an expanded finding">
         </figure>
-
-        <figure class="copilot-detail-figure theme-shot">
+<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Hypotheses & decisions</p><h2>Make faster decisions, not automatic ones</h2><p>Working with analysts, I explored how a unified workspace could reduce context switching and how visible evidence could make AI conclusions easier to verify.</p><div class='copilot-tradeoffs'><p><strong>One verdict vs. separate signals</strong> — I separated predictions and explanations so uncertainty remained visible.</p><p><strong>Automatic closure vs. expert review</strong> — we retained human decisions and their history. The cost of a missed vulnerability outweighed the convenience of automatic closure.</p></div></section></div>
+<figure class="theme-shot">
+          <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-05-human-decision.webp" alt="Vulnerability review with Confirm, Reject and Ignore actions">
+          <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-05-human-decision.webp" alt="Vulnerability review with Confirm, Reject and Ignore actions">
+        </figure>
+<figure class="copilot-detail-figure theme-shot">
           <img class="copilot-crop shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-parameters.webp" alt="Finding parameters and rule">
           <img class="copilot-crop shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-parameters.webp" alt="Finding parameters and rule">
           <figcaption>Evidence and decision history stay together in one place.</figcaption>
         </figure>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="copilot-section-heading"><span class="copilot-section-number">04</span><strong class="copilot-section-title">Keeping the human in the loop</strong></p>
-            <p>Only an expert can confirm, reject or ignore a finding, and every decision is recorded in the history. Actions are labelled with words instead of hidden behind icons: a decision that has to be defended in an audit shouldn't involve guessing.</p>
-          </section>
-        </div>
-
-        <figure class="theme-shot">
-          <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-05-human-decision.webp" alt="Vulnerability review with Confirm, Reject and Ignore actions">
-          <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-05-human-decision.webp" alt="Vulnerability review with Confirm, Reject and Ignore actions">
+<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Prioritization</p><h2>Balance user value, effort and security</h2><p>I worked with backend engineers to understand data structures and feasibility. With the team, I weighed feature value and current user needs against development time and cost. We simplified or deferred lower-priority functionality without compromising security.</p><p>For example, selectable check depth supported both quick triage and deeper investigation rather than requiring full processing every time.</p></section></div>
+<figure class="theme-shot">
+          <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-02-check-report-setup.webp" alt="Check report dialog: format, report and check mode">
+          <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-02-check-report-setup.webp" alt="Check report dialog: format, report and check mode">
         </figure>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="copilot-section-heading"><span class="copilot-section-number">05</span><strong class="copilot-section-title">Actions with consequences for future scans</strong></p>
-            <p>Ignore excludes an object from later scans, so it is more than a dismiss: the consequence is shown before confirmation, and afterwards the product confirms that the rule will apply going forward.</p>
-          </section>
-        </div>
-
-        <figure class="theme-shot">
+<figure class="theme-shot">
+          <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-03-processing.webp" alt="CoPilot report list with processing states">
+          <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-03-processing.webp" alt="CoPilot report list with processing states">
+        </figure>
+<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Validation</p><h2>Refine the workflow with analysts</h2><p>I ran three rounds of usability testing. Following the second round, we refined the solution in response to user feedback, focusing on the analysts’ actual workflow. The aim was to keep relevant evidence and review context accessible while making the AI results easier to assess.</p></section></div>
+<figure class="theme-shot">
           <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-06-ignore-flow.webp" alt="Ignore confirmation in the product context">
           <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-06-ignore-flow.webp" alt="Ignore confirmation in the product context">
         </figure>
-
-        <div class="study-stack">
-          <div class="copilot-sequence copilot-sequence--actions">
-            <figure class="theme-shot">
+<div class="study-stack"><div class="copilot-sequence copilot-sequence--actions"><figure class="theme-shot">
               <div class="copilot-detail-card">
                 <img class="shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-ignore-modal.webp" alt="Ignore confirmation modal">
                 <img class="shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-ignore-modal.webp" alt="Ignore confirmation modal">
               </div>
               <figcaption>The consequence is explicit before confirmation.</figcaption>
-            </figure>
-            <figure class="theme-shot">
+            </figure><figure class="theme-shot">
               <div class="copilot-detail-card">
                 <img class="shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-ignore-success.webp" alt="Success notification after ignoring an object">
                 <img class="shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-ignore-success.webp" alt="Success notification after ignoring an object">
               </div>
               <figcaption>The product confirms that the rule applies to following scans.</figcaption>
-            </figure>
-          </div>
-
-          <section class="study-block">
-            <p class="copilot-section-heading"><span class="copilot-section-number">06</span><strong class="copilot-section-title">A failure is not a dead end</strong></p>
-            <p>If one of the engines fails, the analyst sees at which stage, why, and what is already done. RL and LLM results stay available, and the check can be restarted right from the error card.</p>
-          </section>
-        </div>
-
-        <figure class="theme-shot">
+            </figure></div></div>
+<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Implementation & quality</p><h2>Design for failure, not just success</h2><p>Incomplete processing and errors are normal in asynchronous security workflows. I defined a shared state model that keeps partial results accessible and makes recovery understandable, reducing the need to restart work unnecessarily.</p><p>I initiated custom components, extended existing states and documented usage rules for other designers. I presented decisions to the Product Owner and reviewed the implemented interfaces with frontend engineering.</p></section></div>
+<figure class="theme-shot">
           <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-08-failure-reason.webp" alt="Advice service failure reason and engine timeline">
           <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-08-failure-reason.webp" alt="Advice service failure reason and engine timeline">
         </figure>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="eyebrow">Beyond the happy path</p>
-            <p>I defined 8 states — from waiting and in progress to failed, empty and zero findings — and reused the same logic at every level: the pipeline, the report and an individual finding. Complexity grows without new rules for every screen.</p>
-          </section>
-        </div>
-
-        <figure class="copilot-system-figure theme-shot">
+<figure class="copilot-detail-figure theme-shot">
+          <img class="copilot-crop shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-processing-states.webp" alt="Processing states: waiting, RL, LLM, Advice service, completed, failed">
+          <img class="copilot-crop shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-processing-states.webp" alt="Processing states: waiting, RL, LLM, Advice service, completed, failed">
+          <figcaption>One state model shows both the current stage and the status of each step.</figcaption>
+        </figure>
+<figure class="copilot-system-figure theme-shot">
           <img class="copilot-crop shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-state-system.webp" alt="Report status system: pipeline, status and meaning">
           <img class="copilot-crop shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-state-system.webp" alt="Report status system: pipeline, status and meaning">
           <figcaption>Reusable semantic states instead of one-off solutions for every screen.</figcaption>
         </figure>
-
-        <div class="copilot-states-grid">
-          <figure class="theme-shot">
+<div class="copilot-states-grid"><figure class="theme-shot">
             <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-10-no-reports-yet.webp" alt="Empty state: no reports yet">
             <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-10-no-reports-yet.webp" alt="Empty state: no reports yet">
             <figcaption>Empty: the first run explains where to start.</figcaption>
-          </figure>
-          <figure class="theme-shot">
+          </figure><figure class="theme-shot">
             <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-09-no-vulnerabilities.webp" alt="Report with no vulnerabilities">
             <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-09-no-vulnerabilities.webp" alt="Report with no vulnerabilities">
             <figcaption>Zero findings is a result, not a blank screen.</figcaption>
-          </figure>
-          <figure class="theme-shot">
+          </figure><figure class="theme-shot">
             <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-11-loading.webp" alt="Loading the report list">
             <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-11-loading.webp" alt="Loading the report list">
             <figcaption>Loading mirrors the table structure, so the screen doesn't jump.</figcaption>
-          </figure>
-          <figure class="theme-shot">
+          </figure><figure class="theme-shot">
             <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-12-connection-error.webp" alt="Error loading reports">
             <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-12-connection-error.webp" alt="Error loading reports">
             <figcaption>Connection error: a clear reason and one next step.</figcaption>
-          </figure>
-        </div>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="eyebrow">Light and dark themes</p>
-            <p>The interface is built on semantic tokens — background, surface, border, text, accent and status colours. Both themes come from one system: only colour values change, not the layouts. Status colours are darker in the light theme to stay legible on white.</p>
-          </section>
-
-          <section class="study-block result-block">
-            <p class="eyebrow">Outcome</p>
-            <ul>
-              <li><strong>≈60% less time spent triaging scans:</strong> from 6–8 to 2–3 hours.</li>
-              <li><strong>Around two-thirds of findings closed without reviewing code:</strong> obvious cases are resolved straight from the check results.</li>
-              <li><strong>100% of decisions are traceable:</strong> the triage can be defended in an audit.</li>
-              <li><strong>A single system of 8 states:</strong> one specification for development instead of mockups for every case.</li>
-            </ul>
-          </section>
-
-          <section class="study-block">
-            <p class="eyebrow">What I learned</p>
-            <p>Complexity doesn't disappear when you simplify an interface — it has to be structured. Triage got faster not because AI decides for people, but because the analyst can see what each conclusion is based on.</p>
-          </section>
-        </div>
-      </article>
-    </main>
+          </figure></div>
+<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Business impact</p><h2>More review capacity, with decisions still accountable</h2><p>Analysts reported a reduction from 6–8 to 2–3 hours per large scan after rollout. This represents approximately 60% less review time and a potential reduction in operational effort. Financial savings and changes in overall throughput were not measured separately.</p><p><strong>What I learned:</strong> in AI security products, the strongest design decisions reduce the cost of manual work without removing the expert’s ability to understand and challenge the system.</p></section></div>
+</article></main>
 
     <footer class="site-footer site-footer--case">
       <h2 class="footer-title serif-title"><span data-lang="ru">Давайте знакомиться</span><span data-lang="en">Let’s connect</span></h2>
