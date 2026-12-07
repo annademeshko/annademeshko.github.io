@@ -11,7 +11,7 @@
     </script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Кейс Анны Демешко: CoPilot — AI-триаж уязвимостей, разбор скана с 6–8 до 2–3 часов.">
+    <meta name="description" content="Как мы спроектировали CoPilot для аналитиков безопасности. По их данным, разбор крупного скана сократился с 6–8 до 2–3 часов.">
     <title>CoPilot: AI-триаж уязвимостей</title>
     <link rel="canonical" href="https://annademeshko.com/ru/copilot/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
@@ -181,6 +181,7 @@
 
 <link rel="stylesheet" href="/case-editorial-20261203.css?v=1">
 <link rel="stylesheet" href="/case-flow-20261203.css?v=2">
+<link rel="stylesheet" href="/copilot/editorial.css?v=1">
 </head>
   <body>
     <div class="site-controls">
@@ -191,25 +192,61 @@
       </div>
     </div>
 
-    <main class="page case-page copilot-case" aria-label="Кейс CoPilot: AI-триаж уязвимостей">
-      <article class="case-study">
-
-        <header class="case-hero">
-          <h1>Как я сократила разбор скана с 6–8 до 2–3 часов с помощью AI в CoPilot</h1>
-          <p class="case-hero-lead">CoPilot прогоняет отчёт сканера безопасности через три движка — RL-модель, LLM и Advice service — и помогает аналитику быстро отделить реальные уязвимости от ложных срабатываний. Я спроектировала продукт от задачи до передачи в разработку.</p>
-          <p class="case-meta">2025 · Product Designer · В проде · Корпоративная платформа AppSec</p>
-        </header>
-
-        <section class="case-summary" aria-label="Кратко">
-          <dl class="case-summary-table">
-            <div class="case-summary-line"><dt>Роль</dt><dd>Product Designer · единственный дизайнер в команде</dd></div>
-            <div class="case-summary-line"><dt>Команда</dt><dd>9 человек: я (дизайнер), PM, аналитик, 2 фронтендера, 2 бэкендера, 2 QA</dd></div>
-            <div class="case-summary-line"><dt>Продукт</dt><dd>AppSec Solutions, cybersecurity, B2B SaaS, веб</dd></div>
-            <div class="case-summary-line"><dt>Результат</dt><dd>≈60% меньше времени на разбор скана: с 6–8 до 2–3 часов. Около двух третей находок закрываются без просмотра кода. Продукт в эксплуатации.</dd></div>
-          </dl>
-        </section>
-
-        <figure class="theme-compare-wrap">
+    <main class="page case-page copilot-case" aria-label="Кейс CoPilot"><article class="case-study">
+<header class="case-hero">
+  <h1>Как мы ускорили разбор скана, оставив решение за аналитиком</h1>
+  <p class="case-hero-lead">CoPilot помогает аналитикам безопасности отличать реальные уязвимости от ложных срабатываний с помощью ИИ. Я отвечала за дизайн продукта от интервью с пользователями до проверки готового интерфейса.</p>
+  <p class="case-meta">2025 · Продуктовый дизайнер · В эксплуатации</p>
+</header>
+<div class="study-stack">
+  <section class="project-overview" aria-labelledby="project-overview-title">
+    <h2 id="project-overview-title">О проекте</h2>
+    <dl class="project-overview-grid">
+      <div><dt>Срок</dt><dd>Около месяца</dd></div>
+      <div><dt>Команда</dt><dd>5 человек</dd></div>
+      <div><dt>Моя роль</dt><dd>Единственный дизайнер</dd></div>
+      <div><dt>Тип продукта</dt><dd>B2B · ИИ · Кибербезопасность</dd></div>
+    </dl>
+    <div class="project-team">
+      <h3>Состав команды</h3>
+      <ul>
+        <li class="project-person project-person--me">
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 18.7 5.9 16.6 3 3l13.6 2.9 2.1 6.8"/><path d="m3.5 3.5 6.3 6.3"/><circle cx="11" cy="11" r="1.8"/><path d="m12.5 18.5 6-6L21 15l-6 6-2.5-2.5Z"/></svg></span>
+          <span>Дизайнер</span>
+          <small>Моя роль</small>
+        </li>
+        <li class="project-person">
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/></svg></span>
+          <span>PM</span>
+        </li>
+        <li class="project-person">
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6m5 6V10m5 10v-8m5 8V5M4 10l5-5 5 3 6-5"/></svg></span>
+          <span>Аналитик</span>
+        </li>
+        <li class="project-person">
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8M8 9l-2 2 2 2m8-4 2 2-2 2"/></svg></span>
+          <span>Фронтенд</span>
+        </li>
+        <li class="project-person">
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+          <span>Бэкенд</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>
+<section class="copilot-impact" aria-label="Результат по данным аналитиков">
+  <div>
+    <p class="eyebrow">Результат</p>
+    <p class="copilot-impact-value">≈60<span>%</span></p>
+    <p>меньше времени на разбор крупного скана</p>
+  </div>
+  <div class="copilot-impact-context">
+    <p class="copilot-impact-time">6–8 ч <span>→</span> 2–3 ч</p>
+    <p>Аналитики сравнили время, которое отмечали в трекере задач до и после внедрения CoPilot. Так они оценили эффект от нового процесса проверки с ИИ.</p>
+  </div>
+</section>
+<figure class="theme-compare-wrap">
           <div class="theme-compare" data-theme-compare>
             <img class="compare-dark" src="/assets/copilot-v2/dark-04-report-details.webp" width="3840" height="2160" alt="CoPilot в тёмной теме: список отчётов и разбор уязвимости" decoding="async">
             <img class="compare-light" src="/assets/copilot-v2/light-04-report-details.webp" width="3840" height="2160" alt="CoPilot в светлой теме: список отчётов и разбор уязвимости" decoding="async">
@@ -218,199 +255,121 @@
             <input class="theme-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить светлую и тёмную тему">
             <span class="theme-compare-handle" aria-hidden="true"></span>
           </div>
-          <figcaption class="theme-compare-caption">Двигайте ползунок, чтобы сравнить светлую и тёмную тему. Остальные экраны ниже переключаются вместе с темой сайта.</figcaption>
+          <figcaption class="theme-compare-caption">Передвиньте ползунок, чтобы сравнить светлую и тёмную темы.</figcaption>
         </figure>
-
-        <div class="study-stack">
-<section class="study-block case-editorial-section"><h2 class="eyebrow">О продукте</h2>
-<p>AppSec Solutions разрабатывает корпоративные продукты для безопасности приложений. CoPilot помогает специалистам разбирать отчёты сканеров: отличать реальные уязвимости от ложных срабатываний с помощью трёх AI-движков.</p><ul class="case-editorial-points"><li><strong>AppSec-аналитики</strong> — проверяют находки и принимают решения по ним.</li>
-<li><strong>Руководители безопасности</strong> — контролируют скорость разбора и качество экспертных решений.</li></ul>
-</section>
-<section class="study-block case-editorial-section"><h2 class="eyebrow">Проблема</h2>
-<p>Разбор одного скана занимал 6–8 часов. Сотни находок требовали ручной проверки, поэтому время специалистов уходило в том числе на ложные срабатывания.</p><ul class="case-editorial-points"><li><strong>Операционные затраты</strong> — рутинные проверки ограничивают количество отчётов, которые команда может обработать.</li>
-<li><strong>Риск ошибки</strong> — если автоматически закрывать находки, можно пропустить реальную уязвимость.</li>
-<li><strong>Аудит</strong> — эксперт должен объяснить, почему принял то или иное решение.</li></ul><p><strong>Бизнес-цель:</strong> увеличить пропускную способность команды безопасности, сохранив контроль над решениями.</p>
-</section>
-<section class="study-block case-editorial-section"><h2 class="eyebrow">Реализация</h2>
-<p>Я была единственным дизайнером в команде. Отвечала за настройку AI-проверки, мониторинг обработки, разбор находок и действия эксперта.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Определила критерии вместе с командой</h3><p>В рабочих обсуждениях с аналитиками и PM выделила три требования: прозрачный статус проверки, объяснимость результата и понятное следующее действие.</p></div></li>
-<li><div class="case-step-copy"><h3>Разделила прогноз AI и вердикт эксперта</h3><p>Вместо единой оценки показала Prediction, Match и результаты каждого движка отдельно. Аналитик видит расхождения и может проверить основания вывода. Окончательное решение остаётся за человеком, поскольку цена ошибки — пропущенная уязвимость.</p></div></li>
-<li><div class="case-step-copy"><h3>Предусмотрела разные режимы анализа</h3><p>Полная проверка не всегда нужна. Я спроектировала выбор отдельных движков, статусы каждой стадии и доступ к частичным результатам при сбое. Это позволяет продолжать работу, не ожидая повторной проверки всего отчёта.</p></div></li>
-<li><div class="case-step-copy"><h3>Систематизировала состояния</h3><p>Описала восемь состояний и общие правила для обработки, отчёта и находки. Передала дизайн в разработку, включая ошибки и действия с последствиями для следующих сканов.</p></div></li>
-<li><div class="case-step-copy"><h3>Единая дизайн-система экосистемы</h3><p>CoPilot спроектирован на базе общей дизайн-системы продуктов AppSec Solutions. Я использовала существующие компоненты, семантические токены и паттерны взаимодействия, а специфику AI-триажа встроила в общую логику интерфейса. Это сохраняет привычный опыт при переходе между продуктами и позволяет переиспользовать компоненты в разработке.</p></div></li></ol>
-</section>
-</div>
-
-        
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="copilot-section-heading"><span class="copilot-section-number">01</span><strong class="copilot-section-title">Контроль до запуска проверки</strong></p>
-            <p>Всё, что влияет на результат, собрано в одном окне: формат отчёта, сам отчёт и глубина проверки — от полной (RL → LLM → Advice) до отдельных движков. У каждого режима есть короткое пояснение, поэтому выбор понятен без документации.</p>
-          </section>
-        </div>
-
-        <figure class="theme-shot">
-          <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-02-check-report-setup.webp" alt="Окно Check report: формат, выбор отчёта и режим проверки">
-          <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-02-check-report-setup.webp" alt="Окно Check report: формат, выбор отчёта и режим проверки">
-        </figure>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="copilot-section-heading"><span class="copilot-section-number">02</span><strong class="copilot-section-title">Прозрачная фоновая обработка</strong></p>
-            <p>Вместо абстрактного прогресс-бара у каждого отчёта три сегмента — по одному на движок. С первого взгляда видно, где проверка сейчас, что уже готово и где она остановилась, и понятно, ждать или вмешаться.</p>
-            <p class="copilot-state-line">
-              <strong>Waiting</strong> · <strong>In progress</strong> · <strong>Completed</strong> · <strong>Skipped</strong> · <strong>Failed</strong> · <strong>Broken</strong>
-            </p>
-          </section>
-        </div>
-
-        <figure class="theme-shot">
-          <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-03-processing.webp" alt="Список отчётов CoPilot со статусами обработки">
-          <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-03-processing.webp" alt="Список отчётов CoPilot со статусами обработки">
-        </figure>
-
-        <figure class="copilot-detail-figure theme-shot">
-          <img class="copilot-crop shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-processing-states.webp" alt="Состояния обработки: ожидание, RL, LLM, Advice service, завершено, сбой">
-          <img class="copilot-crop shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-processing-states.webp" alt="Состояния обработки: ожидание, RL, LLM, Advice service, завершено, сбой">
-          <figcaption>Одна модель состояний показывает и текущий этап, и статус каждой стадии.</figcaption>
-        </figure>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="copilot-section-heading"><span class="copilot-section-number">03</span><strong class="copilot-section-title">От итога к разбору находки</strong></p>
-            <p>Отчёт открывается рядом со списком, поэтому аналитик не теряет контекст. В панели у информации чёткая иерархия:</p>
-            <ul>
-              <li>итог проверки: Prediction, Match и число находок по типам</li>
-              <li>находка и её технические параметры</li>
-              <li>статус проверки и правило, по которому принято решение</li>
-              <li>следующее действие эксперта</li>
-            </ul>
-          </section>
-        </div>
-
-        <figure class="theme-shot">
+<div class="study-stack"><section class="study-block copilot-editorial">
+  <p class="eyebrow">Контекст</p>
+  <h2>Зачем командам безопасности CoPilot</h2>
+  <p>CoPilot входит в линейку AppSec Solutions для корпоративных заказчиков. В одном отчёте сканера могут быть сотни находок. Аналитик проверяет, какие из них действительно опасны и требуют исправления.</p>
+  <p>Ручная проверка крупного отчёта занимала почти рабочий день. Заказчикам было важно освободить время специалистов и сохранить возможность обосновать каждое решение.</p>
+</section></div>
+<div class="study-stack"><section class="study-block copilot-editorial">
+  <p class="eyebrow">Исследование</p>
+  <h2>Где аналитики теряли время</h2>
+  <p>Часть требований уже была в техническом задании. Остальные сценарии мы с аналитиком команды выявили на интервью с пользователями. При разборе находки специалисты переключались между вкладками и теряли контекст. Чтобы проверить вывод ИИ, им приходилось заново искать данные.</p>
+</section></div>
+<figure class="theme-shot">
           <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-04-report-details.webp" alt="Отчёт CoPilot: метрики, список уязвимостей и раскрытая находка">
           <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-04-report-details.webp" alt="Отчёт CoPilot: метрики, список уязвимостей и раскрытая находка">
         </figure>
-
-        <figure class="copilot-detail-figure theme-shot">
-          <img class="copilot-crop shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-parameters.webp" alt="Параметры находки и правило">
-          <img class="copilot-crop shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-parameters.webp" alt="Параметры находки и правило">
-          <figcaption>Все доказательства и история решения собраны в одном месте.</figcaption>
-        </figure>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="copilot-section-heading"><span class="copilot-section-number">04</span><strong class="copilot-section-title">Последнее слово за человеком</strong></p>
-            <p>Подтвердить, отклонить или игнорировать находку может только эксперт, и каждое решение сохраняется в истории. Действия подписаны словами, а не спрятаны в иконки: в решении, которое потом защищают на аудите, не должно быть угадывания.</p>
-          </section>
-        </div>
-
-        <figure class="theme-shot">
+<div class="study-stack"><section class="study-block copilot-editorial">
+  <p class="eyebrow">Гипотезы и решения</p>
+  <h2>Как помочь аналитику проверить вывод ИИ</h2>
+  <p>Вместе с аналитиками мы предположили, что на проверку уйдёт меньше времени, если открыть находку рядом со списком и показать, на каких данных основан прогноз.</p>
+  <div class="copilot-tradeoffs">
+    <p><strong>Раздельные оценки.</strong> Я показала прогнозы и объяснения каждого движка отдельно. Если оценки расходятся, аналитик видит, что стоит перепроверить.</p>
+    <p><strong>Решение эксперта.</strong> Мы оставили подтверждение и отклонение находок за человеком. Ошибочное автоматическое закрытие могло скрыть реальную уязвимость. История решений позволяет восстановить ход проверки.</p>
+  </div>
+</section></div>
+<figure class="theme-shot">
           <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-05-human-decision.webp" alt="Разбор уязвимости с действиями Confirm, Reject и Ignore">
           <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-05-human-decision.webp" alt="Разбор уязвимости с действиями Confirm, Reject и Ignore">
         </figure>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="copilot-section-heading"><span class="copilot-section-number">05</span><strong class="copilot-section-title">Действия с последствиями для будущих сканов</strong></p>
-            <p>«Игнорировать» исключает объект из следующих сканов, поэтому это не просто «скрыть»: последствие показано до подтверждения, а после действия система сообщает, что правило применится дальше.</p>
-          </section>
-        </div>
-
-        <figure class="theme-shot">
+<figure class="copilot-detail-figure theme-shot">
+          <img class="copilot-crop shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-parameters.webp" alt="Параметры находки и правило">
+          <img class="copilot-crop shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-parameters.webp" alt="Параметры находки и правило">
+          <figcaption>Данные по находке и история решений доступны в одной панели.</figcaption>
+        </figure>
+<div class="study-stack"><section class="study-block copilot-editorial">
+  <p class="eyebrow">Приоритеты</p>
+  <h2>Что вошло в первый релиз</h2>
+  <p>С бэкенд-разработчиком я разбирала, какие данные уже доступны и какие функции потребуют доработки. Командой сопоставляли запросы пользователей со сроками и стоимостью реализации.</p>
+  <p>В релиз включили выбор глубины проверки. Для быстрой оценки аналитик мог запустить отдельный движок, а для сложного случая — полный анализ. Менее срочные функции отложили.</p>
+</section></div>
+<figure class="theme-shot">
+          <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-02-check-report-setup.webp" alt="Окно Check report: формат, выбор отчёта и режим проверки">
+          <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-02-check-report-setup.webp" alt="Окно Check report: формат, выбор отчёта и режим проверки">
+        </figure>
+<figure class="theme-shot">
+          <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-03-processing.webp" alt="Список отчётов CoPilot со статусами обработки">
+          <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-03-processing.webp" alt="Список отчётов CoPilot со статусами обработки">
+        </figure>
+<div class="study-stack"><section class="study-block copilot-editorial">
+  <p class="eyebrow">Проверка решений</p>
+  <h2>Три раунда тестирования с аналитиками</h2>
+  <p>Я провела три раунда юзабилити-тестирования с аналитиками. После второго мы доработали сценарий по их обратной связи. В итоговом интерфейсе аналитик может сопоставить рекомендацию ИИ с данными отчёта прямо во время разбора находки.</p>
+</section></div>
+<figure class="theme-shot">
           <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-06-ignore-flow.webp" alt="Подтверждение игнорирования в контексте продукта">
           <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-06-ignore-flow.webp" alt="Подтверждение игнорирования в контексте продукта">
         </figure>
-
-        <div class="study-stack">
-          <div class="copilot-sequence copilot-sequence--actions">
-            <figure class="theme-shot">
+<div class="study-stack"><div class="copilot-sequence copilot-sequence--actions"><figure class="theme-shot">
               <div class="copilot-detail-card">
                 <img class="shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-ignore-modal.webp" alt="Модальное окно подтверждения игнорирования">
                 <img class="shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-ignore-modal.webp" alt="Модальное окно подтверждения игнорирования">
               </div>
-              <figcaption>Последствие видно до подтверждения.</figcaption>
-            </figure>
-            <figure class="theme-shot">
+              <figcaption>Перед подтверждением аналитик видит, что объект будет исключён из следующих сканов.</figcaption>
+            </figure><figure class="theme-shot">
               <div class="copilot-detail-card">
                 <img class="shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-ignore-success.webp" alt="Уведомление об успешном игнорировании">
                 <img class="shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-ignore-success.webp" alt="Уведомление об успешном игнорировании">
               </div>
-              <figcaption>Система подтверждает, что правило применится к следующим сканам.</figcaption>
-            </figure>
-          </div>
-
-          <section class="study-block">
-            <p class="copilot-section-heading"><span class="copilot-section-number">06</span><strong class="copilot-section-title">Сбой — это не тупик</strong></p>
-            <p>Если один из движков падает, аналитик видит, на каком этапе, почему и что уже готово. Результаты RL и LLM остаются доступны, а проверку можно перезапустить прямо из карточки ошибки.</p>
-          </section>
-        </div>
-
-        <figure class="theme-shot">
+              <figcaption>Уведомление подтверждает, что правило сохранено.</figcaption>
+            </figure></div></div>
+<div class="study-stack"><section class="study-block copilot-editorial">
+  <p class="eyebrow">Дизайн и разработка</p>
+  <h2>Как продолжить проверку после сбоя</h2>
+  <p>Если один из движков останавливался, часть результатов уже была готова. Я описала общие состояния для отчёта и каждой стадии проверки. Так аналитик видит, какие результаты уже доступны и где прервалась проверка.</p>
+  <p>В общей дизайн-системе я добавляла компоненты и состояния, описывала правила их применения. Решения представляла владельцу продукта. После разработки проверяла интерфейс вместе с фронтенд-разработчиком.</p>
+</section></div>
+<figure class="theme-shot">
           <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-08-failure-reason.webp" alt="Причина сбоя Advice service и таймлайн движков">
           <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-08-failure-reason.webp" alt="Причина сбоя Advice service и таймлайн движков">
         </figure>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="eyebrow">Система состояний</p>
-            <p>Я описала 8 состояний — от «ожидает» и «в работе» до «сбой», «пусто» и «ноль находок» — и применила одну логику на всех уровнях: обработка, отчёт, находка. Так сложность растёт без новых правил для каждого экрана.</p>
-          </section>
-        </div>
-
-        <figure class="copilot-system-figure theme-shot">
+<figure class="copilot-detail-figure theme-shot">
+          <img class="copilot-crop shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-processing-states.webp" alt="Состояния обработки: ожидание, RL, LLM, Advice service, завершено, сбой">
+          <img class="copilot-crop shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-processing-states.webp" alt="Состояния обработки: ожидание, RL, LLM, Advice service, завершено, сбой">
+          <figcaption>По статусам видно, какие движки завершили проверку и где произошёл сбой.</figcaption>
+        </figure>
+<figure class="copilot-system-figure theme-shot">
           <img class="copilot-crop shot-light" loading="lazy" decoding="async" src="/assets/copilot-v2/light-state-system.webp" alt="Система статусов отчёта: пайплайн, статус и значение">
           <img class="copilot-crop shot-dark" loading="lazy" decoding="async" src="/assets/copilot-v2/dark-state-system.webp" alt="Система статусов отчёта: пайплайн, статус и значение">
-          <figcaption>Переиспользуемые состояния вместо решений под каждый экран.</figcaption>
+          <figcaption>Статусы отчётов и отдельных проверок следуют общим правилам.</figcaption>
         </figure>
-
-        <div class="copilot-states-grid">
-          <figure class="theme-shot">
+<div class="copilot-states-grid"><figure class="theme-shot">
             <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-10-no-reports-yet.webp" alt="Пустое состояние: отчётов пока нет">
             <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-10-no-reports-yet.webp" alt="Пустое состояние: отчётов пока нет">
-            <figcaption>Пусто: первый запуск объясняет, с чего начать.</figcaption>
-          </figure>
-          <figure class="theme-shot">
+            <figcaption>При первом запуске интерфейс подсказывает, как начать проверку.</figcaption>
+          </figure><figure class="theme-shot">
             <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-09-no-vulnerabilities.webp" alt="Отчёт без уязвимостей">
             <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-09-no-vulnerabilities.webp" alt="Отчёт без уязвимостей">
-            <figcaption>Ноль находок — это результат, а не пустой экран.</figcaption>
-          </figure>
-          <figure class="theme-shot">
+            <figcaption>Отчёт показывает, что проверка завершена и сканер не нашёл уязвимостей.</figcaption>
+          </figure><figure class="theme-shot">
             <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-11-loading.webp" alt="Загрузка списка отчётов">
             <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-11-loading.webp" alt="Загрузка списка отчётов">
-            <figcaption>Загрузка повторяет структуру таблицы, поэтому экран не прыгает.</figcaption>
-          </figure>
-          <figure class="theme-shot">
+            <figcaption>При загрузке сохраняется структура таблицы.</figcaption>
+          </figure><figure class="theme-shot">
             <img class="study-image shot-light is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/light-12-connection-error.webp" alt="Ошибка загрузки отчётов">
             <img class="study-image shot-dark is-loading" loading="lazy" decoding="async" width="3840" height="2160" src="/assets/copilot-v2/dark-12-connection-error.webp" alt="Ошибка загрузки отчётов">
-            <figcaption>Ошибка сети: понятная причина и один следующий шаг.</figcaption>
-          </figure>
-        </div>
-
-        <div class="study-stack">
-          <section class="study-block">
-            <p class="eyebrow">Светлая и тёмная тема</p>
-            <p>Интерфейс собран на семантических токенах — фон, поверхность, граница, текст, акцент, статусы. Поэтому обе темы получаются из одной системы: меняются значения цветов, а не макеты. Статусные цвета в светлой теме темнее, чтобы оставаться читаемыми на белом.</p>
-          </section>
-
-          <section class="study-block result-block">
-            <p class="eyebrow">Результат</p>
-            <ul>
-              <li><strong>≈60% меньше времени на разбор скана:</strong> с 6–8 до 2–3 часов.</li>
-              <li><strong>Около двух третей находок закрываются без просмотра кода:</strong> очевидные случаи решаются прямо по результатам проверки.</li>
-              <li><strong>100% решений прослеживаемы:</strong> разбор можно защитить на аудите.</li>
-              <li><strong>Единая система из 8 состояний:</strong> одна спецификация для разработки вместо макетов под каждый случай.</li>
-            </ul>
-          </section>
-
-          <section class="study-block">
-            <p class="eyebrow">Чему я научилась</p>
-            <p>Сложность не исчезает, когда упрощаешь интерфейс. Её нужно структурировать. Разбор ускорился не потому, что AI решает за человека, а потому, что аналитик видит, на чём основан вывод.</p>
-          </section>
-        </div>
-      </article>
-    </main>
+            <figcaption>При ошибке сети можно повторить загрузку.</figcaption>
+          </figure></div>
+<div class="study-stack"><section class="study-block copilot-editorial">
+  <p class="eyebrow">Влияние на бизнес</p>
+  <h2>На разбор крупного скана стало уходить 2–3 часа</h2>
+  <p>До внедрения CoPilot на такую проверку уходило 6–8 часов. По данным аналитиков, теперь у них высвобождается несколько часов на другие задачи. Экономию бюджета и количество обработанных отчётов отдельно не измеряли.</p>
+  <p><strong>Мой вывод.</strong> В продукте с ИИ важно продумать, как эксперт проверит рекомендацию и что сможет сделать, если с ней не согласен.</p>
+</section></div>
+</article></main>
 
     <footer class="site-footer site-footer--case">
       <h2 class="footer-title serif-title"><span data-lang="ru">Давайте знакомиться</span><span data-lang="en">Let’s connect</span></h2>
