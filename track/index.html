@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Anna Demeshko’s Track redesign case study. How a UX audit informed dashboard priorities, role-based starting points and a path from a chart to affected applications and their owners.">
+    <meta name="description" content="How a seven-person team shipped the Track 2.0 dashboard redesign. Anna Demeshko audited the previous version and designed the new interface.">
     <title>Track 2.0 — from a risk chart to the application that needs a fix · Anna Demeshko</title>
   <link rel="canonical" href="https://annademeshko.com/track/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
@@ -142,8 +142,8 @@
     <main class="page case-page track-case" aria-label="Track 2.0 case study: security dashboards redesign">
       <article class="case-study">
 <header class="case-hero">
-  <h1>Designing a dashboard that helps engineers decide what to fix first</h1>
-  <p class="case-hero-lead">The original Track dashboard showed 25,648 vulnerabilities. Opening a chart made it larger, but left the engineer to work out which application to investigate. I audited the first version and designed a path from a risk signal to a list of applications, available fixes and owners.</p>
+  <h1>How we redesigned the Track dashboard to help engineers decide what to fix first</h1>
+  <p class="case-hero-lead">The previous Track dashboard showed 25,648 vulnerabilities. Clicking a chart opened a larger version of the same chart. Our team shipped a redesign of those dashboards in Track 2.0. I audited the previous version and designed the path from a risk indicator to affected applications, available fixes and owners.</p>
   <p class="case-meta">Track 2.0 · 2026 · Enterprise AppSec platform</p>
 </header>
 
@@ -152,17 +152,24 @@
   <dl class="project-overview-grid">
     <div><dt>My role</dt><dd>Product Designer</dd></div>
     <div><dt>Product</dt><dd>Software supply chain security</dd></div>
-    <div><dt>Method</dt><dd>UX audit of the original dashboard</dd></div>
-    <div><dt>Outcome</dt><dd>Web application redesign concept</dd></div>
+    <div><dt>Team</dt><dd>7 people</dd></div>
+    <div><dt>Status</dt><dd>Redesign shipped in Track 2.0</dd></div>
   </dl>
   <div class="project-team">
-    <h3>Concept design</h3>
-    <ul><li class="project-person project-person--me"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 18.7 5.9 16.6 3 3l13.6 2.9 2.1 6.8"/><path d="m3.5 3.5 6.3 6.3"/><circle cx="11" cy="11" r="1.8"/><path d="m12.5 18.5 6-6L21 15l-6 6-2.5-2.5Z"/></svg></span><span>Anna Demeshko</span><small>Designer</small></li></ul>
+    <h3>Project team</h3>
+    <ul>
+      <li class="project-person project-person--me" title="Anna Demeshko, product designer"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 18.7 5.9 16.6 3 3l13.6 2.9 2.1 6.8"/><path d="m3.5 3.5 6.3 6.3"/><circle cx="11" cy="11" r="1.8"/><path d="m12.5 18.5 6-6L21 15l-6 6-2.5-2.5Z"/></svg></span><span>Designer</span><small>My role</small></li>
+      <li class="project-person" title="One analyst"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6m5 6V10m5 10v-8m5 8V5M4 10l5-5 5 3 6-5"/></svg></span><span>Analyst</span></li>
+      <li class="project-person" title="One backend developer"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span>Back end</span></li>
+      <li class="project-person" title="Two frontend developers"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8M8 9l-2 2 2 2m8-4 2 2-2 2"/></svg></span><span>Front end ×2</span></li>
+      <li class="project-person" title="PM"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/></svg></span><span>PM</span></li>
+      <li class="project-person" title="Product Owner"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 1c3-3 8 2 14-1v10c-6 3-11-2-14 1"/></svg></span><span>Product Owner</span></li>
+    </ul>
   </div>
 </section></div>
 
 <section class="track-scope" aria-labelledby="design-scope">
-  <p id="design-scope">In the concept</p>
+  <p id="design-scope">In Track 2.0</p>
   <dl>
     <div><dt>3</dt><dd>starter templates for different jobs</dd></div>
     <div><dt>1</dt><dd>click from a chart to affected applications, with filters preserved</dd></div>
@@ -184,7 +191,7 @@
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="audit">
   <p class="eyebrow">UX audit</p>
   <h2 id="audit">Where the path from a number to a decision broke down</h2>
-  <p>I audited the original experience myself, from the empty dashboard to the expanded widget. Each chart could have its own filters, so adjacent figures could cover different periods. A successful policy block looked like cause for alarm. To investigate an application, an engineer still had to move to another section and rebuild the filters.</p>
+  <p>I audited the previous experience, from the empty dashboard to the expanded widget. Each chart could have its own filters, so adjacent figures could cover different periods. A successful policy block looked like cause for alarm. To investigate an application, an engineer still had to move to another section and rebuild the filters.</p>
 </section></div>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="priorities">
@@ -209,7 +216,7 @@
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="drilldown">
   <p class="eyebrow">Design decision</p>
   <h2 id="drilldown">What an engineer gets after clicking a chart</h2>
-  <p>In the original design, expanding the widget showed a larger version of the same chart. I kept the selected filters and added a table below it. Each row brings together an application’s known exploited vulnerabilities, the availability of a fix and the person responsible for the application.</p>
+  <p>In the original design, expanding the widget showed a larger version of the same chart. In Track 2.0, we carried the selected filters into the detail view. I placed a table of affected applications below the chart. Each row brings together an application’s known exploited vulnerabilities, the availability of a fix and the person responsible for the application.</p>
   <p>In the mockup, for example, <strong>payments-api</strong> has three known exploited vulnerabilities, an available fix and a named owner. The engineer can open the application or share the filtered view with a colleague.</p>
 </section></div>
 
@@ -229,7 +236,7 @@
   <p class="eyebrow">First run</p>
   <h2 id="first-run">Where to start with an empty dashboard</h2>
   <p>Previously, a new user faced a plus button and had to choose the widgets one by one. I designed three starting points. <strong>Security overview</strong> gives an AppSec engineer a view of risk, <strong>Supply chain risk</strong> brings together indicators for DevSecOps, and <strong>Policy compliance</strong> helps track adherence to policy.</p>
-  <p>I set a target of 10 seconds to reach a useful first overview, compared with a minute of manual setup. Someone with a different question can still start with a blank dashboard and choose their widgets.</p>
+  <p>My design target was 10 seconds to reach a useful first overview, compared with a minute of manual setup. Post-release timing is not reported in this case study. Someone with a different question can still start with a blank dashboard and choose their widgets.</p>
 </section></div>
 
 <figure class="ba-compare-wrap">
@@ -293,9 +300,9 @@
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
   <p class="eyebrow">Outcome</p>
-  <h2 id="outcome">What I designed and how I would evaluate it</h2>
-  <p>In the concept, an engineer can choose an overview, spot a risk and open the affected applications with the same filters. I designed that journey along with the widget settings and system states. Setup time and production impact have not been measured.</p>
-  <p>In a prototype study, I would ask a participant to open a suitable overview, find an application with an available fix and identify its owner. I would measure time to the first useful overview separately from success on the investigation task. After implementation, I would track visits from widgets to detail views and the share of known exploited vulnerabilities remediated within SLA.</p>
+  <h2 id="outcome">What changed for engineers when Track 2.0 shipped</h2>
+  <p>We shipped the redesigned dashboards in Track 2.0. Engineers can now start with a role-based template and open the affected applications directly from a chart. The view keeps their filters and lists each application alongside its owner and the availability of a fix.</p>
+  <p>To evaluate the release, I would measure time to the first useful overview separately from whether engineers can identify an application with an available fix and name its owner. In production, I would track visits from widgets to detail views and the share of known exploited vulnerabilities remediated within SLA.</p>
   <p><strong>My takeaway.</strong> A dashboard earns its place in an engineer’s day when a worrying signal leads to a clear next action. That’s why I designed the chart and the view it opens as one journey.</p>
 </section></div>
 </article>
