@@ -56,7 +56,7 @@
   letter-spacing: -.02em;
 }
 .case-page .project-team h3 {
-  margin: 0 0 12px;
+  margin: 0 0 18px;
   padding: 0;
   color: var(--heading);
   font-size: 14px;
@@ -65,9 +65,8 @@
 }
 .case-page .project-team ul {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(3.1rem, 1fr));
-  gap: 16px 10px;
-  max-width: 24rem;
+  grid-template-columns: repeat(auto-fit, 72px);
+  gap: 26px 32px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -75,11 +74,11 @@
 .case-page .project-person {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
   margin: 0;
   color: var(--text);
-  text-align: left;
+  text-align: center;
   font-size: 12px;
   line-height: 16px;
 }
@@ -98,7 +97,7 @@
   color: var(--designer-ink);
 }
 .case-page .project-person--me > span:nth-child(2) { color: var(--heading); font-weight: 600; }
-.case-page .project-person small { color: var(--muted); font-size: 11px; line-height: 14px; margin-top: -4px; }
+.case-page .project-person small { color: var(--muted); font-size: 11px; line-height: 14px; margin-top: -5px; }
 .case-page .copilot-impact{box-sizing:border-box;width:min(680px,100%);display:grid;grid-template-columns:1fr 1.35fr;gap:24px;padding:8px 0 12px;border:0;align-items:end}
 .case-page .copilot-impact p{margin:0;padding:0;font-size:14px;line-height:21px}
 .case-page .copilot-impact .copilot-impact-value{color:var(--heading);font-size:clamp(48px,8vw,68px);font-weight:600;letter-spacing:-.075em;line-height:1.04;margin:6px 0}
@@ -129,11 +128,15 @@
 .case-page figure figcaption,.case-page .theme-compare-caption{box-sizing:border-box;width:100%;max-width:100%;text-align:center;align-self:center;margin:10px auto 0;padding:0 6px}
 .case-page .copilot-sequence figure{min-width:0}
 
+@media (max-width: 639px) {
+  .case-page .project-team ul {
+    grid-template-columns: repeat(3, minmax(0, 76px));
+    gap: 24px clamp(18px, 5.5vw, 32px);
+  }
+}
+
 @media (max-width: 374px) {
   :lang(ru).case-page .project-overview-grid {
     grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
-  }
-  :lang(ru).case-page .project-team ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
