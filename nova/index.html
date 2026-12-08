@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="NOVA — UK iGaming onboarding and first-deposit case study by Anna Demeshko.">
-  <title>NOVA · Anna Demeshko</title>
+  <meta name="description" content="How Anna Demeshko designed sign-up, identity verification and the return to a player’s chosen game in NOVA. Six steps and 11 recovery scenarios.">
+  <title>NOVA — from choosing a game to playing it · Anna Demeshko</title>
   <link rel="canonical" href="https://annademeshko.com/nova/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
   <link rel="stylesheet" href="https://annademeshko.com/styles.css?v=20261028-1">
-    <link rel="stylesheet" href="https://annademeshko.com/nova.css?v=20260928-3">
+    <link rel="stylesheet" href="/nova.css?v=20261208-story">
     
     
     
@@ -143,6 +143,7 @@
 
 <link rel="stylesheet" href="/case-editorial-20261203.css?v=1">
 <link rel="stylesheet" href="/case-flow-20261203.css?v=2">
+    <link rel="stylesheet" href="/copilot/editorial.css?v=20261208-story">
 </head>
 <body>
   <div class="site-controls">
@@ -155,143 +156,140 @@
   <div class="top-fade" aria-hidden="true"></div>
 <main class="page case-page nova-case" aria-label="NOVA onboarding case study">
 <article class="case-study">
-  <header class="case-hero nova-reveal" data-motion="scale">
-    <h1>How I guided new players through identity checks and a first deposit without losing the game they chose</h1>
-    <p class="case-hero-lead">I designed sign-up and the first deposit for a UK iGaming product. The goal was to get players through the required checks without losing sight of why they came: to play the game they chose.</p>
-    <p class="case-meta">Product Designer · UK iGaming · Mobile onboarding · KYC · Payments · UX states</p>
-    <p class="case-meta nova-nda-note"><strong>NOVA is a made-up name.</strong> I use it here to keep the client anonymous under NDA. The journey, constraints and design decisions come from the real project.</p>
-  </header>
+<header class="case-hero">
+  <h1>How I designed a way back to the game a player chose before sign-up</h1>
+  <p class="case-hero-lead">A player taps Play on Starborn. Before the game can start, they have to create an account and verify their identity. I designed this journey for NOVA so players could close the app during verification and come back to the same game.</p>
+  <p class="case-meta">NOVA · iOS · United Kingdom</p>
+</header>
 
-        <section class="case-summary" aria-label="Summary">
-          <dl class="case-summary-table">
-            <div class="case-summary-line"><dt>Role</dt><dd>Product Designer · Sole designer on the team</dd></div>
-            <div class="case-summary-line"><dt>Team</dt><dd>6 people: me (designer), PM, analyst, 2 iOS developers, QA</dd></div>
-            <div class="case-summary-line"><dt>Product</dt><dd>iGaming, mobile app, UK market, NDA</dd></div>
-            <div class="case-summary-line"><dt>Result</dt><dd>Return to the game without losing progress. The chosen game stays with the player through sign-up and identity checks; recovery paths cover 11 edge cases. Handed off to development. Metrics under NDA.</dd></div>
-          </dl>
-        </section>
+<div class="study-stack"><section class="project-overview" aria-labelledby="project-overview">
+  <h2 id="project-overview">Project overview</h2>
+  <dl class="project-overview-grid">
+    <div><dt>My role</dt><dd>Sole product designer</dd></div>
+    <div><dt>Team</dt><dd>6 people</dd></div>
+    <div><dt>Product</dt><dd>Mobile iGaming app</dd></div>
+    <div><dt>Stage</dt><dd>Designs handed off to engineering</dd></div>
+  </dl>
+  <div class="project-team">
+    <h3>Project team</h3>
+    <ul>
+      <li class="project-person project-person--me"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 18.7 5.9 16.6 3 3l13.6 2.9 2.1 6.8"/><path d="m3.5 3.5 6.3 6.3"/><circle cx="11" cy="11" r="1.8"/><path d="m12.5 18.5 6-6L21 15l-6 6-2.5-2.5Z"/></svg></span><span>Designer</span><small>My role</small></li>
+      <li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/></svg></span><span>PM</span></li>
+      <li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6m5 6V10m5 10v-8m5 8V5M4 10l5-5 5 3 6-5"/></svg></span><span>Analyst</span></li>
+      <li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10 5h4m-3 13.5h2"/></svg></span><span>iOS × 2</span></li>
+      <li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="16" rx="2"/><path d="M9 4.5V3h6v1.5m-6.5 8 2.5 2.5 4.5-5"/></svg></span><span>QA</span></li>
+    </ul>
+  </div>
+</section></div>
 
-  <section class="nova-opening nova-reveal" data-motion="scale" aria-label="Preserving the selected game through onboarding">
-    <div class="nova-opening-stage">
-      <span class="nova-opening-line" aria-hidden="true"></span>
-      <img class="nova-opening-phone nova-opening-phone--start" src="../assets/nova/play-gate.webp" alt="Create an account to play Starborn">
-      <img class="nova-opening-phone nova-opening-phone--end" src="../assets/nova/return-starborn.webp" alt="Launching Starborn after setup">
-    </div>
-    <p class="nova-opening-caption">The chosen game stays with the player from tapping Play to launch.</p>
-  </section>
+<section class="nova-scope" aria-labelledby="design-scope">
+  <p class="eyebrow" id="design-scope">Design scope</p>
+  <p><strong>6</strong>steps from choosing a game to launching it when the player makes a first deposit</p>
+  <p><strong>11</strong>edge cases, each with a next step for the player</p>
+</section>
 
-  <div class="study-stack">
-<section class="study-block case-editorial-section"><h2 class="eyebrow">About the product</h2>
-<p>NOVA is a placeholder name for a real mobile iGaming product for the UK market. The company name and client information are protected by an NDA.</p><p>The audience for this journey is new players who need to create an account and complete mandatory checks before accessing a game.</p>
+<figure class="nova-opening nova-reveal" data-motion="scale">
+  <div class="nova-opening-stage">
+    <span class="nova-opening-line" aria-hidden="true"></span>
+    <img class="nova-opening-phone nova-opening-phone--start" src="/assets/nova/play-gate.webp" width="800" height="1637" alt="Prompt to create an account to play Starborn" decoding="async">
+    <img class="nova-opening-phone nova-opening-phone--end" src="/assets/nova/return-starborn.webp" width="800" height="1637" alt="Starborn launching after setup" decoding="async">
+  </div>
+  <figcaption class="nova-opening-caption">At sign-up, the app promises to save Starborn. The final screen launches that same game.</figcaption>
+</figure>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
+  <p class="eyebrow">Context</p>
+  <h2 id="context">Sign-up starts with a game already in mind</h2>
+  <p>By the time the app asks for an account, the player has already picked a game and tapped Play. If verification takes time, they need to know whether their game is saved and whether there’s anything they need to do. The team wanted more players to make it through the required checks and reach the game.</p>
+  <p>NOVA is a pseudonym for a UK product. The client’s name and product metrics are covered by an NDA.</p>
+</section></div>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="discovery">
+  <p class="eyebrow">Discovery</p>
+  <h2 id="discovery">Which steps are required, and which are up to the player?</h2>
+  <p>I mapped the sign-up and identity-check requirements with the PM and analyst, and reviewed how other UK iGaming apps handled them. Verification was required. Setting a deposit limit and adding funds could wait.</p>
+  <p>I first prototyped the route for a player who chose to add funds. At sign-up, I named Starborn and explained that the game was saved. After the deposit, I included a button to launch that same game.</p>
+</section></div>
+
+<section class="nova-flow nova-reveal" aria-label="The route with a first deposit">
+  <div class="nova-flow-strip">
+    <figure class="nova-flow-card"><img src="/assets/nova/play-gate.webp" width="800" height="1637" alt="Choose Starborn" loading="lazy" decoding="async"><figcaption>Choose Starborn</figcaption></figure>
+    <figure class="nova-flow-card"><img src="/assets/nova/account-ready.webp" width="800" height="1637" alt="Create an account" loading="lazy" decoding="async"><figcaption>Create an account</figcaption></figure>
+    <figure class="nova-flow-card"><img src="/assets/nova/identity-details.webp" width="800" height="1637" alt="Verify identity" loading="lazy" decoding="async"><figcaption>Verify identity</figcaption></figure>
+    <figure class="nova-flow-card"><img src="/assets/nova/deposit-limit.webp" width="800" height="1637" alt="Set a deposit limit" loading="lazy" decoding="async"><figcaption>Set a deposit limit</figcaption></figure>
+    <figure class="nova-flow-card"><img src="/assets/nova/deposit-success.webp" width="800" height="1637" alt="Deposit confirmed" loading="lazy" decoding="async"><figcaption>Deposit confirmed</figcaption></figure>
+    <figure class="nova-flow-card"><img src="/assets/nova/return-starborn.webp" width="800" height="1637" alt="Launch Starborn" loading="lazy" decoding="async"><figcaption>Launch Starborn</figcaption></figure>
+  </div>
 </section>
-<section class="study-block case-editorial-section"><h2 class="eyebrow">Business problem</h2>
-<p>Between choosing a game and launching it, users must register and verify their identity. If the process is interrupted or the verification status is unclear, they may not complete registration.</p><ul class="case-editorial-points"><li><strong>Loss of context</strong> — users lose sight of why they started registering.</li>
-<li><strong>Interrupted verification</strong> — waiting or errors need a clear route to resume.</li>
-<li><strong>Regulatory constraints</strong> — mandatory checks and player protection cannot be removed to shorten the journey.</li></ul><p><strong>Business goal:</strong> reduce drop-off during mandatory registration steps while keeping deposits voluntary.</p>
-</section>
-<section class="study-block case-editorial-section"><h2 class="eyebrow">Design process</h2>
-<p>I was responsible for registration, identity verification, deposits and returning to the selected game. I worked with the PM and analyst, prepared a prototype and handed the designs over to developers.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Clarified requirements and constraints</h3><p>With the PM and analyst, I identified mandatory steps and reviewed approaches used by other UK iGaming products.</p></div></li>
-<li><div class="case-step-copy"><h3>Preserved the user’s original goal</h3><p>I designed registration around the chosen game and saved progress between sessions so users would not have to repeat completed steps.</p></div></li>
-<li><div class="case-step-copy"><h3>Designed recovery paths</h3><p>I covered 11 edge cases, from manual document verification to form and payment errors and resuming an interrupted session. Each has a clear next action.</p></div></li>
-<li><div class="case-step-copy"><h3>Tested the journey in a prototype</h3><p>The team checked the journey from selecting a game to launching it. I prepared the designs for development. Product metrics are protected by an NDA.</p></div></li></ol>
-</section>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="resume">
+  <p class="eyebrow">Journey design</p>
+  <h2 id="resume">Picking up where the player left off</h2>
+  <p>If the player leaves during sign-up, the home screen shows the unfinished step. For example, once the account is created, a banner prompts them to verify their identity. They can resume setup or sign in with another account.</p>
+</section></div>
+
+<div class="nova-pair">
+  <figure><img src="/assets/nova/home-resume.webp" width="800" height="1637" alt="The home screen identifies the next step: verify your identity." loading="lazy" decoding="async"><figcaption>The home screen identifies the next step: verify your identity.</figcaption></figure>
+  <figure><img src="/assets/nova/account-options.webp" width="800" height="1637" alt="Account options let the player resume setup or sign in with another account." loading="lazy" decoding="async"><figcaption>Account options let the player resume setup or sign in with another account.</figcaption></figure>
 </div>
 
-        <section class="nova-flow nova-reveal">
-    <div class="nova-flow-head study-block">
-      <p class="eyebrow">Key screens</p>
-      <p>I built the shortest successful path first, then added errors, waiting and leaving mid-flow.</p>
-    </div>
-    <div class="nova-flow-strip">
-      <figure class="nova-flow-card"><img src="../assets/nova/play-gate.webp" alt=""><figcaption>Game selected</figcaption></figure>
-      <figure class="nova-flow-card"><img src="../assets/nova/account-ready.webp" alt=""><figcaption>Account</figcaption></figure>
-      <figure class="nova-flow-card"><img src="../assets/nova/identity-details.webp" alt=""><figcaption>Identity check</figcaption></figure>
-      <figure class="nova-flow-card"><img src="../assets/nova/deposit-limit.webp" alt=""><figcaption>Set a limit</figcaption></figure>
-      <figure class="nova-flow-card"><img src="../assets/nova/deposit-limit.webp" alt=""><figcaption>Add money</figcaption></figure>
-      <figure class="nova-flow-card"><img src="../assets/nova/deposit-success.webp" alt=""><figcaption>Ready to play</figcaption></figure>
-    </div>
-  </section>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="verification">
+  <p class="eyebrow">Design decision</p>
+  <h2 id="verification">When identity verification takes longer</h2>
+  <p>I designed for two situations that feel much the same to a player. In both, the game they chose is still out of reach. If the automated check can’t confirm their details, the next step is theirs. From that screen, they can review what they entered or verify their identity with an ID document.</p>
+</section></div>
 
-  <div class="study-stack">
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">Leaving and coming back</p>
-      <p>If a player leaves, Home shows their status and next step, so there’s no need to start over.</p>
-    </section>
-  </div>
+<div class="nova-triple">
+  <figure><img src="/assets/nova/auto-check-failed.webp" width="800" height="1637" alt="The automated check offers two options: review the details or use an ID document." loading="lazy" decoding="async"><figcaption>The automated check offers two options: review the details or use an ID document.</figcaption></figure>
+  <figure><img src="/assets/nova/choose-document.webp" width="800" height="1637" alt="The player can choose a passport or a driving licence." loading="lazy" decoding="async"><figcaption>The player can choose a passport or a driving licence.</figcaption></figure>
+  <figure><img src="/assets/nova/document-rejected.webp" width="800" height="1637" alt="If a photo is rejected, the player can retake it or choose another document." loading="lazy" decoding="async"><figcaption>If a photo is rejected, the player can retake it or choose another document.</figcaption></figure>
+</div>
 
-  <section class="nova-pair nova-reveal" data-motion="scale">
-    <figure><img src="../assets/nova/home-resume.webp" alt=""><figcaption>Home keeps the next step visible.</figcaption></figure>
-    <figure><img src="../assets/nova/account-options.webp" alt=""><figcaption>Continue setup or switch to an existing account.</figcaption></figure>
-  </section>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="manual-review">
+  <p class="eyebrow">Manual review</p>
+  <h2 id="manual-review">When it’s the service’s turn to act</h2>
+  <p>During manual review, the player has already sent their documents. It’s the service’s turn to act, so I gave the player a way back to the home screen. When they reopen the app, they can see that the review is still in progress. The app remembers their chosen game and the steps they’ve completed. At the end of the flow, <strong>Play Starborn</strong> takes them straight to the game they signed up for.</p>
+</section></div>
 
-  <section class="nova-state-story nova-reveal" data-motion="left">
-    <div class="nova-story-copy study-block">
-      <p class="eyebrow">When identity verification takes longer</p>
-      <p>I designed for two situations that feel much the same to a player. In both, the game they chose is still out of reach. If the automated check can’t confirm their details, the next step is theirs. From that screen, they can review what they entered or verify their identity with an ID document.</p>
-    </div>
-    <div class="nova-triple">
-      <figure><img src="../assets/nova/auto-check-failed.webp" alt=""><figcaption>Automatic check couldn’t match the details</figcaption></figure>
-      <figure><img src="../assets/nova/choose-document.webp" alt=""><figcaption>Move to document verification</figcaption></figure>
-      <figure><img src="../assets/nova/document-rejected.webp" alt=""><figcaption>Bad photo, clear way to retry</figcaption></figure>
-    </div>
-  </section>
+<div class="nova-asyncline">
+  <figure><img src="/assets/nova/manual-review.webp" width="800" height="1637" alt="Once the documents are submitted, Back to home lets the player leave the review screen." loading="lazy" decoding="async"><figcaption>Once the documents are submitted, Back to home lets the player leave the review screen.</figcaption></figure>
+  <div class="arrow" aria-hidden="true">→</div>
+  <figure><img src="/assets/nova/verification-pending-home.webp" width="800" height="1637" alt="On their next visit, the home screen shows that document review is still in progress." loading="lazy" decoding="async"><figcaption>On their next visit, the home screen shows that document review is still in progress.</figcaption></figure>
+</div>
 
-  <div class="study-stack">
-    <div class="study-block nova-reveal">
-      <p>During manual review, the player has already sent their documents. It’s the service’s turn to act, so I gave the player a way back to the home screen. When they reopen the app, they can see that the review is still in progress. The app remembers their chosen game and the steps they’ve completed. At the end of the flow, <strong>Play Starborn</strong> takes them straight to the game they signed up for.</p>
-    </div>
-  </div>
+<details class="nova-extra">
+  <summary>Three more sign-up and verification scenarios</summary>
+  <div class="nova-triple">
+  <figure><img src="/assets/nova/manual-address.webp" width="800" height="1637" alt="If address lookup fails, the player can enter the address manually." loading="lazy" decoding="async"><figcaption>If address lookup fails, the player can enter the address manually.</figcaption></figure>
+  <figure><img src="/assets/nova/existing-email.webp" width="800" height="1637" alt="If an email is already registered, the form offers a way to sign in." loading="lazy" decoding="async"><figcaption>If an email is already registered, the form offers a way to sign in.</figcaption></figure>
+  <figure><img src="/assets/nova/verification-hard-stop.webp" width="800" height="1637" alt="If verification can’t continue, the player can contact support or go back home." loading="lazy" decoding="async"><figcaption>If verification can’t continue, the player can contact support or go back home.</figcaption></figure>
+</div>
+</details>
 
-  <section class="nova-asyncline nova-reveal" data-motion="right">
-    <figure><img src="../assets/nova/manual-review.webp" alt=""><figcaption>A longer review becomes a state the player can safely leave.</figcaption></figure>
-    <div class="arrow" aria-hidden="true">→</div>
-    <figure><img src="../assets/nova/verification-pending-home.webp" alt=""><figcaption>Home shows the review is still in progress.</figcaption></figure>
-  </section>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="funding">
+  <p class="eyebrow">Limits and payments</p>
+  <h2 id="funding">Keeping the first deposit optional</h2>
+  <p>I separated setting a limit from making a payment. Players can skip the limit and choose <strong>Add funds later</strong> on the payment screen. For those who want to deposit straight away, I put the explanation next to the amount or payment method that triggered it.</p>
+</section></div>
 
-  <section class="nova-pair nova-reveal" data-motion="scale">
-    <figure><img src="../assets/nova/verification-hard-stop.webp" alt=""><figcaption>If there’s no way forward, the flow leads to support.</figcaption></figure>
-    <figure><img src="../assets/nova/manual-address.webp" alt=""><figcaption>The address can be entered manually.</figcaption></figure>
-  </section>
+<div class="nova-kitchen">
+  <figure><img src="/assets/nova/limit-exceeded.webp" width="800" height="1637" alt="With £250 of the limit left, the form explains why a £400 deposit won’t go through and prompts for a lower amount." loading="lazy" decoding="async"><figcaption>With £250 of the limit left, the form explains why a £400 deposit won’t go through and prompts for a lower amount.</figcaption></figure>
+  <figure><img src="/assets/nova/credit-card-blocked.webp" width="800" height="1637" alt="If the player selects a credit card, the form suggests a debit card. They can also fund the account later." loading="lazy" decoding="async"><figcaption>If the player selects a credit card, the form suggests a debit card. They can also fund the account later.</figcaption></figure>
+  <figure><img src="/assets/nova/deposit-success.webp" width="800" height="1637" alt="After a deposit, Play Starborn launches the chosen game. Browse games takes the player back to the catalogue." loading="lazy" decoding="async"><figcaption>After a deposit, Play Starborn launches the chosen game. Browse games takes the player back to the catalogue.</figcaption></figure>
+</div>
 
-  <div class="study-stack">
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">Recovering from form errors</p>
-      <p>If the email is already registered, we offer to log in. If the details are invalid, Continue stays disabled until they’re fixed.</p>
-    </section>
-  </div>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="validation">
+  <p class="eyebrow">Validation</p>
+  <h2 id="validation">Walking through the prototype as a team</h2>
+  <p>The team and I walked through the prototype from selecting Starborn to launching it. At the end we could compare the game that prompted sign-up with the action offered on the deposit confirmation screen.</p>
+</section></div>
 
-  <section class="nova-pair nova-reveal" data-motion="scale">
-    <figure><img src="../assets/nova/existing-email.webp" alt=""><figcaption>Existing email → offer Log in right away.</figcaption></figure>
-    <figure><img src="../assets/nova/account-ready.webp" alt=""><figcaption>Valid details → Continue becomes available.</figcaption></figure>
-  </section>
-
-  <div class="study-stack">
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">Funding without pressure</p>
-      <p>Limit and payment errors appear next to the choice that caused them.</p>
-    </section>
-  </div>
-
-  <section class="nova-kitchen nova-reveal" data-motion="scale">
-    <figure><img src="../assets/nova/deposit-limit.webp" alt=""><figcaption>Valid amount and payment method</figcaption></figure>
-    <figure><img src="../assets/nova/limit-exceeded.webp" alt=""><figcaption>The limit error appears next to the amount</figcaption></figure>
-    <figure><img src="../assets/nova/credit-card-blocked.webp" alt=""><figcaption>Unsupported credit card is explained where it happens</figcaption></figure>
-  </section>
-
-  <div class="study-stack">
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">Result</p>
-      <p>Players can return to their chosen game without starting over, even if verification or payment is interrupted. The six-step activation flow was handed off to development; product metrics are under NDA.</p>
-      <ul>
-        <li><strong>6 steps</strong> from the chosen game to launch.</li>
-        <li><strong>11 edge cases</strong>, each with its own way out: 6 in identity checks, 2 in forms, 2 at payment, plus returning to an interrupted session.</li>
-      </ul>
-    </section>
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">What I learned</p>
-      <p>I designed for the moment a player comes back. They can close the app during verification and later see where they left off and what to do next.</p>
-    </section>
-  </div>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
+  <p class="eyebrow">Outcome</p>
+  <h2 id="outcome">What I handed off to engineering</h2>
+  <p>The handoff included the six-step journey and designs for 11 edge cases. Six covered identity checks, two covered the account form and two covered payment restrictions. The eleventh covered returning to an interrupted session.</p>
+  <p><strong>My takeaway.</strong> I designed for the moment a player comes back. They can close the app during verification and later see where they left off and what to do next.</p>
+</section></div>
 </article>
 </main>
 

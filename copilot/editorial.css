@@ -1,13 +1,13 @@
 /* Editorial project summary. All spacing is explicit to avoid the global h2 padding. */
-.copilot-case .case-study{gap:28px}
-.copilot-case {
+.case-page .case-study{gap:28px}
+.case-page {
   --copilot-label: #b9216e;
   --team-tile: #e9ebee;
   --team-ink: #555a63;
   --designer-tile: #f9deeb;
   --designer-ink: #a81760;
 }
-[data-theme="dark"] .copilot-case {
+[data-theme="dark"] .case-page {
   --copilot-label: #ed2e8e;
   --team-tile: #30333a;
   --team-ink: #c0c4cb;
@@ -15,39 +15,39 @@
   --designer-ink: #ff8cc3;
 }
 /* The pink theme uses the brand swatch as its page background. */
-[data-theme="pink"] .copilot-case {
+[data-theme="pink"] .case-page {
   --copilot-label: #30061d;
   --designer-tile: #ffd8e9;
 }
-.copilot-case .project-overview {
+.case-page .project-overview {
   display: grid;
   row-gap: 22px;
 }
-.copilot-case .project-overview h2,
-.copilot-case .copilot-editorial > .eyebrow,
-.copilot-case .copilot-impact .eyebrow {
+.case-page .project-overview h2,
+.case-page :is(.copilot-editorial, .story-chapter) > .eyebrow,
+.case-page .copilot-impact .eyebrow {
   color: var(--copilot-label);
   font-size: 13px;
   font-weight: 600;
   line-height: 18px;
 }
-.copilot-case .project-overview h2 {
+.case-page .project-overview h2 {
   margin: 0;
   padding: 0;
 }
-.copilot-case .project-overview-grid {
+.case-page .project-overview-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 24px;
   margin: 0;
 }
-.copilot-case .project-overview-grid dt {
+.case-page .project-overview-grid dt {
   margin-bottom: 3px;
   color: var(--muted);
   font-size: 13px;
   line-height: 18px;
 }
-.copilot-case .project-overview-grid dd {
+.case-page .project-overview-grid dd {
   margin: 0;
   color: var(--heading);
   font-size: 18px;
@@ -55,7 +55,7 @@
   line-height: 24px;
   letter-spacing: -.02em;
 }
-.copilot-case .project-team h3 {
+.case-page .project-team h3 {
   margin: 0 0 12px;
   padding: 0;
   color: var(--heading);
@@ -63,7 +63,7 @@
   font-weight: 600;
   line-height: 20px;
 }
-.copilot-case .project-team ul {
+.case-page .project-team ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(3.1rem, 1fr));
   gap: 16px 10px;
@@ -72,7 +72,7 @@
   margin: 0;
   padding: 0;
 }
-.copilot-case .project-person {
+.case-page .project-person {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -83,7 +83,7 @@
   font-size: 12px;
   line-height: 16px;
 }
-.copilot-case .project-person-icon {
+.case-page .project-person-icon {
   display: grid;
   place-items: center;
   width: 46px;
@@ -92,48 +92,48 @@
   background: var(--team-tile);
   color: var(--team-ink);
 }
-.copilot-case .project-person-icon svg { width: 22px; height: 22px; }
-.copilot-case .project-person--me .project-person-icon {
+.case-page .project-person-icon svg { width: 22px; height: 22px; }
+.case-page .project-person--me .project-person-icon {
   background: var(--designer-tile);
   color: var(--designer-ink);
 }
-.copilot-case .project-person--me > span:nth-child(2) { color: var(--heading); font-weight: 600; }
-.copilot-case .project-person small { color: var(--muted); font-size: 11px; line-height: 14px; margin-top: -4px; }
-.copilot-case .copilot-impact{box-sizing:border-box;width:min(680px,100%);display:grid;grid-template-columns:1fr 1.35fr;gap:24px;padding:8px 0 12px;border:0;align-items:end}
-.copilot-case .copilot-impact p{margin:0;padding:0;font-size:14px;line-height:21px}
-.copilot-case .copilot-impact .copilot-impact-value{color:var(--heading);font-size:clamp(48px,8vw,68px);font-weight:600;letter-spacing:-.075em;line-height:1.04;margin:6px 0}
-.copilot-case .copilot-impact-value span{font-size:.65em}
-.copilot-case .copilot-impact-context .copilot-impact-time{font-size:25px;font-weight:600;letter-spacing:-.045em;color:var(--heading);margin-bottom:6px;line-height:30px}
-.copilot-case .copilot-impact-time span{color:var(--muted);font-weight:400}
-.copilot-case .copilot-impact-context>p:last-child{color:var(--muted)}
-.copilot-case .study-stack:has(.copilot-editorial){gap:0;margin:6px 0}
-.copilot-case .copilot-editorial{padding:0;gap:0;border:0}
-.copilot-case .copilot-editorial>.eyebrow{margin:0;padding:0}
-.copilot-case .copilot-editorial h2{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:28px;color:var(--heading);margin:0 0 8px;padding:0;border:0}
-.copilot-case .copilot-editorial p:not(.eyebrow){font-size:16px;line-height:24px;margin:0;padding:0}
-.copilot-case .copilot-editorial p:not(.eyebrow)+p:not(.eyebrow){margin-top:8px}
-.copilot-case .copilot-tradeoffs{border:0;margin:12px 0 0;padding:0;display:grid;gap:8px}
-.copilot-case .copilot-tradeoffs p{border:0;margin:0!important;padding:0}
-.copilot-case .copilot-editorial hr,.copilot-case .project-overview hr,.copilot-case .copilot-impact hr{display:none}
+.case-page .project-person--me > span:nth-child(2) { color: var(--heading); font-weight: 600; }
+.case-page .project-person small { color: var(--muted); font-size: 11px; line-height: 14px; margin-top: -4px; }
+.case-page .copilot-impact{box-sizing:border-box;width:min(680px,100%);display:grid;grid-template-columns:1fr 1.35fr;gap:24px;padding:8px 0 12px;border:0;align-items:end}
+.case-page .copilot-impact p{margin:0;padding:0;font-size:14px;line-height:21px}
+.case-page .copilot-impact .copilot-impact-value{color:var(--heading);font-size:clamp(48px,8vw,68px);font-weight:600;letter-spacing:-.075em;line-height:1.04;margin:6px 0}
+.case-page .copilot-impact-value span{font-size:.65em}
+.case-page .copilot-impact-context .copilot-impact-time{font-size:25px;font-weight:600;letter-spacing:-.045em;color:var(--heading);margin-bottom:6px;line-height:30px}
+.case-page .copilot-impact-time span{color:var(--muted);font-weight:400}
+.case-page .copilot-impact-context>p:last-child{color:var(--muted)}
+.case-page .study-stack:has(:is(.copilot-editorial, .story-chapter)){gap:0;margin:6px 0}
+.case-page :is(.copilot-editorial, .story-chapter){padding:0;gap:0;border:0}
+.case-page :is(.copilot-editorial, .story-chapter)>.eyebrow{margin:0;padding:0}
+.case-page :is(.copilot-editorial, .story-chapter) h2{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:28px;color:var(--heading);margin:0 0 8px;padding:0;border:0}
+.case-page :is(.copilot-editorial, .story-chapter) p:not(.eyebrow){font-size:16px;line-height:24px;margin:0;padding:0}
+.case-page :is(.copilot-editorial, .story-chapter) p:not(.eyebrow)+p:not(.eyebrow){margin-top:8px}
+.case-page .copilot-tradeoffs{border:0;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.case-page .copilot-tradeoffs p{border:0;margin:0!important;padding:0}
+.case-page :is(.copilot-editorial, .story-chapter) hr,.case-page .project-overview hr,.case-page .copilot-impact hr{display:none}
 @media(max-width:600px){
-.copilot-case .case-study{gap:24px}
-.copilot-case .project-overview { row-gap: 20px; }
-.copilot-case .project-overview-grid { gap: 14px 12px; }
-.copilot-case .project-overview-grid dd { font-size: 16px; line-height: 21px; }
-.copilot-case .project-person-icon { width: 40px; height: 40px; border-radius: 13px; }
-.copilot-case .project-person-icon svg { width: 20px; height: 20px; }
-.copilot-case .copilot-impact{grid-template-columns:1fr;gap:14px}
-.copilot-case .copilot-editorial h2{font-size:20px;line-height:26px}
-.copilot-case .copilot-editorial p:not(.eyebrow){font-size:15px;line-height:23px}
+.case-page .case-study{gap:24px}
+.case-page .project-overview { row-gap: 20px; }
+.case-page .project-overview-grid { gap: 14px 12px; }
+.case-page .project-overview-grid dd { font-size: 16px; line-height: 21px; }
+.case-page .project-person-icon { width: 40px; height: 40px; border-radius: 13px; }
+.case-page .project-person-icon svg { width: 20px; height: 20px; }
+.case-page .copilot-impact{grid-template-columns:1fr;gap:14px}
+.case-page :is(.copilot-editorial, .story-chapter) h2{font-size:20px;line-height:26px}
+.case-page :is(.copilot-editorial, .story-chapter) p:not(.eyebrow){font-size:15px;line-height:23px}
 }
-.copilot-case figure figcaption,.copilot-case .theme-compare-caption{box-sizing:border-box;width:100%;max-width:100%;text-align:center;align-self:center;margin:10px auto 0;padding:0 6px}
-.copilot-case .copilot-sequence figure{min-width:0}
+.case-page figure figcaption,.case-page .theme-compare-caption{box-sizing:border-box;width:100%;max-width:100%;text-align:center;align-self:center;margin:10px auto 0;padding:0 6px}
+.case-page .copilot-sequence figure{min-width:0}
 
 @media (max-width: 374px) {
-  :lang(ru).copilot-case .project-overview-grid {
+  :lang(ru).case-page .project-overview-grid {
     grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
   }
-  :lang(ru).copilot-case .project-team ul {
+  :lang(ru).case-page .project-team ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

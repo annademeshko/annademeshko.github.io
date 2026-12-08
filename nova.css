@@ -77,3 +77,38 @@
 @media(max-width:840px){.nova-opening-stage{min-height:520px}.nova-opening-phone{width:min(270px,39%)}.nova-opening-phone--start{left:10%}.nova-opening-phone--end{right:9%}.nova-flow-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.nova-flow-strip::before{display:none}}
 @media(max-width:620px){.nova-opening-stage{min-height:405px}.nova-opening-phone{width:min(220px,51%)}.nova-opening-phone--start{left:3%;top:38px}.nova-opening-phone--end{right:2%;top:2px}.nova-flow-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nova-pair,.nova-triple,.nova-kitchen,.nova-asyncline{grid-template-columns:1fr;width:min(390px,100%)}.nova-pair figure,.nova-triple figure,.nova-kitchen figure,.nova-asyncline figure{width:min(330px,100%)}.nova-asyncline .arrow{transform:rotate(90deg)}}
 @media(prefers-reduced-motion:reduce){.nova-reveal,.nova-opening-line,.nova-opening-line::after,.nova-opening-phone,.nova-flow-card,.nova-asyncline .arrow::before{animation:none!important;transition:none!important}.nova-reveal{opacity:1;transform:none}.nova-opening.is-visible .nova-opening-line{transform:scaleX(1)}.nova-opening.is-visible .nova-opening-line::after{opacity:1;left:50%}}
+
+
+/* Editorial layout for the NOVA case study. */
+.nova-case .nova-scope {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+  width: min(680px, 100%);
+}
+.nova-scope .eyebrow { grid-column: 1 / -1; margin: 0; padding: 0; color: var(--copilot-label, var(--muted)); }
+.nova-scope p { margin: 0; padding: 0; font-size: 15px; line-height: 1.45; }
+.nova-scope strong { display: block; margin-bottom: 6px; font-size: clamp(44px, 7vw, 66px); line-height: 1; letter-spacing: -.06em; color: var(--heading); font-weight: 600; }
+.nova-extra { width: min(860px, 100%); }
+.nova-extra summary { width: fit-content; max-width: 100%; margin: 0 auto; padding: 8px 16px; cursor: pointer; color: var(--heading); background: var(--team-tile); border-radius: 10px; font-size: 14px; font-weight: 550; line-height: 1.45; }
+.nova-extra[open] summary { margin-bottom: 18px; }
+.nova-case :is(summary, img[role="button"]):focus-visible { outline: 2px solid var(--heading); outline-offset: 4px; }
+.nova-case .nova-opening-phone { height: auto; }
+.nova-case :is(.nova-flow-card, .nova-pair, .nova-triple, .nova-kitchen, .nova-asyncline) img { display: block; height: auto; }
+
+@media (max-width: 620px) {
+  .nova-case .nova-scope { gap: 10px 20px; }
+  .nova-scope p { font-size: 14px; }
+  .nova-case .nova-pair, .nova-case .nova-asyncline { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .nova-case .nova-asyncline .arrow { display: none; }
+  .nova-case .nova-triple, .nova-case .nova-kitchen {
+    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 68%;
+    width: 100%; gap: 14px; padding: 4px 2px 12px;
+    overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity;
+  }
+  .nova-case :is(.nova-triple, .nova-kitchen) figure { width: 100%; scroll-snap-align: center; }
+  .nova-case .nova-flow-card figcaption { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nova-case .nova-flow-card:hover img, .nova-case .nova-pair img:hover, .nova-case .nova-triple img:hover, .nova-case .nova-kitchen img:hover { transform: none; }
+}

@@ -11,12 +11,12 @@
     </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="NOVA — кейс онбординга и первого депозита для UK iGaming.">
-  <title>NOVA · Anna Demeshko</title>
+  <meta name="description" content="Как Анна Демешко спроектировала регистрацию, проверку личности и возврат к выбранной игре в NOVA. Шесть шагов основного пути и 11 нештатных ситуаций.">
+  <title>NOVA — от выбора игры до запуска · Анна Демешко</title>
   <link rel="canonical" href="https://annademeshko.com/ru/nova/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
   <link rel="stylesheet" href="https://annademeshko.com/styles.css?v=20261028-1">
-  <link rel="stylesheet" href="https://annademeshko.com/nova.css?v=20260928-3">
+  <link rel="stylesheet" href="/nova.css?v=20261208-story">
   <style>
       .case-summary { box-sizing: border-box; width: min(680px, 100%); margin: 8px 0 56px; }
       .case-summary-table { margin: 0; }
@@ -83,6 +83,7 @@
 
 <link rel="stylesheet" href="/case-editorial-20261203.css?v=1">
 <link rel="stylesheet" href="/case-flow-20261203.css?v=2">
+    <link rel="stylesheet" href="/copilot/editorial.css?v=20261208-story">
 </head>
 <body>
   <div class="site-controls">
@@ -95,145 +96,140 @@
   <div class="top-fade" aria-hidden="true"></div>
 <main class="page case-page nova-case" aria-label="Кейс NOVA — регистрация и первый депозит">
 <article class="case-study">
-  <header class="case-hero nova-reveal" data-motion="scale">
-    <h1>Как я провела нового игрока через проверку личности и первый депозит, не потеряв выбранную игру</h1>
-    <p class="case-hero-lead">Я проектировала регистрацию и первый депозит для продукта в сфере iGaming в Великобритании. Нужно было провести игрока через обязательные проверки и не потерять главную цель: запустить выбранную игру.</p>
-    <p class="case-meta">Product Designer · UK iGaming · Mobile UX · KYC · Payments · State design</p>
-    <p class="case-meta nova-nda-note"><strong>Название NOVA вымышленное.</strong> Я использую его в кейсе, чтобы не раскрывать клиента по NDA. Сам сценарий, ограничения и решения взяты из реального проекта.</p>
-  </header>
+<header class="case-hero">
+  <h1>Как я сохранила выбранную игру на пути от регистрации до запуска</h1>
+  <p class="case-hero-lead">Игрок нажимает Play у Starborn, но до запуска ему ещё предстоит создать аккаунт и подтвердить личность. Я спроектировала этот путь для NOVA так, чтобы игрок мог закрыть приложение во время проверки и позже вернуться к той же игре.</p>
+  <p class="case-meta">NOVA · iOS · Великобритания</p>
+</header>
 
-        <section class="case-summary" aria-label="Кратко">
-          <dl class="case-summary-table">
-            <div class="case-summary-line"><dt>Роль</dt><dd>Product Designer · единственный дизайнер в команде</dd></div>
-            <div class="case-summary-line"><dt>Команда</dt><dd>6 человек: я (дизайнер), PM, аналитик, 2 разработчика iOS, QA</dd></div>
-            <div class="case-summary-line"><dt>Продукт</dt><dd>iGaming, мобильное приложение, рынок Великобритании, NDA</dd></div>
-            <div class="case-summary-line"><dt>Результат</dt><dd>Возврат к игре без потери прогресса. Выбранная игра сохраняется при регистрации и проверке личности; для 11 нештатных ситуаций предусмотрено восстановление. Передано в разработку. Метрики под NDA.</dd></div>
-          </dl>
-        </section>
+<div class="study-stack"><section class="project-overview" aria-labelledby="project-overview">
+  <h2 id="project-overview">О проекте</h2>
+  <dl class="project-overview-grid">
+    <div><dt>Моя роль</dt><dd>Единственный продуктовый дизайнер</dd></div>
+    <div><dt>Команда</dt><dd>6 человек</dd></div>
+    <div><dt>Продукт</dt><dd>Мобильное приложение для iGaming</dd></div>
+    <div><dt>Этап</dt><dd>Передано в разработку</dd></div>
+  </dl>
+  <div class="project-team">
+    <h3>Состав команды</h3>
+    <ul>
+      <li class="project-person project-person--me"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 18.7 5.9 16.6 3 3l13.6 2.9 2.1 6.8"/><path d="m3.5 3.5 6.3 6.3"/><circle cx="11" cy="11" r="1.8"/><path d="m12.5 18.5 6-6L21 15l-6 6-2.5-2.5Z"/></svg></span><span>Дизайнер</span><small>Моя роль</small></li>
+      <li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/></svg></span><span>PM</span></li>
+      <li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6m5 6V10m5 10v-8m5 8V5M4 10l5-5 5 3 6-5"/></svg></span><span>Аналитик</span></li>
+      <li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10 5h4m-3 13.5h2"/></svg></span><span>iOS × 2</span></li>
+      <li class="project-person"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="16" rx="2"/><path d="M9 4.5V3h6v1.5m-6.5 8 2.5 2.5 4.5-5"/></svg></span><span>QA</span></li>
+    </ul>
+  </div>
+</section></div>
 
-  <section class="nova-opening nova-reveal" data-motion="scale" aria-label="Сохранение выбранной игры на протяжении регистрации">
-    <div class="nova-opening-stage">
-      <span class="nova-opening-line" aria-hidden="true"></span>
-      <img class="nova-opening-phone nova-opening-phone--start" src="https://annademeshko.com/assets/nova/play-gate.webp" alt="Создание аккаунта для запуска Starborn">
-      <img class="nova-opening-phone nova-opening-phone--end" src="https://annademeshko.com/assets/nova/return-starborn.webp" alt="Запуск Starborn после регистрации">
-    </div>
-    <p class="nova-opening-caption">Выбранная игра остаётся с пользователем от нажатия Play до запуска.</p>
-  </section>
+<section class="nova-scope" aria-labelledby="design-scope">
+  <p class="eyebrow" id="design-scope">Объём работы</p>
+  <p><strong>6</strong>шагов от выбранной игры до запуска в сценарии с первым пополнением</p>
+  <p><strong>11</strong>нештатных ситуаций с описанным следующим шагом</p>
+</section>
 
-  <div class="study-stack">
-<section class="study-block case-editorial-section"><h2 class="eyebrow">О продукте</h2>
-<p>NOVA — условное название мобильного iGaming-продукта для Великобритании. Кейс основан на реальном проекте; название компании и данные клиента защищены NDA.</p><p>Основная аудитория этого сценария — новые игроки, которым необходимо создать аккаунт и пройти обязательные проверки перед доступом к игре.</p>
+<figure class="nova-opening nova-reveal" data-motion="scale">
+  <div class="nova-opening-stage">
+    <span class="nova-opening-line" aria-hidden="true"></span>
+    <img class="nova-opening-phone nova-opening-phone--start" src="/assets/nova/play-gate.webp" width="800" height="1637" alt="Предложение создать аккаунт, чтобы сыграть в Starborn" decoding="async">
+    <img class="nova-opening-phone nova-opening-phone--end" src="/assets/nova/return-starborn.webp" width="800" height="1637" alt="Экран запуска Starborn после завершения регистрации" decoding="async">
+  </div>
+  <figcaption class="nova-opening-caption">В начале регистрации приложение обещает сохранить Starborn. На финальном экране запускается та же игра.</figcaption>
+</figure>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
+  <p class="eyebrow">Контекст</p>
+  <h2 id="context">Почему регистрация начинается с игры</h2>
+  <p>В каталоге игрок уже нашёл то, во что хочет сыграть. После нажатия Play приложение просит создать аккаунт. Если проверка занимает время, игроку важно знать две вещи: сохранён ли выбор и нужно ли сейчас что-то сделать. Команда хотела, чтобы больше игроков доходили до запуска после обязательных проверок.</p>
+  <p>NOVA — условное название британского продукта. Название клиента и продуктовые метрики защищены NDA.</p>
+</section></div>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="discovery">
+  <p class="eyebrow">Исследование</p>
+  <h2 id="discovery">Что обязательно для запуска и что игрок решает сам</h2>
+  <p>С PM и аналитиком я разобрала требования к регистрации и проверке личности и изучила, как эти шаги устроены в других британских iGaming-приложениях. Проверку нужно пройти, а установку лимита и первое пополнение можно отложить.</p>
+  <p>Сначала я собрала в прототипе путь игрока, который решил пополнить счёт. На первом экране регистрации я назвала Starborn и объяснила, что выбор сохранён. После пополнения предусмотрела кнопку запуска этой же игры.</p>
+</section></div>
+
+<section class="nova-flow nova-reveal" aria-label="Основной сценарий с первым пополнением">
+  <div class="nova-flow-strip">
+    <figure class="nova-flow-card"><img src="/assets/nova/play-gate.webp" width="800" height="1637" alt="Выбор Starborn" loading="lazy" decoding="async"><figcaption>Выбор Starborn</figcaption></figure>
+    <figure class="nova-flow-card"><img src="/assets/nova/account-ready.webp" width="800" height="1637" alt="Создание аккаунта" loading="lazy" decoding="async"><figcaption>Создание аккаунта</figcaption></figure>
+    <figure class="nova-flow-card"><img src="/assets/nova/identity-details.webp" width="800" height="1637" alt="Проверка личности" loading="lazy" decoding="async"><figcaption>Проверка личности</figcaption></figure>
+    <figure class="nova-flow-card"><img src="/assets/nova/deposit-limit.webp" width="800" height="1637" alt="Настройка лимита" loading="lazy" decoding="async"><figcaption>Настройка лимита</figcaption></figure>
+    <figure class="nova-flow-card"><img src="/assets/nova/deposit-success.webp" width="800" height="1637" alt="Пополнение подтверждено" loading="lazy" decoding="async"><figcaption>Пополнение подтверждено</figcaption></figure>
+    <figure class="nova-flow-card"><img src="/assets/nova/return-starborn.webp" width="800" height="1637" alt="Запуск Starborn" loading="lazy" decoding="async"><figcaption>Запуск Starborn</figcaption></figure>
+  </div>
 </section>
-<section class="study-block case-editorial-section"><h2 class="eyebrow">Проблема</h2>
-<p>Между выбором игры и её запуском пользователь проходит регистрацию и проверку личности. Если процесс прерывается или результат проверки непонятен, он может не завершить регистрацию.</p><ul class="case-editorial-points"><li><strong>Потеря контекста</strong> — пользователь забывает, ради чего начал регистрацию.</li>
-<li><strong>Прерванная проверка</strong> — ожидание или ошибка требуют понятного способа продолжить.</li>
-<li><strong>Регуляторные ограничения</strong> — нельзя сокращать путь за счёт обязательных проверок или защиты игрока.</li></ul><p><strong>Бизнес-цель:</strong> снизить потери на обязательных этапах регистрации, сохранив добровольность пополнения счёта.</p>
-</section>
-<section class="study-block case-editorial-section"><h2 class="eyebrow">Реализация</h2>
-<p>Я отвечала за дизайн регистрации, проверки личности, пополнения и возврата к выбранной игре. Работала с PM и аналитиком, подготовила прототип и передала интерфейсы в разработку.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Разобрала требования и ограничения</h3><p>С PM и аналитиком определила обязательные шаги и изучила подходы других британских iGaming-продуктов.</p></div></li>
-<li><div class="case-step-copy"><h3>Сохранила цель пользователя</h3><p>Выстроила регистрацию вокруг выбранной игры. Предусмотрела сохранение прогресса между сессиями, чтобы не заставлять пользователя проходить завершённые этапы заново.</p></div></li>
-<li><div class="case-step-copy"><h3>Спроектировала выход из ошибок</h3><p>Проработала 11 нештатных ситуаций: от ручной проверки документов до ошибок формы, оплаты и возврата в прерванный процесс. Для каждой определила следующее действие.</p></div></li>
-<li><div class="case-step-copy"><h3>Проверила сценарий на прототипе</h3><p>Команда проверяла прохождение пути от выбранной игры до запуска. Подготовила дизайн к передаче в разработку. Продуктовые метрики не раскрываются по NDA.</p></div></li></ol>
-</section>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="resume">
+  <p class="eyebrow">Дизайн сценария</p>
+  <h2 id="resume">Как продолжить с того же места</h2>
+  <p>Если игрок уходит во время регистрации, на главной я показываю незавершённый шаг. Например, после создания аккаунта баннер предлагает подтвердить личность. Игрок может продолжить настройку или войти в другой аккаунт.</p>
+</section></div>
+
+<div class="nova-pair">
+  <figure><img src="/assets/nova/home-resume.webp" width="800" height="1637" alt="На главной виден следующий шаг — подтвердить личность." loading="lazy" decoding="async"><figcaption>На главной виден следующий шаг — подтвердить личность.</figcaption></figure>
+  <figure><img src="/assets/nova/account-options.webp" width="800" height="1637" alt="В настройке аккаунта можно продолжить регистрацию или войти в другой аккаунт." loading="lazy" decoding="async"><figcaption>В настройке аккаунта можно продолжить регистрацию или войти в другой аккаунт.</figcaption></figure>
 </div>
 
-        
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="verification">
+  <p class="eyebrow">Ключевое решение</p>
+  <h2 id="verification">Что делать, если проверка затянулась</h2>
+  <p>Я разделила два случая, которые для игрока выглядят похоже: он пока не может запустить игру. Если автоматическая проверка не подтвердила данные, следующий шаг за игроком. На этом экране он может проверить введённые данные или подтвердить личность документом.</p>
+</section></div>
 
-  <section class="nova-flow nova-reveal">
-    <div class="nova-flow-head study-block">
-      <p class="eyebrow">Ключевые экраны</p>
-      <p>Сначала я собрала короткий успешный путь, потом добавила ошибки, ожидание и выход из процесса.</p>
-    </div>
-    <div class="nova-flow-strip">
-      <figure class="nova-flow-card"><img src="https://annademeshko.com/assets/nova/play-gate.webp" alt=""><figcaption>Выбрана игра</figcaption></figure>
-      <figure class="nova-flow-card"><img src="https://annademeshko.com/assets/nova/account-ready.webp" alt=""><figcaption>Аккаунт</figcaption></figure>
-      <figure class="nova-flow-card"><img src="https://annademeshko.com/assets/nova/identity-details.webp" alt=""><figcaption>Проверка личности</figcaption></figure>
-      <figure class="nova-flow-card"><img src="https://annademeshko.com/assets/nova/deposit-limit.webp" alt=""><figcaption>Лимит на пополнение</figcaption></figure>
-      <figure class="nova-flow-card"><img src="https://annademeshko.com/assets/nova/deposit-limit.webp" alt=""><figcaption>Пополнение счёта</figcaption></figure>
-      <figure class="nova-flow-card"><img src="https://annademeshko.com/assets/nova/deposit-success.webp" alt=""><figcaption>Готово к игре</figcaption></figure>
-    </div>
-  </section>
+<div class="nova-triple">
+  <figure><img src="/assets/nova/auto-check-failed.webp" width="800" height="1637" alt="Автопроверка предлагает сверить данные или подтвердить личность документом." loading="lazy" decoding="async"><figcaption>Автопроверка предлагает сверить данные или подтвердить личность документом.</figcaption></figure>
+  <figure><img src="/assets/nova/choose-document.webp" width="800" height="1637" alt="Игрок выбирает паспорт или водительское удостоверение." loading="lazy" decoding="async"><figcaption>Игрок выбирает паспорт или водительское удостоверение.</figcaption></figure>
+  <figure><img src="/assets/nova/document-rejected.webp" width="800" height="1637" alt="Если снимок не подошёл, его можно переснять или выбрать другой документ." loading="lazy" decoding="async"><figcaption>Если снимок не подошёл, его можно переснять или выбрать другой документ.</figcaption></figure>
+</div>
 
-  <div class="study-stack">
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">Вернуться без потери прогресса</p>
-      <p>Если человек выходит, на главной виден статус и следующий шаг, так что начинать заново не нужно.</p>
-    </section>
-  </div>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="manual-review">
+  <p class="eyebrow">Ручная проверка</p>
+  <h2 id="manual-review">Когда следующий шаг за сервисом</h2>
+  <p>При ручной проверке документы уже отправлены, и следующий шаг за сервисом. Поэтому я предусмотрела выход на главную. Когда игрок снова открывает приложение, он видит, что проверка ещё идёт. Выбранная игра и пройденные шаги сохраняются. В конце пути кнопка <strong>Play Starborn</strong> ведёт прямо к той игре, ради которой он зарегистрировался.</p>
+</section></div>
 
-  <section class="nova-pair nova-reveal" data-motion="scale">
-    <figure><img src="https://annademeshko.com/assets/nova/home-resume.webp" alt=""><figcaption>На главной видно, что делать дальше.</figcaption></figure>
-    <figure><img src="https://annademeshko.com/assets/nova/account-options.webp" alt=""><figcaption>Можно продолжить регистрацию или войти в другой аккаунт.</figcaption></figure>
-  </section>
+<div class="nova-asyncline">
+  <figure><img src="/assets/nova/manual-review.webp" width="800" height="1637" alt="Документы отправлены. Кнопка Back to home возвращает на главную." loading="lazy" decoding="async"><figcaption>Документы отправлены. Кнопка Back to home возвращает на главную.</figcaption></figure>
+  <div class="arrow" aria-hidden="true">→</div>
+  <figure><img src="/assets/nova/verification-pending-home.webp" width="800" height="1637" alt="При следующем входе на главной виден статус проверки документов." loading="lazy" decoding="async"><figcaption>При следующем входе на главной виден статус проверки документов.</figcaption></figure>
+</div>
 
-  <section class="nova-state-story nova-reveal" data-motion="left">
-    <div class="nova-story-copy study-block">
-      <p class="eyebrow">Что делать, если проверка затянулась</p>
-      <p>Я разделила два случая, которые для игрока выглядят похоже: он пока не может запустить игру. Если автоматическая проверка не подтвердила данные, следующий шаг за игроком. На этом экране он может проверить введённые данные или подтвердить личность документом.</p>
-    </div>
-    <div class="nova-triple">
-      <figure><img src="https://annademeshko.com/assets/nova/auto-check-failed.webp" alt=""><figcaption>Автопроверка не смогла подтвердить данные</figcaption></figure>
-      <figure><img src="https://annademeshko.com/assets/nova/choose-document.webp" alt=""><figcaption>Проверка по документу</figcaption></figure>
-      <figure><img src="https://annademeshko.com/assets/nova/document-rejected.webp" alt=""><figcaption>Плохое фото можно сразу переснять</figcaption></figure>
-    </div>
-  </section>
+<details class="nova-extra">
+  <summary>Ещё три ситуации при регистрации и проверке</summary>
+  <div class="nova-triple">
+  <figure><img src="/assets/nova/manual-address.webp" width="800" height="1637" alt="Если адрес не нашёлся, его можно ввести вручную." loading="lazy" decoding="async"><figcaption>Если адрес не нашёлся, его можно ввести вручную.</figcaption></figure>
+  <figure><img src="/assets/nova/existing-email.webp" width="800" height="1637" alt="Если email уже зарегистрирован, форма предлагает войти." loading="lazy" decoding="async"><figcaption>Если email уже зарегистрирован, форма предлагает войти.</figcaption></figure>
+  <figure><img src="/assets/nova/verification-hard-stop.webp" width="800" height="1637" alt="Когда проверку нельзя продолжить, доступны поддержка и выход на главную." loading="lazy" decoding="async"><figcaption>Когда проверку нельзя продолжить, доступны поддержка и выход на главную.</figcaption></figure>
+</div>
+</details>
 
-  <div class="study-stack">
-    <div class="study-block nova-reveal">
-      <p>При ручной проверке документы уже отправлены, и следующий шаг за сервисом. Поэтому я предусмотрела выход на главную. Когда игрок снова открывает приложение, он видит, что проверка ещё идёт. Выбранная игра и пройденные шаги сохраняются. В конце пути кнопка <strong>Play Starborn</strong> ведёт прямо к той игре, ради которой он зарегистрировался.</p>
-    </div>
-  </div>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="funding">
+  <p class="eyebrow">Лимиты и оплата</p>
+  <h2 id="funding">Как оставить решение о пополнении за игроком</h2>
+  <p>Я разделила настройку лимита и сам платёж. Лимит можно пропустить, а на шаге оплаты выбрать <strong>Add funds later</strong>. Для тех, кто пополняет счёт сразу, я показала причину ограничения рядом с суммой или способом оплаты.</p>
+</section></div>
 
-  <section class="nova-asyncline nova-reveal" data-motion="right">
-    <figure><img src="https://annademeshko.com/assets/nova/manual-review.webp" alt=""><figcaption>Если проверка затягивается, можно выйти и вернуться позже.</figcaption></figure>
-    <div class="arrow" aria-hidden="true">→</div>
-    <figure><img src="https://annademeshko.com/assets/nova/verification-pending-home.webp" alt=""><figcaption>На главной видно, что проверка ещё идёт.</figcaption></figure>
-  </section>
+<div class="nova-kitchen">
+  <figure><img src="/assets/nova/limit-exceeded.webp" width="800" height="1637" alt="При остатке лимита £250 форма объясняет, почему нельзя внести £400, и предлагает уменьшить сумму." loading="lazy" decoding="async"><figcaption>При остатке лимита £250 форма объясняет, почему нельзя внести £400, и предлагает уменьшить сумму.</figcaption></figure>
+  <figure><img src="/assets/nova/credit-card-blocked.webp" width="800" height="1637" alt="Если выбрана кредитная карта, форма предлагает дебетовую. Пополнение можно отложить." loading="lazy" decoding="async"><figcaption>Если выбрана кредитная карта, форма предлагает дебетовую. Пополнение можно отложить.</figcaption></figure>
+  <figure><img src="/assets/nova/deposit-success.webp" width="800" height="1637" alt="После пополнения доступны Play Starborn и возврат в каталог через Browse games." loading="lazy" decoding="async"><figcaption>После пополнения доступны Play Starborn и возврат в каталог через Browse games.</figcaption></figure>
+</div>
 
-  <section class="nova-pair nova-reveal" data-motion="scale">
-    <figure><img src="https://annademeshko.com/assets/nova/verification-hard-stop.webp" alt=""><figcaption>Если продолжить нельзя, сценарий ведёт в поддержку.</figcaption></figure>
-    <figure><img src="https://annademeshko.com/assets/nova/manual-address.webp" alt=""><figcaption>Адрес можно ввести вручную.</figcaption></figure>
-  </section>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="validation">
+  <p class="eyebrow">Проверка решений</p>
+  <h2 id="validation">Как мы проверили путь до запуска</h2>
+  <p>Вместе с командой я прошла в прототипе весь путь от выбора Starborn до её запуска. В финале мы могли сопоставить два экрана: игру, ради которой человек начал регистрацию, и действие, которое ему предлагают после пополнения.</p>
+</section></div>
 
-  <div class="study-stack">
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">Ошибки формы без тупиков</p>
-      <p>Если email уже занят, сразу предлагаем войти. Если данные неверные, кнопка неактивна до исправления.</p>
-    </section>
-  </div>
-
-  <section class="nova-pair nova-reveal" data-motion="scale">
-    <figure><img src="https://annademeshko.com/assets/nova/existing-email.webp" alt=""><figcaption>Email уже зарегистрирован → сразу предложить вход.</figcaption></figure>
-    <figure><img src="https://annademeshko.com/assets/nova/account-ready.webp" alt=""><figcaption>Корректные данные → кнопка «Продолжить» становится активной.</figcaption></figure>
-  </section>
-
-  <div class="study-stack">
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">Пополнение без давления</p>
-      <p>Ошибки лимита и оплаты показаны рядом с выбором, который их вызвал.</p>
-    </section>
-  </div>
-
-  <section class="nova-kitchen nova-reveal" data-motion="scale">
-    <figure><img src="https://annademeshko.com/assets/nova/deposit-limit.webp" alt=""><figcaption>Корректная сумма и способ оплаты</figcaption></figure>
-    <figure><img src="https://annademeshko.com/assets/nova/limit-exceeded.webp" alt=""><figcaption>Ошибка лимита появляется рядом с выбранной суммой</figcaption></figure>
-    <figure><img src="https://annademeshko.com/assets/nova/credit-card-blocked.webp" alt=""><figcaption>Ограничение по кредитной карте объяснено в форме оплаты</figcaption></figure>
-  </section>
-
-  <div class="study-stack">
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">Результат</p>
-      <p>Игрок может вернуться к выбранной игре без повторного прохождения завершённых шагов, даже если проверка или оплата прервана. Сценарий активации из шести шагов передан в разработку. Метрики продукта под NDA.</p>
-      <ul>
-        <li><strong>6 шагов</strong> от выбранной игры до запуска.</li>
-        <li><strong>11 нештатных ситуаций</strong>, у каждой свой выход: 6 при проверке личности, 2 в форме, 2 при оплате и возврат в прерванную сессию.</li>
-      </ul>
-    </section>
-    <section class="study-block nova-reveal">
-      <p class="eyebrow">Чему я научилась</p>
-      <p>Я спроектировала и момент возвращения: человек может закрыть приложение на проверке, а позже понять, на каком он шаге и как продолжить.</p>
-    </section>
-  </div>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
+  <p class="eyebrow">Результат</p>
+  <h2 id="outcome">Что я передала в разработку</h2>
+  <p>Команда получила основной путь из шести шагов и макеты для 11 нештатных ситуаций. Шесть связаны с проверкой личности, две — с формой, ещё две — с оплатой. Одиннадцатая описывает возвращение в прерванную сессию.</p>
+  <p><strong>Мой вывод.</strong> Я спроектировала и момент возвращения: человек может закрыть приложение на проверке, а позже понять, на каком он шаге и как продолжить.</p>
+</section></div>
 </article>
 </main>
 
