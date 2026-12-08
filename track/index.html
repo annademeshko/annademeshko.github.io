@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Anna Demeshko case study: Track 2.0, a redesign of security dashboards.">
-    <title>Track 2.0: security dashboards redesign</title>
+    <meta name="description" content="Anna Demeshko’s Track redesign case study. How a UX audit informed dashboard priorities, role-based starting points and a path from a chart to affected applications and their owners.">
+    <title>Track 2.0 — from a risk chart to the application that needs a fix · Anna Demeshko</title>
   <link rel="canonical" href="https://annademeshko.com/track/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
     <link rel="stylesheet" href="/styles.css">
@@ -18,33 +18,7 @@
     
     
     
-    <style>
-      .case-summary { box-sizing: border-box; width: min(680px, 100%); margin: 8px 0 56px; }
-      .case-summary-table { margin: 0; }
-      .case-summary-line:last-child { border-bottom: 0; }
-      .case-summary-line { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--control-border); }
-      .case-summary-line dt { color: var(--muted); font-size: 16px; line-height: 24px; }
-      .case-summary-line dd { margin: 0; color: var(--text); font-size: 16px; font-weight: 400; line-height: 24px; }
-      .research-findings li { margin-bottom: 10px; }
-      @media (max-width: 640px) { .case-summary-line { grid-template-columns: 1fr; gap: 2px; } }
-      .case-part { box-sizing: border-box; width: min(680px, 100%); margin: 72px 0 8px; padding-top: 24px; border-top: 1px solid var(--control-border); }
-      .case-part .eyebrow { margin: 0 0 6px; }
-      .case-part h2 { margin: 0; color: var(--heading); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
-      /* Before / after comparison slider (same pattern as the CoPilot theme slider) */
-      .ba-compare-wrap { width: 100%; margin: 0; }
-      .ba-compare-caption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 20px; }
-      .ba-compare { --pos: 50%; position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #fff; cursor: ew-resize; user-select: none; touch-action: pan-y; }
-      .ba-compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; pointer-events: none; }
-      .ba-compare .compare-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-      .ba-compare-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.18), 0 0 18px rgba(0,0,0,.25); pointer-events: none; }
-      .ba-compare-handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; border-radius: 50%; transform: translate(-50%, -50%); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231d1e21' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18-6-6 6-6'/%3E%3Cpath d='m15 6 6 6-6 6'/%3E%3C/svg%3E") center / 20px no-repeat; box-shadow: 0 4px 14px rgba(0,0,0,.28); }
-      .ba-compare-label { position: absolute; bottom: 14px; padding: 4px 10px; border-radius: 999px; font-size: 13px; line-height: 18px; font-weight: 500; pointer-events: none; backdrop-filter: blur(6px); }
-      .ba-compare-label--before { left: 14px; color: #f4f5f6; background: rgba(18,19,21,.75); box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
-      .ba-compare-label--after { right: 14px; color: #fff; background: rgba(46,139,247,.92); }
-      .ba-compare-range { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-      .ba-compare-range:focus-visible + .ba-compare-handle::after { outline: 2px solid var(--focus); outline-offset: 3px; }
-      .case-part + .ba-compare-wrap { margin-top: -4px; }
-    </style>
+
     <script>
       (function () {
         try {
@@ -153,6 +127,8 @@
 
 <link rel="stylesheet" href="/case-editorial-20261203.css?v=1">
 <link rel="stylesheet" href="/case-flow-20261203.css?v=2">
+    <link rel="stylesheet" href="/copilot/editorial.css?v=20261208-team">
+    <link rel="stylesheet" href="/track/editorial.css?v=20261208-story">
 </head>
   <body>
     <div class="site-controls">
@@ -163,166 +139,166 @@
       </div>
     </div>
 
-    <main class="page case-page" aria-label="Track 2.0 case study: security dashboards redesign">
+    <main class="page case-page track-case" aria-label="Track 2.0 case study: security dashboards redesign">
       <article class="case-study">
-        <header class="case-hero">
-          <h1>Track 2.0: how I turned a dashboard full of charts into an answer to “what do we fix first?”</h1>
-          <p class="case-hero-lead">A redesign of the dashboards in a security product. I audited the first version, rebuilt it around real risk and designed the whole widget flow, from an empty screen to the details.</p>
-          <p class="case-meta">2026 · Product Designer · Redesign concept · Enterprise AppSec platform</p>
-        </header>
+<header class="case-hero">
+  <h1>Designing a dashboard that helps engineers decide what to fix first</h1>
+  <p class="case-hero-lead">The original Track dashboard showed 25,648 vulnerabilities. Opening a chart made it larger, but left the engineer to work out which application to investigate. I audited the first version and designed a path from a risk signal to a list of applications, available fixes and owners.</p>
+  <p class="case-meta">Track 2.0 · 2026 · Enterprise AppSec platform</p>
+</header>
 
-        <section class="case-summary" aria-label="Summary">
-          <dl class="case-summary-table">
-            <div class="case-summary-line"><dt>Role</dt><dd>Product Designer · UX audit and redesign concept</dd></div>
-            <div class="case-summary-line"><dt>Product</dt><dd>Cybersecurity, B2B, web app</dd></div>
-            <div class="case-summary-line"><dt>Result</dt><dd>A dashboard in 10 seconds, not a minute (redesign concept target). Role-based templates, priority vulnerabilities on the first screen, and one click from a chart to the list of issues to fix. Not measured in production.</dd></div>
-          </dl>
-        </section>
+<div class="study-stack"><section class="project-overview" aria-labelledby="project-overview">
+  <h2 id="project-overview">Project overview</h2>
+  <dl class="project-overview-grid">
+    <div><dt>My role</dt><dd>Product Designer</dd></div>
+    <div><dt>Product</dt><dd>Software supply chain security</dd></div>
+    <div><dt>Method</dt><dd>UX audit of the original dashboard</dd></div>
+    <div><dt>Outcome</dt><dd>Web application redesign concept</dd></div>
+  </dl>
+  <div class="project-team">
+    <h3>Concept design</h3>
+    <ul><li class="project-person project-person--me"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 18.7 5.9 16.6 3 3l13.6 2.9 2.1 6.8"/><path d="m3.5 3.5 6.3 6.3"/><circle cx="11" cy="11" r="1.8"/><path d="m12.5 18.5 6-6L21 15l-6 6-2.5-2.5Z"/></svg></span><span>Anna Demeshko</span><small>Designer</small></li></ul>
+  </div>
+</section></div>
 
-        <img class="study-image" loading="eager" decoding="async" src="../assets/track/v2/01-dashboard.webp" alt="Redesigned Track dashboard with KPIs, severity split, weekly trend, applications and policies">
-
-        <div class="study-stack">
-<section class="study-block case-editorial-section"><h2 class="eyebrow">About the product</h2>
-<p>Track is an enterprise product for software supply chain security. It checks libraries and their dependencies, identifies vulnerabilities and blocks risky packages before an application is built.</p><ul class="case-editorial-points"><li><strong>AppSec engineers</strong> — decide which vulnerabilities to fix first.</li>
-<li><strong>DevOps and DevSecOps engineers</strong> — monitor repositories and the impact of blocks on builds.</li>
-<li><strong>Security leads</strong> — monitor policies, remediation deadlines and report to the business.</li></ul>
+<section class="track-scope" aria-labelledby="design-scope">
+  <p id="design-scope">In the concept</p>
+  <dl>
+    <div><dt>3</dt><dd>starter templates for different jobs</dd></div>
+    <div><dt>1</dt><dd>click from a chart to affected applications, with filters preserved</dd></div>
+  </dl>
 </section>
-<section class="study-block case-editorial-section"><h2 class="eyebrow">Business problem</h2>
-<p>The first version let users build a personalised dashboard, but did not help them move quickly from statistics to decisions. My UX audit identified five obstacles.</p><ul class="case-editorial-points"><li><strong>No priorities</strong> — 25,648 vulnerabilities were displayed, but it was unclear which required immediate action.</li>
-<li><strong>Inconsistent data</strong> — widgets could cover different time periods.</li>
-<li><strong>False alarms</strong> — a successful block of a dangerous package looked like an incident.</li>
-<li><strong>Dead ends</strong> — there was no quick route from a chart to the list of issues.</li>
-<li><strong>Missing states</strong> — loading, data-source failures and missing permissions were not accounted for.</li></ul><p><strong>Business goal:</strong> help teams address priority risks faster and track remediation deadlines (SLAs).</p>
-</section>
-<section class="study-block case-editorial-section"><h2 class="eyebrow">Design process</h2>
-<p>I independently audited the first version and developed the redesign concept, covering the dashboard, widget library, settings and paths to detailed information.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Defined success criteria</h3><p>The target was to reduce dashboard setup from one minute to ten seconds, surface actively exploited vulnerabilities and let users reach the issue list without reconfiguring filters.</p></div></li>
-<li><div class="case-step-copy"><h3>Retained flexibility without unnecessary setup</h3><p>I proposed ready-made templates for three roles instead of requiring manual setup. Users can still change their widgets and settings.</p></div></li>
-<li><div class="case-step-copy"><h3>Connected metrics to actions</h3><p>Shared filters make the data comparable. I prioritised critical and actively exploited vulnerabilities, remediation deadlines and access to the issue list.</p></div></li>
-<li><div class="case-step-copy"><h3>Designed system states</h3><p>I designed loading, empty data, error and missing-permission states. After launch, I would evaluate drill-downs into issue details and SLA adherence. The concept was not measured in production.</p></div></li>
-<li><div class="case-step-copy"><h3>Shared ecosystem design system</h3><p>The Track redesign builds on the shared AppSec Solutions design system. I retained the ecosystem’s core components, semantic tokens and interaction patterns, adapting them to dashboards and widgets. This supports consistency across products and makes the interface easier to evolve.</p></div></li></ol>
-</section>
-</div>
 
-        <!-- 1. Overview -->
-        <section class="case-part">
-          <p class="eyebrow">01 · Overview</p>
-          <h2>From statistics to priorities</h2>
-        </section>
-        <figure class="ba-compare-wrap">
+<figure class="track-figure">
+  <img class="study-image" loading="eager" decoding="async" src="/assets/track/v2/01-dashboard.webp" alt="Track 2.0 dashboard with shared filters, headline indicators and an overview of affected applications.">
+  <figcaption><span class="track-caption-text">The redesigned overview brings priority findings, remediation times and policy actions together.</span> <a class="track-full-link" href="/assets/track/v2/01-dashboard.webp" aria-label="View full-size screen — Track 2.0 dashboard with shared filters, headline indicators and an overview of affected applications.">View full-size screen</a></figcaption>
+</figure>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
+  <p class="eyebrow">Context</p>
+  <h2 id="context">Three roles look at the same data</h2>
+  <p>Track helps teams understand risks in application libraries and dependencies. An AppSec engineer decides what to fix first. A DevSecOps engineer checks which repositories had a component blocked by policy. A security lead needs to know whether the team is meeting remediation deadlines.</p>
+  <p>The original product let each person assemble a dashboard from widgets. I kept that flexibility and reconsidered two parts of the experience: where each person starts and where each indicator takes them.</p>
+</section></div>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="audit">
+  <p class="eyebrow">UX audit</p>
+  <h2 id="audit">Where the path from a number to a decision broke down</h2>
+  <p>I audited the original experience myself, from the empty dashboard to the expanded widget. Each chart could have its own filters, so adjacent figures could cover different periods. A successful policy block looked like cause for alarm. To investigate an application, an engineer still had to move to another section and rebuild the filters.</p>
+</section></div>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="priorities">
+  <p class="eyebrow">Prioritisation</p>
+  <h2 id="priorities">Which signals call for a response?</h2>
+  <p>I brought open findings, critical vulnerabilities, blocks and remediation time into the top row. A count of known exploited vulnerabilities calls attention to a more urgent subset of findings. I labelled each policy action Block, Quarantine or Warn so engineers can see whether a component was blocked or a warning was issued.</p>
+  <p>The period and scope apply across the dashboard by default. A widget with its own time window carries an explicit label, so readers can tell which figures are comparable.</p>
+</section></div>
+
+<figure class="ba-compare-wrap">
           <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="../assets/track/v2/cmp-01.webp" width="2880" height="1620" alt="Track 2.0 dashboard" decoding="async" loading="lazy">
-            <img class="compare-before" src="../assets/track/dashboard.webp" width="2400" height="1350" alt="Track v1 dashboard" decoding="async" loading="lazy">
+            <img class="compare-after" src="/assets/track/v2/cmp-01.webp" width="2880" height="1620" alt="Track 2.0 dashboard" decoding="async" loading="lazy">
+            <img class="compare-before" src="/assets/track/dashboard.webp" width="2400" height="1350" alt="Track v1 dashboard" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">Before</span>
             <span class="ba-compare-label ba-compare-label--after">After</span>
-            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the old and new design">
+            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the original and redesigned overview">
             <span class="ba-compare-handle" aria-hidden="true"></span>
           </div>
-          <figcaption class="ba-compare-caption">Drag the divider to compare the first version with the redesign.</figcaption>
-        </figure>
-        <div class="study-stack">
-          <section class="study-block">
-            <p><strong>One period and one set of filters.</strong> I took the filters out of the widgets and put them above the dashboard, so every chart now talks about the same thing. If a widget really needs its own period, it says so with a visible label like “Last 90 d”.</p>
-            <p><strong>A KPI row with the main questions.</strong> How many open findings there are, how many are critical, how many of those are already being exploited, and how fast the team fixes them compared to the SLA.</p>
-            <p><strong>Blocks in a calm color.</strong> Red is only for things that need a reaction. More blocked packages isn’t an alarm, it’s the protection working.</p>
-            <p><strong>Policies show what they do.</strong> Each one has a Block, Quarantine or Warn badge, because 2,000 warnings and 2,000 blocks are very different stories.</p>
-            <p><strong>Severity that’s easy to tell apart.</strong> Critical is now plum so it doesn’t blend into High, and secondary text passes WCAG AA contrast.</p>
-          </section>
-        </div>
+          <figcaption class="ba-compare-caption"><span class="track-caption-text">The original widgets keep their own filters. In 2.0, shared filters and priority indicators sit above the charts. Drag the divider to compare versions.</span> <a class="track-full-link" href="/assets/track/v2/01-dashboard.webp" aria-label="View the full redesign — Compare the original and redesigned overview">View the full redesign</a></figcaption>
+</figure>
 
-        <!-- 2. Empty state -->
-        <section class="case-part">
-          <p class="eyebrow">02 · First run</p>
-          <h2>An empty screen that gets you started</h2>
-        </section>
-        <figure class="ba-compare-wrap">
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="drilldown">
+  <p class="eyebrow">Design decision</p>
+  <h2 id="drilldown">What an engineer gets after clicking a chart</h2>
+  <p>In the original design, expanding the widget showed a larger version of the same chart. I kept the selected filters and added a table below it. Each row brings together an application’s known exploited vulnerabilities, the availability of a fix and the person responsible for the application.</p>
+  <p>In the mockup, for example, <strong>payments-api</strong> has three known exploited vulnerabilities, an available fix and a named owner. The engineer can open the application or share the filtered view with a colleague.</p>
+</section></div>
+
+<figure class="ba-compare-wrap">
           <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="../assets/track/v2/cmp-02.webp" width="2880" height="1620" alt="Track 2.0 empty dashboard with role templates" decoding="async" loading="lazy">
-            <img class="compare-before" src="../assets/track/empty-state.webp" width="2400" height="1350" alt="Track v1 empty dashboard" decoding="async" loading="lazy">
+            <img class="compare-after" src="/assets/track/v2/cmp-06.webp" width="2880" height="1620" alt="Track 2.0 drill-down with applications, KEV and fix availability" decoding="async" loading="lazy">
+            <img class="compare-before" src="/assets/track/expanded.webp" width="2400" height="1350" alt="Track v1 expanded widget" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">Before</span>
             <span class="ba-compare-label ba-compare-label--after">After</span>
-            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the old and new design">
+            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the two widget detail views">
             <span class="ba-compare-handle" aria-hidden="true"></span>
           </div>
-        </figure>
-        <section class="study-note">
-          <p>Instead of a lonely “+”, there are three templates for the same three roles: Security overview for AppSec, Supply chain risk for DevSecOps and Policy compliance for security leads. One click gives you a dashboard that’s already useful, and you can still pick widgets by hand.</p>
-        </section>
+        <figcaption class="ba-compare-caption"><span class="track-caption-text">The original widget enlarged the chart. The redesign shows affected applications, available fixes and owners below it.</span> <a class="track-full-link" href="/assets/track/v2/06-drilldown.webp" aria-label="View the full redesign — Compare the two widget detail views">View the full redesign</a></figcaption>
+</figure>
 
-        <!-- 3. Widget library -->
-        <section class="case-part">
-          <p class="eyebrow">03 · Widget library</p>
-          <h2>A choice that’s easy to find your way around</h2>
-        </section>
-        <figure class="ba-compare-wrap">
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="first-run">
+  <p class="eyebrow">First run</p>
+  <h2 id="first-run">Where to start with an empty dashboard</h2>
+  <p>Previously, a new user faced a plus button and had to choose the widgets one by one. I designed three starting points. <strong>Security overview</strong> gives an AppSec engineer a view of risk, <strong>Supply chain risk</strong> brings together indicators for DevSecOps, and <strong>Policy compliance</strong> helps track adherence to policy.</p>
+  <p>I set a target of 10 seconds to reach a useful first overview, compared with a minute of manual setup. Someone with a different question can still start with a blank dashboard and choose their widgets.</p>
+</section></div>
+
+<figure class="ba-compare-wrap">
           <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="../assets/track/v2/cmp-03.webp" width="2880" height="1620" alt="Track 2.0 widget library" decoding="async" loading="lazy">
-            <img class="compare-before" src="../assets/track/widget-picker.webp" width="2400" height="1350" alt="Track v1 widget picker" decoding="async" loading="lazy">
+            <img class="compare-after" src="/assets/track/v2/cmp-02.webp" width="2880" height="1620" alt="Track 2.0 empty dashboard with role templates" decoding="async" loading="lazy">
+            <img class="compare-before" src="/assets/track/empty-state.webp" width="2400" height="1350" alt="Track v1 empty dashboard" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">Before</span>
             <span class="ba-compare-label ba-compare-label--after">After</span>
-            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the old and new design">
+            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the first-run experience">
             <span class="ba-compare-handle" aria-hidden="true"></span>
           </div>
-        </figure>
-        <section class="study-note">
-          <p>Categories and search instead of one long grid, big previews with real data, a clear “Already on dashboard” mark and a counter of what you’ve picked. Widgets have the same names here and on the dashboard, so you recognise what you added.</p>
-        </section>
+        <figcaption class="ba-compare-caption"><span class="track-caption-text">The original empty dashboard and the three starting templates in 2.0, with manual setup still available.</span> <a class="track-full-link" href="/assets/track/v2/02-empty.webp" aria-label="View the full redesign — Compare the first-run experience">View the full redesign</a></figcaption>
+</figure>
 
-        <!-- 4. Drill-down -->
-        <section class="case-part">
-          <p class="eyebrow">04 · Details</p>
-          <h2>From a chart straight to action</h2>
-        </section>
-        <figure class="ba-compare-wrap">
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="widget-library">
+  <p class="eyebrow">Widget library</p>
+  <h2 id="widget-library">Adapting a template to the job at hand</h2>
+  <p>I grouped the widgets by category and added search. Previews show what each widget will bring to the dashboard. An <strong>Already on dashboard</strong> label marks existing widgets, and the button counts the new selections. A widget keeps its name when it moves from the library to the dashboard.</p>
+</section></div>
+
+<figure class="ba-compare-wrap">
           <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="../assets/track/v2/cmp-06.webp" width="2880" height="1620" alt="Track 2.0 drill-down with applications, KEV and fix availability" decoding="async" loading="lazy">
-            <img class="compare-before" src="../assets/track/expanded.webp" width="2400" height="1350" alt="Track v1 expanded widget" decoding="async" loading="lazy">
+            <img class="compare-after" src="/assets/track/v2/cmp-03.webp" width="2880" height="1620" alt="Track 2.0 widget library" decoding="async" loading="lazy">
+            <img class="compare-before" src="/assets/track/widget-picker.webp" width="2400" height="1350" alt="Track v1 widget picker" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">Before</span>
             <span class="ba-compare-label ba-compare-label--after">After</span>
-            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the old and new design">
+            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the two widget libraries">
             <span class="ba-compare-handle" aria-hidden="true"></span>
           </div>
-        </figure>
-        <section class="study-note">
-          <p>The detailed view is now a place to work. Filters come with you from the dashboard, and the table answers the three questions an AppSec engineer asks first: is it being exploited, is there a fix, and who owns the app. From here you can export the list, share a link or generate a remediation plan.</p>
-        </section>
+        <figcaption class="ba-compare-caption"><span class="track-caption-text">Compare the original grid of widgets with the redesigned library’s search, categories and selection count.</span> <a class="track-full-link" href="/assets/track/v2/03-library.webp" aria-label="View the full redesign — Compare the two widget libraries">View the full redesign</a></figcaption>
+</figure>
 
-        <!-- 5. New in 2.0 -->
-        <section class="case-part">
-          <p class="eyebrow">05 · New in 2.0</p>
-          <h2>What the first version didn’t have</h2>
-        </section>
-        <section class="study-note">
-          <p><strong>Layout editing.</strong> Drag a widget by its handle and resize it from the corner, with a grid hint. A shared dashboard warns you that the whole team will see your changes, so nobody breaks it for their colleagues by accident.</p>
-        </section>
-        <img class="study-image" loading="lazy" decoding="async" src="../assets/track/v2/04-edit.webp" alt="Dashboard layout editing mode">
-        <section class="study-note">
-          <p><strong>Widget settings with a live preview.</strong> You change the chart type, period, top N and severity in a side panel and see the result right away. The dashboard stays where it is.</p>
-        </section>
-        <img class="study-image" loading="lazy" decoding="async" src="../assets/track/v2/05-settings.webp" alt="Widget settings panel with live preview">
-        <section class="study-note">
-          <p><strong>States and overlays.</strong> Every widget handles loading, empty data, a failed source and missing permissions the same way, and always offers a next step. If one source fails, the rest of the dashboard keeps working.</p>
-        </section>
-        <img class="study-image" loading="lazy" decoding="async" src="../assets/track/v2/07-states.webp" alt="Widget states and overlays">
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="customisation">
+  <p class="eyebrow">Customisation</p>
+  <h2 id="customisation">Changing the shared layout or just one widget</h2>
+  <p>I gave moving and resizing widgets a dedicated edit mode. Users can see the changes before saving. On a shared dashboard, a message explains that the new layout will be visible to the team.</p>
+  <p>A single widget’s settings open in a side panel. A live preview shows the effect of changing the chart type, time period or row count while the dashboard stays in view.</p>
+</section></div>
 
-        <div class="study-stack">
-          <section class="study-block result-block">
-            <p class="eyebrow">Result</p>
-            <ul>
-              <li><strong>A useful dashboard in 10 seconds instead of a minute (design target).</strong> A role template replaces picking widgets one by one.</li>
-              <li><strong>Exploited vulnerabilities on the first screen.</strong> Before, there was no way to see them on the dashboard at all.</li>
-              <li><strong>1 click from a chart to the list of things to fix,</strong> with filters carried over. Before, you had to go to another section and set the filters again.</li>
-              <li><strong>1 set of filters instead of 6.</strong> All widgets now show the same period and scope.</li>
-              <li><strong>4 widget states designed:</strong> loading, empty, error and no permission. Before, there were none.</li>
-            </ul>
-            <p>The time target has not been validated in production. After launch I’d keep an eye on two numbers: the share of exploited vulnerabilities fixed within the SLA, and how often people go from a widget into the details. They show whether the dashboard actually leads to fixes.</p>
-          </section>
+<figure class="track-figure">
+  <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/04-edit.webp" alt="Dashboard layout editing mode">
+  <figcaption><span class="track-caption-text">Layout mode lets the user rearrange widgets, then save or cancel the changes.</span> <a class="track-full-link" href="/assets/track/v2/04-edit.webp" aria-label="View full-size screen — Dashboard layout editing mode">View full-size screen</a></figcaption>
+</figure>
 
-          <section class="study-block">
-            <p class="eyebrow">What I learned</p>
-            <p>Letting everyone build their own view solves “we all need different things”, but not “what do I do next?”. In a security product, a dashboard earns its place when it separates real risk from noise and gets you to the fix in one click.</p>
-          </section>
-        </div>
-      </article>
+<figure class="track-figure">
+  <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/05-settings.webp" alt="Widget settings panel with live preview">
+  <figcaption><span class="track-caption-text">The side panel shows the effect of a change before the user selects Apply.</span> <a class="track-full-link" href="/assets/track/v2/05-settings.webp" aria-label="View full-size screen — Widget settings panel with live preview">View full-size screen</a></figcaption>
+</figure>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="widget-states">
+  <p class="eyebrow">Design system</p>
+  <h2 id="widget-states">Telling an empty result from an unavailable source</h2>
+  <p>I used the shared components, semantic tokens and interaction patterns from the AppSec Solutions design system. I specified four widget states: loading, no matching data, an unavailable source and insufficient permissions.</p>
+  <p>An empty result lets the user change the time period. A failed source offers a retry, and a restricted widget offers a way to request access. If one source fails, the rest of the dashboard still shows the data it has.</p>
+</section></div>
+
+<figure class="track-figure">
+  <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/07-states.webp" alt="Widget states and overlays">
+  <figcaption><span class="track-caption-text">An empty result, a failed source and restricted access each offer a different next action.</span> <a class="track-full-link" href="/assets/track/v2/07-states.webp" aria-label="View full-size screen — Widget states and overlays">View full-size screen</a></figcaption>
+</figure>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
+  <p class="eyebrow">Outcome</p>
+  <h2 id="outcome">What I designed and how I would evaluate it</h2>
+  <p>In the concept, an engineer can choose an overview, spot a risk and open the affected applications with the same filters. I designed that journey along with the widget settings and system states. Setup time and production impact have not been measured.</p>
+  <p>In a prototype study, I would ask a participant to open a suitable overview, find an application with an available fix and identify its owner. I would measure time to the first useful overview separately from success on the investigation task. After implementation, I would track visits from widgets to detail views and the share of known exploited vulnerabilities remediated within SLA.</p>
+  <p><strong>My takeaway.</strong> A dashboard earns its place in an engineer’s day when a worrying signal leads to a clear next action. That’s why I designed the chart and the view it opens as one journey.</p>
+</section></div>
+</article>
     </main>
 
 

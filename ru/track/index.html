@@ -11,38 +11,12 @@
     </script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Кейс Анны Демешко: Track 2.0 — редизайн дашбордов безопасности, от статистики к приоритетам.">
-    <title>Track 2.0: редизайн дашбордов безопасности</title>
+    <meta name="description" content="Кейс Анны Демешко о редизайне Track. Как UX-аудит привёл к новым приоритетам на дашборде, ролевым шаблонам и переходу к приложениям и их владельцам.">
+    <title>Track 2.0 — от графика уязвимостей к приложению и его владельцу · Анна Демешко</title>
   <link rel="canonical" href="https://annademeshko.com/ru/track/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
     <link rel="stylesheet" href="/styles.css">
-    <style>
-      .case-summary { box-sizing: border-box; width: min(680px, 100%); margin: 8px 0 56px; }
-      .case-summary-table { margin: 0; }
-      .case-summary-line:last-child { border-bottom: 0; }
-      .case-summary-line { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--control-border); }
-      .case-summary-line dt { color: var(--muted); font-size: 16px; line-height: 24px; }
-      .case-summary-line dd { margin: 0; color: var(--text); font-size: 16px; font-weight: 400; line-height: 24px; }
-      .research-findings li { margin-bottom: 10px; }
-      @media (max-width: 640px) { .case-summary-line { grid-template-columns: 1fr; gap: 2px; } }
-      .case-part { box-sizing: border-box; width: min(680px, 100%); margin: 72px 0 8px; padding-top: 24px; border-top: 1px solid var(--control-border); }
-      .case-part .eyebrow { margin: 0 0 6px; }
-      .case-part h2 { margin: 0; color: var(--heading); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
-      /* Before / after comparison slider (same pattern as the CoPilot theme slider) */
-      .ba-compare-wrap { width: 100%; margin: 0; }
-      .ba-compare-caption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 20px; }
-      .ba-compare { --pos: 50%; position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #fff; cursor: ew-resize; user-select: none; touch-action: pan-y; }
-      .ba-compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; pointer-events: none; }
-      .ba-compare .compare-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-      .ba-compare-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.18), 0 0 18px rgba(0,0,0,.25); pointer-events: none; }
-      .ba-compare-handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; border-radius: 50%; transform: translate(-50%, -50%); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231d1e21' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18-6-6 6-6'/%3E%3Cpath d='m15 6 6 6-6 6'/%3E%3C/svg%3E") center / 20px no-repeat; box-shadow: 0 4px 14px rgba(0,0,0,.28); }
-      .ba-compare-label { position: absolute; bottom: 14px; padding: 4px 10px; border-radius: 999px; font-size: 13px; line-height: 18px; font-weight: 500; pointer-events: none; backdrop-filter: blur(6px); }
-      .ba-compare-label--before { left: 14px; color: #f4f5f6; background: rgba(18,19,21,.75); box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
-      .ba-compare-label--after { right: 14px; color: #fff; background: rgba(46,139,247,.92); }
-      .ba-compare-range { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-      .ba-compare-range:focus-visible + .ba-compare-handle::after { outline: 2px solid var(--focus); outline-offset: 3px; }
-      .case-part + .ba-compare-wrap { margin-top: -4px; }
-    </style>
+
     <script>
       (function () {
         try {
@@ -101,6 +75,8 @@
 
 <link rel="stylesheet" href="/case-editorial-20261203.css?v=1">
 <link rel="stylesheet" href="/case-flow-20261203.css?v=2">
+    <link rel="stylesheet" href="/copilot/editorial.css?v=20261208-team">
+    <link rel="stylesheet" href="/track/editorial.css?v=20261208-story">
 </head>
   <body>
     <div class="site-controls">
@@ -111,168 +87,166 @@
       </div>
     </div>
 
-    <main class="page case-page" aria-label="Кейс Track 2.0: редизайн дашбордов безопасности">
+    <main class="page case-page track-case" aria-label="Кейс Track 2.0: редизайн дашбордов безопасности">
       <article class="case-study">
-        <header class="case-hero">
-          <h1>Track 2.0: как я превратила дашборд с графиками в ответ на вопрос «что исправлять в первую очередь?»</h1>
-          <p class="case-hero-lead">Редизайн дашбордов продукта для безопасности. Я провела аудит первой версии, перестроила обзор вокруг реальных рисков и спроектировала весь сценарий работы с виджетами: от пустого экрана до деталей.</p>
-          <p class="case-meta">2026 · Product Designer · Концепция редизайна · Корпоративная платформа AppSec</p>
-        </header>
+<header class="case-hero">
+  <h1>Как я связала обзор уязвимостей с решением, что исправлять первым</h1>
+  <p class="case-hero-lead">В первой версии Track инженер видел 25 648 уязвимостей. Нажатие на график увеличивало его, но не помогало выбрать приложение для проверки. Я провела UX-аудит и спроектировала переход от сигнала на дашборде к списку приложений, где видны доступные исправления и ответственные.</p>
+  <p class="case-meta">Track 2.0 · 2026 · Корпоративная AppSec-платформа</p>
+</header>
 
-        <section class="case-summary" aria-label="Кратко">
-          <dl class="case-summary-table">
-            <div class="case-summary-line"><dt>Роль</dt><dd>Product Designer · UX-аудит и концепция редизайна</dd></div>
-            <div class="case-summary-line"><dt>Продукт</dt><dd>Кибербезопасность, B2B, веб-приложение</dd></div>
-            <div class="case-summary-line"><dt>Результат</dt><dd>Дашборд за 10 секунд вместо минуты — цель концепции редизайна. Готовые шаблоны по ролям, приоритетные уязвимости на первом экране и переход к деталям в один клик. Эффект после запуска не измерен.</dd></div>
-          </dl>
-        </section>
+<div class="study-stack"><section class="project-overview" aria-labelledby="project-overview">
+  <h2 id="project-overview">О проекте</h2>
+  <dl class="project-overview-grid">
+    <div><dt>Моя роль</dt><dd>Продуктовый дизайнер</dd></div>
+    <div><dt>Продукт</dt><dd>Безопасность цепочки поставок ПО</dd></div>
+    <div><dt>Метод</dt><dd>UX-аудит первой версии</dd></div>
+    <div><dt>Результат</dt><dd>Концепция редизайна веб-приложения</dd></div>
+  </dl>
+  <div class="project-team">
+    <h3>Работа над концепцией</h3>
+    <ul><li class="project-person project-person--me"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 18.7 5.9 16.6 3 3l13.6 2.9 2.1 6.8"/><path d="m3.5 3.5 6.3 6.3"/><circle cx="11" cy="11" r="1.8"/><path d="m12.5 18.5 6-6L21 15l-6 6-2.5-2.5Z"/></svg></span><span>Анна Демешко</span><small>Дизайнер</small></li></ul>
+  </div>
+</section></div>
 
-        <img class="study-image" loading="eager" decoding="async" src="/assets/track/v2/01-dashboard.webp" alt="Обновлённый дашборд Track: KPI, критичность, недельный тренд, приложения и политики">
-
-        <div class="study-stack">
-<section class="study-block case-editorial-section"><h2 class="eyebrow">О продукте</h2>
-<p>Track — корпоративный продукт для защиты цепочки поставок ПО. Он проверяет библиотеки и их зависимости, выявляет уязвимости и блокирует опасные пакеты до сборки приложения.</p><ul class="case-editorial-points"><li><strong>AppSec-инженеры</strong> — определяют, какие уязвимости исправлять в первую очередь.</li>
-<li><strong>DevOps и DevSecOps</strong> — следят за репозиториями и влиянием блокировок на сборку.</li>
-<li><strong>Руководители безопасности</strong> — контролируют политики, сроки устранения рисков и отчитываются перед бизнесом.</li></ul>
+<section class="track-scope" aria-labelledby="design-scope">
+  <p id="design-scope">В концепции</p>
+  <dl>
+    <div><dt>3</dt><dd>стартовых шаблона для разных рабочих задач</dd></div>
+    <div><dt>1</dt><dd>переход от графика к приложениям с сохранением фильтров</dd></div>
+  </dl>
 </section>
-<section class="study-block case-editorial-section"><h2 class="eyebrow">Проблема</h2>
-<p>Первая версия позволяла собрать персональный дашборд, но не помогала быстро перейти от статистики к решению. Я выявила пять препятствий в ходе UX-аудита.</p><ul class="case-editorial-points"><li><strong>Нет приоритетов</strong> — 25 648 уязвимостей на экране, но непонятно, какие требуют реакции сейчас.</li>
-<li><strong>Несопоставимые данные</strong> — виджеты могли показывать разные периоды.</li>
-<li><strong>Ложные сигналы тревоги</strong> — успешная блокировка опасного пакета выглядела как инцидент.</li>
-<li><strong>Тупиковые экраны</strong> — из графика нельзя было быстро перейти к списку проблем.</li>
-<li><strong>Нет состояний</strong> — загрузка, сбой источника и отсутствие прав не были предусмотрены.</li></ul><p><strong>Бизнес-цель:</strong> помочь командам быстрее устранять приоритетные риски и контролировать сроки исправления (SLA).</p>
-</section>
-<section class="study-block case-editorial-section"><h2 class="eyebrow">Реализация</h2>
-<p>Я самостоятельно провела UX-аудит первой версии и разработала концепцию редизайна. В неё вошли дашборд, библиотека виджетов, настройки и переходы к деталям.</p><ol class="case-editorial-steps"><li><div class="case-step-copy"><h3>Определила критерии успеха</h3><p>Цель — сократить настройку обзора с минуты до 10 секунд, выделить эксплуатируемые уязвимости и дать переход к проблеме без повторной настройки фильтров.</p></div></li>
-<li><div class="case-step-copy"><h3>Сохранила гибкость без лишней настройки</h3><p>Вместо обязательной ручной сборки предложила готовые шаблоны для трёх ролей. Пользователь по-прежнему может изменить состав и настройки виджетов.</p></div></li>
-<li><div class="case-step-copy"><h3>Связала показатели с действиями</h3><p>Общие фильтры сделали данные сопоставимыми. На первый план вынесла критические и уже эксплуатируемые уязвимости, сроки исправления и переход к списку проблем.</p></div></li>
-<li><div class="case-step-copy"><h3>Проработала системные состояния</h3><p>Спроектировала загрузку, отсутствие данных, ошибку и отсутствие прав. После запуска оценивала бы переходы к деталям и соблюдение SLA. Результаты концепции в эксплуатации не измерялись.</p></div></li>
-<li><div class="case-step-copy"><h3>Единая дизайн-система экосистемы</h3><p>Редизайн Track построен на общей дизайн-системе продуктов AppSec Solutions. Я сохранила базовые компоненты, семантические токены и паттерны взаимодействия экосистемы, адаптировав их к работе с дашбордами и виджетами. Это обеспечивает визуальную и функциональную согласованность продуктов и упрощает дальнейшее развитие интерфейса.</p></div></li></ol>
-</section>
-</div>
 
-        
+<figure class="track-figure">
+  <img class="study-image" loading="eager" decoding="async" src="/assets/track/v2/01-dashboard.webp" alt="Дашборд Track 2.0 с общими фильтрами, рядом ключевых показателей и списком приложений.">
+  <figcaption><span class="track-caption-text">Новый обзор объединяет приоритетные находки, сроки исправления и результаты работы политик.</span> <a class="track-full-link" href="/assets/track/v2/01-dashboard.webp" aria-label="Открыть макет в полном размере — Дашборд Track 2.0 с общими фильтрами, рядом ключевых показателей и списком приложений.">Открыть макет в полном размере</a></figcaption>
+</figure>
 
-        <!-- 1. Overview -->
-        <section class="case-part">
-          <p class="eyebrow">01 · Обзор</p>
-          <h2>От статистики к приоритетам</h2>
-        </section>
-        <figure class="ba-compare-wrap">
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
+  <p class="eyebrow">Контекст</p>
+  <h2 id="context">Три роли смотрят на одни и те же данные</h2>
+  <p>Track помогает командам видеть риски в библиотеках и зависимостях приложений. Инженер AppSec решает, что исправить первым. DevSecOps проверяет, в каких репозиториях политика заблокировала компонент. Руководителю безопасности важно, укладывается ли команда в сроки устранения уязвимостей.</p>
+  <p>Первая версия позволяла каждому собрать свой дашборд из виджетов. Я сохранила эту возможность и пересмотрела, с чего начинается работа и куда ведёт каждый показатель.</p>
+</section></div>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="audit">
+  <p class="eyebrow">UX-аудит</p>
+  <h2 id="audit">Где обрывался путь от цифры к решению</h2>
+  <p>Я самостоятельно разобрала первую версию — от пустого дашборда до раскрытого виджета. У каждого графика могли быть свои фильтры, поэтому соседние цифры относились к разным периодам. Успешная блокировка пакета выглядела как повод для тревоги. А после выбора проблемного приложения инженер всё ещё должен был перейти в другой раздел и заново задать условия.</p>
+</section></div>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="priorities">
+  <p class="eyebrow">Приоритеты</p>
+  <h2 id="priorities">Какие сигналы требуют реакции</h2>
+  <p>В верхний ряд я вынесла открытые находки, критические уязвимости, число блокировок и время исправления. Показатель известных эксплуатируемых уязвимостей помогает инженеру выделить более срочную часть находок. У политик появились подписи Block, Quarantine и Warn: по ним видно, был ли компонент заблокирован или система только выдала предупреждение.</p>
+  <p>Период и область данных по умолчанию задаются над дашбордом. Когда у виджета свой период, я показываю его прямо на графике. Так два соседних числа можно сравнить с учётом того, за какой срок они получены.</p>
+</section></div>
+
+<figure class="ba-compare-wrap">
           <div class="ba-compare" data-ba-compare>
             <img class="compare-after" src="/assets/track/v2/cmp-01.webp" width="2880" height="1620" alt="Дашборд Track 2.0" decoding="async" loading="lazy">
             <img class="compare-before" src="/assets/track/dashboard.webp" width="2400" height="1350" alt="Дашборд Track первой версии" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">До</span>
             <span class="ba-compare-label ba-compare-label--after">После</span>
-            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить старый и новый дизайн">
+            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить старый и новый обзор">
             <span class="ba-compare-handle" aria-hidden="true"></span>
           </div>
-          <figcaption class="ba-compare-caption">Потяните разделитель, чтобы сравнить первую версию и редизайн.</figcaption>
-        </figure>
-        <div class="study-stack">
-          <section class="study-block">
-            <p><strong>Один период и общие фильтры.</strong> Я вынесла фильтры из виджетов над дашбордом: теперь все графики показывают данные в одном контексте. Если виджету нужен собственный период, он явно указан, например «Last 90 d».</p>
-            <p><strong>Ряд KPI с главными вопросами.</strong> Сколько проблем открыто, сколько из них критические, какие уже эксплуатируются и как быстро команда исправляет их относительно SLA.</p>
-            <p><strong>Спокойный цвет для блокировок.</strong> Красный остался только для того, что требует реакции. Рост числа заблокированных пакетов означает, что защита работает.</p>
-            <p><strong>Видно, что делает каждая политика.</strong> У каждой политики есть метка Block, Quarantine или Warn: 2000 предупреждений и 2000 блокировок говорят о разных вещах.</p>
-            <p><strong>Различимые уровни критичности.</strong> Critical теперь сливовый и не сливается с High, а второстепенный текст соответствует требованиям WCAG AA по контрастности.</p>
-          </section>
-        </div>
+          <figcaption class="ba-compare-caption"><span class="track-caption-text">На первой версии фильтры находятся внутри виджетов. В 2.0 общие фильтры и приоритеты собраны над графиками. Передвиньте разделитель, чтобы сравнить версии.</span> <a class="track-full-link" href="/assets/track/v2/01-dashboard.webp" aria-label="Открыть макет 2.0 в полном размере — Сравнить старый и новый обзор">Открыть макет 2.0 в полном размере</a></figcaption>
+</figure>
 
-        <!-- 2. Empty state -->
-        <section class="case-part">
-          <p class="eyebrow">02 · Первый запуск</p>
-          <h2>Пустой экран помогает начать</h2>
-        </section>
-        <figure class="ba-compare-wrap">
-          <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="/assets/track/v2/cmp-02.webp" width="2880" height="1620" alt="Пустой дашборд Track 2.0 с ролевыми шаблонами" decoding="async" loading="lazy">
-            <img class="compare-before" src="/assets/track/empty-state.webp" width="2400" height="1350" alt="Пустой дашборд Track первой версии" decoding="async" loading="lazy">
-            <span class="ba-compare-label ba-compare-label--before">До</span>
-            <span class="ba-compare-label ba-compare-label--after">После</span>
-            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить старый и новый дизайн">
-            <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div>
-        </figure>
-        <section class="study-note">
-          <p>Вместо одинокого «+» появились три шаблона для трёх ролей: Security overview для AppSec, Supply chain risk для DevSecOps и Policy compliance для руководителей безопасности. Один клик даёт готовый полезный дашборд. Выбор виджетов вручную тоже остался.</p>
-        </section>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="drilldown">
+  <p class="eyebrow">Ключевое решение</p>
+  <h2 id="drilldown">Что инженер получает после клика по графику</h2>
+  <p>В первой версии раскрытый виджет показывал тот же график крупнее. В концепции я сохранила выбранные фильтры и добавила под графиком таблицу. В одной строке можно проверить, есть ли у приложения уязвимости с известными случаями эксплуатации, доступно ли исправление и кто отвечает за приложение.</p>
+  <p>Например, у <strong>payments-api</strong> в макете указаны три такие уязвимости, доступное исправление и владелец. Инженер может открыть приложение или передать ссылку коллеге, сохранив контекст проверки.</p>
+</section></div>
 
-        <!-- 3. Widget library -->
-        <section class="case-part">
-          <p class="eyebrow">03 · Библиотека виджетов</p>
-          <h2>Выбор, в котором легко разобраться</h2>
-        </section>
-        <figure class="ba-compare-wrap">
-          <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="/assets/track/v2/cmp-03.webp" width="2880" height="1620" alt="Библиотека виджетов Track 2.0" decoding="async" loading="lazy">
-            <img class="compare-before" src="/assets/track/widget-picker.webp" width="2400" height="1350" alt="Выбор виджетов в первой версии Track" decoding="async" loading="lazy">
-            <span class="ba-compare-label ba-compare-label--before">До</span>
-            <span class="ba-compare-label ba-compare-label--after">После</span>
-            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить старый и новый дизайн">
-            <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div>
-        </figure>
-        <section class="study-note">
-          <p>Категории и поиск вместо длинной сетки, крупные превью с реальными данными, заметная метка «Already on dashboard» и счётчик выбранных виджетов. Названия в библиотеке и на дашборде совпадают, поэтому добавленный виджет легко узнать.</p>
-        </section>
-
-        <!-- 4. Drill-down -->
-        <section class="case-part">
-          <p class="eyebrow">04 · Детали</p>
-          <h2>От графика сразу к действию</h2>
-        </section>
-        <figure class="ba-compare-wrap">
+<figure class="ba-compare-wrap">
           <div class="ba-compare" data-ba-compare>
             <img class="compare-after" src="/assets/track/v2/cmp-06.webp" width="2880" height="1620" alt="Детальный вид Track 2.0: приложения, KEV и доступность исправления" decoding="async" loading="lazy">
             <img class="compare-before" src="/assets/track/expanded.webp" width="2400" height="1350" alt="Раскрытый виджет первой версии Track" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">До</span>
             <span class="ba-compare-label ba-compare-label--after">После</span>
-            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить старый и новый дизайн">
+            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить детализацию виджета в двух версиях">
             <span class="ba-compare-handle" aria-hidden="true"></span>
           </div>
-        </figure>
-        <section class="study-note">
-          <p>Детальный вид стал рабочим экраном. Фильтры переносятся с дашборда, а таблица отвечает на три первых вопроса AppSec-инженера: эксплуатируется ли уязвимость, есть ли исправление и кто отвечает за приложение. Отсюда можно выгрузить список, поделиться ссылкой или сформировать план исправления.</p>
-        </section>
+        <figcaption class="ba-compare-caption"><span class="track-caption-text">Раньше раскрытие увеличивало график. Теперь под ним видны приложения, наличие исправления и владельцы.</span> <a class="track-full-link" href="/assets/track/v2/06-drilldown.webp" aria-label="Открыть макет 2.0 в полном размере — Сравнить детализацию виджета в двух версиях">Открыть макет 2.0 в полном размере</a></figcaption>
+</figure>
 
-        <!-- 5. New in 2.0 -->
-        <section class="case-part">
-          <p class="eyebrow">05 · Новое в 2.0</p>
-          <h2>Чего не было в первой версии</h2>
-        </section>
-        <section class="study-note">
-          <p><strong>Редактирование раскладки.</strong> Виджет можно перетащить за ручку и изменить его размер за угол; сетка подсказывает расположение. На общем дашборде есть предупреждение, что изменения увидит вся команда, чтобы случайно не нарушить работу коллег.</p>
-        </section>
-        <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/04-edit.webp" alt="Режим редактирования раскладки дашборда">
-        <section class="study-note">
-          <p><strong>Настройки виджета с живым превью.</strong> Тип графика, период, топ N и критичность меняются в боковой панели, а результат виден сразу. Сам дашборд остаётся на месте.</p>
-        </section>
-        <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/05-settings.webp" alt="Настройки виджета с живым превью">
-        <section class="study-note">
-          <p><strong>Состояния и наложения.</strong> У всех виджетов одинаково устроены загрузка, отсутствие данных, ошибка источника и отсутствие прав. В каждом состоянии есть следующий шаг. Если один источник недоступен, остальные виджеты продолжают работать.</p>
-        </section>
-        <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/07-states.webp" alt="Состояния виджетов и наложения">
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="first-run">
+  <p class="eyebrow">Первый запуск</p>
+  <h2 id="first-run">С чего начать, если дашборд ещё пуст</h2>
+  <p>Раньше новый пользователь видел кнопку «+» и сам решал, какие виджеты добавить. Я предложила три точки входа. <strong>Security overview</strong> даёт AppSec-инженеру обзор рисков, <strong>Supply chain risk</strong> собирает показатели для DevSecOps, а <strong>Policy compliance</strong> помогает следить за соблюдением политик.</p>
+  <p>Целевой ориентир концепции — получить первый полезный обзор за 10 секунд вместо минуты ручной настройки. Для нестандартной задачи можно начать с пустого экрана и выбрать виджеты самостоятельно.</p>
+</section></div>
 
-        <div class="study-stack">
-          <section class="study-block result-block">
-            <p class="eyebrow">Результат</p>
-            <ul>
-              <li><strong>Дашборд за 10 секунд вместо минуты (цель концепции).</strong> Ролевой шаблон заменяет поочерёдный выбор виджетов.</li>
-              <li><strong>Эксплуатируемые уязвимости на первом экране.</strong> Раньше увидеть их на дашборде было невозможно.</li>
-              <li><strong>1 клик от графика до списка проблем,</strong> с сохранением фильтров. Раньше приходилось переходить в другой раздел и настраивать их заново.</li>
-              <li><strong>1 набор фильтров вместо 6.</strong> Все виджеты показывают один период и одну область данных.</li>
-              <li><strong>Спроектированы 4 состояния виджета:</strong> загрузка, пустые данные, ошибка и отсутствие прав. Раньше их не было.</li>
-            </ul>
-            <p>Целевое время не проверялось в эксплуатации. После запуска я бы отслеживала два показателя: долю эксплуатируемых уязвимостей, исправленных в пределах SLA, и частоту переходов из виджета в детали. Они покажут, приводит ли дашборд к исправлениям.</p>
-          </section>
+<figure class="ba-compare-wrap">
+          <div class="ba-compare" data-ba-compare>
+            <img class="compare-after" src="/assets/track/v2/cmp-02.webp" width="2880" height="1620" alt="Пустой дашборд Track 2.0 с ролевыми шаблонами" decoding="async" loading="lazy">
+            <img class="compare-before" src="/assets/track/empty-state.webp" width="2400" height="1350" alt="Пустой дашборд Track первой версии" decoding="async" loading="lazy">
+            <span class="ba-compare-label ba-compare-label--before">До</span>
+            <span class="ba-compare-label ba-compare-label--after">После</span>
+            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить первый запуск в двух версиях">
+            <span class="ba-compare-handle" aria-hidden="true"></span>
+          </div>
+        <figcaption class="ba-compare-caption"><span class="track-caption-text">Пустой экран первой версии и три ролевых шаблона с возможностью ручной настройки в 2.0.</span> <a class="track-full-link" href="/assets/track/v2/02-empty.webp" aria-label="Открыть макет 2.0 в полном размере — Сравнить первый запуск в двух версиях">Открыть макет 2.0 в полном размере</a></figcaption>
+</figure>
 
-          <section class="study-block">
-            <p class="eyebrow">Чему я научилась</p>
-            <p>Возможность собрать свой обзор решает задачу «нам всем нужно разное», но не отвечает на вопрос «что делать дальше?». В продукте для безопасности дашборд полезен, когда отделяет реальный риск от шума и ведёт к исправлению в один клик.</p>
-          </section>
-        </div>
-      </article>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="widget-library">
+  <p class="eyebrow">Библиотека виджетов</p>
+  <h2 id="widget-library">Как дополнить шаблон под свою задачу</h2>
+  <p>Я сгруппировала виджеты по категориям и добавила поиск. По превью видно, какие данные появятся на дашборде. Метка <strong>Already on dashboard</strong> отмечает уже добавленный виджет, а кнопка показывает, сколько новых виджетов будет добавлено. Название при переносе на дашборд сохраняется.</p>
+</section></div>
+
+<figure class="ba-compare-wrap">
+          <div class="ba-compare" data-ba-compare>
+            <img class="compare-after" src="/assets/track/v2/cmp-03.webp" width="2880" height="1620" alt="Библиотека виджетов Track 2.0" decoding="async" loading="lazy">
+            <img class="compare-before" src="/assets/track/widget-picker.webp" width="2400" height="1350" alt="Выбор виджетов в первой версии Track" decoding="async" loading="lazy">
+            <span class="ba-compare-label ba-compare-label--before">До</span>
+            <span class="ba-compare-label ba-compare-label--after">После</span>
+            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить библиотеки виджетов">
+            <span class="ba-compare-handle" aria-hidden="true"></span>
+          </div>
+        <figcaption class="ba-compare-caption"><span class="track-caption-text">Сравните сетку виджетов первой версии с поиском, категориями и счётчиком выбранных в новой библиотеке.</span> <a class="track-full-link" href="/assets/track/v2/03-library.webp" aria-label="Открыть макет 2.0 в полном размере — Сравнить библиотеки виджетов">Открыть макет 2.0 в полном размере</a></figcaption>
+</figure>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="customisation">
+  <p class="eyebrow">Настройка</p>
+  <h2 id="customisation">Когда меняется общий дашборд, а когда — один виджет</h2>
+  <p>Для перестановки и изменения размеров я выделила отдельный режим. Изменения видны до сохранения, а на общем дашборде пользователь получает предупреждение, что новую раскладку увидит команда.</p>
+  <p>Настройки одного виджета открываются в боковой панели. Можно изменить тип графика, период или число строк и сразу увидеть результат в превью. Сам дашборд остаётся на месте.</p>
+</section></div>
+
+<figure class="track-figure">
+  <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/04-edit.webp" alt="Режим редактирования раскладки дашборда">
+  <figcaption><span class="track-caption-text">В режиме раскладки можно переместить виджеты и сохранить или отменить изменения.</span> <a class="track-full-link" href="/assets/track/v2/04-edit.webp" aria-label="Открыть макет в полном размере — Режим редактирования раскладки дашборда">Открыть макет в полном размере</a></figcaption>
+</figure>
+
+<figure class="track-figure">
+  <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/05-settings.webp" alt="Настройки виджета с живым превью">
+  <figcaption><span class="track-caption-text">В боковой панели виден результат настройки до нажатия Apply.</span> <a class="track-full-link" href="/assets/track/v2/05-settings.webp" aria-label="Открыть макет в полном размере — Настройки виджета с живым превью">Открыть макет в полном размере</a></figcaption>
+</figure>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="widget-states">
+  <p class="eyebrow">Дизайн-система</p>
+  <h2 id="widget-states">Как отличить пустую выборку от сбоя источника</h2>
+  <p>Я использовала компоненты, семантические токены и правила взаимодействия общей дизайн-системы AppSec Solutions. Для виджетов описала четыре состояния: загрузка, пустая выборка, ошибка источника и отсутствие доступа.</p>
+  <p>Если за период нет данных, можно изменить период. При сбое источника можно повторить загрузку, а при ограничении прав — запросить доступ. Даже если один источник недоступен, остальные виджеты продолжают показывать данные.</p>
+</section></div>
+
+<figure class="track-figure">
+  <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/07-states.webp" alt="Состояния виджетов и наложения">
+  <figcaption><span class="track-caption-text">Пустая выборка, недоступный источник и ограничение прав предлагают разные действия.</span> <a class="track-full-link" href="/assets/track/v2/07-states.webp" aria-label="Открыть макет в полном размере — Состояния виджетов и наложения">Открыть макет в полном размере</a></figcaption>
+</figure>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
+  <p class="eyebrow">Результат</p>
+  <h2 id="outcome">Что спроектировано и как это проверить</h2>
+  <p>В концепции инженер может выбрать готовый обзор, заметить риск и перейти к конкретному приложению с теми же фильтрами. Я проработала этот путь вместе с настройками и состояниями виджетов. Время настройки и эффект в эксплуатации не измерялись.</p>
+  <p>На проверке прототипа я бы попросила участника открыть подходящий обзор, найти приложение с доступным исправлением и назвать ответственного. Время до первого обзора и успешность поиска стоит измерять отдельно. После внедрения я бы отслеживала переходы из виджетов к деталям и долю эксплуатируемых уязвимостей, устранённых в пределах SLA.</p>
+  <p><strong>Мой вывод.</strong> Полезность дашборда для инженера определяется тем, что он может сделать после тревожного сигнала. Поэтому я проектировала график и следующий за ним рабочий экран как один сценарий.</p>
+</section></div>
+</article>
     </main>
 
     <footer class="site-footer site-footer--case">

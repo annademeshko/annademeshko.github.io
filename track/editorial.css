@@ -1,0 +1,32 @@
+/* Track comparison panels and the editorial case layout. */
+/* Before / after comparison slider (same pattern as the CoPilot theme slider) */
+.ba-compare-wrap { width: 100%; margin: 0; }
+.ba-compare-caption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 20px; }
+.ba-compare { --pos: 50%; position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #fff; cursor: ew-resize; user-select: none; touch-action: pan-y; }
+.ba-compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; pointer-events: none; }
+.ba-compare .compare-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba-compare-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.18), 0 0 18px rgba(0,0,0,.25); pointer-events: none; }
+.ba-compare-handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; border-radius: 50%; transform: translate(-50%, -50%); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231d1e21' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18-6-6 6-6'/%3E%3Cpath d='m15 6 6 6-6 6'/%3E%3C/svg%3E") center / 20px no-repeat; box-shadow: 0 4px 14px rgba(0,0,0,.28); }
+.ba-compare-label { position: absolute; bottom: 14px; padding: 4px 10px; border-radius: 999px; font-size: 13px; line-height: 18px; font-weight: 500; pointer-events: none; backdrop-filter: blur(6px); }
+.ba-compare-label--before { left: 14px; color: #f4f5f6; background: rgba(18,19,21,.75); box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+.ba-compare-label--after { right: 14px; color: #fff; background: rgba(46,139,247,.92); }
+.ba-compare-range { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ba-compare-range:focus-visible + .ba-compare-handle::after { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.track-scope { width: min(680px, 100%); margin: 0; }
+.track-scope > p { margin: 0 0 8px; color: var(--copilot-label); font-size: 13px; font-weight: 600; }
+.track-scope dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; margin: 0; }
+.track-scope dt { margin: 0 0 5px; font-size: clamp(42px, 7vw, 62px); font-weight: 600; color: var(--heading); letter-spacing: -.055em; line-height: 1; }
+.track-scope dd { margin: 0; font-size: 15px; line-height: 1.45; }
+.track-case .track-figure { width: 100%; margin: 0; }
+.track-case .track-figure > .study-image { display: block; width: 100%; height: auto; }
+.track-case figcaption { color: var(--muted); line-height: 1.45; font-size: 14px; }
+.track-case .track-caption-text { display: block; max-width: 680px; margin: 0 auto; }
+.track-case .track-full-link { display: inline-block; padding: 4px; color: var(--heading); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.track-case .track-full-link:focus-visible { outline: 2px solid var(--heading); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .track-scope dl { gap: 18px; }
+  .track-case .ba-compare-label { bottom: 6px; padding: 2px 7px; font-size: 11px; }
+  .track-case .ba-compare-label--before { left: 6px; }
+  .track-case .ba-compare-label--after { right: 6px; }
+}
