@@ -1,9 +1,7 @@
 (() => {
   const date = new Date();
   const day = date.getMonth() === 11 && date.getDate() === 10;
-  const key = 'anna-birthday-' + date.getFullYear();
   if (!day) return;
-  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key,'1'); } catch {}
   const play = () => {
     if (document.getElementById('birthday-easter-egg')) return;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
