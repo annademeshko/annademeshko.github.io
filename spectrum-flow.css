@@ -57,6 +57,11 @@ html.spectrum-flow-active .home-page .intro-copy {
   position:relative;
   isolation:isolate;
 }
+/* The hero wash is behind text, never over the portrait above it. */
+html.spectrum-flow-active .home-page .intro-photo-wrap {
+  position:relative;
+  z-index:2;
+}
 html.spectrum-flow-active .home-page .intro-copy::before {
   content:"";
   display:block;
