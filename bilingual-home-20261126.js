@@ -210,7 +210,7 @@
  window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){pointer={x:e.clientX,y:e.clientY};consider();}},{passive:true});
  document.addEventListener('pointerout',e=>{if(!e.relatedTarget){pointer=null;cancelIntent();if(!active?.matches(':focus-visible'))activate(null);}});
  cards.forEach(card=>{
-  const rim=document.createElement('span');rim.className='project-rim liquid-metal-border';rim.setAttribute('aria-hidden','true');card.append(rim);
+  const scrim=document.createElement('span');scrim.className='case-matte-scrim';scrim.setAttribute('aria-hidden','true');card.append(scrim);
   card.addEventListener('focus',()=>{if(card.matches(':focus-visible')){cancelIntent();activate(card);}});
   card.addEventListener('blur',()=>{if(active===card){activate(null);consider();}});
  });

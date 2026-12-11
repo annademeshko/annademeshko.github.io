@@ -26,18 +26,26 @@ html.spectrum-flow-active #fluid {
   display:none !important;
 }
 html.spectrum-flow-active .page { background:transparent !important; }
-/* Soft theme-tinted text protection. No visible card rectangle, blur,
-   border, shadow or backdrop-filter: only a fading opacity mask. */
-html.spectrum-flow-active .home-page :is(.work .case-card > .split-info,.work .case-card > .case-mobile-intro,.work .case-card > .case-copy,.intro-copy) {
+/* A single quiet matte surface spans the complete homepage case.
+   Preserve the actual artwork and text grid; feather only the backdrop. */
+html[data-direction] body .home-page .work .case-card > .project-rim {
+  display:none!important;
+  animation:none!important;
+}
+.home-page .work .case-card > .case-matte-scrim {
+  display:none;
+}
+html.spectrum-flow-active[data-direction] body .home-page .work .case-card {
   position:relative;
   isolation:isolate;
 }
-html.spectrum-flow-active .home-page :is(.work .case-card > .split-info,.work .case-card > .case-mobile-intro,.work .case-card > .case-copy,.intro-copy)::before {
-  --spectrum-feather-x:30px;
-  --spectrum-feather-y:26px;
-  content:"";
+html.spectrum-flow-active[data-direction] body .home-page .work .case-card > .case-matte-scrim,
+html.spectrum-flow-active .home-page .intro-copy::before {
+  --spectrum-feather-x:48px;
+  --spectrum-feather-y:42px;
+  display:block;
   position:absolute;
-  inset:-26px -30px;
+  inset:-14px -16px;
   pointer-events:none;
   z-index:-1;
   background:rgba(var(--spectrum-base,9,9,11),.78);
@@ -46,11 +54,26 @@ html.spectrum-flow-active .home-page :is(.work .case-card > .split-info,.work .c
   mask-image:linear-gradient(to right,transparent,#000 var(--spectrum-feather-x),#000 calc(100% - var(--spectrum-feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--spectrum-feather-y),#000 calc(100% - var(--spectrum-feather-y)),transparent);
   mask-composite:intersect;
 }
+html.spectrum-flow-active .home-page .intro-copy {
+  position:relative;
+  isolation:isolate;
+}
 html.spectrum-flow-active .home-page .intro-copy::before {
+  content:"";
+  --spectrum-feather-x:30px;
+  --spectrum-feather-y:26px;
+  inset:-26px -30px;
   background:rgba(var(--spectrum-base,9,9,11),.68);
 }
+@media (max-width:850px) {
+  html.spectrum-flow-active[data-direction] body .home-page .work .case-card > .case-matte-scrim {
+    --spectrum-feather-x:14px;
+    --spectrum-feather-y:24px;
+    inset:-16px -12px;
+  }
+}
 @media (max-width:640px) {
-  html.spectrum-flow-active .home-page :is(.work .case-card > .split-info,.work .case-card > .case-mobile-intro,.work .case-card > .case-copy,.intro-copy)::before {
+  html.spectrum-flow-active .home-page .intro-copy::before {
     --spectrum-feather-x:14px;
     --spectrum-feather-y:20px;
     inset:-20px -14px;
