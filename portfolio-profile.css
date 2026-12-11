@@ -649,3 +649,26 @@ html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .
   max-width:100%!important;
  }
 }
+
+/* Focus statement frame */
+html.portfolio-profile .home-page .hero-positioning{
+ position:relative;isolation:isolate;
+ --statement-corner:color-mix(in srgb,var(--heading) 55%,transparent);
+}
+html.portfolio-profile .home-page .hero-positioning::after{
+ content:"";position:absolute;pointer-events:none;
+ inset:-8px -10px;
+ background:
+ linear-gradient(var(--statement-corner),var(--statement-corner)) top left/13px 1px,
+ linear-gradient(var(--statement-corner),var(--statement-corner)) top left/1px 13px,
+ linear-gradient(var(--statement-corner),var(--statement-corner)) top right/13px 1px,
+ linear-gradient(var(--statement-corner),var(--statement-corner)) top right/1px 13px,
+ linear-gradient(var(--statement-corner),var(--statement-corner)) bottom left/13px 1px,
+ linear-gradient(var(--statement-corner),var(--statement-corner)) bottom left/1px 13px,
+ linear-gradient(var(--statement-corner),var(--statement-corner)) bottom right/13px 1px,
+ linear-gradient(var(--statement-corner),var(--statement-corner)) bottom right/1px 13px;
+ background-repeat:no-repeat;
+}
+@media(max-width:640px){
+ html.portfolio-profile .home-page .hero-positioning::after{inset:-6px -3px}
+}
