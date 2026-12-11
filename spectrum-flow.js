@@ -167,22 +167,41 @@
       float amount=strength*vignette*focus*mix(1.,1.30,custom);
       vec3 col=base+glyphColor*amount+grain;
       if(themeMode>.5){
-        // Use the same spectrum, but make the marks work like ink on paper.
+        // Extract the source hue instead of mixing every mark into pale grey.
         float peak=max(rotated.r,max(rotated.g,rotated.b));
-        vec3 hue=clamp(rotated/max(peak,.001),0.,1.);
-        float coverage=clamp(ink*lightMask*variation*peak*2.35,0.,1.);
-        vec3 pigment=mix(vec3(.20,.20,.27),hue*.76,.78);
-        // Dark lavender, teal, rose and amber on cool white.
-        pigment=mix(pigment,vec3(.23,.24,.31),.10);
+        float low=min(rotated.r,min(rotated.g,rotated.b));
+        float delta=max(peak-low,.001);
+        float hueAngle=peak==rotated.r?(rotated.g-rotated.b)/delta:
+                       peak==rotated.g?2.+(rotated.b-rotated.r)/delta:
+                       4.+(rotated.r-rotated.g)/delta;
+        float h6=fract(hueAngle/6.)*6.;
+        if(peak-low<.035)h6=fract(uv.x*.8+uv.y*.6+t*.012)*6.;
+        // White: a high-chroma editorial ink spectrum, distinct from dark mode.
+        vec3 a0=vec3(.76,.11,.34); // raspberry
+        vec3 a1=vec3(.85,.34,.08); // burnt orange
+        vec3 a2=vec3(.06,.48,.30); // emerald
+        vec3 a3=vec3(.02,.43,.57); // petrol blue
+        vec3 a4=vec3(.19,.25,.76); // cobalt
+        vec3 a5=vec3(.47,.12,.65); // violet
         if(themeMode>1.5){
-          // Preserve the brand-pink ground; translate rainbow into a
-          // pearlescent range of plum, coral, gold and icy lilac.
-          vec3 warm=mix(vec3(.43,.055,.31),vec3(.98,.77,.45),hue.r*.80);
-          vec3 cool=mix(vec3(.34,.10,.53),vec3(.76,.80,1.),hue.g*.78);
-          pigment=mix(warm,cool,clamp(hue.b*.72+hue.g*.28,0.,1.));
-          pigment=mix(pigment,vec3(.98,.87,.96),smoothstep(.72,1.,luma)*.45);
+          // Pink: rich, dark complementary inks on the existing brand ground.
+          a0=vec3(.27,.025,.13); // deep wine
+          a1=vec3(.38,.09,.16);  // oxblood
+          a2=vec3(.065,.24,.22); // deep jade
+          a3=vec3(.055,.15,.31); // ink blue
+          a4=vec3(.12,.06,.33);  // midnight indigo
+          a5=vec3(.29,.035,.28); // aubergine
         }
-        col=mix(base,pigment,clamp(coverage*amount*1.35,0.,.85))+grain*.55;
+        vec3 pigment;
+        if(h6<1.)pigment=mix(a0,a1,h6);
+        else if(h6<2.)pigment=mix(a1,a2,h6-1.);
+        else if(h6<3.)pigment=mix(a2,a3,h6-2.);
+        else if(h6<4.)pigment=mix(a3,a4,h6-3.);
+        else if(h6<5.)pigment=mix(a4,a5,h6-4.);
+        else pigment=mix(a5,a0,h6-5.);
+        float coverage=clamp(ink*lightMask*variation*peak*2.85,0.,1.);
+        float opacity=clamp(coverage*amount*mix(1.58,1.72,step(1.5,themeMode)),0.,.94);
+        col=mix(base,pigment,opacity)+grain*.55;
       }
       gl_FragColor=vec4(clamp(col,0.,1.),1.);
     }

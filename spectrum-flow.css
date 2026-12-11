@@ -63,3 +63,36 @@ html.spectrum-flow-active .case-page .case-study {
 html.spectrum-flow-active .case-page :is(.case-study h1,.case-study h2,.case-study h3,.case-study p) {
   text-shadow:0 1px 5px rgba(var(--spectrum-base,9,9,11),.88);
 }
+
+/* The pinned AI Workflow used an opaque var(--bg) from its own stylesheet.
+   Replace that paint, not the sticky layout or scroll-reveal animation. */
+html.spectrum-flow-active[data-direction] body .home-page .aw-lab .aw-scroll-pin,
+html.spectrum-flow-active[data-direction] body .home-page .aw-lab .aw-scroll-scene.aw-scroll-enabled .aw-scroll-pin {
+  background:transparent!important;
+  isolation:isolate;
+}
+html.spectrum-flow-active .home-page .aw-lab .aw-editorial {
+  position:relative;
+  isolation:isolate;
+}
+html.spectrum-flow-active[data-direction] body .home-page .aw-lab :is(.aw-scroll-pin,.aw-editorial)::before {
+  --aw-feather:48px;
+  content:"";
+  position:absolute;
+  inset:calc(-1 * var(--aw-feather));
+  z-index:-1;
+  pointer-events:none;
+  background:rgba(var(--spectrum-base,9,9,11),.73);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent),linear-gradient(to bottom,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent),linear-gradient(to bottom,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent);
+  mask-composite:intersect;
+}
+@media (max-width:850px) {
+  html.spectrum-flow-active[data-direction] body .home-page .aw-lab :is(.aw-scroll-pin,.aw-editorial)::before {
+    --aw-feather:24px;
+    inset:-24px -14px;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent),linear-gradient(to bottom,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent);
+    mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent),linear-gradient(to bottom,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent);
+  }
+}
