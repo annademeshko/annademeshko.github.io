@@ -672,3 +672,8 @@ html.portfolio-profile .home-page .hero-positioning::after{
 @media(max-width:640px){
  html.portfolio-profile .home-page .hero-positioning::after{inset:-6px -3px}
 }
+
+/* Compact Focus corners for the Russian statement. */
+html.portfolio-profile[lang="ru"] .home-page .hero-positioning::after {
+ inset-inline:0;
+}
