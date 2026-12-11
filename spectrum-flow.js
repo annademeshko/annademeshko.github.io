@@ -162,7 +162,8 @@
       float caseWidth=mix(.285,.48,mobile);
       focus*=1.-caseFocus*.64*exp(-pow(abs(uv.x-.5)/caseWidth,6.));
       // Fine, continuously changing pixel grain, including the dark areas.
-      float grain=(rnd(floor(xy)+vec2(floor(t*60.)*19.17,floor(t*60.)*7.31))-.5)*2.*grainStrength;
+      float grain=0.;
+      if(grainStrength>0.) grain=(rnd(floor(xy)+vec2(floor(t*60.)*19.17,floor(t*60.)*7.31))-.5)*2.*grainStrength;
       vec3 base=themeBase;
       float amount=strength*vignette*focus*mix(1.,1.30,custom);
       vec3 col=base+glyphColor*amount+grain;
@@ -176,21 +177,21 @@
                        4.+(rotated.r-rotated.g)/delta;
         float h6=fract(hueAngle/6.)*6.;
         if(peak-low<.035)h6=fract(uv.x*.8+uv.y*.6+t*.012)*6.;
-        // White: a high-chroma editorial ink spectrum, distinct from dark mode.
-        vec3 a0=vec3(.76,.11,.34); // raspberry
-        vec3 a1=vec3(.85,.34,.08); // burnt orange
-        vec3 a2=vec3(.06,.48,.30); // emerald
-        vec3 a3=vec3(.02,.43,.57); // petrol blue
-        vec3 a4=vec3(.19,.25,.76); // cobalt
-        vec3 a5=vec3(.47,.12,.65); // violet
+        // White: Rose & cobalt (approved palette).
+        vec3 a0=vec3(0.84705882,0.10588235,0.44705882);
+        vec3 a1=vec3(0.93333333,0.42745098,0.52941176);
+        vec3 a2=vec3(0.74901961,0.20392157,0.49019608);
+        vec3 a3=vec3(0.20000000,0.28235294,0.72941176);
+        vec3 a4=vec3(0.09803922,0.24705882,0.77254902);
+        vec3 a5=vec3(0.41176471,0.16470588,0.71372549);
         if(themeMode>1.5){
-          // Pink: rich, dark complementary inks on the existing brand ground.
-          a0=vec3(.27,.025,.13); // deep wine
-          a1=vec3(.38,.09,.16);  // oxblood
-          a2=vec3(.065,.24,.22); // deep jade
-          a3=vec3(.055,.15,.31); // ink blue
-          a4=vec3(.12,.06,.33);  // midnight indigo
-          a5=vec3(.29,.035,.28); // aubergine
+          // Pink: Black cherry (approved palette).
+          a0=vec3(0.18823529,0.04705882,0.12549020);
+          a1=vec3(0.30588235,0.06666667,0.17254902);
+          a2=vec3(0.21568627,0.06666667,0.15686275);
+          a3=vec3(0.12549020,0.07058824,0.12156863);
+          a4=vec3(0.16078431,0.06274510,0.17647059);
+          a5=vec3(0.27058824,0.07058824,0.18431373);
         }
         vec3 pigment;
         if(h6<1.)pigment=mix(a0,a1,h6);
@@ -200,7 +201,7 @@
         else if(h6<5.)pigment=mix(a4,a5,h6-4.);
         else pigment=mix(a5,a0,h6-5.);
         float coverage=clamp(ink*lightMask*variation*peak*2.85,0.,1.);
-        float opacity=clamp(coverage*amount*mix(1.58,1.72,step(1.5,themeMode)),0.,.94);
+        float opacity=clamp(coverage*amount*mix(1.82,2.10,step(1.5,themeMode)),0.,.94);
         col=mix(base,pigment,opacity)+grain*.55;
       }
       gl_FragColor=vec4(clamp(col,0.,1.),1.);
@@ -319,6 +320,17 @@
     if(!enabled){stop();return;}
     themeMode=theme==='dark'?0:theme==='light'?1:2;
     themeBase=baseColor(theme);
+    // The chosen palette has a separate intensity for the homepage and case study.
+    const themeSettings={
+      dark:{name:'Spectrum',opacity:home?.50:.20,grain:home?.05:.02},
+      light:{name:'Rose & cobalt',opacity:home?.85:.60,grain:0},
+      pink:{name:'Black cherry',opacity:home?.85:.40,grain:0}
+    }[theme];
+    prefs.opacity=themeSettings.opacity;
+    prefs.grain=themeSettings.grain;
+    canvas.dataset.palette=themeSettings.name;
+    canvas.dataset.intensity=String(prefs.opacity);
+    canvas.dataset.grain=String(prefs.grain);
     root.style.setProperty('--spectrum-base',themeBase.map(v=>Math.round(v*255)).join(', '));
     canvas.dataset.theme=theme;
     last=performance.now();dirty=true;
