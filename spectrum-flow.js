@@ -124,7 +124,8 @@
     precision highp float;
     uniform sampler2D fieldTex, glyphTex;
     uniform vec2 resolution, grid, cell;
-    uniform float t, strength, grainStrength, palette, customGlyphs, heroFocus, caseFocus;
+    uniform float t, strength, grainStrength, palette, customGlyphs, heroFocus, caseFocus, themeMode;
+    uniform vec3 themeBase;
     float rnd(vec2 p){
       vec3 q=fract(vec3(p.xyx)*.1031);
       q+=dot(q,q.yzx+33.33);
@@ -162,8 +163,27 @@
       focus*=1.-caseFocus*.64*exp(-pow(abs(uv.x-.5)/caseWidth,6.));
       // Fine, continuously changing pixel grain, including the dark areas.
       float grain=(rnd(floor(xy)+vec2(floor(t*60.)*19.17,floor(t*60.)*7.31))-.5)*2.*grainStrength;
-      vec3 base=vec3(.035,.035,.043);
-      vec3 col=base+glyphColor*strength*vignette*focus*mix(1.,1.30,custom)+grain;
+      vec3 base=themeBase;
+      float amount=strength*vignette*focus*mix(1.,1.30,custom);
+      vec3 col=base+glyphColor*amount+grain;
+      if(themeMode>.5){
+        // Use the same spectrum, but make the marks work like ink on paper.
+        float peak=max(rotated.r,max(rotated.g,rotated.b));
+        vec3 hue=clamp(rotated/max(peak,.001),0.,1.);
+        float coverage=clamp(ink*lightMask*variation*peak*2.35,0.,1.);
+        vec3 pigment=mix(vec3(.20,.20,.27),hue*.76,.78);
+        // Dark lavender, teal, rose and amber on cool white.
+        pigment=mix(pigment,vec3(.23,.24,.31),.10);
+        if(themeMode>1.5){
+          // Preserve the brand-pink ground; translate rainbow into a
+          // pearlescent range of plum, coral, gold and icy lilac.
+          vec3 warm=mix(vec3(.43,.055,.31),vec3(.98,.77,.45),hue.r*.80);
+          vec3 cool=mix(vec3(.34,.10,.53),vec3(.76,.80,1.),hue.g*.78);
+          pigment=mix(warm,cool,clamp(hue.b*.72+hue.g*.28,0.,1.));
+          pigment=mix(pigment,vec3(.98,.87,.96),smoothstep(.72,1.,luma)*.45);
+        }
+        col=mix(base,pigment,clamp(coverage*amount*1.35,0.,.85))+grain*.55;
+      }
       gl_FragColor=vec4(clamp(col,0.,1.),1.);
     }
   `;
@@ -171,7 +191,7 @@
   function program(src,uniforms){const p=gl.createProgram();const v=shader(gl.VERTEX_SHADER,vertex),f=shader(gl.FRAGMENT_SHADER,src);gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(const k of uniforms)u[k]=gl.getUniformLocation(p,k);return {p,u,loc:gl.getAttribLocation(p,'pos')};}
   const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   let p1,p2;
-  try {p1=program(field,['size','screenSize','pointer','lagPointer','wakePower','compositionShift','scrollPhase','scrollEnergy','t','palette','strength']);p2=program(post,['fieldTex','glyphTex','resolution','grid','cell','t','strength','grainStrength','palette','customGlyphs','heroFocus','caseFocus']);}catch(e){console.warn('Spectrum Flow unavailable:',e);return;}
+  try {p1=program(field,['size','screenSize','pointer','lagPointer','wakePower','compositionShift','scrollPhase','scrollEnergy','t','palette','strength']);p2=program(post,['fieldTex','glyphTex','resolution','grid','cell','t','strength','grainStrength','palette','customGlyphs','heroFocus','caseFocus','themeMode','themeBase']);}catch(e){console.warn('Spectrum Flow unavailable:',e);return;}
   const atlas=document.createElement('canvas');atlas.width=320;atlas.height=96;
   const ctx=atlas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,320,96);ctx.fillStyle='#fff';ctx.font='bold 43px ui-monospace, Menlo, monospace';ctx.textAlign='center';ctx.textBaseline='middle';
   [...' .:-=+*#%@'].forEach((ch,i)=>ctx.fillText(ch,i*32+16,24));
@@ -194,7 +214,18 @@
   const fb=gl.createFramebuffer();let w=0,h=0,gw=0,gh=0,cw=0,ch=0;
   let x=.5,y=.5,tx=.5,ty=.5,lx=.5,ly=.5,wakePower=0;
   let scrollPhase=0,scrollEnergy=0,dirty=true,last=0,elapsed=0,enabled=false,raf=0,timer=0,lastInput=-1e9,lost=false;
-  let viewWidth=0,viewHeight=0;
+  let viewWidth=0,viewHeight=0,themeMode=0,themeBase=[9/255,9/255,11/255],currentTheme='';
+  function baseColor(theme){
+    if(theme==='dark')return [9/255,9/255,11/255];
+    if(theme==='pink')return [237/255,46/255,142/255];
+    const value=getComputedStyle(root).getPropertyValue('--bg').trim();
+    const hex=value.match(/^#([0-9a-f]{6}|[0-9a-f]{3})$/i);
+    if(hex){
+      const str=hex[1].length===3?[...hex[1]].map(c=>c+c).join(''):hex[1];
+      return [0,2,4].map(i=>parseInt(str.slice(i,i+2),16)/255);
+    }
+    return [246/255,248/255,251/255];
+  }
   function resize(){
     viewWidth=Math.max(1,innerWidth);viewHeight=Math.max(1,innerHeight);
     // Cap total output work even on Retina and 4K. Case pages are lower cost.
@@ -228,7 +259,7 @@
     const lagEase=1-Math.exp(-dt/.48);lx+=(x-lx)*lagEase;ly+=(y-ly)*lagEase;
     const targetWake=Math.min(1,Math.hypot(x-lx,y-ly)*6.5);
     wakePower+=(targetWake-wakePower)*(1-Math.exp(-dt/.23));
-    gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,gw,gh);use(p1);gl.uniform2f(p1.u.size,gw,gh);gl.uniform2f(p1.u.screenSize,w,h);gl.uniform1f(p1.u.compositionShift,25/viewWidth);gl.uniform2f(p1.u.pointer,x,y);gl.uniform2f(p1.u.lagPointer,lx,ly);gl.uniform1f(p1.u.wakePower,wakePower);gl.uniform1f(p1.u.scrollPhase,scrollPhase);gl.uniform1f(p1.u.scrollEnergy,scrollEnergy);gl.uniform1f(p1.u.t,elapsed);gl.uniform1f(p1.u.palette,prefs.palette);gl.uniform1f(p1.u.strength,prefs.opacity);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);use(p2);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.uniform1i(p2.u.fieldTex,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,glyph);gl.uniform1i(p2.u.glyphTex,1);gl.uniform2f(p2.u.resolution,w,h);gl.uniform2f(p2.u.grid,gw,gh);gl.uniform2f(p2.u.cell,cw,ch);gl.uniform1f(p2.u.t,elapsed);gl.uniform1f(p2.u.strength,prefs.opacity);gl.uniform1f(p2.u.grainStrength,prefs.grain);gl.uniform1f(p2.u.palette,prefs.palette);gl.uniform1f(p2.u.customGlyphs,prefs.custom?1:0);gl.uniform1f(p2.u.caseFocus,casePage?1:0);gl.uniform1f(p2.u.heroFocus,home?1-Math.min(1,Math.max(0,(window.scrollY/Math.max(1,viewHeight)-.25)/.85)):0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);dirty=false;}
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,gw,gh);use(p1);gl.uniform2f(p1.u.size,gw,gh);gl.uniform2f(p1.u.screenSize,w,h);gl.uniform1f(p1.u.compositionShift,25/viewWidth);gl.uniform2f(p1.u.pointer,x,y);gl.uniform2f(p1.u.lagPointer,lx,ly);gl.uniform1f(p1.u.wakePower,wakePower);gl.uniform1f(p1.u.scrollPhase,scrollPhase);gl.uniform1f(p1.u.scrollEnergy,scrollEnergy);gl.uniform1f(p1.u.t,elapsed);gl.uniform1f(p1.u.palette,prefs.palette);gl.uniform1f(p1.u.strength,prefs.opacity);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);use(p2);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.uniform1i(p2.u.fieldTex,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,glyph);gl.uniform1i(p2.u.glyphTex,1);gl.uniform2f(p2.u.resolution,w,h);gl.uniform2f(p2.u.grid,gw,gh);gl.uniform2f(p2.u.cell,cw,ch);gl.uniform1f(p2.u.t,elapsed);gl.uniform1f(p2.u.strength,prefs.opacity);gl.uniform1f(p2.u.grainStrength,prefs.grain);gl.uniform1f(p2.u.palette,prefs.palette);gl.uniform1f(p2.u.customGlyphs,prefs.custom?1:0);gl.uniform1f(p2.u.caseFocus,casePage?1:0);gl.uniform1f(p2.u.themeMode,themeMode);gl.uniform3fv(p2.u.themeBase,themeBase);gl.uniform1f(p2.u.heroFocus,home?1-Math.min(1,Math.max(0,(window.scrollY/Math.max(1,viewHeight)-.25)/.85)):0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);dirty=false;}
   function stop(){
     if(raf)cancelAnimationFrame(raf);
     if(timer)clearTimeout(timer);
@@ -237,6 +268,7 @@
   function frame(now){
     raf=0;
     if(!enabled||document.hidden||lost)return;
+    if(root.classList.contains('theme-wave-active')){timer=setTimeout(()=>{timer=0;wake();},100);return;}
     const active=now-lastInput<1050;
     const fps=home?(coarse?(active?24:10):(active?45:15)):(coarse?(active?18:8):(active?24:10));
     // Use real elapsed time; idle animation never runs at display refresh.
@@ -259,14 +291,20 @@
     wake();
   }
   function setTheme(){
-    const next=root.dataset.theme==='dark'&&!lost;
-    if(next===enabled)return;
-    enabled=next;canvas.hidden=!enabled;
+    const theme=root.dataset.theme||'dark';
+    const next=['dark','light','pink'].includes(theme)&&!lost;
+    if(next===enabled && theme===currentTheme)return;
+    const wasEnabled=enabled;
+    currentTheme=theme;enabled=next;canvas.hidden=!enabled;
     root.classList.toggle('spectrum-flow-active',enabled);
     if(!enabled){stop();return;}
+    themeMode=theme==='dark'?0:theme==='light'?1:2;
+    themeBase=baseColor(theme);
+    root.style.setProperty('--spectrum-base',themeBase.map(v=>Math.round(v*255)).join(', '));
+    canvas.dataset.theme=theme;
     last=performance.now();dirty=true;
     if(prefs.paused)scrollPhase=Math.max(0,window.scrollY)/Math.max(1,innerHeight);
-    try{resize();render(last);wake();}
+    try{if(!wasEnabled)resize();render(last);wake();}
     catch(e){enabled=false;lost=true;canvas.hidden=true;root.classList.remove('spectrum-flow-active');stop();console.warn('Spectrum Flow fallback:',e);}
   }
   canvas.dataset.intensity=String(prefs.opacity);
