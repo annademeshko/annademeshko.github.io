@@ -119,3 +119,95 @@ html.spectrum-flow-active[data-direction] body .home-page .aw-lab :is(.aw-scroll
     mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent),linear-gradient(to bottom,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent);
   }
 }
+
+/* Local matte refinement: text protection without opaque section panels. */
+html.spectrum-flow-active[data-direction] body .home-page .work .case-card > .case-matte-scrim {
+  background:rgba(var(--spectrum-base,9,9,11),.87);
+}
+/* Increase only the scrims behind readable copy. Keep the existing heading
+   treatment and section-wide feathering unchanged. */
+html.spectrum-flow-active[data-direction] body .home-page :is(.intro-facts,.aw-lab .aw-intro>p,.aw-lab .aw-stage>p,.aw-lab .aw-output,.aw-lab .aw-value-points article>p) {
+  position:relative;
+  isolation:isolate;
+}
+html.spectrum-flow-active[data-direction] body .home-page :is(.intro-facts,.aw-lab .aw-intro>p,.aw-lab .aw-stage>p,.aw-lab .aw-output,.aw-lab .aw-value-points article>p)::before {
+  --copy-feather-x:16px;
+  --copy-feather-y:12px;
+  content:"";
+  position:absolute;
+  inset:-12px -16px;
+  z-index:-1;
+  pointer-events:none;
+  background:rgba(var(--spectrum-base,9,9,11),.35);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--copy-feather-x),#000 calc(100% - var(--copy-feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--copy-feather-y),#000 calc(100% - var(--copy-feather-y)),transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 var(--copy-feather-x),#000 calc(100% - var(--copy-feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--copy-feather-y),#000 calc(100% - var(--copy-feather-y)),transparent);
+  mask-composite:intersect;
+}
+html.spectrum-flow-active[data-direction] body .home-page .intro-facts::before {
+  --copy-feather-x:24px;
+  --copy-feather-y:18px;
+  inset:-18px -24px;
+  background:rgba(var(--spectrum-base,9,9,11),.40);
+}
+@media(max-width:850px) {
+  html.spectrum-flow-active[data-direction] body .home-page :is(.intro-facts,.aw-lab .aw-intro>p,.aw-lab .aw-stage>p,.aw-lab .aw-output,.aw-lab .aw-value-points article>p)::before {
+    --copy-feather-x:10px;
+    --copy-feather-y:10px;
+    inset:-10px;
+  }
+}
+/* Design Connector is part of the same visual surface as the cases.
+   Only the backing changes: preserve all spacing, content, and reveal motion. */
+html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system {
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  overflow:visible!important;
+  position:relative;
+  isolation:isolate;
+  color:var(--text)!important;
+}
+html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system::before {
+  --dc-feather-x:48px;
+  --dc-feather-y:40px;
+  content:"";
+  display:block;
+  position:absolute;
+  inset:-12px -16px;
+  pointer-events:none;
+  z-index:-1;
+  opacity:.88!important;
+  background:color-mix(in srgb,rgb(var(--spectrum-base,9,9,11)) 96%,var(--heading) 4%)!important;
+  mix-blend-mode:normal!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--dc-feather-x),#000 calc(100% - var(--dc-feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--dc-feather-y),#000 calc(100% - var(--dc-feather-y)),transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 var(--dc-feather-x),#000 calc(100% - var(--dc-feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--dc-feather-y),#000 calc(100% - var(--dc-feather-y)),transparent);
+  mask-composite:intersect;
+}
+html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system :is(.dc-intro h4,.dc-skill h5) {
+  color:var(--heading)!important;
+}
+html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system :is(.dc-intro p,.dc-skill p) {
+  color:var(--text)!important;
+}
+html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system .dc-skill-name {
+  color:var(--muted)!important;
+}
+@media(max-width:850px) {
+  html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system::before {
+    --dc-feather-x:24px;
+    --dc-feather-y:30px;
+    inset:-10px -8px;
+  }
+}
+html.spectrum-flow-active[data-direction][data-theme="pink"] body .home-page .aw-lab .dc-system .dc-skill-name {
+  color:#45152d!important;
+}
+html.spectrum-flow-active[data-direction][data-theme="light"] body .home-page .aw-lab .dc-system .dc-skill-name {
+  color:#62616b!important;
+}
