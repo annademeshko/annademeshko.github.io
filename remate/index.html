@@ -129,7 +129,7 @@
  var bilingual=ru||root.classList.contains("lang-switch-enabled")||new URLSearchParams(location.search).get("langswitch")==="1"||(history.state||{}).langSwitchFromRu===true;
  root.classList.add("case-chrome",bilingual?"bilingual-home":"standalone-english");
  root.setAttribute("data-direction","01");
- try {var t=localStorage.getItem("theme");root.dataset.theme=t==="light"||t==="dark"||(!bilingual&&t==="pink")?t:"dark";}catch(e){}
+ try {var t=localStorage.getItem("theme");root.dataset.theme=t==="light"||t==="dark"?t:"dark";}catch(e){}
 })();
 </script>
 <link rel="stylesheet" href="/case-chrome-20261126.css?v=1">
@@ -150,7 +150,7 @@
   </head>
   <body>
     <div class="site-controls">
-      <div class="theme-switch liquid-metal-border liquid-metal-border--hover" role="radiogroup" aria-label="Theme"><button class="theme-btn" type="button" role="radio" data-theme-set="light" aria-label="White theme" title="White"></button><button class="theme-btn" type="button" role="radio" data-theme-set="pink" aria-label="Pink theme" title="Pink"></button><button class="theme-btn" type="button" role="radio" data-theme-set="dark" aria-label="Black theme" title="Black"></button></div>
+      <div class="theme-switch liquid-metal-border liquid-metal-border--hover" role="radiogroup" aria-label="Theme"><button class="theme-btn" type="button" role="radio" data-theme-set="light" aria-label="White theme" title="White"></button><button class="theme-btn" type="button" role="radio" data-theme-set="dark" aria-label="Black theme" title="Black"></button></div>
       <div class="lang-switch lang-switch--conditional" role="group" aria-label="Language">
         <a class="lang-btn" href="https://annademeshko.com/ru/remate/" data-lang-set="ru" aria-pressed="false">RU</a>
         <a class="lang-btn" href="/remate/" data-lang-set="en" aria-pressed="true">EN</a>

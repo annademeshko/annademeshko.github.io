@@ -228,7 +228,7 @@
       (function () {
         try {
           var t = localStorage.getItem("theme");
-          document.documentElement.setAttribute("data-theme", t === "pink" || t === "dark" || t === "light" ? t : "dark");
+          document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
         } catch (e) {}
       })();
     </script>
@@ -533,13 +533,12 @@
   <link rel="stylesheet" href="/portfolio-ai-workflow-20261203.css?v=4">
 <link rel="stylesheet" href="/mobile-case-cards.css?v=1" media="(max-width: 640px)">
 <script defer src="/mobile-case-cards.js?v=1"></script>
-    <link rel="stylesheet" href="/spectrum-flow.css?v=5">
+    <link rel="stylesheet" href="/spectrum-flow.css?v=6">
     <script defer src="/spectrum-flow.js?v=5"></script>
   </head>
   <body>
     <div class="site-controls">
       <div class="theme-switch" role="radiogroup" aria-label="Тема / Theme">
-        <button class="theme-btn" type="button" role="radio" data-theme-set="pink" aria-label="Pink theme" title="Pink">Pink</button>
         <button class="theme-btn" type="button" role="radio" data-theme-set="light" aria-label="White theme" title="White">White</button>
         <button class="theme-btn" type="button" role="radio" data-theme-set="dark" aria-label="Black theme" title="Black">Black</button>
       </div>

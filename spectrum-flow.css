@@ -39,8 +39,7 @@ html.spectrum-flow-active[data-direction] body .home-page .work .case-card {
   position:relative;
   isolation:isolate;
 }
-html.spectrum-flow-active[data-direction] body .home-page .work .case-card > .case-matte-scrim,
-html.spectrum-flow-active .home-page .intro-copy::before {
+html.spectrum-flow-active[data-direction] body .home-page .work .case-card > .case-matte-scrim {
   --spectrum-feather-x:48px;
   --spectrum-feather-y:42px;
   display:block;
@@ -60,10 +59,18 @@ html.spectrum-flow-active .home-page .intro-copy {
 }
 html.spectrum-flow-active .home-page .intro-copy::before {
   content:"";
-  --spectrum-feather-x:30px;
-  --spectrum-feather-y:26px;
-  inset:-26px -30px;
-  background:rgba(var(--spectrum-base,9,9,11),.68);
+  display:block;
+  position:absolute;
+  inset:-100px max(-12vw,-140px);
+  pointer-events:none;
+  z-index:-1;
+  background:radial-gradient(ellipse at 50% 48%,
+    rgba(var(--spectrum-base,9,9,11),.64) 0%,
+    rgba(var(--spectrum-base,9,9,11),.55) 27%,
+    rgba(var(--spectrum-base,9,9,11),.35) 45%,
+    rgba(var(--spectrum-base,9,9,11),.14) 60%,
+    rgba(var(--spectrum-base,9,9,11),.035) 72%,
+    transparent 86%);
 }
 @media (max-width:850px) {
   html.spectrum-flow-active[data-direction] body .home-page .work .case-card > .case-matte-scrim {
@@ -74,9 +81,13 @@ html.spectrum-flow-active .home-page .intro-copy::before {
 }
 @media (max-width:640px) {
   html.spectrum-flow-active .home-page .intro-copy::before {
-    --spectrum-feather-x:14px;
-    --spectrum-feather-y:20px;
-    inset:-20px -14px;
+    inset:-76px -14px;
+    background:radial-gradient(ellipse at 50% 48%,
+      rgba(var(--spectrum-base,9,9,11),.75) 0%,
+      rgba(var(--spectrum-base,9,9,11),.66) 35%,
+      rgba(var(--spectrum-base,9,9,11),.44) 53%,
+      rgba(var(--spectrum-base,9,9,11),.17) 69%,
+      transparent 91%);
   }
 }
 /* All four case pages use the same field at only 20% output intensity. */
@@ -126,11 +137,11 @@ html.spectrum-flow-active[data-direction] body .home-page .work .case-card > .ca
 }
 /* Increase only the scrims behind readable copy. Keep the existing heading
    treatment and section-wide feathering unchanged. */
-html.spectrum-flow-active[data-direction] body .home-page :is(.intro-facts,.aw-lab .aw-intro>p,.aw-lab .aw-stage>p,.aw-lab .aw-output,.aw-lab .aw-value-points article>p) {
+html.spectrum-flow-active[data-direction] body .home-page :is(.aw-lab .aw-intro>p,.aw-lab .aw-stage>p,.aw-lab .aw-output,.aw-lab .aw-value-points article>p) {
   position:relative;
   isolation:isolate;
 }
-html.spectrum-flow-active[data-direction] body .home-page :is(.intro-facts,.aw-lab .aw-intro>p,.aw-lab .aw-stage>p,.aw-lab .aw-output,.aw-lab .aw-value-points article>p)::before {
+html.spectrum-flow-active[data-direction] body .home-page :is(.aw-lab .aw-intro>p,.aw-lab .aw-stage>p,.aw-lab .aw-output,.aw-lab .aw-value-points article>p)::before {
   --copy-feather-x:16px;
   --copy-feather-y:12px;
   content:"";
@@ -144,14 +155,8 @@ html.spectrum-flow-active[data-direction] body .home-page :is(.intro-facts,.aw-l
   mask-image:linear-gradient(to right,transparent,#000 var(--copy-feather-x),#000 calc(100% - var(--copy-feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--copy-feather-y),#000 calc(100% - var(--copy-feather-y)),transparent);
   mask-composite:intersect;
 }
-html.spectrum-flow-active[data-direction] body .home-page .intro-facts::before {
-  --copy-feather-x:24px;
-  --copy-feather-y:18px;
-  inset:-18px -24px;
-  background:rgba(var(--spectrum-base,9,9,11),.40);
-}
 @media(max-width:850px) {
-  html.spectrum-flow-active[data-direction] body .home-page :is(.intro-facts,.aw-lab .aw-intro>p,.aw-lab .aw-stage>p,.aw-lab .aw-output,.aw-lab .aw-value-points article>p)::before {
+  html.spectrum-flow-active[data-direction] body .home-page :is(.aw-lab .aw-intro>p,.aw-lab .aw-stage>p,.aw-lab .aw-output,.aw-lab .aw-value-points article>p)::before {
     --copy-feather-x:10px;
     --copy-feather-y:10px;
     inset:-10px;
