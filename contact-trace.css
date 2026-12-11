@@ -1,0 +1,182 @@
+/* Signal / Trace: one typographic row, no icon tiles or persistent animation. */
+html.contact-trace[data-theme="dark"] {
+  --trace-base:9,9,11;
+  --trace-ink:#f4f4f6;
+  --trace-corner:#d4d4de;
+  --trace-star:#e0e1fc;
+}
+html.contact-trace[data-theme="light"] {
+  --trace-base:246,248,251;
+  --trace-ink:#202128;
+  --trace-corner:#464652;
+  --trace-star:#343b95;
+}
+html.contact-trace[data-theme="pink"] {
+  --trace-base:237,46,142;
+  --trace-ink:#20121f;
+  --trace-corner:#452035;
+  --trace-star:#29102d;
+}
+html:root.contact-trace[data-direction][lang][data-theme] body .contact-dock.contact-dock--glass.contact-trace-ready {
+  --trace-field:var(--spectrum-base,var(--trace-base,9,9,11));
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
+  isolation:isolate;overflow:visible!important;
+}
+html:root.contact-trace[data-direction][lang][data-theme] body .contact-dock.contact-dock--glass.contact-trace-ready::before,
+html:root.contact-trace[data-direction][lang][data-theme] body .contact-dock.contact-dock--glass.contact-trace-ready::after {
+  content:none!important;display:none!important;animation:none!important;
+}
+html:root.contact-trace[data-direction][lang][data-theme] body .contact-dock.contact-trace-ready .dock-item {
+  position:relative!important;display:grid!important;place-items:center!important;
+  color:var(--trace-ink)!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+html:root.contact-trace[data-direction][lang][data-theme] body .contact-dock.contact-dock--glass.contact-trace-ready .dock-item::before,
+html:root.contact-trace[data-direction][lang][data-theme] body .contact-dock.contact-dock--glass.contact-trace-ready .dock-item::after {
+  content:none!important;display:none!important;background:none!important;
+  border:0!important;box-shadow:none!important;
+}
+html:root.contact-trace[data-direction][lang][data-theme] body .contact-dock.contact-trace-ready :is(.dock-icon,.dock-label,.dock-divider) {
+  display:none!important;
+}
+html:root.contact-trace[data-direction][lang][data-theme] body .contact-dock.contact-trace-ready .dock-item:focus-visible {
+  outline:2px solid var(--focus,var(--heading));outline-offset:3px;
+}
+.contact-trace-mark {
+  display:flex;align-items:center;justify-content:center;position:absolute;inset:0;
+  pointer-events:none;z-index:2;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.contact-trace-ready .dock-item:is(:hover,:focus-visible) .contact-trace-mark{transform:translateY(-2px)}
+.contact-command {
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  font:550 12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:-.055em;white-space:nowrap;
+}
+.contact-command .cmd-open,.contact-command .cmd-close {
+  position:absolute;top:0;color:color-mix(in srgb,var(--trace-ink) 52%,transparent);
+  opacity:0;pointer-events:none;transition:opacity .18s ease;
+}
+.contact-command .cmd-open{right:100%;margin-right:3px}
+.contact-command .cmd-close{left:100%;margin-left:3px}
+.contact-trace-ready .dock-item:is(:hover,:focus-visible) :is(.cmd-open,.cmd-close){opacity:1}
+.contact-copy-status{display:none}
+.contact-trace-ready .dock-item.is-copied .contact-command-text{display:none}
+.contact-trace-ready .dock-item.is-copied .contact-copy-status{display:inline}
+.contact-announcement{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html:root.contact-trace[data-direction][lang][data-theme] body .morph-dock .contact-trace-ready .morph-items {
+  justify-content:center!important;gap:12px!important;width:100%!important;isolation:isolate;
+}
+html:root.contact-trace[data-direction][lang][data-theme] body .morph-dock .contact-trace-ready .morph-items::before {
+  content:"";position:absolute;inset:2px -24px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgb(var(--trace-field)) 18%,rgba(var(--trace-field),.87) 45%,transparent 82%);
+}
+.contact-track {
+  position:absolute;left:8%;right:8%;bottom:18px;height:2px;z-index:-1;pointer-events:none;
+  opacity:.8;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--trace-ink) 52%,transparent) 0 1px,transparent 1px 5px);
+}
+.contact-signal {
+  position:absolute;display:flex;align-items:center;justify-content:center;
+  bottom:10px;left:var(--signal-x,50%);width:18px;height:18px;
+  transform:translateX(-50%) scale(.6);opacity:0;color:var(--signal-accent,var(--trace-star));
+  pointer-events:none;z-index:3;transition:left .38s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .25s ease;
+}
+.signal-active>.contact-signal{opacity:1;transform:translateX(-50%) scale(1)}
+.signal-core{display:grid;place-items:center;position:absolute;inset:0;filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 40%,transparent))}
+.signal-core svg{display:block;width:18px;height:18px}
+.contact-trail{
+  position:absolute;bottom:18px;height:2px;
+  background:linear-gradient(var(--trail-direction,90deg),transparent,var(--signal-accent,var(--trace-star)) 40%,var(--signal-accent,var(--trace-star)));
+  box-shadow:0 0 5px color-mix(in srgb,var(--signal-accent,var(--trace-star)) 30%,transparent);
+  opacity:0;pointer-events:none;z-index:2;
+}
+/* Footer: use the same row on every home and detailed case page. */
+html:root.contact-trace[data-direction][lang][data-theme] body .site-footer>.contact-dock.contact-dock--glass.contact-trace-ready {
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;
+  width:466px!important;max-width:calc(100vw - 24px)!important;
+  height:82px!important;box-sizing:border-box!important;gap:12px!important;padding:0!important;
+}
+html:root.contact-trace[data-direction][lang][data-theme] body .site-footer>.contact-dock.contact-trace-ready::before{
+  content:""!important;display:block!important;position:absolute;inset:2px -24px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgb(var(--trace-field)) 18%,rgba(var(--trace-field),.87) 45%,transparent 82%)!important;
+  opacity:1!important;filter:none!important;mask-image:none!important;-webkit-mask-image:none!important;box-shadow:none!important;
+}
+@media(min-width:641px){
+  html:root.contact-trace[data-direction][lang][data-theme] body .home-page .intro>.contact-dock-anchor.morph-dock{
+    --dock-full-w:466px!important;--dock-inner-w:440px!important;
+  }
+  html:root.contact-trace[data-direction][lang][data-theme] body .contact-dock.contact-trace-ready .dock-item{
+    width:76px!important;min-width:76px!important;max-width:76px!important;flex:0 0 76px!important;height:56px!important;
+  }
+}
+/* Portal: the case-card material at 87%, with a square feathered mask.
+   The four corner marks and star stay crisp above the soft background. */
+html:root.contact-trace[data-direction][lang][data-theme] body .home-page .intro>.contact-dock-anchor.morph-dock.is-side:not(.is-open){
+  width:76px!important;height:76px!important;
+}
+html:root.contact-trace[data-direction][lang][data-theme] body .morph-dock.is-side:not(.is-open)>.contact-dock.contact-trace-ready{
+  background:transparent!important;border-radius:0!important;
+}
+html:root.contact-trace[data-direction][lang][data-theme] body .contact-trace-ready .morph-trigger{
+  background:transparent!important;overflow:visible!important;color:var(--trace-ink);
+}
+.contact-trace-ready .morph-trigger>svg{display:none!important}
+.contact-fold{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  gap:6px;width:100%;height:100%;color:var(--trace-ink);font:500 10px/1.1 system-ui,sans-serif;letter-spacing:.005em;
+}
+.contact-fold::after{
+  content:"";position:absolute;inset:-9px;z-index:-1;pointer-events:none;
+  background:rgba(var(--trace-field),.87);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 12px,#000 calc(100% - 12px),transparent),linear-gradient(to bottom,transparent,#000 12px,#000 calc(100% - 12px),transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 12px,#000 calc(100% - 12px),transparent),linear-gradient(to bottom,transparent,#000 12px,#000 calc(100% - 12px),transparent);
+  mask-composite:intersect;
+}
+.contact-fold::before{
+  content:"";position:absolute;inset:5px;pointer-events:none;opacity:.88;
+  background:
+    linear-gradient(var(--trace-corner),var(--trace-corner)) left top/11px 1.5px,
+    linear-gradient(var(--trace-corner),var(--trace-corner)) left top/1.5px 11px,
+    linear-gradient(var(--trace-corner),var(--trace-corner)) right top/11px 1.5px,
+    linear-gradient(var(--trace-corner),var(--trace-corner)) right top/1.5px 11px,
+    linear-gradient(var(--trace-corner),var(--trace-corner)) left bottom/11px 1.5px,
+    linear-gradient(var(--trace-corner),var(--trace-corner)) left bottom/1.5px 11px,
+    linear-gradient(var(--trace-corner),var(--trace-corner)) right bottom/11px 1.5px,
+    linear-gradient(var(--trace-corner),var(--trace-corner)) right bottom/1.5px 11px;
+  background-repeat:no-repeat;transition:inset .22s cubic-bezier(.22,1,.36,1),opacity .2s ease;
+}
+.fold-spark{display:grid;place-items:center;color:var(--trace-star);flex-shrink:0}
+.fold-spark svg{display:block;width:25px;height:25px}
+.contact-trace-ready .morph-trigger:is(:hover,:focus-visible) .contact-fold::before{inset:3px;opacity:1}
+@media(max-width:640px){
+  html:root.contact-trace[data-direction][lang][data-theme] body .morph-dock .contact-trace-ready .morph-items{
+    gap:var(--mobile-dock-gap,8px)!important;
+  }
+  html:root.contact-trace[data-direction][lang][data-theme] body .site-footer>.contact-dock.contact-dock--glass.contact-trace-ready{
+    width:calc(100vw - 28px)!important;max-width:360px!important;gap:0!important;height:66px!important;
+  }
+  html:root.contact-trace[data-direction][lang][data-theme] body .site-footer>.contact-dock.contact-trace-ready .dock-item{
+    flex:1 1 0!important;min-width:0!important;max-width:none!important;width:auto!important;height:46px!important;
+  }
+  .contact-command{font-size:9px;letter-spacing:-.07em}
+  .contact-command .cmd-open,.contact-command .cmd-close{display:none}
+  .contact-track,.contact-trail{bottom:11px}
+  .contact-signal{bottom:4px;width:16px;height:16px}
+  .signal-core svg{width:16px;height:16px}
+  html:root.contact-trace[data-direction][lang][data-theme] body .home-page .intro>.contact-dock-anchor.morph-dock.is-side:not(.is-open){
+    width:66px!important;height:66px!important;
+  }
+  .contact-fold{font-size:9px;gap:4px}
+  .fold-spark svg{width:23px;height:23px}
+  .contact-fold::after{inset:-7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .contact-trace-mark,.contact-signal,.contact-command span,.contact-fold::before{transition:none!important}
+}
