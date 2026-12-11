@@ -1,0 +1,60 @@
+/* Command cursor: theme-aware crosshair and bracketed action labels. */
+#command-cursor-label{
+ position:fixed;top:0;left:0;z-index:10020;
+ pointer-events:none;visibility:hidden;opacity:0;
+ width:max-content;max-width:calc(100vw - 8px);
+ contain:layout style;
+ --cl-ink:#f4f4f7;--cl-field:rgba(16,16,19,.96);--cl-soft:rgba(244,244,247,.58);--cl-accent:#d1d6e5;
+ font-family:"Unbounded",system-ui,sans-serif;
+ font-weight:400;font-size:10px;line-height:1.35;letter-spacing:-.035em;color:var(--cl-ink);
+}
+html[data-theme="light"] #command-cursor-label{--cl-ink:#18181c;--cl-field:rgba(250,250,253,.97);--cl-soft:rgba(25,25,30,.56);--cl-accent:#39439d}
+#command-cursor-label.cl-visible{visibility:visible;opacity:1}
+#command-cursor-label[data-kind="spotify"],#command-cursor-label[data-kind="spotify-concept"]{--cl-accent:#1ed760}
+html[data-theme="light"] #command-cursor-label:is([data-kind="spotify"],[data-kind="spotify-concept"]){--cl-accent:#087d39}
+#command-cursor-label[data-kind="linkedin"]{--cl-accent:#66adff}
+html[data-theme="light"] #command-cursor-label[data-kind="linkedin"]{--cl-accent:#0a66c2}
+#command-cursor-label[data-kind="telegram"]{--cl-accent:#26a5e4}
+html[data-theme="light"] #command-cursor-label[data-kind="telegram"]{--cl-accent:#1478a3}
+#command-cursor-label[data-kind="case"]{--cl-accent:#e0e1fc}
+html[data-theme="light"] #command-cursor-label[data-kind="case"]{--cl-accent:#343b95}
+#command-cursor-label .cl-plate{
+ position:relative;display:flex;align-items:center;gap:7px;
+ min-height:25px;padding:6px 9px;white-space:nowrap;box-sizing:border-box;
+ background:var(--cl-field);color:var(--cl-ink);
+ transition:transform 130ms cubic-bezier(.2,.8,.2,1);
+}
+#command-cursor-label.cl-pressed .cl-plate{transform:scale(.94)}
+#command-cursor-label .cl-action{width:12px;height:12px;flex:none;color:var(--cl-accent)}
+#command-cursor-label[data-action="none"] .cl-action{display:none}
+#command-cursor-label .cl-status{flex:none;display:block;width:4px;height:4px;background:var(--cl-accent)}
+/* Command: no surrounding box, just compact command-line brackets. */
+#command-cursor-label .cl-plate{
+ padding:7px 10px;gap:5px;
+}
+#command-cursor-label .cl-plate::before{content:"[";color:var(--cl-accent);font-weight:500}
+#command-cursor-label .cl-plate::after{content:"]";color:var(--cl-accent);font-weight:500}
+#command-cursor-label .cl-status{display:none}
+@media (hover:hover) and (pointer:fine){
+ html:root.command-cursor-enabled[lang][data-theme]{
+  --fig-cursor:var(--command-cursor-native)!important;
+  --fig-cursor-case:var(--command-cursor-native)!important;
+  cursor:var(--command-cursor-native)!important;
+ }
+ html:root.command-cursor-enabled[lang][data-theme] body,
+ html:root.command-cursor-enabled[lang][data-theme] body :is(a,button,[role="button"],label,summary),
+ html:root.command-cursor-enabled[lang][data-theme] body .works .case-link *,
+ html:root.command-cursor-enabled[lang][data-theme] body :is(.concept-card,.concept-marquee__tile,.now-playing) *,
+ html:root.command-cursor-enabled[lang][data-theme] body :is(.concept-card,.concept-marquee__tile,.now-playing,.study-image,.remate-zoom,.nova-opening-phone,.nova-flow-card img,.nova-pair img,.nova-triple img,.nova-kitchen img,.nova-asyncline img){
+  cursor:var(--command-cursor-native)!important;
+ }
+ html:root.command-cursor-enabled[lang][data-theme] body :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),textarea,[contenteditable="true"]){cursor:text!important}
+ html:root.command-cursor-enabled[lang][data-theme] body input[type="range"]{cursor:ew-resize!important}
+ html:root.command-cursor-enabled[lang][data-theme] body :is(select,input[type="checkbox"],input[type="radio"]){cursor:default!important}
+ html:root.command-cursor-enabled[lang][data-theme] body .concept-marquee.is-dragging,
+ html:root.command-cursor-enabled[lang][data-theme] body .concept-marquee.is-dragging *{cursor:grabbing!important}
+ html:root.command-cursor-enabled[lang][data-theme] body .now-playing:hover:not(:focus-visible) .np-tip{opacity:0!important;visibility:hidden!important}
+ html:root.command-cursor-enabled[lang][data-theme] body .cursor-tooltip{display:none!important}
+}
+@media (hover:none),(pointer:coarse){#command-cursor-label{display:none!important}}
+@media(prefers-reduced-motion:reduce){#command-cursor-label .cl-plate{transition:none!important}}
