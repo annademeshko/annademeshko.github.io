@@ -323,8 +323,8 @@
     // The chosen palette has a separate intensity for the homepage and case study.
     const themeSettings={
       dark:{name:'Spectrum',opacity:home?.50:.20,grain:home?.05:.02},
-      light:{name:'Rose & cobalt',opacity:home?.85:.60,grain:0},
-      pink:{name:'Black cherry',opacity:home?.85:.40,grain:0}
+      light:{name:'Rose & cobalt',opacity:home?.85:.20,grain:0},
+      pink:{name:'Black cherry',opacity:home?.85:.20,grain:0}
     }[theme];
     prefs.opacity=themeSettings.opacity;
     prefs.grain=themeSettings.grain;
