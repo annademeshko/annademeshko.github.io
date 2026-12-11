@@ -1,0 +1,602 @@
+/* Approved Profile layout, bilingual display typography and responsive contacts. */
+html.portfolio-profile[data-direction][lang] body .home-page .intro{
+gap:20px;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy{
+width:min(820px,100%);max-width:100%;
+  gap:8px;
+  align-items:center;
+  text-align:center;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy #intro-title{
+font-size:clamp(42px,5.25vw,68px);
+  line-height:1.04;
+  letter-spacing:-.043em;
+  margin:2px 0 7px;
+  text-wrap:balance;
+}
+.hero-greeting{
+display:flex;align-items:center;justify-content:center;gap:8px;
+  font:500 13px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:-.025em;color:var(--heading);min-height:23px;
+}
+.hero-greeting-text{
+display:block;white-space:nowrap;will-change:transform,opacity;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy .hero-profile-facts{
+display:flex;flex-direction:column;align-items:center;gap:7px;width:100%;margin:0;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-role{
+font:560 clamp(16px,1.8vw,20px)/1.4 system-ui,sans-serif;
+  letter-spacing:-.025em;color:var(--heading);margin:0;
+}
+.hero-role-separator{
+opacity:.55;padding:0 2px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-domains{
+font:500 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:-.035em;color:color-mix(in srgb,var(--heading) 66%,transparent);
+  margin:1px 0 0;
+  text-wrap:balance;
+}
+.hero-domains span{
+opacity:.6
+}
+.hero-positioning{
+width:min(700px,100%);margin:15px auto 0;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-impact{
+max-width:650px;margin:0 auto;font:400 clamp(16px,1.45vw,18px)/1.55 system-ui,sans-serif;
+  color:var(--text);letter-spacing:-.015em;text-wrap:pretty;
+}
+html.portfolio-profile .hero-impact strong{
+font-weight:620;color:var(--heading)
+}
+@media(max-width:640px){
+html.portfolio-profile[data-direction][lang] body .home-page .intro{
+gap:16px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy{
+gap:6px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy #intro-title{
+font-size:clamp(36px,10.4vw,47px);margin:0 0 6px;
+}
+.hero-greeting{
+font-size:12px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-role{
+font-size:15px;line-height:1.4
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-domains{
+font-size:10px;line-height:1.6
+}
+.hero-positioning{
+margin-top:11px;max-width:360px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-impact{
+font-size:14px;line-height:1.55;text-wrap:pretty
+}
+}
+@media(prefers-reduced-motion:reduce){
+.hero-greeting-text{
+will-change:auto
+}
+}
+html.portfolio-profile.spectrum-flow-active .home-page .intro-copy::before{
+inset:-92px -110px;
+  background:radial-gradient(ellipse at 50% 52%,
+    rgba(var(--spectrum-base,9,9,11),.91) 0%,
+    rgba(var(--spectrum-base,9,9,11),.86) 28%,
+    rgba(var(--spectrum-base,9,9,11),.72) 48%,
+    rgba(var(--spectrum-base,9,9,11),.43) 64%,
+    rgba(var(--spectrum-base,9,9,11),.10) 82%,
+    transparent 98%);
+}
+.hero-greeting{
+font-size:15px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-domains{
+font-size:12px
+}
+.hero-metric-inline{
+white-space:nowrap
+}
+@media(max-width:640px){
+html.portfolio-profile.spectrum-flow-active .home-page .intro-copy::before{
+inset:-70px -14px;
+    background:radial-gradient(ellipse at 50% 52%,
+      rgba(var(--spectrum-base,9,9,11),.92) 0%,
+      rgba(var(--spectrum-base,9,9,11),.82) 35%,
+      rgba(var(--spectrum-base,9,9,11),.61) 57%,
+      rgba(var(--spectrum-base,9,9,11),.24) 77%,
+      transparent 99%);
+}
+.hero-greeting{
+font-size:13px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-domains{
+font-size:11px
+}
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy{
+width:min(1130px,100%);max-width:100%;gap:0;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy #intro-title{
+display:inline-flex;flex:0 0 auto;align-items:baseline;justify-content:center;
+  width:max-content;max-width:none;
+  font-family:"EB Garamond",Georgia,serif;
+  font-size:var(--hero-title-size,clamp(17px,5vw,36px));
+  line-height:1.13;
+  letter-spacing:-.043em;font-weight:400;
+  margin:0 0 16px;
+  padding:0;
+  gap:.21em;
+  white-space:nowrap;text-wrap:nowrap;
+}
+html.portfolio-profile #intro-title :is(.hero-hello,.hero-static-name,.hero-hello-reserve,.hero-hello-reserve span,.hero-greeting-text){
+font:inherit;letter-spacing:inherit;white-space:nowrap;color:inherit;
+  text-transform:none;
+}
+.hero-hello{
+display:inline-grid;align-items:baseline;justify-items:end;min-width:0;
+  overflow:clip;
+}
+.hero-hello-reserve,.hero-hello>.hero-greeting-text{
+grid-area:1/1
+}
+.hero-hello-reserve{
+display:inline-grid;visibility:hidden;pointer-events:none
+}
+.hero-hello-reserve>span{
+grid-area:1/1;justify-self:end
+}
+.hero-hello>.hero-greeting-text{
+justify-self:end;display:block;will-change:auto
+}
+.hero-static-name{
+display:inline-block;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy .hero-profile-facts{
+gap:10px;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-role{
+font:500 clamp(17px,1.8vw,22px)/1.4 system-ui,sans-serif;
+  letter-spacing:-.03em;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-domains{
+font:500 12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:-.025em;color:color-mix(in srgb,var(--heading) 74%,transparent);margin:0;
+}
+.hero-positioning{
+width:min(650px,100%);margin:13px auto 0
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-impact{
+max-width:620px;text-wrap:balance;font-size:17px;line-height:1.58;
+}
+html.portfolio-profile.spectrum-flow-active .home-page .intro-copy::before{
+inset:-78px -24px;
+  background:radial-gradient(ellipse at 50% 48%,
+    rgba(var(--spectrum-base,9,9,11),.90) 0%,
+    rgba(var(--spectrum-base,9,9,11),.83) 35%,
+    rgba(var(--spectrum-base,9,9,11),.64) 56%,
+    rgba(var(--spectrum-base,9,9,11),.27) 74%,
+    transparent 96%);
+}
+@media(min-width:851px){
+html.portfolio-profile[data-direction][lang] body .home-page .intro{
+gap:26px
+}
+}
+@media(max-width:640px){
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy #intro-title{
+margin:0 0 10px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy .hero-profile-facts{
+gap:7px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-role{
+font-size:15px;line-height:1.4
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-domains{
+font-size:10px
+}
+.hero-positioning{
+max-width:355px;margin-top:8px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-impact{
+font-size:14px;line-height:1.55
+}
+html.portfolio-profile.spectrum-flow-active .home-page .intro-copy::before{
+inset:-65px -12px;
+    background:radial-gradient(ellipse at 50% 52%,
+      rgba(var(--spectrum-base,9,9,11),.92) 0%,
+      rgba(var(--spectrum-base,9,9,11),.82) 35%,
+      rgba(var(--spectrum-base,9,9,11),.61) 57%,
+      rgba(var(--spectrum-base,9,9,11),.24) 77%,
+      transparent 99%);
+}
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy #intro-title{
+translate:var(--hero-title-shift,0px) 0;
+}
+.hero-hello{
+width:var(--greeting-width,max-content);
+  flex:0 0 auto;
+  grid-template-columns:minmax(0,1fr);
+}
+.hero-hello-reserve{
+width:max-content;max-width:none;justify-self:end
+}
+.hero-hello>.hero-greeting-text{
+max-width:none
+}
+@font-face{
+font-family:"Unbounded";src:url("/assets/fonts/unbounded.ttf") format("truetype");
+ font-weight:200 900;font-style:normal;font-display:swap;
+}
+html[data-accent-font="unbounded"]{
+--accent-face:"Unbounded",sans-serif;--accent-weight:350;--accent-width:100%;--accent-tracking:-.057em;--hero-max:52;
+}
+html:root[data-accent-font]:not([data-accent-font="classic"])[lang][data-theme] body :is(.footer-title.serif-title,.home-page .split-heading h2,.home-page .selected-cases-heading,.home-page .concepts-heading,.home-page .aw-section-heading,.aw-lab .aw-headline,.aw-lab .aw-stage h4,.aw-lab .aw-value-lead){
+font-family:var(--accent-face)!important;font-weight:var(--accent-weight)!important;
+ font-stretch:var(--accent-width)!important;letter-spacing:var(--accent-tracking)!important;
+ font-style:normal!important;font-synthesis:none!important;
+ overflow-wrap:normal;word-break:normal;text-wrap:balance;
+}
+html:root[data-accent-font]:not([data-accent-font="classic"])[data-direction][lang][data-theme] body .home-page :is(.split-heading h2,.selected-cases-heading,.concepts-heading,.aw-section-heading){
+font-size:clamp(29px,4.5vw,65px)!important;
+ line-height:1.13!important;
+}
+html:root[data-accent-font]:not([data-accent-font="classic"])[lang][data-theme] body .footer-title.serif-title{
+font-size:clamp(29px,5vw,70px)!important;
+ line-height:1.15!important;
+}
+html:root[data-accent-font]:not([data-accent-font="classic"])[lang][data-theme] body .aw-lab .aw-headline,
+html:root[data-accent-font]:not([data-accent-font="classic"])[lang][data-theme] body .aw-lab .aw-value-lead{
+font-size:clamp(29px,3.4vw,49px)!important;line-height:1.13!important;
+}
+html:root[data-accent-font]:not([data-accent-font="classic"])[lang][data-theme] body .aw-lab .aw-stage h4{
+font-size:clamp(23px,2.35vw,34px)!important;line-height:1.18!important;
+ letter-spacing:var(--accent-tracking)!important;
+}
+html[data-accent-font]:not([data-accent-font="classic"]) :is(.aw-headline,.aw-value-lead) em{
+font-style:normal!important;font-family:inherit!important;font-weight:inherit!important;
+}
+html:root.portfolio-profile[data-accent-font][data-direction][lang] body .home-page .intro-copy #intro-title{
+font-family:var(--accent-face)!important;font-weight:var(--accent-weight)!important;
+ font-stretch:var(--accent-width)!important;letter-spacing:var(--accent-tracking)!important;
+ font-style:normal!important;font-synthesis:none!important;
+}
+html.portfolio-profile #intro-title :is(.hero-hello,.hero-static-name,.hero-hello-reserve,.hero-hello-reserve span,.hero-greeting-text){
+font-family:inherit!important;font-weight:inherit!important;font-stretch:inherit!important;letter-spacing:inherit!important;
+}
+@media(max-width:850px){
+html:root[data-accent-font]:not([data-accent-font="classic"])[lang][data-theme] body .aw-lab .aw-stage h4{
+font-size:clamp(24px,5vw,32px)!important
+}
+}
+@media(max-width:640px){
+html:root[data-accent-font]:not([data-accent-font="classic"])[data-direction][lang][data-theme] body .home-page :is(.split-heading h2,.selected-cases-heading,.concepts-heading,.aw-section-heading){
+font-size:clamp(23px,6.1vw,36px)!important;
+}
+html:root[data-accent-font]:not([data-accent-font="classic"])[lang][data-theme] body .aw-lab :is(.aw-headline,.aw-value-lead){
+font-size:clamp(23px,6.8vw,34px)!important
+}
+html:root[data-accent-font]:not([data-accent-font="classic"])[lang][data-theme] body .footer-title.serif-title{
+font-size:clamp(24px,6.5vw,36px)!important
+}
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy #intro-title{
+translate:0 0!important;transform:none!important;align-items:baseline;
+ margin-inline:auto;max-width:none;gap:.22em;
+}
+html.portfolio-profile #intro-title .hero-hello{
+display:inline-block;position:relative;
+ width:var(--greeting-width,max-content);flex:0 0 auto;overflow:hidden;
+ transition:width 410ms cubic-bezier(.22,1,.36,1);
+ vertical-align:baseline;
+}
+html.portfolio-profile #intro-title .hero-hello-reserve{
+position:absolute;display:inline-grid;left:0;top:0;width:max-content;visibility:hidden;pointer-events:none;
+}
+html.portfolio-profile #intro-title .hero-hello-reserve span{
+grid-area:1/1;justify-self:start;display:block;width:max-content;
+}
+html.portfolio-profile #intro-title .hero-greeting-text{
+display:block;width:max-content;max-width:none;text-align:right;margin-left:auto;
+}
+html.portfolio-profile #intro-title.hero-fit .hero-hello{
+transition:none!important
+}
+html.portfolio-profile #intro-title .hero-static-name{
+flex:0 0 auto
+}
+@media(prefers-reduced-motion:reduce){
+html.portfolio-profile #intro-title .hero-hello{
+transition:none!important
+}
+}
+@font-face{
+font-family:"Golos Text";src:url("/assets/fonts/golos-text.ttf") format("truetype");
+ font-weight:400 900;font-style:normal;font-display:swap;
+}
+html[data-body-font="golos"]{
+--reading-face:"Golos Text",sans-serif
+}
+html[data-body-font]:not([data-body-font="current"]) body{
+font-family:var(--reading-face)!important;
+}
+html[data-body-font]:not([data-body-font="current"]) body :is(button,input,select,textarea){
+font-family:var(--reading-face);
+}
+html[data-body-font][data-direction][lang] body .home-page .intro-copy p.hero-domains{
+font-family:var(--reading-face)!important;
+ font-size:12px;letter-spacing:0;
+}
+html[data-body-font][data-direction][lang] body .home-page .intro-copy p.hero-role{
+font-weight:550;letter-spacing:-.025em;
+}
+html[data-body-font][data-direction][lang] body .home-page .intro-copy p.hero-impact{
+max-width:650px;font-size:17px;line-height:1.55;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-command{
+font-family:"Unbounded",sans-serif!important;font-weight:400;
+ font-size:10.8px;letter-spacing:-.055em;line-height:1.25;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-fold{
+font-family:"Unbounded",sans-serif!important;font-weight:400;
+ font-size:9px;letter-spacing:-.04em;
+}
+html.portfolio-profile #intro-title .hero-hello{
+transition-duration:270ms;
+}
+@media(max-width:640px){
+html[data-body-font][data-direction][lang] body .home-page .intro-copy p.hero-domains{
+font-size:10px
+}
+html[data-body-font][data-direction][lang] body .home-page .intro-copy p.hero-impact{
+font-size:14px;line-height:1.55
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .home-page .intro>.contact-dock-anchor.morph-dock{
+--mobile-dock-icon:clamp(44px,13.2vw,54px);
+  --mobile-dock-gap:clamp(4px,1.9vw,9px);
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-command{
+font-size:clamp(8px,2.24vw,9.3px);letter-spacing:-.065em;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-fold{
+font-size:8px;letter-spacing:-.05em
+}
+}
+@font-face{
+font-family:"Greeting Noto SC";
+ src:url("/assets/fonts/greeting-sc.woff2") format("woff2");
+ font-weight:400;font-style:normal;font-display:swap;
+ unicode-range:U+4F60,U+597D;
+}
+@font-face{
+font-family:"Greeting Noto JP";
+ src:url("/assets/fonts/greeting-jp.woff2") format("woff2");
+ font-weight:400;font-style:normal;font-display:swap;
+ unicode-range:U+3053,U+3093,U+306B,U+3061,U+306F;
+}
+html.portfolio-profile #intro-title :is(.hero-hello-reserve span,.hero-greeting-text):lang(zh-CN){
+font-family:"Unbounded","Greeting Noto SC","PingFang SC",sans-serif!important;
+}
+html.portfolio-profile #intro-title :is(.hero-hello-reserve span,.hero-greeting-text):lang(ja){
+font-family:"Unbounded","Greeting Noto JP","Hiragino Sans",sans-serif!important;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro{
+gap:24px;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy #intro-title{
+margin:0 0 14px;
+ line-height:1.16;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy .hero-profile-facts{
+gap:6px;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-role{
+font-size:12px;
+ font-weight:550;
+ line-height:1.5;
+ letter-spacing:0;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-domains{
+font-size:11px;
+ line-height:1.5;
+ letter-spacing:0;
+ color:color-mix(in srgb,var(--heading) 68%,transparent);
+}
+html.portfolio-profile .hero-positioning{
+width:min(600px,100%);
+ margin:14px auto 0;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-impact{
+font-size:16px;
+ line-height:1.6;
+ max-width:600px;
+}
+html.portfolio-profile.spectrum-flow-active .home-page .intro-copy::before{
+inset:-75px 10%;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body{
+--profile-contact-width:min(840px,calc(100vw - 36px));
+ --profile-contact-gap:16px;
+ --profile-contact-padding:14px;
+ --profile-contact-height:90px;
+ --profile-contact-font:clamp(11px,2.7vw,21.6px);
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .home-page .intro>.contact-dock-anchor.morph-dock{
+--dock-full-w:var(--profile-contact-width)!important;
+ --dock-inner-w:var(--profile-contact-width)!important;
+ --dock-full-h:var(--profile-contact-height)!important;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .home-page .intro>.morph-dock:not(.is-side),
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .home-page .intro>.morph-dock.is-side.is-open{
+width:var(--profile-contact-width)!important;height:var(--profile-contact-height)!important;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .morph-dock .contact-trace-ready .morph-items,
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .site-footer>.contact-dock.contact-dock--glass.contact-trace-ready{
+box-sizing:border-box!important;
+ gap:var(--profile-contact-gap)!important;
+ padding:0 var(--profile-contact-padding)!important;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .site-footer>.contact-dock.contact-dock--glass.contact-trace-ready{
+width:var(--profile-contact-width)!important;
+ height:var(--profile-contact-height)!important;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-dock.contact-dock--glass.contact-trace-ready .dock-item{
+flex:1 1 0!important;min-width:0!important;max-width:none!important;width:auto!important;
+ height:60px!important;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-command{
+font-size:var(--profile-contact-font);
+ font-weight:400;
+ line-height:1.3;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-track,
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-trail{
+bottom:17px;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-signal{
+bottom:9px;
+}
+@media(max-width:850px){
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body{
+--profile-contact-gap:8px;
+  --profile-contact-padding:10px;
+}
+}
+@media(max-width:640px){
+html.portfolio-profile[data-direction][lang] body .home-page .intro{
+gap:20px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy #intro-title{
+margin:0 0 12px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy .hero-profile-facts{
+gap:5px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-role{
+font-size:12px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-domains{
+font-size:10px
+}
+html.portfolio-profile .hero-positioning{
+margin-top:11px;width:min(355px,100%)
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-impact{
+font-size:14px;line-height:1.55
+}
+html.portfolio-profile.spectrum-flow-active .home-page .intro-copy::before{
+inset:-65px -12px
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body{
+--profile-contact-width:calc(100vw - 24px);
+  --profile-contact-gap:2px;
+  --profile-contact-padding:6px;
+  --profile-contact-height:76px;
+  --profile-contact-font:clamp(9.8px,3.15vw,15.2px);
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-dock.contact-dock--glass.contact-trace-ready .dock-item{
+height:48px!important;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-track,
+ html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-trail{
+bottom:13px
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-signal{
+bottom:6px
+}
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-role{
+font-size:17px;line-height:1.45;font-weight:550;
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-domains{
+font-size:16px;line-height:1.45;letter-spacing:-.025em;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body{
+--profile-contact-width:min(620px,calc(100vw - 32px));
+ --profile-contact-gap:12px;
+ --profile-contact-padding:10px;
+ --profile-contact-height:76px;
+ --profile-contact-font:clamp(11px,2.1vw,14.4px);
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-dock.contact-dock--glass.contact-trace-ready .dock-item{
+height:48px!important;
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-track,
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-trail{
+bottom:14px
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .contact-trace-ready .contact-signal{
+bottom:6px
+}
+html.portfolio-profile[data-hero-layout="profile"][data-direction][lang] body .home-page .intro{
+gap:20px;padding-block:64px 72px!important;
+}
+html.portfolio-profile[data-hero-layout="profile"][data-direction][lang] body .home-page .intro-copy #intro-title{
+margin:0 0 12px
+}
+html.portfolio-profile[data-hero-layout="profile"][data-direction][lang] body .home-page .intro-copy .hero-profile-facts{
+gap:6px
+}
+html.portfolio-profile[data-hero-layout="profile"] .hero-positioning{
+margin-top:16px;max-width:555px
+}
+@media(max-width:640px){
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-role{
+font-size:15px
+}
+html.portfolio-profile[data-direction][lang] body .home-page .intro-copy p.hero-domains{
+font-size:14px
+}
+html.portfolio-profile[data-hero-layout="profile"][data-direction][lang] body .home-page .intro{
+padding-block:56px 56px!important;gap:18px
+}
+html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body{
+--profile-contact-width:calc(100vw - 24px);
+  --profile-contact-gap:2px;--profile-contact-padding:6px;
+  --profile-contact-height:66px;--profile-contact-font:clamp(9px,2.75vw,12px);
+}
+}
+.hero-profile-spacer{
+display:none
+}
+html.portfolio-profile[data-hero-layout="profile"] .home-page .intro>.hero-profile-spacer{
+display:block;flex:0 0 76px;height:76px;width:1px;
+ margin-top:4px;visibility:hidden;pointer-events:none;
+}
+@media(max-width:640px){
+html.portfolio-profile[data-hero-layout="profile"] .home-page .intro>.hero-profile-spacer{
+flex-basis:66px;height:66px;
+}
+}
+/* Release: square portrait in the Russian locale. */
+html:root.portfolio-profile[data-direction][lang="ru"] body .home-page .intro>.intro-photo-wrap,
+html:root.portfolio-profile[data-direction][lang="ru"] body .home-page .intro>.intro-photo-wrap :is(img,canvas) {
+ border-radius:0!important;
+}
+/* The greeting itself is an unstyled pause/resume control. */
+html.portfolio-profile #intro-title button.hero-hello {
+ font:inherit;letter-spacing:inherit;color:inherit;
+ appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;padding:0;
+ margin:0;cursor:pointer;min-height:0;
+}
+html.portfolio-profile #intro-title button.hero-hello:focus-visible {
+ outline:1px solid currentColor;outline-offset:4px;
+}
+/* Reading text uses the chosen pair consistently across portfolio and case pages. */
+html[data-body-font="golos"][data-direction][lang] body .home-page :is(.split-name,.split-meta,.split-title,.split-about,.split-subhead,.split-result,.split-link,.split-outcome,.hero-role,.hero-impact,.hero-domains),
+html[data-body-font="golos"] body .page :is(p,li,dt,dd,figcaption,.aw-output,.aw-tool,.aw-value-points h4,.dc-intro h4,.dc-skill h5):not(.aw-headline,.aw-value-lead,.aw-section-heading,.footer-title) {
+ font-family:var(--reading-face)!important;
+}
+/* Keep the footer's feathered contact wash inside narrow viewports. */
+@media(max-width:640px){
+ html:root[data-accent-font="unbounded"][data-direction][lang][data-theme] body .site-footer>.contact-dock.contact-trace-ready::before{
+  inset-inline:-8px!important;
+ }
+}
