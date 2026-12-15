@@ -28,8 +28,8 @@ html.spectrum-flow-active #fluid {
 html.spectrum-flow-active .page { background:transparent !important; }
 /* One continuous wash. Only the background canvas blends into the theme base.
    Case pages already use a lower shader intensity. */
-html.spectrum-flow-active #spectrum-flow { opacity:.48; }
-html.spectrum-flow-active body:has(.home-page) #spectrum-flow { opacity:.20; }
+html.spectrum-flow-active #spectrum-flow { opacity:.584; }
+html.spectrum-flow-active body:has(.home-page) #spectrum-flow { opacity:.36; }
 html[data-direction] body .home-page .work .case-card > :is(.project-rim,.case-matte-scrim) {
   display:none!important;
   animation:none!important;

@@ -30,23 +30,26 @@ const journey=document.querySelector('#about-me .journey');if(!journey)return;
 const $=q=>journey.querySelector(q),canvas=$('canvas'),ctx=canvas.getContext('2d');
 const russian=document.documentElement.lang==='ru';
 const entries=russian?[
-['Владивосток','Я родилась на Дальнем Востоке, на берегу Тихого океана.'],
-['Санкт-Петербург','За семь лет в Петербурге я изучила лингвистику и окончила магистратуру по информационной безопасности.'],
-['Черногория','Почти два года жила в Черногории. Работала ML-инженером и занималась компьютерным зрением.'],
-['Белград','На фрилансе проектировала мобильные приложения. В remate решала, кто платит за корт, если четвёртый игрок не придёт.'],
-['Средневековье','Стоит мне увидеть замок, и я уже хочу знать, кто его построил. Особенно интересуюсь историей тамплиеров и Тевтонского ордена.'],
-['Мир вокруг','Путешествую, учу языки и узнаю, как живут люди в разных странах. Играю на скрипке и фортепиано, зимой катаюсь на сноуборде.'],
-['Создаю продукты','Рисую эскиз и с помощью ИИ пишу код прототипа. Проверяю гипотезы с пользователями, дорабатываю дизайн и превращаю идею в приложение.']
+["Владивосток","Я родилась на Дальнем Востоке, во Владивостоке. А после школы переехала на другой конец страны, в Петербург."],
+["Санкт-Петербург","Здесь я выучилась на прикладного лингвиста, а потом окончила магистратуру по информационной безопасности в ИТМО (самый лучший университет, на мой взгляд)."],
+["Черногория","Потом я переехала в Черногорию. Почти два года жила там, работала ML-инженером и занималась компьютерным зрением."],
+["Белград","А затем был Белград. Здесь я перешла в дизайн и начала проектировать мобильные приложения на фрилансе."],
+["Древний Рим","Моя Римская империя — это Римская империя."],
+["Средневековье","Вижу замок — и мне уже надо знать, кто его построил и что там происходило. А если в истории замешаны тамплиеры или Тевтонский орден, я пропала."],
+["Мир вокруг","Путешествую, рисую эскизы, играю на скрипке и фортепиано, катаюсь на сноуборде и учу квенья. Да, эльфийский."],
+["Создаю продукты","Люблю, когда из «А что, если…» получается «Смотри, работает!». Рисую эскиз, с помощью ИИ пишу код прототипа и проверяю идею с пользователями."]
 ]:[
 ['Vladivostok','I was born in the Russian Far East, on the Pacific coast.'],
 ['St Petersburg','I moved across the country and spent seven years here. I studied linguistics, then earned a master’s in information security.'],
 ['Montenegro','I spent nearly two years in Montenegro. While living there, I worked as a machine learning engineer specialising in computer vision.'],
 ['Belgrade','In Belgrade, I designed mobile apps as a freelancer. One question I worked on in remate was who pays if the fourth player never shows up.'],
+['Ancient Rome','My Roman Empire is the Roman Empire.'],
 ['Medieval history','Show me a castle and I’ll want to know who built it. I’m particularly drawn to the Knights Templar and the Teutonic Order.'],
-['Exploring the world','I love travelling, learning languages and finding out how people live. Back home, I play the violin and piano. In winter, I snowboard.'],
+['Exploring the world','I travel, sketch, play the violin and piano, and snowboard in winter. I’m also learning Quenya. Yes, Elvish.'],
 ['Building products','I sketch an idea, then use AI to help me code a prototype. I test my assumptions with people, refine the design and build the app.']
 ];
 const pi=Math.PI,sin=Math.sin,cos=Math.cos,cl=x=>Math.max(0,Math.min(x,1)),ease=x=>cl(x)**2*(3-2*cl(x));
+const productIndex=entries.length-1;
 const petals=[],bars=[],motions=entries.map(()=>[]);
 function generate(k){
  const groups=[[],[],[],[],[]];
@@ -82,15 +85,29 @@ function generate(k){
  if(k===0){
  ridge([0,154,100,181,173,165,238,183,327,208,382,198,475,234,617,227,768,164,846,175,949,145,1000,164],5);
  town(40,245,242,5);town(774,960,242,3);
- for(let x of [307,693]){
- path(1,x-28,247,x-4,38,x+4,38,x+28,247,x+19,247,x,106,x-19,247,x-28,247);
- line(1,x-17,204,x+17,204);line(2,x-21,235,x+21,235);
- for(let j=0;j<17;j++)for(let d of [-1,1])line(2,x+d*(5+j*.52),47+j*5.2,x+d*(184-8.8*j),187);
- for(let j=0;j<4;j++){
-  line(4,x-5-j,49+j*11,x+5+j,49+j*11);
-  motion(4,(p,t,a)=>p.alpha-=a*.44*(.5+.5*cos(t*2.7-j*.88)));
+ // Golden Horn: twin splayed pylons, cargo cranes and a passing ship.
+ for(let x of [293,707]){
+  for(let d of [-1,1]){
+   const X=u=>x+d*u;
+   path(1,X(4),246,X(4),192,X(31),36,X(38),36,X(13),193,X(15),246,X(4),246);
+   line(2,X(35),39,X(9),189);
+   for(let j=0;j<15;j++)line(2,X(36-j*1.17),45+j*6.4,X(201-j*11.7),187);
+   for(let j=0;j<3;j++){
+    line(4,X(31-j*1.8),42+j*10,X(38-j*1.8),42+j*10);
+    motion(4,(p,t,a)=>p.alpha-=a*.44*(.5+.5*cos(t*2.7-j*.88)));
+   }
+  }
+  box(1,x-21,237,42,10);line(1,x-12,156,x+12,156);
  }
+ for(let x of [83,144,845,898]){
+  const y=122+12*cos(x);
+  path(1,x-8,187,x-4,y,x+4,y,x+9,187);
+  path(1,x-20,y+11,x+42,y-23,x-3,y+17,x-20,y+11);
+  line(2,x+39,y-20,x+39,y+8);line(2,x-3,y,x-9,y-14);line(2,x-9,y-14,x+31,y-16);
  }
+ path(1,418,231,565,231,550,245,431,245,418,231);
+ box(1,445,219,66,12);box(2,454,211,28,8);line(2,462,202,462,211);
+ for(let x=452;x<507;x+=8)line(2,x,224,x+3,224);
  for(let y of [187,192,195])line(1,6,y,994,y);
  for(let x of [67,139,220,780,861,933])box(2,x,195,5,50);
  }else if(k===1){
@@ -102,17 +119,54 @@ function generate(k){
  for(let i of [204,334,464]){box(1,X(i)-12,218,24,28);if(i<460)arc(1,X(i+65),244,54,22)}
  for(let i=231;i<480;i+=46){let x=X(i);line(2,x,182,x,203);arc(2,x,179,3,4,0,2*pi);motion(2,(p,t,a)=>p.glow=a*(.55+.45*sin(t*1.65+x*.022)))}
  }
- tower(531,151,15,243,29);box(1,524,101,14,24);line(1,531,27,531,105);path(1,524,101,531,57,538,101);
- arc(1,531,173,8,8,0,2*pi);line(2,531,172,535,170);
- for(let x of [420,568]){box(1,x,202,48,41);arc(1,x+24,202,24,31);line(2,x+24,158,x+24,172);for(let a=5;a<48;a+=8)line(2,x+a,210,x+a,239)}
- for(let x of [145,844]){box(1,x-24,148,48,55);arc(1,x,148,24,26);line(1,x,111,x,122);for(let i=-2;i<3;i++)line(2,x+i*9,155,x+i*9,199)}
+ // Tiered baroque belfry and needle spire between the bridge leaves.
+ const cx=490;
+ for(let [y,w,h] of [[174,25,69],[141,18,31],[115,12,24],[96,7,17]]){
+  box(1,cx-w,y,2*w,h);
+  box(1,cx-w-4,y-4,2*w+8,4);
+  for(let d of [-1,1])line(2,cx+d*(w-4),y+2,cx+d*(w-4),y+h);
+  arc(2,cx,y+10,w*.34,7);box(2,cx-w*.34,y+10,w*.68,h*.38)
+ }
+ path(1,465,170,472,155,472,170,508,170,508,155,515,170);
+ arc(1,cx,92,8,11);path(1,486,83,490,20,494,83);line(2,490,11,490,27);
+ path(2,490,17,483,12,487,20,495,15);
+ arc(1,cx,199,10,10,0,2*pi);line(2,490,199,496,195);line(2,490,199,487,193);
+ for(let x of [444,563]){
+  const h=x===444?186:163;
+  box(1,x-17,h,34,243-h);arc(1,x,h,17,22);
+  box(2,x-5,h-31,10,10);arc(1,x,h-31,5,7);line(2,x,h-48,x,h-38);line(2,x-4,h-44,x+4,h-44);
+  for(let i=-1;i<=1;i++){arc(2,x+i*10,h+11,3,6);box(2,x+i*10-3,h+11,6,14)}
+ }
+ box(1,515,211,95,32);path(1,515,211,539,197,590,197,610,211);
+ for(let x=523;x<609;x+=10)line(2,x,219,x,236);
+ for(let x of [145,844]){
+  box(1,x-24,148,48,55);arc(1,x,148,24,26);line(1,x,111,x,122);
+  for(let i=-2;i<3;i++)line(2,x+i*9,155,x+i*9,199)
+ }
  }else if(k===2){
  ridge([0,94,58,66,156,121,218,92,289,134,355,113,480,191,585,133,681,99,728,109,822,47,868,73,920,52,1000,92],8);
  town(12,332,242,5);town(627,970,242,9);
- tower(414,147,17,243,34);tower(539,147,17,243,34);
- path(1,431,243,431,191,476,166,522,191,522,243);
- arc(1,476,198,12,12,0,2*pi);arc(1,476,226,11,14);box(2,465,226,22,17);
- for(let j=0;j<12;j++){let a=j*pi/6;line(2,476,198,476+11*cos(a),198+11*sin(a))}
+ // Kotor: paired belfries with open arches, rose window and vaulted porch.
+ for(const x of [408,544]){
+  const y=x===408?92:98;
+  box(1,x-18,y,36,243-y);
+  for(let h of [y,y+34,y+67,194])box(1,x-21,h-4,42,4);
+  for(let h of [y+13,y+46])for(let u of [x-7,x+7]){
+   arc(1,u,h,4.7,8);box(2,u-4.7,h,9.4,14)
+  }
+  path(1,x-17,y-5,x-12,y-13,x-8,y-23,x+8,y-23,x+12,y-13,x+17,y-5);
+  arc(1,x,y-23,8,10);line(2,x,y-44,x,y-33);line(2,x-4,y-40,x+4,y-40);
+  for(let u of [x-12,x+12])line(2,u,y+69,u,242);
+  arc(2,x,215,7,11);box(2,x-7,215,14,28);
+ }
+ path(1,426,151,476,124,526,151);path(2,426,157,476,130,526,157);
+ for(let r of [5,17,20])arc(1,476,166,r,r,0,2*pi);
+ for(let i=0;i<12;i++){let a=i*pi/6;line(2,476+5*cos(a),166+5*sin(a),476+17*cos(a),166+17*sin(a))}
+ box(1,426,195,100,6);
+ for(let x=428;x<526;x+=6)line(2,x,188,x,195);
+ line(2,426,188,526,188);
+ arc(1,476,244,48,41);arc(2,476,244,43,36);
+ arc(1,476,228,12,14);box(2,464,228,24,15);
  town(334,390,243,2);town(556,620,243,3);
  path(1,749,235,766,170,766,235,749,235,790,235,784,242,746,242,739,235,749,235);path(2,771,186,771,231,790,231,771,186);
  const rock=(p,t,a)=>{
@@ -126,15 +180,111 @@ function generate(k){
  motion(1,rock);motion(2,rock)
  }else if(k===3){
  ridge([0,192,110,179,200,197,311,177,422,161,515,190,733,136,923,145,1000,171],4);
- town(16,190,243,5);town(672,943,190,6);
+ town(16,190,243,5);town(685,748,190,6);town(899,952,190,6);
  path(1,59,222,247,222,398,200,608,200,701,186,945,186,987,221);
  for(let x of [380,591,680,850]){box(1,x,166,38,77);box(1,x-3,159,44,8);for(let i=6;i<36;i+=9)line(2,x+i,178,x+i,188)}
  tower(506,123,20,198,34);arc(2,506,149,9,9,0,2*pi);line(2,506,149,512,151);
  motion(2,(p,t,a)=>{p[2]+=a*(6.32*cos(.32+t*pi/30)-6);p[3]+=a*(6.32*sin(.32+t*pi/30)-2)});
- tower(787,101,13,157,49);
+ // Kalemegdan: Victor column, ramparts and the dome of Saint Sava.
+ for(let [x,y,w,h] of [[315,192,52,16],[321,182,40,10],[327,95,28,87],[320,88,42,7],[325,82,32,6]])box(1,x,y,w,h);
+ for(let x=332;x<355;x+=6)line(2,x,98,x,178);
+ path(1,331,82,336,59,333,39,338,34,336,29,337,24,344,23,346,28,344,34,352,39,354,56,351,59,348,42,347,60,350,82,345,82,340,62,336,82,331,82);
+ path(1,334,39,325,45,312,43,312,39,324,40,335,35);
+ path(1,312,40,307,31,302,29,307,28,313,32,317,40);line(2,352,56,356,81);
+ for(let x of [759,874,816]){
+  let w=x===816?41:20,y=x===816?101:144;
+  box(1,x-w,y,w*2,185-y);arc(1,x,y,w,w*.96);arc(2,x,y,w*.55,w*.96);
+  line(1,x,y-w*.96-15,x,y-w*.96);line(2,x-5,y-w*.96-10,x+5,y-w*.96-10);
+  line(2,x-w,y+5,x+w,y+5);
+  for(let u=x-w+7;u<x+w-3;u+=10){arc(2,u,y+16,3,6);line(2,u-3,y+16,u-3,y+26);line(2,u+3,y+16,u+3,y+26)}
+ }
+ arc(1,816,180,31,42);arc(2,816,180,20,29);box(1,807,163,18,22);
+
+ path(1,75,246,365,246,401,242,589,242,680,246,947,246);
+ path(2,242,229,379,209,379,244);line(2,418,222,591,222);
+ for(let x of [448,481,514,547]){arc(2,x,235,6,8);line(2,x-6,235,x-6,242);line(2,x+6,235,x+6,242)}
+ for(let x=733;x<936;x+=16)box(2,x,180,8,6);
+ for(let x of [628,730,911]){line(2,x,210,x,238);line(2,x+4,210,x+4,238)}
  for(let j=0;j<4;j++)arc(1,102+j*72,245,35,20);
  for(let j=0;j<27;j++)line(2,439+j*8,209,439+j*8,215)
  }else if(k===4){
+  // Colosseum. Project the bays onto an ellipse, then step down the ruined outer wall.
+  const bays=18;
+  const X=i=>500+270*sin((i/bays-.5)*2.65);
+  const Y=(i,y)=>y+((i/bays-.5)*2)**2*(155-y)*.19;
+  function cornice(i,j,y,g=1){
+   const pts=[];
+   for(let q=i;q<=j;q+=.25)pts.push(X(q),Y(q,y));
+   path(g,...pts)
+  }
+  for(const [tier,base] of [245,186,128].entries()){
+   const end=tier===2?10:bays;
+   cornice(0,end,base);cornice(0,end,base-5,2);
+   for(let i=0;i<end;i++){
+    const l=X(i),r=X(i+1),mid=(l+r)/2,w=r-l;
+    const foot=Y(i+.5,base-5),spring=Y(i+.5,base-31);
+    const vault=(g,inset)=>{
+     const pts=[mid-w*inset,foot];
+     for(let q=0;q<=14;q++){
+      const a=pi*q/14;
+      pts.push(mid-w*inset*cos(a),spring-(tier===0?17:15)*sin(a))
+     }
+     path(g,...pts,mid+w*inset,foot)
+    };
+    vault(1,.33);
+    if(w>18){
+     vault(0,.23);
+     line(2,l,Y(i,base-5),l,Y(i,base-52));
+     line(2,l-w*.08,spring,l+w*.08,spring);
+     line(2,l-w*.10,Y(i,base-51),l+w*.10,Y(i,base-51));
+     if(!tier){
+      line(4,mid-w*.21,foot-3,mid+w*.21,foot-3);
+      motion(4,(p,t,a)=>p.alpha=1-a+a*(.09+.91*Math.pow(.5+.5*cos(t*1.65-i*.47),6)));
+     }
+    }
+   }
+  }
+  cornice(10,bays,129);cornice(10,bays,124,2);cornice(0,10,71);cornice(0,10,66,2);
+  cornice(0,9,29);cornice(0,9,34,2);
+  for(let i=0;i<9;i++){
+   let x=X(i+.5),w=(X(i+1)-X(i))*.15;
+   line(2,X(i),Y(i,34),X(i),Y(i,66));
+   if(i%2===0)box(1,x-w,Y(i+.5,44),2*w,14);
+   for(let q of [.2,.7])line(2,X(i+q),Y(i+q,30),X(i+q),Y(i+q,25))
+  }
+  path(1,X(9),29,505,40,516,40,519,54,532,55,X(10),Y(10,66),X(10),Y(10,129));
+  line(1,X(0),Y(0,29),X(0),Y(0,245));line(1,X(bays),Y(bays,124),X(bays),Y(bays,245));
+  // Distant inner ring, behind the broken edge.
+  path(2,X(10),71,546,72,548,85,558,86,561,94,581,94,587,86,636,87,640,93,692,98,708,113,743,117,X(bays),Y(bays,124));
+  for(let x=575;x<704;x+=18){
+   let y=110+(x-578)*.069;
+   arc(2,x,y,6,9);line(2,x-6,y,x-6,124);line(2,x+6,y,x+6,124)
+  }
+  for(let [x,h] of [[85,57],[221,55],[806,68],[849,107],[939,88]]){
+   const bottom=241,y=bottom-h;
+   path(2,x-2,bottom,x,y+19,x-13,y+8,x,y+14,x+12,y+7,x+3,y+20,x+2,bottom);
+   const p=[];
+   for(let i=0;i<=48;i++){
+    let a=pi*i/24;
+    p.push(x+(.32*h+1.4*cos(11*a))*cos(a),y+(.13*h+1.5*sin(9*a))*sin(a))
+   }
+   path(1,...p);motion(1,(p,t,a)=>shift(p,a*2.7*sin(t*1.6+x),a*sin(t+x)));
+  }
+  // Fragment of a temple and worn paving in the foreground.
+  for(let x of [115,151,187]){
+   box(1,x-10,230,20,11);box(1,x-7,124,14,106);box(1,x-11,117,22,7);
+   for(let d of [-3,3])line(2,x+d,126,x+d,227)
+  }
+  path(1,98,117,98,100,172,100,180,104,197,105,202,117,98,117);line(2,99,110,197,110);
+  line(2,24,243,243,243);line(2,757,243,986,243);
+  for(let i=0;i<5;i++){
+   let y=251+i*i*3.1;
+   for(let x=40+(i%2)*35;x<948;x+=94){
+    line(0,x,y,x+65+15*sin(x),y);
+    if(i>0)line(0,x+30,y,x+30+(x-500)*.045,y+i*4)
+   }
+  }
+ }else if(k===5){
  ridge([0,186,127,162,200,182,300,169,480,179,646,155,722,141,860,165,965,135,1000,151],5);
  for(let x of [280,385,615,720])tower(x,x===385||x===615?103:153,25,244,x===385||x===615?58:42);
  box(1,410,142,180,102);for(let x=410;x<586;x+=16)box(2,x,135,9,7);
@@ -154,7 +304,7 @@ function generate(k){
    }
   });
  }
- }else if(k===5){
+ }else if(k===6){
  ridge([0,151,135,105,260,165,371,96,460,164,580,80,708,130,870,85,1000,164],4);
  path(1,5,217,127,164,190,183,300,123,338,137,451,39,533,106,558,93,645,163,730,131,780,157,888,114,995,201);
  path(1,380,101,419,84,409,116,455,83,490,114,483,87,519,97);
@@ -207,7 +357,7 @@ function generate(k){
   })
  }
  }
- if(k<5)for(let j=0;j<42;j++){let x=60+(j*137)%852,y=256+(j*31)%48;let w=12+49*(1+sin(j*3.2));
+ if(k<6&&k!==4)for(let j=0;j<42;j++){let x=60+(j*137)%852,y=256+(j*31)%48;let w=12+49*(1+sin(j*3.2));
   let ripple=[];
   for(let i=0;i<=10;i++)ripple.push(x+w*i/10,y);
   path(3,...ripple);
@@ -219,7 +369,7 @@ function generate(k){
     p[i+1]+=a*(1.45*sin(phase-p[i]*.095)+.6*cos(phase));
    }
   })}
- if(k<5)for(let j=0;j<5;j++){let x=106+(j*79+k*81)%760,y=53+25*sin(j*4+k);path(3,x,y,x+7,y+3,x+11,y+7,x+16,y+3,x+24,y+1);
+ if(k<6)for(let j=0;j<5;j++){let x=106+(j*79+k*81)%760,y=k===4?15+4*sin(j*3):53+25*sin(j*4+k);path(3,x,y,x+7,y+3,x+11,y+7,x+16,y+3,x+24,y+1);
   motion(3,(p,t,a)=>{
    if(a<1)p.alpha=Math.abs(2*a-1);
    a=a>.5?1:0;
@@ -232,7 +382,7 @@ function generate(k){
  return groups
 }
 const scenes=entries.map((_,k)=>generate(k).map(group=>group.sort((a,b)=>a[0]-b[0])));
-const sun=[[534,118],[722,111],[328,91],[294,114],[529,81],[306,72],[495,160]];
+const sun=[[534,118],[722,111],[328,91],[294,114],[743,65],[529,81],[306,72],[495,160]];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let current=-1,frame=0,last=-1,goal=0,position=0;
 const nav=$('.waypoints');
@@ -281,7 +431,7 @@ function animateProduct(amount){
 }
 function paint(pos){
  const k=Math.min(entries.length-2,Math.floor(pos)),raw=pos-k,t=reduce.matches?Math.round(raw):ease((raw-.22)/.56);
- if(k===5)animateProduct(reduce.matches?0:ease((t-.58)/.42));
+ if(k===productIndex-1)animateProduct(reduce.matches?0:ease((t-.58)/.42));
  const active=k+Math.round(t);
  // Return outgoing strokes to their original coordinates before morphing.
  if(current>=0&&current!==active)for(const run of motions[current])run(0);
@@ -290,7 +440,7 @@ function paint(pos){
  if(active!==current){
   current=active;controls.forEach((b,i)=>i===active?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
   $('.travel-copy strong').textContent=entries[active][0];$('.travel-copy span').textContent=entries[active][1];
-  $('.travel-question').innerHTML=(russian?['Откуда <em>я родом?</em>','Чем я <em>увлекаюсь?</em>','Как я воплощаю <em>идеи в жизнь?</em>']:['Where do I <em>come from?</em>','What draws me <em>in?</em>','How do I bring <em>ideas to life?</em>'])[active===6?2:active>=4?1:0];
+  $('.travel-question').innerHTML=(russian?['Откуда <em>я родом?</em>','Чем я <em>увлекаюсь?</em>','Как я воплощаю <em>идеи в жизнь?</em>']:['Where do I <em>come from?</em>','What draws <em>me in?</em>','How do I bring <em>ideas to life?</em>'])[active===productIndex?2:active>=4?1:0];
  }
  if(pos!==last||reduce.matches)$('.travel-copy').style.opacity=1-Math.pow(sin(pi*t),6)*.6;
  const scale=canvas.width/1000;
@@ -302,7 +452,7 @@ function paint(pos){
  for(let row=0;row<27;row++){
   const y=row*3-39,r=Math.sqrt(1600-y*y),h=2.7-(y+39)/49;
   if(raw<=.12||raw>=.88||reduce.matches){
-   if(k===5&&t===1)continue;
+   if(k===productIndex-1&&t===1)continue;
    ctx.globalAlpha=.94;ctx.fillRect(sun[k+t][0]-r,sun[k+t][1]+y,2*r,h);continue;
   }
   for(let j=0;j<4;j++){
@@ -310,12 +460,12 @@ function paint(pos){
    const u=cl((ease((raw-.12)/.76)-delay)/.65),q=ease(u),open=sin(pi*q),w=r/2;
    const a=phase+q*pi*.72,rx=cos(a)*(42+id%11*5),ry=sin(a)*(30+id%7*4);
    const length=w*(1-.82*open),offset=(j-1.5)*w;
-   const destX=k===5?495+cos(phase)*80:sun[k+1][0]+offset;
-   const destY=k===5?160+sin(phase)*80:sun[k+1][1]+y;
+   const destX=k===productIndex-1?495+cos(phase)*80:sun[k+1][0]+offset;
+   const destY=k===productIndex-1?160+sin(phase)*80:sun[k+1][1]+y;
    const x=mix(sun[k][0]+offset,destX,q)+rx*open;
    const yy=mix(sun[k][1]+y,destY,q)+ry*open-18*open;
    ctx.save();ctx.translate(x,yy);ctx.rotate(open*(.62*sin(a)+.2));
-   ctx.globalAlpha=.94*(1-.24*open)*(k===5?1-ease((u-.62)/.38):1);
+   ctx.globalAlpha=.94*(1-.24*open)*(k===productIndex-1?1-ease((u-.62)/.38):1);
    ctx.fillRect(-length/2-.2,0,length+.4,h+open*.55);ctx.restore()
   }
  }
@@ -369,7 +519,7 @@ function tick(now){
  const live=visible&&!reduce.matches&&!document.hidden;
  if(live&&previous)clock+=Math.min(.08,(now-previous)/1000);
  previous=live?now:0;
- if(position!==last||live&&(position>5.5||now-lastPaint>=32)){paint(position);last=position;lastPaint=now}
+ if(position!==last||live&&(position>productIndex-1.5||now-lastPaint>=32)){paint(position);last=position;lastPaint=now}
  if(goal!==position||live)frame=requestAnimationFrame(tick)
 }
 function update(force=false){

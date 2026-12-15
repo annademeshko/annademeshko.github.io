@@ -83,7 +83,7 @@
       const portal=document.createElement('span');portal.className='contact-fold';portal.setAttribute('aria-hidden','true');
       portal.innerHTML='<span class="fold-spark">'+star+'</span><span class="fold-label">Contacts</span>';
       trigger.append(portal);
-      trigger.setAttribute('aria-label','Show contacts');
+      if(root.lang==='ru')portal.querySelector('.fold-label').textContent='Контакты';
       // When the existing morph hides the contact list, reset the marker.
       const anchor=nav.closest('.morph-dock');
       if(anchor)new MutationObserver(()=>{

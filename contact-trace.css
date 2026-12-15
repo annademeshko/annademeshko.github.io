@@ -180,3 +180,42 @@ html:root.contact-trace[data-direction][lang][data-theme] body .contact-trace-re
 @media(prefers-reduced-motion:reduce){
   .contact-trace-mark,.contact-signal,.contact-command span,.contact-fold::before{transition:none!important}
 }
+
+/* Keep the thumb control clear of the centered journey navigation. */
+.contact-trace-ready .fold-spark {color:#e92e8c}
+@media(max-width:800px){
+ html:root.contact-trace[data-direction][lang][data-theme] body .home-page .intro>.contact-dock-anchor.morph-dock.is-side:not(.is-footer-hidden){
+  left:auto!important;right:max(12px,env(safe-area-inset-right))!important;
+  bottom:calc(12px + env(safe-area-inset-bottom))!important;
+  transform:none!important;
+ }
+ html:root.contact-trace[data-direction][lang][data-theme] body .home-page .intro>.contact-dock-anchor.morph-dock.is-side:not(.is-open){
+  width:84px!important;height:64px!important;
+ }
+ html:root.contact-trace[data-direction][lang][data-theme] body .morph-dock.is-side .contact-trace-ready .contact-fold{
+  gap:4px;font:500 10px/1.2 system-ui,sans-serif;letter-spacing:0;
+ }
+ .morph-dock.is-side .fold-label{font-family:system-ui,sans-serif!important;font-size:12px!important;font-weight:500!important}
+ .morph-dock.is-side .fold-spark svg{width:24px;height:24px}
+ .morph-dock.is-side .morph-trigger{padding:0!important;touch-action:manipulation}
+ .morph-dock.is-side .contact-fold::after{background:rgba(var(--trace-field),.96)}
+ html:root.contact-trace[data-direction][lang][data-theme] body .home-page .intro>.contact-dock-anchor.morph-dock.is-open{
+  width:min(440px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)))!important;
+  --dock-full-w:100%!important;--dock-inner-w:100%!important;
+ }
+ html:root.contact-trace[data-direction][lang][data-theme] body .morph-dock.is-open .contact-dock.contact-dock--glass.contact-trace-ready{
+  background:rgba(var(--trace-field),.97)!important;border-radius:20px!important;
+  box-shadow:0 6px 26px #0002!important;overflow:visible!important;
+ }
+ html:root.contact-trace[data-direction][lang][data-theme] body .morph-dock.is-open .contact-trace-ready .morph-items{width:100%!important;max-width:100%!important}
+ html:root.contact-trace[data-direction][lang][data-theme] body .morph-dock.is-open .contact-trace-ready .morph-trigger{
+  visibility:visible;opacity:1;pointer-events:auto;
+  inset:auto 0 calc(100% + 6px) auto;width:44px;height:44px;
+  background:rgb(var(--trace-field))!important;border-radius:50%;box-shadow:0 2px 12px #0002;
+ }
+ .morph-dock.is-open .contact-fold{display:none}
+ .morph-dock.is-open .morph-trigger::before,.morph-dock.is-open .morph-trigger::after{
+  content:"";position:absolute;width:18px;height:1.6px;background:currentColor;transform:rotate(45deg);
+ }
+ .morph-dock.is-open .morph-trigger::after{transform:rotate(-45deg)}
+}

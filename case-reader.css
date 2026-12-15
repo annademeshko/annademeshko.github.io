@@ -37,7 +37,7 @@ html body .case-page .case-study .case-hero p.case-meta{display:block!important;
 
 #about-me{scroll-margin-top:var(--pin,0px)!important;overflow:visible}
 #about-me .journey{position:relative}
-#about-me .journey:after{content:"";display:block;height:210svh}
+#about-me .journey:after{content:"";display:block;height:224svh}
 #about-me .panorama{position:sticky;top:var(--pin,0px);height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--heading);box-sizing:border-box;padding:0}
 #about-me .panorama .aw-section-heading{font:500 15px/1.3 "Golos Text",sans-serif!important;letter-spacing:0!important;padding:0!important;margin:0 0 2svh!important;color:var(--muted)!important}
 #about-me .travel-question{font:400 clamp(26px,4vw,56px)/1.18 Unbounded,sans-serif;letter-spacing:-.06em;text-wrap:balance}
@@ -51,7 +51,7 @@ html body .case-page .case-study .case-hero p.case-meta{display:block!important;
 #about-me .waypoints button:before{content:"";width:6px;height:6px;border-radius:20px;opacity:.38;background:currentColor;transition:width .25s,opacity .25s}
 #about-me .waypoints button[aria-current]:before{opacity:1;background:#e92e8c;width:30px}
 #about-me .waypoints button:hover:before{opacity:1}
-#about-me .waypoints button{width:min(44px,12vw)}
+#about-me .waypoints button{width:min(44px,calc((100vw - 32px)/8))}
 @media(max-width:600px){#about-me .travel-question{font-size:30px}#about-me .travel-question em{display:block}#about-me canvas{width:100%;margin:3svh 0 2svh}#about-me .travel-copy span{max-width:32ch;min-height:7.5em}}
 @media(max-height:520px){#about-me .panorama .aw-section-heading{display:none}#about-me canvas{width:min(100%,93svh);margin:0}#about-me .travel-question{font-size:22px}#about-me .travel-copy{gap:2px}#about-me .travel-copy span{min-height:0;font-size:13px}#about-me .travel-copy strong{font-size:18px}}
 @media(prefers-reduced-motion:reduce){#about-me .waypoints button:before{transition:none}}
@@ -78,3 +78,9 @@ html[data-theme=light] #about-me .travel-question em{color:#c21970}
 @media(min-width:801px){html[lang=ru] #about-me .travel-copy span{min-height:4.5em}}
 #about-me .waypoints{margin-top:4px}
 #about-me .travel-copy{width:min(100%,520px)}
+
+#about-me .waypoints{width:min(100%,352px)}
+#about-me .waypoints button{flex:1 1 0;min-width:0}
+@media(max-width:370px){#about-me .waypoints button[aria-current]:before{width:24px}}
+@media(max-width:370px) and (min-height:521px){html[lang=ru] #about-me .travel-copy span{min-height:9em}}
+@media(min-width:371px) and (max-width:480px) and (min-height:521px){html[lang=ru] #about-me .travel-copy span{min-height:7.5em}}

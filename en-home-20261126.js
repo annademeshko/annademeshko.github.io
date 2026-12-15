@@ -129,25 +129,29 @@
  nav.append(toggle);anchor.classList.add('morph-dock');
  const footer=document.querySelector('.site-footer');
  let side=false,open=false,nearFooter=false,closeTimer=0,scheduled=false;
+ const compact=matchMedia('(max-width:800px)');
  const hover=matchMedia('(hover:hover) and (pointer:fine)');
  function render(){
   anchor.classList.toggle('is-side',side);anchor.classList.toggle('is-open',side&&open);
   anchor.classList.toggle('is-footer-hidden',nearFooter);
   if(nearFooter&&anchor.contains(document.activeElement))document.activeElement.blur();
   anchor.inert=nearFooter;anchor.setAttribute('aria-hidden',String(nearFooter));
-  content.inert=nearFooter||(side&&!open);toggle.tabIndex=side&&!open&&!nearFooter?0:-1;toggle.setAttribute('aria-expanded',String(side&&open&&!nearFooter));
+  content.inert=nearFooter||(side&&!open);toggle.tabIndex=side&&(!open||compact.matches)&&!nearFooter?0:-1;
+  const ru=document.documentElement.lang==='ru';
+  toggle.setAttribute('aria-label',side&&open&&compact.matches?(ru?'Закрыть контакты':'Close contacts'):(ru?'Открыть контакты':'Show contacts'));toggle.setAttribute('aria-expanded',String(side&&open&&!nearFooter));
  }
  function setOpen(v){clearTimeout(closeTimer);open=v&&!nearFooter;render();}
  function scroll(){scheduled=false;const y=scrollY,next=side?y>20:y>64;const ft=footer?.getBoundingClientRect().top??Infinity;const hide=next&&ft<innerHeight+(nearFooter?48:0);if(next!==side||hide!==nearFooter){side=next;nearFooter=hide;open=false;clearTimeout(closeTimer);render()}}
  function requestScroll(){if(!scheduled){scheduled=true;requestAnimationFrame(scroll)}}
  window.addEventListener('scroll',requestScroll,{passive:true});
  window.addEventListener('resize',requestScroll,{passive:true});
- anchor.addEventListener('pointerenter',e=>{if(side&&hover.matches&&e.pointerType==='mouse')setOpen(true)});
- anchor.addEventListener('pointerleave',()=>{if(side&&hover.matches){closeTimer=setTimeout(()=>{if(!anchor.contains(document.activeElement))setOpen(false)},180)}});
- toggle.addEventListener('click',()=>{if(side){setOpen(true);content.querySelector('a,button')?.focus({preventScroll:true})}});
+ anchor.addEventListener('pointerenter',e=>{if(side&&!compact.matches&&hover.matches&&e.pointerType==='mouse')setOpen(true)});
+ anchor.addEventListener('pointerleave',()=>{if(side&&!compact.matches&&hover.matches){closeTimer=setTimeout(()=>{if(!anchor.contains(document.activeElement))setOpen(false)},180)}});
+ toggle.addEventListener('click',()=>{if(side){if(open&&compact.matches){setOpen(false);return}setOpen(true);content.querySelector('a,button')?.focus({preventScroll:true})}});
  anchor.addEventListener('focusout',e=>{if(side&&!anchor.contains(e.relatedTarget)&&!anchor.matches(':hover'))setOpen(false)});
  document.addEventListener('pointerdown',e=>{if(side&&open&&!anchor.contains(e.target))setOpen(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&side&&open){setOpen(false);toggle.focus({preventScroll:true})}});
+ compact.addEventListener('change',()=>setOpen(false));
  render();scroll();
 })();
 
