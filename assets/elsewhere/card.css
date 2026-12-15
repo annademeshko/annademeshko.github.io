@@ -1,0 +1,32 @@
+/* Same proportions as the neighbouring project covers. */
+.home-page .work #elsewhere { position:absolute;inset:0;pointer-events:none;scroll-margin-block-start:max(86px,calc((100svh - 515px)/2)); }
+.home-page .elsewhere-card .elsewhere-frame { display:block;position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:16px; }
+@media(max-width:640px){.home-page .work #elsewhere {scroll-margin-block-start:68px}}
+
+/* One flat surface. Sizing stays proportional to the 16:10 frame. */
+.home-page .elsewhere-card .elsewhere-frame {
+  isolation:isolate;
+}
+.home-page .elsewhere-frame .ew-trio{
+  position:absolute;inset:0;display:block;overflow:hidden;
+  pointer-events:none;user-select:none;background:#131315!important;border-radius:inherit;
+}
+.home-page .elsewhere-frame .ew-shot {
+  position:absolute;top:10%;width:23.83%;height:80%;display:block;
+  margin:0;padding:0;max-width:none;object-fit:contain;opacity:1;
+  border-radius:0;transform-origin:center;filter:drop-shadow(0 6px 9px #0004);
+}
+.home-page .elsewhere-frame .ew-compare {left:8.8%}
+.home-page .elsewhere-frame .ew-forecast {left:37.04%;width:25.92%;top:6.5%;height:87%}
+.home-page .elsewhere-frame .ew-split {right:8.8%}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes ew-reveal {
+    from {opacity:.68;transform:translateY(7%) scale(.971)}
+    to {opacity:1;transform:none}
+  }
+  .home-page .elsewhere-frame .ew-trio.enter .ew-shot {
+    animation:ew-reveal 840ms cubic-bezier(.19,.82,.22,1) backwards;
+  }
+  .home-page .elsewhere-frame .ew-trio.enter .ew-compare {animation-delay:95ms}
+  .home-page .elsewhere-frame .ew-trio.enter .ew-split {animation-delay:165ms}
+}

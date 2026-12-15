@@ -1,0 +1,39 @@
+/* Both the static artwork and the image links remain in the document. */
+.ew-film {
+  position:absolute!important;inset:0!important;display:block!important;
+  pointer-events:none!important;overflow:hidden;border-radius:inherit;color:#121416;
+}
+.elsewhere-case .cover .hit {z-index:1}
+button.ew-play {
+  position:absolute;display:grid;place-items:center;isolation:isolate;
+  z-index:5;right:5px;bottom:5px;width:44px;height:44px;color:#19222b;
+  background:none;border:none;padding:0;cursor:pointer;touch-action:manipulation;
+  border-radius:50%;-webkit-tap-highlight-color:transparent;
+}
+button.ew-play::before {
+  content:"";position:absolute;inset:5px;z-index:-1;background:#ffffffd9;
+  box-shadow:0 2px 9px #27204114,inset 0 0 0 1px #ffffff90;
+  border-radius:50%;transition:transform .28s cubic-bezier(.15,.82,.22,1.35);
+}
+button.ew-play svg {width:32px;height:32px;display:block;overflow:visible}
+button.ew-play .ew-length {stroke:#5a44bd;stroke-width:1.55;fill:none;stroke-linecap:round}
+.ew-play:not([data-action=pause]) .ew-pause,.ew-play:not([data-action=play]) .ew-resume,
+.ew-play:not([data-action=replay]) .ew-replay,.ew-play[data-action=replay] .ew-length {display:none}
+button.ew-play:focus-visible {outline:3px solid #6b40da;outline-offset:-3px}
+@media (hover:hover) {button.ew-play:hover::before {transform:scale(1.09)}}
+button.ew-play:active::before {transform:scale(.91)}
+@media(max-width:640px) {
+  button.ew-play {right:0;bottom:0}
+  button.ew-play::before {inset:7px}
+  button.ew-play svg {width:28px;height:28px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #zoom button {transition:background .22s ease,transform .24s cubic-bezier(.22,.62,.22,1.3)}
+  #zoom button:active {transform:scale(.90)}
+  .elsewhere-case .figline {transition:color .22s ease}
+  .elsewhere-case .cell>svg {transform-origin:center}
+}
+@media(prefers-reduced-motion:reduce),print {
+  .ew-film,button.ew-play {display:none!important}
+  .elsewhere-case .cell>svg {transition:none!important}
+}

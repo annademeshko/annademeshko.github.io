@@ -4,6 +4,7 @@ if(!article)return;
 const ru=document.documentElement.lang==='ru';
 const name=location.pathname.split('/').filter(Boolean).pop();
 const indexes={
+ elsewhere:[[2,'Research','Исследование'],[3,'Comparison','Сравнение'],[4,'Deposit','Залог'],[5,'Agreement','Договорённость'],[6,'Risks','Риски']],
  remate:[[2,'Research','Исследование'],[3,'Find a match','Поиск игры'],[5,'Payments','Оплата'],[7,'Invitations','Приглашения'],[8,'Book a court','Бронь корта']],
  track:[[2,'UX audit','Аудит'],[3,'Priorities','Приоритеты'],[4,'Drill-down','Детализация'],[5,'Templates','Шаблоны'],[7,'Editing','Настройка'],[8,'States','Состояния']],
  nova:[[2,'Requirements','Требования'],[3,'Resume','Возврат'],[4,'Verification','Проверка'],[6,'Deposit','Депозит'],[7,'Validation','Прототип']],
@@ -11,7 +12,7 @@ const indexes={
 };
 if(!indexes[name])return;
 const heads=[...article.querySelectorAll('h2')];
-const links=[[0,'Overview','О проекте'],[1,'Context','Контекст'],...indexes[name],[heads.length-1,'Outcome','Результат']];
+const links=[[0,'Overview','О проекте'],[1,'Context','Контекст'],...indexes[name],[heads.length-1,...(name==='elsewhere'?['Next steps','Что дальше']:['Outcome','Результат'])]];
 const nav=document.createElement('nav');nav.id='reader';const label=ru?'Разделы':'Sections';nav.setAttribute('aria-label',ru?'Разделы кейса':'Case sections');
 nav.innerHTML='<button type="button" aria-expanded="false" aria-controls="chapters"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h.3M2 9h.3M2 14h.3M6 4h10M6 9h10M6 14h7"/></svg>'+label+'</button><div id="chapters" class="chapters"></div>';
 const btn=nav.firstChild,menu=nav.lastChild;const toggle=v=>btn.setAttribute('aria-expanded',String(v));
