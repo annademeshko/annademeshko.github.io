@@ -145,13 +145,18 @@
 <link rel="stylesheet" href="/case-editorial-20261203.css?v=1">
 <link rel="stylesheet" href="/case-flow-20261203.css?v=2">
     <link rel="stylesheet" href="/copilot/editorial.css?v=20261208-team">
-    <link rel="stylesheet" href="/spectrum-flow.css?v=7">
+    <link rel="stylesheet" href="/spectrum-flow.css?v=8">
     <script defer src="/spectrum-flow.js?v=5"></script>
   <link rel="stylesheet" href="/contact-trace.css?v=1">
 <script defer src="/contact-trace.js?v=1"></script>
 <link rel="stylesheet" href="/portfolio-profile.css?v=4">
 <link rel="stylesheet" href="/command-cursor.css?v=1">
 <script defer src="/command-cursor.js?v=1"></script>
+<style>
+.pay-review{margin:36px 0 8px;min-width:0}.pay-review h3{font:inherit;font-weight:650;font-size:1.28em;line-height:1.25;letter-spacing:-.03em}.pay-review table{margin:24px 0;width:100%;border-spacing:0;text-align:left;table-layout:fixed;font-size:clamp(14px,1.05vw,16px);line-height:1.44}.pay-review th,.pay-review td{vertical-align:top;padding:14px 12px;overflow-wrap:anywhere}.pay-review th{font-weight:600}.pay-review thead{opacity:.68}.pay-review tbody tr:last-child{background:rgba(233,46,140,.09)}.pay-review small{font-weight:500}.pay-review tr:last-child th{border-radius:14px 0 0 14px}.pay-review tr:last-child td:last-child{border-radius:0 14px 14px 0}
+@media(max-width:650px){.pay-review thead{display:none}.pay-review tbody,.pay-review tr,.pay-review th,.pay-review td{display:block}.pay-review tr{padding:12px 14px;border-radius:16px}.pay-review th,.pay-review td{padding:4px 0}.pay-review td:last-child:before{content:"Risk · ";font-weight:600}}
+</style><link rel="stylesheet" href="/case-reader.css?v=journey10">
+<script defer src="/case-reader.js?v=journey10"></script>
 </head>
   <body>
     <div class="site-controls">
@@ -293,6 +298,16 @@
   <p class="eyebrow">Design decision</p>
   <h2 id="payment-hold">When to hold a payment and when to charge it</h2>
   <p>I separated claiming a spot from filling the match. When a player takes the third of four spots, for example, the app places a €7 hold. Before confirming, the player can see what triggers the charge and when the hold will be released if the last spot stays empty.</p>
+<div class="pay-review">
+<h3>Who takes the risk if the fourth player never joins?</h3>
+<p>Looking back at the open-match flow, I compared the design we handed off with two alternatives. Each puts the cost of an incomplete match in a different place.</p>
+<table aria-label="Payment options for an open match"><thead><tr><th>Payment model</th><th>What it solves</th><th>What can go wrong</th></tr></thead>
+<tbody><tr><th scope="row">Organiser pays upfront</th><td>The club gets one payment.</td><td>The organiser may have to cover the empty spot or chase repayments.</td></tr>
+<tr><th scope="row">Charge each player on joining</th><td>No one fronts the full fee.</td><td>If the match falls through, players have to wait for refunds.</td></tr>
+<tr><th scope="row">Hold each share<br><small>Our design</small></th><td>Players commit only their share. The charge waits for a full roster.</td><td>The hold reduces available funds and can look like a charge.</td></tr></tbody></table>
+<p>I put the amount, the condition for charging and the release deadline together before confirmation. The player can see exactly what joining means for their €7.</p>
+<p>Two questions remain open. Does the hold discourage players from joining? And if a match falls through, does the club have enough time to rebook the court? I’d check drop-off at confirmation and how often clubs refill released slots.</p>
+</div>
 </section></div>
 
 <div class="remate-phones remate-phones--2">
@@ -448,7 +463,7 @@
         })();
       </script>
       <nav class="contact-dock contact-dock--glass contact-dock--footer" aria-label="Контакты" data-aria-ru="Контакты" data-aria-en="Contacts">
-          <a class="dock-item" data-cv href="/assets/anna-demeshko-product-designer-en-20261107.pdf" target="_blank" rel="noreferrer"><svg class="dock-icon" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="dkNotes2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFEFEC"/></linearGradient><linearGradient id="dkNotes2t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE27A"/><stop offset="1" stop-color="#F6CB45"/></linearGradient><clipPath id="dkNotes2c"><rect width="56" height="56" rx="13"/></clipPath></defs><g clip-path="url(#dkNotes2c)"><rect width="56" height="56" fill="url(#dkNotes2b)"/><rect width="56" height="16.5" fill="url(#dkNotes2t)"/><line x1="4" y1="18.6" x2="54" y2="18.6" stroke="#BDBDB8" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 3"/><path d="M9 30h38M9 40.5h38" stroke="#CDCDC9" stroke-width="1.6" stroke-linecap="round"/></g><rect x=".5" y=".5" width="55" height="55" rx="12.5" fill="none" stroke="rgba(0,0,0,.06)"/></svg><span class="dock-label"><span data-lang="ru">Резюме</span><span data-lang="en">CV</span></span></a>
+          <a class="dock-item" data-cv href="/assets/anna-demeshko-product-designer-en-20261215.pdf" target="_blank" rel="noreferrer"><svg class="dock-icon" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="dkNotes2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFEFEC"/></linearGradient><linearGradient id="dkNotes2t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE27A"/><stop offset="1" stop-color="#F6CB45"/></linearGradient><clipPath id="dkNotes2c"><rect width="56" height="56" rx="13"/></clipPath></defs><g clip-path="url(#dkNotes2c)"><rect width="56" height="56" fill="url(#dkNotes2b)"/><rect width="56" height="16.5" fill="url(#dkNotes2t)"/><line x1="4" y1="18.6" x2="54" y2="18.6" stroke="#BDBDB8" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 3"/><path d="M9 30h38M9 40.5h38" stroke="#CDCDC9" stroke-width="1.6" stroke-linecap="round"/></g><rect x=".5" y=".5" width="55" height="55" rx="12.5" fill="none" stroke="rgba(0,0,0,.06)"/></svg><span class="dock-label"><span data-lang="ru">Резюме</span><span data-lang="en">CV</span></span></a>
           <span class="dock-divider" aria-hidden="true"></span>
           <a class="dock-item" href="https://www.linkedin.com/in/anna-demeshko-534755238/" target="_blank" rel="noreferrer"><img class="dock-icon" src="/assets/contacts/linkedin.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">LinkedIn</span><span data-lang="en">LinkedIn</span></span></a>
           <a class="dock-item" href="https://t.me/annademeshko" target="_blank" rel="noreferrer"><img class="dock-icon" src="/assets/contacts/telegram.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Telegram</span><span data-lang="en">Telegram</span></span></a>
@@ -481,7 +496,7 @@
 })();
 </script>
 <script src="/theme-wave-gpu.js?v=20261123-mobile-instant-12"></script>
-<script src="/script.js?v=20261123-mobile-instant-12"></script>
+<script src="/script.js?v=20261215-cv"></script>
     <script src="/pixels.js?v=20261029-notrail" defer></script>
     <!-- Cloudflare Web Analytics (self-exclusion via ?noanalytics=1) -->
     <script>

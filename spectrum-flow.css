@@ -26,74 +26,20 @@ html.spectrum-flow-active #fluid {
   display:none !important;
 }
 html.spectrum-flow-active .page { background:transparent !important; }
-/* A single quiet matte surface spans the complete homepage case.
-   Preserve the actual artwork and text grid; feather only the backdrop. */
-html[data-direction] body .home-page .work .case-card > .project-rim {
+/* One continuous wash. Only the background canvas blends into the theme base.
+   Case pages already use a lower shader intensity. */
+html.spectrum-flow-active #spectrum-flow { opacity:.48; }
+html.spectrum-flow-active body:has(.home-page) #spectrum-flow { opacity:.20; }
+html[data-direction] body .home-page .work .case-card > :is(.project-rim,.case-matte-scrim) {
   display:none!important;
   animation:none!important;
 }
-.home-page .work .case-card > .case-matte-scrim {
-  display:none;
+html.spectrum-flow-active .home-page .intro-copy::before {
+  content:none!important;
 }
-html.spectrum-flow-active[data-direction] body .home-page .work .case-card {
-  position:relative;
-  isolation:isolate;
-}
-html.spectrum-flow-active[data-direction] body .home-page .work .case-card > .case-matte-scrim {
-  --spectrum-feather-x:48px;
-  --spectrum-feather-y:42px;
-  display:block;
-  position:absolute;
-  inset:-14px -16px;
-  pointer-events:none;
-  z-index:-1;
-  background:rgba(var(--spectrum-base,9,9,11),.78);
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--spectrum-feather-x),#000 calc(100% - var(--spectrum-feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--spectrum-feather-y),#000 calc(100% - var(--spectrum-feather-y)),transparent);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to right,transparent,#000 var(--spectrum-feather-x),#000 calc(100% - var(--spectrum-feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--spectrum-feather-y),#000 calc(100% - var(--spectrum-feather-y)),transparent);
-  mask-composite:intersect;
-}
-html.spectrum-flow-active .home-page .intro-copy {
-  position:relative;
-  isolation:isolate;
-}
-/* The hero wash is behind text, never over the portrait above it. */
 html.spectrum-flow-active .home-page .intro-photo-wrap {
   position:relative;
   z-index:2;
-}
-html.spectrum-flow-active .home-page .intro-copy::before {
-  content:"";
-  display:block;
-  position:absolute;
-  inset:-100px max(-12vw,-140px);
-  pointer-events:none;
-  z-index:-1;
-  background:radial-gradient(ellipse at 50% 48%,
-    rgba(var(--spectrum-base,9,9,11),.64) 0%,
-    rgba(var(--spectrum-base,9,9,11),.55) 27%,
-    rgba(var(--spectrum-base,9,9,11),.35) 45%,
-    rgba(var(--spectrum-base,9,9,11),.14) 60%,
-    rgba(var(--spectrum-base,9,9,11),.035) 72%,
-    transparent 86%);
-}
-@media (max-width:850px) {
-  html.spectrum-flow-active[data-direction] body .home-page .work .case-card > .case-matte-scrim {
-    --spectrum-feather-x:14px;
-    --spectrum-feather-y:24px;
-    inset:-16px -12px;
-  }
-}
-@media (max-width:640px) {
-  html.spectrum-flow-active .home-page .intro-copy::before {
-    inset:-76px -14px;
-    background:radial-gradient(ellipse at 50% 48%,
-      rgba(var(--spectrum-base,9,9,11),.75) 0%,
-      rgba(var(--spectrum-base,9,9,11),.66) 35%,
-      rgba(var(--spectrum-base,9,9,11),.44) 53%,
-      rgba(var(--spectrum-base,9,9,11),.17) 69%,
-      transparent 91%);
-  }
 }
 /* All four case pages use the same field at only 20% output intensity. */
 html.spectrum-flow-active .case-page .case-study {
@@ -110,65 +56,6 @@ html.spectrum-flow-active[data-direction] body .home-page .aw-lab .aw-scroll-sce
   background:transparent!important;
   isolation:isolate;
 }
-html.spectrum-flow-active .home-page .aw-lab .aw-editorial {
-  position:relative;
-  isolation:isolate;
-}
-html.spectrum-flow-active[data-direction] body .home-page .aw-lab :is(.aw-scroll-pin,.aw-editorial)::before {
-  --aw-feather:48px;
-  content:"";
-  position:absolute;
-  inset:calc(-1 * var(--aw-feather));
-  z-index:-1;
-  pointer-events:none;
-  background:rgba(var(--spectrum-base,9,9,11),.73);
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent),linear-gradient(to bottom,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to right,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent),linear-gradient(to bottom,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent);
-  mask-composite:intersect;
-}
-@media (max-width:850px) {
-  html.spectrum-flow-active[data-direction] body .home-page .aw-lab :is(.aw-scroll-pin,.aw-editorial)::before {
-    --aw-feather:24px;
-    inset:-24px -14px;
-    -webkit-mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent),linear-gradient(to bottom,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent);
-    mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent),linear-gradient(to bottom,transparent,#000 var(--aw-feather),#000 calc(100% - var(--aw-feather)),transparent);
-  }
-}
-
-/* Local matte refinement: text protection without opaque section panels. */
-html.spectrum-flow-active[data-direction] body .home-page .work .case-card > .case-matte-scrim {
-  background:rgba(var(--spectrum-base,9,9,11),.87);
-}
-/* Increase only the scrims behind readable copy. Keep the existing heading
-   treatment and section-wide feathering unchanged. */
-html.spectrum-flow-active[data-direction] body .home-page :is(.aw-lab .aw-intro>p,.aw-lab .aw-stage>p,.aw-lab .aw-output,.aw-lab .aw-value-points article>p) {
-  position:relative;
-  isolation:isolate;
-}
-html.spectrum-flow-active[data-direction] body .home-page :is(.aw-lab .aw-intro>p,.aw-lab .aw-stage>p,.aw-lab .aw-output,.aw-lab .aw-value-points article>p)::before {
-  --copy-feather-x:16px;
-  --copy-feather-y:12px;
-  content:"";
-  position:absolute;
-  inset:-12px -16px;
-  z-index:-1;
-  pointer-events:none;
-  background:rgba(var(--spectrum-base,9,9,11),.35);
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--copy-feather-x),#000 calc(100% - var(--copy-feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--copy-feather-y),#000 calc(100% - var(--copy-feather-y)),transparent);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to right,transparent,#000 var(--copy-feather-x),#000 calc(100% - var(--copy-feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--copy-feather-y),#000 calc(100% - var(--copy-feather-y)),transparent);
-  mask-composite:intersect;
-}
-@media(max-width:850px) {
-  html.spectrum-flow-active[data-direction] body .home-page :is(.aw-lab .aw-intro>p,.aw-lab .aw-stage>p,.aw-lab .aw-output,.aw-lab .aw-value-points article>p)::before {
-    --copy-feather-x:10px;
-    --copy-feather-y:10px;
-    inset:-10px;
-  }
-}
-/* Design Connector is part of the same visual surface as the cases.
-   Only the backing changes: preserve all spacing, content, and reveal motion. */
 html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system {
   background:transparent!important;
   border-color:transparent!important;
@@ -180,25 +67,7 @@ html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system {
   isolation:isolate;
   color:var(--text)!important;
 }
-html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system::before {
-  --dc-feather-x:48px;
-  --dc-feather-y:40px;
-  content:"";
-  display:block;
-  position:absolute;
-  inset:-12px -16px;
-  pointer-events:none;
-  z-index:-1;
-  opacity:.88!important;
-  background:color-mix(in srgb,rgb(var(--spectrum-base,9,9,11)) 96%,var(--heading) 4%)!important;
-  mix-blend-mode:normal!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--dc-feather-x),#000 calc(100% - var(--dc-feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--dc-feather-y),#000 calc(100% - var(--dc-feather-y)),transparent);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to right,transparent,#000 var(--dc-feather-x),#000 calc(100% - var(--dc-feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--dc-feather-y),#000 calc(100% - var(--dc-feather-y)),transparent);
-  mask-composite:intersect;
-}
+html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system::before { content:none!important; }
 html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system :is(.dc-intro h4,.dc-skill h5) {
   color:var(--heading)!important;
 }
@@ -207,13 +76,6 @@ html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system :is
 }
 html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system .dc-skill-name {
   color:var(--muted)!important;
-}
-@media(max-width:850px) {
-  html.spectrum-flow-active[data-direction] body .home-page .aw-lab .dc-system::before {
-    --dc-feather-x:24px;
-    --dc-feather-y:30px;
-    inset:-10px -8px;
-  }
 }
 html.spectrum-flow-active[data-direction][data-theme="pink"] body .home-page .aw-lab .dc-system .dc-skill-name {
   color:#45152d!important;

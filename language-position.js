@@ -42,6 +42,9 @@
     }
     const range = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     return {
+      scene: (()=>{const el=document.querySelector('#about-me .journey');if(!el)return null;
+       const r=el.getBoundingClientRect(),panel=el.querySelector('.panorama'),pin=parseFloat(getComputedStyle(panel).top)||0;
+       const t=(pin-r.top)/(r.height-panel.offsetHeight);return t>=-.01&&t<=1.01?t:null})(),
       path: pagePath(target), at: Date.now(), y: window.scrollY, progress: window.scrollY / range,
       before: before?.key, after: after?.key, offset: before ? y - before.top : 0,
       fraction: before && after ? (y - before.top) / Math.max(1, after.top - before.top) : 0
@@ -91,6 +94,11 @@
     if (saved.y < 2) top = 0;
     else if (before && after && after.top > before.top) top = before.top + saved.fraction * (after.top - before.top) - line;
     else if (before) top = before.top + saved.offset - line;
+    const el=document.querySelector('#about-me .journey');
+    if(el&&Number.isFinite(saved.scene)){
+      const r=el.getBoundingClientRect(),panel=el.querySelector('.panorama');
+      top=scrollY+r.top-(parseFloat(getComputedStyle(panel).top)||0)+saved.scene*(r.height-panel.offsetHeight);
+    }
     window.scrollTo({ top: Math.max(0, top), left: 0, behavior: "instant" });
   };
   for (const name of ["wheel", "touchstart", "pointerdown", "keydown"]) window.addEventListener(name, stop, { passive: true });

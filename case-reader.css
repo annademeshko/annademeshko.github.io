@@ -1,0 +1,80 @@
+/* Reading controls and personal notes */
+html body .case-page .case-study .case-hero p.case-meta{display:block!important;align-self:stretch!important;text-align:left!important;margin-inline:0!important;width:100%!important}
+.case-study [id]{scroll-margin-top:92px}
+#reader{position:fixed;left:clamp(16px,2.4vw,48px);top:50%;transform:translateY(-50%);z-index:24;color:var(--heading);font:500 14px/1.3 "Golos Text",system-ui,sans-serif;--ink:#bd1469;--glass:#ffffffeb}
+[data-theme=dark] #reader{--ink:#ff70b6;--glass:#202024ed}
+#reader button,#reader a{font:inherit;letter-spacing:-.02em;color:inherit;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:10px;text-align:left;white-space:nowrap}
+#reader button{display:none;border:0;border-radius:28px;padding:0 16px;height:44px}
+#reader a{height:36px;opacity:.67;transition:opacity .2s,color .2s}
+#reader a:before{content:"";height:2px;width:9px;border-radius:2px;background:currentColor;opacity:.55;transition:width .22s}
+#reader a[aria-current],#reader a:hover{opacity:1;color:var(--ink)}
+#reader a[aria-current]:before{width:20px;opacity:1}
+#reader :focus-visible,#about-me button:focus-visible{outline:2px solid #e92e8c;outline-offset:3px}
+#reader .chapters{display:grid}
+@media(max-width:1459px),(max-height:600px){
+ #reader{top:24px;transform:none}
+ #reader button,#reader .chapters{background:var(--glass);box-shadow:0 3px 22px #00000012,inset 0 1px 1px #ffffff18;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+ #reader button{display:flex;font-size:14px}
+ #reader .chapters{display:none;padding:12px 22px 14px;border-radius:24px;margin-top:8px;max-height:calc(100dvh - 112px);overflow:auto;min-width:192px}
+ #reader a{height:42px}
+ #reader button[aria-expanded=true]+.chapters{display:grid;animation:openIndex .18s ease-out}
+ #reader button[aria-expanded=true] svg{color:var(--ink)}
+}
+@media(max-width:600px){#reader{top:16px;left:14px}#reader button{height:42px;padding:0 13px;gap:7px}}
+@keyframes openIndex{from{opacity:0;transform:translateY(-6px)}}
+#about-me .aw-value-points article{border:none!important;padding:0!important;box-shadow:none!important}
+#about-me .aw-value-points{gap:30px!important}
+#about-me{scroll-margin-top:48px}
+@media(prefers-reduced-motion:reduce){#reader *,#about-me .personal-note *{animation:none!important;transition:none!important}}
+@media(min-width:1170px) and (max-width:1459px) and (min-height:601px) and (hover:hover){
+ #reader{top:50%;transform:translateY(-50%);left:6px}
+ #reader button{display:none}
+ #reader .chapters{display:grid;min-width:0;margin:0;padding:12px;width:44px;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:hidden}
+ #reader a{height:36px;font-size:0;gap:0}
+ #reader:hover .chapters,#reader:focus-within .chapters{width:180px;background:var(--glass);box-shadow:0 6px 26px #0001}
+ #reader:hover a,#reader:focus-within a{font-size:14px;gap:10px}
+}
+
+#about-me{scroll-margin-top:var(--pin,0px)!important;overflow:visible}
+#about-me .journey{position:relative}
+#about-me .journey:after{content:"";display:block;height:210svh}
+#about-me .panorama{position:sticky;top:var(--pin,0px);height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--heading);box-sizing:border-box;padding:0}
+#about-me .panorama .aw-section-heading{font:500 15px/1.3 "Golos Text",sans-serif!important;letter-spacing:0!important;padding:0!important;margin:0 0 2svh!important;color:var(--muted)!important}
+#about-me .travel-question{font:400 clamp(26px,4vw,56px)/1.18 Unbounded,sans-serif;letter-spacing:-.06em;text-wrap:balance}
+#about-me .travel-question em{color:#e92e8c;font-style:normal}
+#about-me canvas{display:block;width:min(100%,1080px,130svh);height:auto;aspect-ratio:1000/320;margin:2.5svh auto 1svh;pointer-events:none}
+#about-me .travel-copy{display:grid;justify-items:center;gap:10px;max-width:520px}
+#about-me .travel-copy strong{font:400 clamp(21px,2.2vw,32px)/1.3 Unbounded,sans-serif;letter-spacing:-.045em}
+#about-me .travel-copy span{font-size:clamp(15px,1.4vw,18px);line-height:1.5;min-height:4.5em;max-width:48ch;text-wrap:balance}
+#about-me .waypoints{display:flex;gap:0;justify-content:center;margin-top:1svh}
+#about-me .waypoints button{cursor:pointer;display:grid;place-items:center;background:transparent;border:none;height:44px;width:44px;padding:0;color:inherit}
+#about-me .waypoints button:before{content:"";width:6px;height:6px;border-radius:20px;opacity:.38;background:currentColor;transition:width .25s,opacity .25s}
+#about-me .waypoints button[aria-current]:before{opacity:1;background:#e92e8c;width:30px}
+#about-me .waypoints button:hover:before{opacity:1}
+#about-me .waypoints button{width:min(44px,12vw)}
+@media(max-width:600px){#about-me .travel-question{font-size:30px}#about-me .travel-question em{display:block}#about-me canvas{width:100%;margin:3svh 0 2svh}#about-me .travel-copy span{max-width:32ch;min-height:7.5em}}
+@media(max-height:520px){#about-me .panorama .aw-section-heading{display:none}#about-me canvas{width:min(100%,93svh);margin:0}#about-me .travel-question{font-size:22px}#about-me .travel-copy{gap:2px}#about-me .travel-copy span{min-height:0;font-size:13px}#about-me .travel-copy strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#about-me .waypoints button:before{transition:none}}
+
+html[data-direction] body .home-page{--section-space:clamp(64px,8vw,112px);padding-bottom:calc(var(--section-space) - 44px)!important}
+html[data-direction] body .home-page #ai-lab.aw-lab{margin:var(--section-space) 0 0!important}
+html[data-direction] body .home-page #ai-lab #about-me{margin:var(--section-space) 0 0!important;border:none!important}
+html[data-direction] body .home-page #concepts-panel.concepts{margin-top:calc(var(--section-space) - 20px)!important}
+#about-me .travel-question{line-height:1.24;min-height:1.24em}
+#about-me .travel-copy span{max-width:min(48ch,100%);line-height:1.5}
+html[lang=ru] #about-me .travel-copy span{min-height:6em}
+html[data-theme=pink] #about-me .travel-question em{color:#361126}
+html[data-theme=pink] #about-me .waypoints button[aria-current]:before{background:#361126}
+html[data-theme=light] #about-me .travel-question em{color:#c21970}
+@media(max-width:800px){#about-me .travel-question{font-size:clamp(22px,6.6vw,32px)}#about-me .travel-question em{display:block}#about-me .travel-copy span{max-width:38ch;min-height:7.5em}html[lang=ru] #about-me .travel-copy span{min-height:9em}}
+@media(max-height:700px){#about-me canvas{width:min(100%,108svh);margin:1svh 0}#about-me .travel-question{font-size:clamp(22px,3vw,34px)}#about-me .travel-copy{gap:6px}#about-me .travel-copy span{font-size:14px}}
+@media(max-height:520px){#about-me .travel-question em{display:inline}#about-me canvas{width:min(100%,86svh)}#about-me .travel-copy span,html[lang=ru] #about-me .travel-copy span{font-size:13px;min-height:4.5em}}
+
+@media(min-width:601px) and (max-width:800px){#about-me .travel-copy span,html[lang=ru] #about-me .travel-copy span{max-width:48ch;min-height:6em}}
+@media(max-width:600px){html[lang=ru] #about-me .travel-copy span{min-height:7.5em}}
+@media(min-width:801px) and (max-height:800px){#about-me canvas{width:min(100%,108svh);margin:1svh auto}#about-me .travel-question{font-size:clamp(28px,3.3vw,42px)}}
+
+@media(min-height:521px) and (max-width:800px){#about-me .travel-copy span,html[lang=ru] #about-me .travel-copy span{min-height:6em;max-width:min(100%,42ch)}}
+@media(min-width:801px){html[lang=ru] #about-me .travel-copy span{min-height:4.5em}}
+#about-me .waypoints{margin-top:4px}
+#about-me .travel-copy{width:min(100%,520px)}
