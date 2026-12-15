@@ -4,7 +4,7 @@ if(!article)return;
 const ru=document.documentElement.lang==='ru';
 const name=location.pathname.split('/').filter(Boolean).pop();
 const indexes={
- elsewhere:[[2,'Research','Исследование'],[3,'Comparison','Сравнение'],[4,'Deposit','Залог'],[5,'Agreement','Договорённость'],[6,'Risks','Риски']],
+ elsewhere:[[2,'Research','Исследование'],[3,'Product design','Логика продукта'],[4,'Interface','Интерфейс'],[5,'Key decision','Ключевое решение'],[6,'Payment status','Статусы'],[7,'Other scenarios','Другие сценарии']],
  remate:[[2,'Research','Исследование'],[3,'Find a match','Поиск игры'],[5,'Payments','Оплата'],[7,'Invitations','Приглашения'],[8,'Book a court','Бронь корта']],
  track:[[2,'UX audit','Аудит'],[3,'Priorities','Приоритеты'],[4,'Drill-down','Детализация'],[5,'Templates','Шаблоны'],[7,'Editing','Настройка'],[8,'States','Состояния']],
  nova:[[2,'Requirements','Требования'],[3,'Resume','Возврат'],[4,'Verification','Проверка'],[6,'Deposit','Депозит'],[7,'Validation','Прототип']],
