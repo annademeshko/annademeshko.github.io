@@ -5,6 +5,8 @@ const root=document.documentElement;
 const hash=new URLSearchParams(location.hash.slice(1)), scene=hash.get('view')||'dashboard';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths={
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
+ info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5M12 8v.1',
  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  shield:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8.5 11.5l2.5 2.5 4.5-5',
  repo:'M5 18V5q0-2 2-2h12v18H7a2 2 0 0 1 0-4h12M9 7h6',
@@ -43,9 +45,11 @@ const categories=[1,1,5,1,3,4,2,2,1], sizes=[4,8,6,4,4,6,4,4,4];
 const sev=['Critical','High','Medium','Low','Info'],colors=['#f36078','#ff9959','#edc055','#59c4b5','#8e9be6'];
 const templates=[[0,1,2,5,4,6,7,8],[4,6,7,0,1,2],[5,2,4,6,7]];
 const def=[0,1,2,5,4,6,7];
-const build=ids=>ids.map(id=>({id,title:names[id],w:sizes[id],h:1,top:5,levels:[0,1],use:true,fixed:id===7,compare:false,hide:false,period:id===7?'Last 90 days':'Last 30 days'}));
+const build=ids=>ids.map(id=>({id,title:names[id],w:sizes[id],h:1,top:id===4||id===6?6:5,levels:[0,1],use:true,fixed:id===7,compare:false,hide:false,period:id===7?'Last 90 days':'Last 30 days'}));
 const dashboards=[['Security overview',def],['My dashboard',[]],['AppSec weekly',templates[1]],['Compliance Q4',templates[2]]].map(([title,ids])=>({title,widgets:build(ids)}));
 let di=scene==='empty'?1:0, page=scene==='drill'?'drill':scene==='states'?'states':'dash', overlay='',editing=false,dirty=false,widgets=dashboards[di].widgets, selected=[],category=0,cfg,idx=0,expanded=false,menu='',pending=null,origin,period='30d',range='',filters={},severity=[0,1],cursor=1,sort=2,desc=true,template=0;
+const startBoard=dashboards[0].widgets;
+if(scene!=='settings'){startBoard[2].top=8;startBoard[2].levels=[0,1,2,3,4];startBoard[2].overview=true}
 if(scene==='library')dashboards[di].widgets=widgets=build([0,2]);
 if(scene==='edit'){editing=true;widgets=structuredClone(widgets)}
 const board=()=>dashboards[di];
@@ -64,9 +68,9 @@ for(let i=8;i<64;i++){
  let n=1+i%3,h=(i*5)%24,m=i%14,l=(i*9)%21;
  apps.push([['catalog','orders','checkout','profile','analytics','mobile','supply','identity'][i%8]+'-'+['api','worker','web','core','app','jobs','sync'][Math.floor(i/8)-1],eco[i%5],n,h,m,l,n+h+m+l+2,0,apps[i%3===2?4:i%3][8],i%2?'↓':'↑',apps[i%7][10]]);
 }
-const opts={'Repository manager':['Nexus','Artifactory','GitHub Packages'],Repository:['releases','snapshots','internal','proxy'],Ecosystem:eco,Owner:[...new Set(apps.map(a=>a[10]))],Fix:['Fix available','Partial fix','No fix yet'],Exploited:['KEV only']};
+const opts={'Repository manager':['Nexus','Artifactory','GitHub Packages'],Repository:['debian.proxy','maven-central','npm-local-proxy','npm-staging','maven-snapshots','pypi-proxy'],Ecosystem:eco,Owner:[...new Set(apps.map(a=>a[10]))],Fix:['Fix available','Partial fix','No fix yet'],Exploited:['KEV only']};
 const periodScale=()=>({'24h':.06,'7d':.32,'30d':1,'90d':2.13,Custom:range?Math.max(.04,dayCount()/31):1}[period]||1);
-function rows(c={}){const f=c.use===false?{}:filters;return apps.filter((a,i)=>(!f.Ecosystem||a[1]===f.Ecosystem)&&(!f.Owner||a[10]===f.Owner)&&(!f.Fix||a[8]===f.Fix)&&(!f.Exploited||a[7])&&(!f.Repository||i%4===opts.Repository.indexOf(f.Repository))&&(!f['Repository manager']||i%3===opts['Repository manager'].indexOf(f['Repository manager']))&&(!c.hide||a[8]!=='Fix available')).map(a=>{let r=a.slice(),k=c.fixed?parseInt(c.period.split(' ')[1])/30:periodScale();[2,3,4,5,6,7].forEach(i=>r[i]=Math.round(r[i]*k));r[6]=Math.max(r[6],r[2]+r[3]+r[4]+r[5]);return r})}
+function rows(c={}){const f=c.use===false?{}:filters;return apps.filter((a,i)=>(!f.Ecosystem||a[1]===f.Ecosystem)&&(!f.Owner||a[10]===f.Owner)&&(!f.Fix||a[8]===f.Fix)&&(!f.Exploited||a[7])&&(!f.Repository||i%opts.Repository.length===opts.Repository.indexOf(f.Repository))&&(!f['Repository manager']||i%3===opts['Repository manager'].indexOf(f['Repository manager']))&&(!c.hide||a[8]!=='Fix available')).map(a=>{let r=a.slice(),k=c.fixed?parseInt(c.period.split(' ')[1])/30:periodScale();[2,3,4,5,6,7].forEach(i=>r[i]=Math.round(r[i]*k));r[6]=Math.max(r[6],r[2]+r[3]+r[4]+r[5]);return r})}
 function scale(c={}){return (c.fixed?parseInt(c.period.split(' ')[1])/30:periodScale())*(c.use===false||!Object.values(filters).some(Boolean)?1:rows(c).length/64)}
 const value=(a,i)=>i===4?a[6]-a[2]-a[3]-a[4]-a[5]:a[i+2];
 const dot=color=>`<i class="dot" style="background:${color}"></i>`;
@@ -78,26 +82,38 @@ function spark(i=0){
 }
 function donut(labels,values,palette,count,caption){
  let sum=values.reduce((a,v)=>a+v,0)||1,off=0;
- return `<div class="donut"><div class="ring"><svg viewBox="0 0 120 120">${values.map((v,i)=>{let pct=v/sum*100,old=off;off+=pct;return `<circle cx="60" cy="60" r="51" fill="none" stroke="${palette[i]}" stroke-width="13" pathLength="100" stroke-dasharray="${Math.max(0,pct-.72)} 100" stroke-dashoffset="${-old}" data-tip="${esc(labels[i])} · ${fmt(v)} (${Math.round(pct)}%)"/>`}).join('')}</svg><strong>${count}<small>${caption}</small></strong></div><div class="legend">${labels.map((l,i)=>`<div>${dot(palette[i])}${esc(l)} <b>${fmt(values[i])}${caption==='requests'?'%':''}</b></div>`).join('')}</div></div>`
+ return `<div class="donut"><div class="ring"><svg viewBox="0 0 120 120">${values.map((v,i)=>{let pct=v/sum*100,old=off;off+=pct;return `<circle cx="60" cy="60" r="51" fill="none" stroke="${palette[i]}" stroke-width="13" pathLength="100" stroke-dasharray="${Math.max(0,pct-.72)} 100" stroke-dashoffset="${-old}" data-tip="${esc(labels[i])} · ${fmt(v)} (${Math.round(pct)}%)"/>`}).join('')}</svg><strong>${count}<small>${caption}</small></strong></div><div class="legend">${labels.map((l,i)=>`<div>${dot(palette[i])}${esc(l)} <b>${fmt(values[i])}${caption==='requests'?'%':''}</b>${caption==='open'?`<small class="pct">${Math.round(100*values[i]/sum)}%</small>`:''}</div>`).join('')}</div></div>`
+}
+
+function legendFor(levels=[0,1,2,3,4]){
+ return `<div class="key">${levels.map(i=>`<small>${dot(colors[i])}${sev[i]}</small>`).join('')}</div>`
 }
 function trend(k,c){
  const days=c.fixed?parseInt(c.period.split(' ')[1]):period==='Custom'?dayCount():parseInt(period==='24h'?1:period);
  const end=period==='Custom'&&!c.fixed?saved[1]:Date.UTC(2026,10,2);
- const count=days===1?7:days<=8?Math.max(2,days):Math.min(9,Math.ceil(days/7));
- const vals=[1024,776,1280,1120,1560,1207,1738,1470,1842].slice(-count);
- const labels=vals.map((_,i)=>days===1?String(Math.round(i*23/(count-1))).padStart(2,'0')+':00':new Date(end-Math.round((count-1-i)*(days<=8?1:days<=63?7:(days-1)/(count-1)))*86400000).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'}));
- let p=vals.map((v,i)=>[i*600/(count-1),125-v*.06]),d='M0 '+p[0][1]+p.slice(1).map(([x,y],i)=>` C${x-40} ${p[i][1]},${x-35} ${y},${x} ${y}`).join('');
- return `<div class="trend"><div class="row"><strong class="big">${fmt(1842*k)}</strong>${badge('↗ 6%','red')}<small>vs. previous period</small></div><div class="plot"><div class="axis">${[2000,1500,1000,500,0].map(x=>`<small>${fmt(x*k)}</small>`).join('')}</div><div><svg viewBox="0 0 600 125" preserveAspectRatio="none"><defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs>${[5,35,65,95,125].map(y=>`<path d="M0 ${y}H600" stroke="var(--line)" stroke-dasharray="4 4"/>`).join('')}<path fill="url(#wash)" d="${d}V125H0Z"/><path d="${d}" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/>${p.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4.4" fill="currentColor" stroke="var(--paper)" stroke-width="2"/><rect x="${x-30}" y="0" width="60" height="125" fill="transparent" data-tip="${labels[i]} · ${fmt(vals[i]*k)} new findings"/>`).join('')}</svg><div class="between">${labels.map(l=>`<small>${l}</small>`).join('')}</div></div></div></div>`
+ const count=days===1?7:days<=8?Math.max(2,days):Math.min(13,Math.ceil(days/7));
+ const vals=[1456,1584,1712,1820,1810,1718,1622,1549,1490,1524,1615,1738,1842].slice(-count);
+ const labels=vals.map((_,i)=>days===1?String(Math.round(i*23/(count-1))).padStart(2,'0')+':00':new Date(end-Math.round((count-1-i)*(days<=8?1:days<=91?7:(days-1)/(count-1)))*86400000).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'}));
+ return `<div class="trend"><div class="row"><strong class="big">${fmt(1842*k)}</strong><small>new ${days===1?'this hour':days<=8?'today':'last week'}</small>${badge('↗ 6%','red')}<span class="space"></span>${legendFor()}</div><div class="plot"><div class="axis">${[2400,1800,1200,600,0].map(x=>`<small>${fmt(x*k)}</small>`).join('')}</div><div class="stacks">${vals.map((v,i)=>{
+   let shares=[.065+i%4*.006,.15-i%3*.008,.34+i%3*.015,.30-i%4*.008];shares.push(1-shares.reduce((a,b)=>a+b,0));
+   return `<div class="week" data-tip="${labels[i]} · ${fmt(v*k)} open"><div>${shares.map((n,j)=>`<i style="height:${(n*v/2400)*100}%;background:${colors[j]}" data-tip="${labels[i]} · ${sev[j]} · ${fmt(n*v*k)} findings"></i>`).join('')}</div><small>${count>8&&i%2?'':labels[i]}</small></div>`
+ }).join('')}</div></div></div>`
 }
 
 
 const rankings={
- 4:[['releases',142],['snapshots',88],['internal',63],['proxy',34]],
- 5:[['Critical vulnerability',164],['Restricted license',127],['Outdated component',88],['Unapproved repository',61],['Missing metadata',42],['Unsigned release',39],['Unverified publisher',37],['Restricted version',23],['Missing owner',22],['Review required',20],['Legacy package',17],['Unknown origin',16],['Duplicate version',14],['Internal use',10],['Unmaintained',9],['License review',8],['New dependency',6],['Artifact age',5]],
- 6:[['commons-io',1240],['react',1024],['requests',857],['express',621],['jackson-core',493]]
+ 4:[['debian.proxy',132],['maven-central',128],['npm-local-proxy',82],['npm-staging',47],['maven-snapshots',38],['pypi-proxy',35]],
+ 5:[['Block critical CVEs (CVSS ≥ 9)',2123],['Deny GPL-3.0 licenses',1234],['Packages younger than 14 days',956],['Malicious package detected',573],['Unmaintained for 2+ years',345],['Unsigned release',39],['Unverified publisher',37],['Restricted version',23],['Missing owner',22],['Review required',20],['Legacy package',17],['Unknown origin',16],['Duplicate version',14],['Internal use',10],['Unmaintained',9],['License review',8],['New dependency',6],['Artifact age',5]],
+ 6:[['pkg:deb/apt@1.8.2.3',1327],['pkg:deb/astra-version',1154],['pkg:deb/coreutils@8.3',658],['pkg:deb/diffutils@1.0',592],['pkg:deb/grep@3.3-1',466],['pkg:deb/libparsec-ca',278]]
 };
+const outcomes=['Block','Block','Quarantine','Block','Warn','Quarantine','Warn','Block','Warn','Block','Quarantine','Warn','Warn','Block','Quarantine','Warn','Warn','Warn'];
+const kinds=['Vulnerability','License','Age','Malware','Health'];
 function rank(pairs,k,id,limit=5){
  let max=Math.max(...pairs.map(a=>a[1]),1);
+ if(id===5)return '<div class="policies">'+pairs.slice(0,limit).map(([l,v],i)=>{
+  let state=outcomes[i],tone=state==='Block'?'red':state==='Quarantine'?'gold':'blue';
+  return b('rank:5:'+i,`<span class="symbol ${tone}">${icon(['shield','box','clock','alert','flag'][i%5],15)}</span><span class="policyName">${esc(l)}<small>${kinds[i]||'Policy'}</small></span>${badge(state,tone)}<i><em style="width:${v/max*100}%"></em></i><b>${fmt(k*v)}</b>`,'','plain policy',l+' · '+state+' · '+fmt(k*v))
+ }).join('')+'</div>';
  return `<div class="ranking">${pairs.slice(0,limit).map(([label,v],i)=>b(`rank:${id}:${i}`,`<span>${esc(label)}</span><i><em style="width:${v/max*100}%;background:var(--${id===4?'violet':id===6?'green':'blue'})"></em></i><b>${fmt(v*k)}</b>`,'','plain stat',`View ${label} · ${fmt(v*k)}`)).join('')}</div>`
 }
 const noData=()=>`<div class="noData">${icon('search',25)}<b>No matching data</b>${b('clear','Clear filters','','light')}</div>`;
@@ -110,7 +126,7 @@ function chart(c,full=false){
  if(mode==='Donut')return donut(pairs.map(a=>a[0]),pairs.map(a=>a[1]),id===0?colors:['#617cf2','#65c6c1','#b294ec','#ffb478','#87b7f9','#f38298','#7599a3','#e6ce65','#5f6db4','#e67f51'],id===7?(48.2*(c.use?scale({...c,fixed:false})/periodScale():1)*(c.fixed?parseInt(c.period.split(' ')[1])/90:periodScale()/3)).toFixed(1)+'k':fmt(total),id===7?'requests':id===2?'findings':'open');
  if(mode==='Table')return `<table class="compact"><tbody>${pairs.map(a=>`<tr><td>${esc(a[0])}</td><td>${fmt(a[1])}</td></tr>`).join('')}</tbody></table>`;
  if(mode==='Line')return trend(k,c);
- if(id===2)return appBars(rows(c).slice(0,top),ls);
+ if(id===2)return (c.overview?legendFor(ls):'')+appBars(rows(c).slice(0,top),ls);
  return rank(pairs,1,id,top)
 }
 function appBars(list,levels){
@@ -119,17 +135,18 @@ function appBars(list,levels){
  return `<div class="barlist">${list.map(a=>b('app:'+apps.findIndex(x=>x[0]===a[0]),`<span>${a[0]}</span><i>${levels.map(j=>`<em style="width:${100*value(a,j)/max}%;background:${colors[j]}"></em>`).join('')}</i><b>${sum(a)}</b>`,'','plain stat',levels.map(i=>`${sev[i]} ${value(a,i)}`).join(' · ')+' · Click to open application')).join('')}</div>`
 }
 function widget(c,i){
- const tools=editing?b('config:'+i,'','edit','quiet','Configure widget')+b('dup:'+i,'','copy','quiet','Duplicate widget')+b('remove:'+i,'','close','quiet','Remove widget'):b('widget:'+i,'','more','quiet','Widget options');
- return `<article data-index="${i}" style="--span:${c.w};--tall:${c.h}" class="card widget">
- <div class="row heading">${editing?b('move:'+i,'','grip','plain drag','Drag to move or click for position controls'):''}${b('open:'+i,esc(c.title),'','plain title','Open full view')}<span class="space"></span>${c.fixed&&!editing?badge(esc(c.period.replace(' days',' d'))):''}${tools}</div>
+ const descriptions=['Open findings grouped by severity','New findings grouped by date and severity','Affected applications by severity. Select a row for its owner and fixes.','Open critical findings','Component requests blocked by policy','How often a policy blocked, quarantined or flagged a component','Components with the most requests','Share of requests for each ecosystem','Average time taken to resolve a finding'];
+ const tools=editing?b('config:'+i,'','edit','quiet','Configure widget')+b('dup:'+i,'','copy','quiet','Duplicate widget')+b('remove:'+i,'','close','quiet','Remove widget'):b('open:'+i,'','full','quiet expand','Open full view')+b('widget:'+i,'','more','quiet','Widget options');
+ return `<article data-index="${i}" style="--span:${c.w};--tall:${c.h}" class="card widget" data-kind="${c.id}">
+ <div class="row heading">${editing?b('move:'+i,'','grip','plain drag','Drag to move or click for position controls'):''}${b('open:'+i,esc(c.title),'','plain title','Open full view')}${editing?'':b('explain:'+i,'','info','quiet about',descriptions[c.id])}<span class="space"></span>${c.fixed&&!editing?badge(esc(c.period.replace(' days',' d'))):''}${tools}</div>
  <div class="bodyChart">${chart(c)}</div>
  ${c.compare?`<small>Previous period · ${fmt(.94*(c.id===2?rows(c).length:1842*scale(c)))} ${c.id===2?'applications':'findings'}</small>`:''}
  ${[2,5].includes(c.id)?b('open:'+i,`View all ${c.id===2?rows(c).length+' applications':'18 policies'} ${icon('right',13)}`,'','link plain'):''}
  ${editing?b('resize:'+i,'','resize','plain handle','Drag to resize or click to change width'):''}</article>`
 }
 const nav=[['','Dashboards','grid'],['Protect','Security policies','shield'],['','Repositories','repo'],['','Applications','box'],['','Exceptions','ban'],['Respond','Policy violations','flag',12],['','Unblock requests','unlock',4],['','Vulnerability search','search'],['Admin','Users and roles','users']];
-const logo=`<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 4h30l-5 8H6zM9 14h14l-7 15z"/><path fill="var(--blue)" d="m9 14 7 15V14zM1 4l5 8h10z"/></svg>`;
-function side(){return `<aside><div class="brand">${logo}Track${b('nav','','close','quiet mobile','Close menu')}</div><nav>${nav.map(([title,l,ic,n],i)=>(title?`<small>${title}</small>`:'')+b('nav:'+i,l+(n?`<span>${n}</span>`:''),ic,i===0?'active':'quiet',l)).join('')}</nav>${b('profile','<i class="avatar">AR</i><div>Anna Rubanenko<small>AppSec · Admin</small></div>'+icon('down',14),'','user quiet','Your profile')}</aside>`}
+const logo='<svg width="73" height="32" viewBox="0 0 72 32" role="img" aria-label="Track" fill="none" stroke="var(--link)" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v15a7 7 0 0 0 14 0v-2a7 7 0 0 1 7-7M3 11h7M42 25v-8a7.5 7.5 0 1 0-5.3 7.2M55 12a7.4 7.4 0 1 0 0 11l13-13M56 12l12 13M55 4v2"/></svg>';
+function side(){return `<aside><div class="brand">${logo}${b('nav','','close','quiet mobile','Close menu')}</div><nav>${nav.map(([title,l,ic,n],i)=>(title?`<small>${title}</small>`:'')+b('nav:'+i,l+(n?`<span>${n}</span>`:''),ic,i===0?'active':'quiet',l)).join('')}</nav>${b('profile','<i class="avatar">AR</i><div>Anna Rubanenko<small>AppSec · Admin</small></div>'+icon('down',14),'','user quiet','Your profile')}</aside>`}
 function header(){
  return `<header>${b('nav','','menu','mobile light','Open navigation')}<div class="bread">${b('home','Track','','plain')}${icon('right',13)}${b('home','Dashboards','','plain')}${icon('right',13)}<b>${esc(board().title)}</b></div><div class="space"></div>${b('search','<span>Search CVE, package or repository</span><kbd>⌘ K</kbd>','search','search','Search this demo')}${b('help','','help','quiet','How to use Track')}${b('alerts','','bell','quiet notice','View notifications')}</header>`
 }
@@ -146,7 +163,7 @@ function dashboard(){
  let k=scale();
  return `${editing?`<div class="editing row"><b>Editing “${name}”</b><span>Drag by the handle to move · pull the corner to resize</span><div class="space"></div>${dirty?'<span>Unsaved changes</span>':''}${b('default','Reset to default')}${b('discard','Cancel')}${b('save','Save layout','','primary','Save changes to this dashboard')}</div>`:''}
  <div class="row top"><div><h1>${b('boards',name+icon('down',21),'','plain','Switch dashboard')}</h1><small>${summary}</small></div><div class="space"></div>${empty?'':periods()}${editing?'':b('share','Share','share','light','Manage who can access this dashboard')}${empty||editing?'':b('edit','Edit layout','edit','light','Rearrange or resize widgets')+b('library','Add widget','plus','primary','Browse the widget library')}</div>
- ${empty?welcome():filterRow()+`<section class="kpis">${[['Open findings',fmt(25648*k),'↗ 3.2%',fmt(4812*k)+' unique CVEs','red'],['Critical',fmt(1954*k),'↘ 8.1%',fmt(37*k)+' exploited (KEV)','green'],['Blocked components',fmt(327*k),'','+'+fmt(14*k)+' this week',''],['Mean time to remediate',k?'4.2 d':'—','↘ 0.6 d','SLA 7 d','green']].map(([l,num,change,detail,tone],i)=>b('kpi:'+i,`<div>${l}</div><div class="row"><strong class="big">${num}</strong>${change&&k?badge(change,tone):''}</div><small>${detail}</small>${spark(i)}`,'','card kpi','View '+l.toLowerCase())).join('')}</section><section class="widgets ${editing?'edit':''}">${widgets.map(widget).join('')}${editing?b('library','Add widget <small>or choose one from the library</small>','plus','add'):''}</section>`}`
+ ${empty?welcome():filterRow()+`<section class="kpis">${[['Open findings',fmt(25648*k),'↗ 3.2%',fmt(4812*k)+' unique CVEs','red'],['Critical',fmt(1954*k),'↘ 8.1%',fmt(37*k)+' exploited (KEV)','green'],['Blocked components',fmt(327*k),'','+'+fmt(14*k)+' this week',''],['Mean time to remediate',k?'4.2 d':'—','↘ 0.6 d','SLA 7 d','green']].map(([l,num,change,detail,tone],i)=>`<div class="card kpi">${b('kpi:'+i,`<div class="row"><span class="symbol ${['blue','red','violet','green'][i]}">${icon(['shield','alert','box','clock'][i],15)}</span>${l}</div><div class="row"><strong class="big">${num}</strong>${change&&k?badge(change,tone):''}</div><small>${detail}</small>${spark(i)}`,'','plain kpiMain','View '+l.toLowerCase())}${b('kpiMenu:'+i,'','more','quiet','Indicator options')}</div>`).join('')}</section><section class="widgets ${editing?'edit':''} ${widgets.length===7&&widgets[2]?.overview&&widgets[2]?.w===6&&widgets[2]?.top===8?'overview':''}">${widgets.map(widget).join('')}${editing?b('library','Add widget <small>or choose one from the library</small>','plus','add'):''}</section>`}`
 }
 function welcome(){
  return `<div class="welcome card"><div class="gem">${icon('grid',28)}</div><h1>Build your security dashboard</h1><p>Start with a ready-made template for your role or pick widgets one by one.<br>You can rearrange, resize and filter everything later.</p><div class="templates">${['Security overview','Supply chain risk','Policy compliance'].map((name,i)=>b('template:'+i,`<div class="between">${icon(['shield','box','flag'][i],24)}${i?'':badge('Recommended','blue')}</div><div class="preview">${mini([1,0,5][i])}</div><strong>${name}</strong><small>${templates[i].length} widgets · ${['AppSec lead','DevSecOps','Compliance'][i]}</small>`,'',template===i?'picked':'light','Select '+name,`aria-pressed="${template===i}"`)).join('')}</div><div class="row centered">${b('use','Use template','','primary')}${b('library','Add widgets manually','plus','light')}</div></div>`
@@ -213,7 +230,7 @@ function dismiss(){hideMenu();$('#panel').innerHTML='';overlay='';$('#app').iner
 const cancel=b('cancel','Cancel','','quiet'),spacer='<div class="space"></div>';
 function lib(pre=false){category=0;selected=pre?[1,3,5]:[];showPanel('lib','Add widgets',library(),`<b id="chosen"></b>${b('unselect','Clear selection','','link')}${spacer}${cancel}${b('add','Add widgets','','primary')}`,'Choose what to track. Widgets inherit dashboard filters and can be configured after adding.','catalog');updateLibrary()}
 function configure(i=idx,fresh=true){
- if(fresh){idx=i;cfg=structuredClone(widgets[i]);cfg.mode??=['Donut','Line','Bar','Number','Bar','Bar','Bar','Donut','Number'][cfg.id]}
+ if(fresh){idx=i;cfg=structuredClone(widgets[i]);cfg.overview=false;cfg.mode??=['Donut','Line','Bar','Number','Bar','Bar','Bar','Donut','Number'][cfg.id]}
  let y=$('.dcontent')?.scrollTop||0;
  showPanel('config','Widget settings',settings(),b('remove:'+i,'Remove','trash','red quiet','Remove this widget')+spacer+cancel+b('apply','Apply','','primary','Apply changes to this widget'),names[cfg.id],'drawer');
  sample();if(!fresh)$('.dcontent').scrollTop=y
@@ -266,7 +283,7 @@ function jump(target,n=di){
  if(editing&&dirty)ask('Discard layout changes?','The saved layout will stay as it was.','Discard',go,true);else go()
 }
 function openWidget(c){
- if(c.id===2){severity=[...c.levels];if(!c.use)filters={};if(c.fixed)period=c.period.split(' ')[1]+'d';jump('drill');return}
+ if(c.id===2){severity=c.overview?[0,1]:[...c.levels];if(!c.use)filters={};if(c.fixed)period=c.period.split(' ')[1]+'d';jump('drill');return}
  let list=rankings[c.id];
  showPanel('detail',c.title,`<div class="largeChart">${list?rank(list,scale(c),c.id,list.length):chart(c,true)}</div>`,spacer+b('cancel','Done','','primary'),(c.fixed?c.period:period==='Custom'?range:period)+' · '+board().title,'detail')
 }
@@ -366,11 +383,14 @@ function action(el){
  case 'opt':if(n==='top')cfg.top=[3,5,8,10][j];else{cfg.fixed=true;cfg.period=['Last 7 days','Last 30 days','Last 90 days'][j]}break;
  case 'apply':widgets[idx]=cfg;return change('Widget updated');
  case 'open':return openWidget(c);
+ case 'explain':return showPanel('help',c.title,'<p>'+esc(el.dataset.tip)+'</p>',spacer+b('open:'+i,'Open full view','full','primary'));
+ case 'kpiMenu':return popHere(b('kpi:'+i,'Open full view','full','quiet wide')+b('reload','Refresh data','refresh','quiet wide')+b('metricCSV:'+i,'Export CSV','download','quiet wide'));
+ case 'metricCSV':{const k=$('.kpiMain')[i];return saveCSV([['Indicator','Value'],[k.firstElementChild.textContent,k.querySelector('strong').textContent]],'indicator')}
  case 'kpi':if(i===0||i===1){severity=i?[0]:[0,1,2,3,4];return jump('drill')}return openWidget(build([i===2?4:8])[0]);
  case 'rank':{
    if(i===4){filters.Repository=rankings[4][j][0];dismiss();page='dash';return render(true)}
    if(!rankings[i])return openWidget(build([i])[0]);
-   let [l,num]=rankings[i][j];return showPanel('item',l,`<div class="metric"><strong>${fmt(num*scale())}</strong><p>${i===5?'Policy violations':'Component requests'} in this period</p></div>`,spacer+b('drill','View applications','box','primary'),names[i])}
+   let [l,num]=rankings[i][j];return showPanel('item',l,`<div class="metric"><strong>${fmt(num*scale())}</strong><p>${i===5?'Policy violations · '+outcomes[j]:'Component requests'} in this period</p></div>`,spacer+b('drill','View applications','box','primary'),names[i])}
  case 'reload':if(page==='states')restored[0]=true;render();return notify('Data refreshed');
  case 'app':return showApp(i);
  case 'drill':return jump('drill');
