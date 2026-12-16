@@ -138,6 +138,8 @@
 <script defer src="/command-cursor.js?v=1"></script>
 <link rel="stylesheet" href="/case-reader.css?v=rome13">
 <script defer src="/case-reader.js?v=rome13"></script>
+<link rel="stylesheet" href="/assets/track-air/case.css?v=1">
+<script defer src="/assets/track-air/case.js?v=1"></script>
 </head>
   <body>
     <div class="site-controls">
@@ -185,9 +187,8 @@
   </dl>
 </section>
 
-<figure class="track-figure">
-  <img class="study-image" loading="eager" decoding="async" src="/assets/track/v2/01-dashboard.webp" alt="Track 2.0 dashboard with shared filters, headline indicators and an overview of affected applications.">
-  <figcaption><span class="track-caption-text">The redesigned overview brings priority findings, remediation times and policy actions together.</span> <a class="track-full-link" href="/assets/track/v2/01-dashboard.webp" aria-label="View full-size screen — Track 2.0 dashboard with shared filters, headline indicators and an overview of affected applications.">View full-size screen</a></figcaption>
+<figure class="track-figure"><div class="cp-demo" id="track-demo-1" data-scene="dashboard" data-height="1228" style="--height:1228"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Sample data · Try a filter</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Try a filter or open an application" loading="eager" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=dashboard"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
+<figcaption><span class="track-caption-text">The redesigned overview brings priority findings, remediation times and policy actions together.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
@@ -210,16 +211,15 @@
   <p>The period and scope apply across the dashboard by default. A widget with its own time window carries an explicit label, so readers can tell which figures are comparable.</p>
 </section></div>
 
-<figure class="ba-compare-wrap">
-          <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="/assets/track/v2/cmp-01.webp" width="2880" height="1620" alt="Track 2.0 dashboard" decoding="async" loading="lazy">
+<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-2" data-scene="dashboard" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Drag to compare</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Try a filter or open an application" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=dashboard"></iframe></div><div class="ba-compare" data-ba-compare>
+            
             <img class="compare-before" src="/assets/track/dashboard.webp" width="2400" height="1350" alt="Track v1 dashboard" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">Before</span>
             <span class="ba-compare-label ba-compare-label--after">After</span>
             <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the original and redesigned overview">
             <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div>
-          <figcaption class="ba-compare-caption"><span class="track-caption-text">The original widgets keep their own filters. In 2.0, shared filters and priority indicators sit above the charts. Drag the divider to compare versions.</span> <a class="track-full-link" href="/assets/track/v2/01-dashboard.webp" aria-label="View the full redesign — Compare the original and redesigned overview">View the full redesign</a></figcaption>
+          </div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
+<figcaption class="ba-compare-caption"><span class="track-caption-text">The original widgets keep their own filters. In 2.0, shared filters and priority indicators sit above the charts. Drag the divider to compare versions.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="drilldown">
@@ -229,16 +229,15 @@
   <p>In the mockup, for example, <strong>payments-api</strong> has three known exploited vulnerabilities, an available fix and a named owner. The engineer can open the application or share the filtered view with a colleague.</p>
 </section></div>
 
-<figure class="ba-compare-wrap">
-          <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="/assets/track/v2/cmp-06.webp" width="2880" height="1620" alt="Track 2.0 drill-down with applications, KEV and fix availability" decoding="async" loading="lazy">
+<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-3" data-scene="drill" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Drag to compare</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Filter or sort the applications" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=drill"></iframe></div><div class="ba-compare" data-ba-compare>
+            
             <img class="compare-before" src="/assets/track/expanded.webp" width="2400" height="1350" alt="Track v1 expanded widget" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">Before</span>
             <span class="ba-compare-label ba-compare-label--after">After</span>
             <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the two widget detail views">
             <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div>
-        <figcaption class="ba-compare-caption"><span class="track-caption-text">The original widget enlarged the chart. The redesign shows affected applications, available fixes and owners below it.</span> <a class="track-full-link" href="/assets/track/v2/06-drilldown.webp" aria-label="View the full redesign — Compare the two widget detail views">View the full redesign</a></figcaption>
+          </div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
+<figcaption class="ba-compare-caption"><span class="track-caption-text">The original widget enlarged the chart. The redesign shows affected applications, available fixes and owners below it.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="first-run">
@@ -248,16 +247,15 @@
   <p>My design target was 10 seconds to reach a useful first overview, compared with a minute of manual setup. Post-release timing is not reported in this case study. Someone with a different question can still start with a blank dashboard and choose their widgets.</p>
 </section></div>
 
-<figure class="ba-compare-wrap">
-          <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="/assets/track/v2/cmp-02.webp" width="2880" height="1620" alt="Track 2.0 empty dashboard with role templates" decoding="async" loading="lazy">
+<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-4" data-scene="empty" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Drag to compare</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Pick a template or add widgets" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=empty"></iframe></div><div class="ba-compare" data-ba-compare>
+            
             <img class="compare-before" src="/assets/track/empty-state.webp" width="2400" height="1350" alt="Track v1 empty dashboard" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">Before</span>
             <span class="ba-compare-label ba-compare-label--after">After</span>
             <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the first-run experience">
             <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div>
-        <figcaption class="ba-compare-caption"><span class="track-caption-text">The original empty dashboard and the three starting templates in 2.0, with manual setup still available.</span> <a class="track-full-link" href="/assets/track/v2/02-empty.webp" aria-label="View the full redesign — Compare the first-run experience">View the full redesign</a></figcaption>
+          </div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
+<figcaption class="ba-compare-caption"><span class="track-caption-text">The original empty dashboard and the three starting templates in 2.0, with manual setup still available.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="widget-library">
@@ -266,16 +264,15 @@
   <p>I grouped the widgets by category and added search. Previews show what each widget will bring to the dashboard. An <strong>Already on dashboard</strong> label marks existing widgets, and the button counts the new selections. A widget keeps its name when it moves from the library to the dashboard.</p>
 </section></div>
 
-<figure class="ba-compare-wrap">
-          <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="/assets/track/v2/cmp-03.webp" width="2880" height="1620" alt="Track 2.0 widget library" decoding="async" loading="lazy">
+<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-5" data-scene="library" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Drag to compare</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Find and add widgets" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=library"></iframe></div><div class="ba-compare" data-ba-compare>
+            
             <img class="compare-before" src="/assets/track/widget-picker.webp" width="2400" height="1350" alt="Track v1 widget picker" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">Before</span>
             <span class="ba-compare-label ba-compare-label--after">After</span>
             <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the two widget libraries">
             <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div>
-        <figcaption class="ba-compare-caption"><span class="track-caption-text">Compare the original grid of widgets with the redesigned library’s search, categories and selection count.</span> <a class="track-full-link" href="/assets/track/v2/03-library.webp" aria-label="View the full redesign — Compare the two widget libraries">View the full redesign</a></figcaption>
+          </div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
+<figcaption class="ba-compare-caption"><span class="track-caption-text">Compare the original grid of widgets with the redesigned library’s search, categories and selection count.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="customisation">
@@ -285,14 +282,12 @@
   <p>A single widget’s settings open in a side panel. A live preview shows the effect of changing the chart type, time period or row count while the dashboard stays in view.</p>
 </section></div>
 
-<figure class="track-figure">
-  <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/04-edit.webp" alt="Dashboard layout editing mode">
-  <figcaption><span class="track-caption-text">Layout mode lets the user rearrange widgets, then save or cancel the changes.</span> <a class="track-full-link" href="/assets/track/v2/04-edit.webp" aria-label="View full-size screen — Dashboard layout editing mode">View full-size screen</a></figcaption>
+<figure class="track-figure"><div class="cp-demo" id="track-demo-6" data-scene="edit" data-height="1380" style="--height:1380"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Move or resize a widget</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Move or resize a widget" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=edit"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
+<figcaption><span class="track-caption-text">Layout mode lets the user rearrange widgets, then save or cancel the changes.</span></figcaption>
 </figure>
 
-<figure class="track-figure">
-  <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/05-settings.webp" alt="Widget settings panel with live preview">
-  <figcaption><span class="track-caption-text">The side panel shows the effect of a change before the user selects Apply.</span> <a class="track-full-link" href="/assets/track/v2/05-settings.webp" aria-label="View full-size screen — Widget settings panel with live preview">View full-size screen</a></figcaption>
+<figure class="track-figure"><div class="cp-demo" id="track-demo-7" data-scene="settings" data-height="940" style="--height:940"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Change the chart and preview it</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Change the chart and preview it" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=settings"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
+<figcaption><span class="track-caption-text">The side panel shows the effect of a change before the user selects Apply.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="widget-states">
@@ -302,9 +297,8 @@
   <p>An empty result lets the user change the time period. A failed source offers a retry, and a restricted widget offers a way to request access. If one source fails, the rest of the dashboard still shows the data it has.</p>
 </section></div>
 
-<figure class="track-figure">
-  <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/07-states.webp" alt="Widget states and overlays">
-  <figcaption><span class="track-caption-text">An empty result, a failed source and restricted access each offer a different next action.</span> <a class="track-full-link" href="/assets/track/v2/07-states.webp" aria-label="View full-size screen — Widget states and overlays">View full-size screen</a></figcaption>
+<figure class="track-figure"><div class="cp-demo" id="track-demo-8" data-scene="states" data-height="840" style="--height:840"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Retry a widget or choose a date</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Retry a widget or choose a date" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=states"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
+<figcaption><span class="track-caption-text">An empty result, a failed source and restricted access each offer a different next action.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">

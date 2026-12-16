@@ -86,6 +86,8 @@
 <script defer src="/command-cursor.js?v=1"></script>
 <link rel="stylesheet" href="/case-reader.css?v=rome13">
 <script defer src="/case-reader.js?v=rome13"></script>
+<link rel="stylesheet" href="/assets/track-air/case.css?v=1">
+<script defer src="/assets/track-air/case.js?v=1"></script>
 </head>
   <body>
     <div class="site-controls">
@@ -133,9 +135,8 @@
   </dl>
 </section>
 
-<figure class="track-figure">
-  <img class="study-image" loading="eager" decoding="async" src="/assets/track/v2/01-dashboard.webp" alt="Дашборд Track 2.0 с общими фильтрами, рядом ключевых показателей и списком приложений.">
-  <figcaption><span class="track-caption-text">Новый обзор объединяет приоритетные находки, сроки исправления и результаты работы политик.</span> <a class="track-full-link" href="/assets/track/v2/01-dashboard.webp" aria-label="Открыть макет в полном размере — Дашборд Track 2.0 с общими фильтрами, рядом ключевых показателей и списком приложений.">Открыть макет в полном размере</a></figcaption>
+<figure class="track-figure"><div class="cp-demo" id="track-demo-1" data-scene="dashboard" data-height="1228" style="--height:1228"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Демоданные · Выбери фильтр</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Уменьшить">−</button><button type="button" class="cp-fit" aria-label="По размеру окна"></button><button type="button" class="cp-plus" aria-label="Увеличить">+</button></div><button type="button" class="cp-reset" aria-label="Сбросить" title="Сбросить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Открыть прототип</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Вернуться к кейсу</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Выбери фильтр или приложение" loading="eager" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=dashboard"></iframe></div><button class="cp-tap" type="button" aria-label="Открыть прототип"></button></div></div></div>
+<figcaption><span class="track-caption-text">Новый обзор объединяет приоритетные находки, сроки исправления и результаты работы политик.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
@@ -158,16 +159,15 @@
   <p>Период и область данных по умолчанию задаются над дашбордом. Когда у виджета свой период, я показываю его прямо на графике. Так два соседних числа можно сравнить с учётом того, за какой срок они получены.</p>
 </section></div>
 
-<figure class="ba-compare-wrap">
-          <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="/assets/track/v2/cmp-01.webp" width="2880" height="1620" alt="Дашборд Track 2.0" decoding="async" loading="lazy">
+<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-2" data-scene="dashboard" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Перетащи разделитель</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Уменьшить">−</button><button type="button" class="cp-fit" aria-label="По размеру окна"></button><button type="button" class="cp-plus" aria-label="Увеличить">+</button></div><button type="button" class="cp-reset" aria-label="Сбросить" title="Сбросить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Открыть прототип</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Вернуться к кейсу</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Выбери фильтр или приложение" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=dashboard"></iframe></div><div class="ba-compare" data-ba-compare>
+            
             <img class="compare-before" src="/assets/track/dashboard.webp" width="2400" height="1350" alt="Дашборд Track первой версии" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">До</span>
             <span class="ba-compare-label ba-compare-label--after">После</span>
             <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить старый и новый обзор">
             <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div>
-          <figcaption class="ba-compare-caption"><span class="track-caption-text">На первой версии фильтры находятся внутри виджетов. В 2.0 общие фильтры и приоритеты собраны над графиками. Передвиньте разделитель, чтобы сравнить версии.</span> <a class="track-full-link" href="/assets/track/v2/01-dashboard.webp" aria-label="Открыть макет 2.0 в полном размере — Сравнить старый и новый обзор">Открыть макет 2.0 в полном размере</a></figcaption>
+          </div><button class="cp-tap" type="button" aria-label="Открыть прототип"></button></div></div></div>
+<figcaption class="ba-compare-caption"><span class="track-caption-text">На первой версии фильтры находятся внутри виджетов. В 2.0 общие фильтры и приоритеты собраны над графиками. Передвиньте разделитель, чтобы сравнить версии.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="drilldown">
@@ -177,16 +177,15 @@
   <p>Например, у <strong>payments-api</strong> в макете указаны три такие уязвимости, доступное исправление и владелец. Инженер может открыть приложение или передать ссылку коллеге, сохранив контекст проверки.</p>
 </section></div>
 
-<figure class="ba-compare-wrap">
-          <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="/assets/track/v2/cmp-06.webp" width="2880" height="1620" alt="Детальный вид Track 2.0: приложения, KEV и доступность исправления" decoding="async" loading="lazy">
+<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-3" data-scene="drill" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Перетащи разделитель</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Уменьшить">−</button><button type="button" class="cp-fit" aria-label="По размеру окна"></button><button type="button" class="cp-plus" aria-label="Увеличить">+</button></div><button type="button" class="cp-reset" aria-label="Сбросить" title="Сбросить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Открыть прототип</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Вернуться к кейсу</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Отфильтруй или отсортируй таблицу" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=drill"></iframe></div><div class="ba-compare" data-ba-compare>
+            
             <img class="compare-before" src="/assets/track/expanded.webp" width="2400" height="1350" alt="Раскрытый виджет первой версии Track" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">До</span>
             <span class="ba-compare-label ba-compare-label--after">После</span>
             <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить детализацию виджета в двух версиях">
             <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div>
-        <figcaption class="ba-compare-caption"><span class="track-caption-text">Раньше раскрытие увеличивало график. Теперь под ним видны приложения, наличие исправления и владельцы.</span> <a class="track-full-link" href="/assets/track/v2/06-drilldown.webp" aria-label="Открыть макет 2.0 в полном размере — Сравнить детализацию виджета в двух версиях">Открыть макет 2.0 в полном размере</a></figcaption>
+          </div><button class="cp-tap" type="button" aria-label="Открыть прототип"></button></div></div></div>
+<figcaption class="ba-compare-caption"><span class="track-caption-text">Раньше раскрытие увеличивало график. Теперь под ним видны приложения, наличие исправления и владельцы.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="first-run">
@@ -196,16 +195,15 @@
   <p>При редизайне я ориентировалась на 10 секунд до первого полезного обзора вместо минуты ручной настройки. Фактическое время после релиза в кейсе не приводится. Для нестандартной задачи можно начать с пустого экрана и выбрать виджеты самостоятельно.</p>
 </section></div>
 
-<figure class="ba-compare-wrap">
-          <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="/assets/track/v2/cmp-02.webp" width="2880" height="1620" alt="Пустой дашборд Track 2.0 с ролевыми шаблонами" decoding="async" loading="lazy">
+<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-4" data-scene="empty" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Перетащи разделитель</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Уменьшить">−</button><button type="button" class="cp-fit" aria-label="По размеру окна"></button><button type="button" class="cp-plus" aria-label="Увеличить">+</button></div><button type="button" class="cp-reset" aria-label="Сбросить" title="Сбросить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Открыть прототип</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Вернуться к кейсу</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Выбери шаблон или добавь виджет" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=empty"></iframe></div><div class="ba-compare" data-ba-compare>
+            
             <img class="compare-before" src="/assets/track/empty-state.webp" width="2400" height="1350" alt="Пустой дашборд Track первой версии" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">До</span>
             <span class="ba-compare-label ba-compare-label--after">После</span>
             <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить первый запуск в двух версиях">
             <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div>
-        <figcaption class="ba-compare-caption"><span class="track-caption-text">Пустой экран первой версии и три ролевых шаблона с возможностью ручной настройки в 2.0.</span> <a class="track-full-link" href="/assets/track/v2/02-empty.webp" aria-label="Открыть макет 2.0 в полном размере — Сравнить первый запуск в двух версиях">Открыть макет 2.0 в полном размере</a></figcaption>
+          </div><button class="cp-tap" type="button" aria-label="Открыть прототип"></button></div></div></div>
+<figcaption class="ba-compare-caption"><span class="track-caption-text">Пустой экран первой версии и три ролевых шаблона с возможностью ручной настройки в 2.0.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="widget-library">
@@ -214,16 +212,15 @@
   <p>Я сгруппировала виджеты по категориям и добавила поиск. По превью видно, какие данные появятся на дашборде. Метка <strong>Already on dashboard</strong> отмечает уже добавленный виджет, а кнопка показывает, сколько новых виджетов будет добавлено. Название при переносе на дашборд сохраняется.</p>
 </section></div>
 
-<figure class="ba-compare-wrap">
-          <div class="ba-compare" data-ba-compare>
-            <img class="compare-after" src="/assets/track/v2/cmp-03.webp" width="2880" height="1620" alt="Библиотека виджетов Track 2.0" decoding="async" loading="lazy">
+<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-5" data-scene="library" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Перетащи разделитель</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Уменьшить">−</button><button type="button" class="cp-fit" aria-label="По размеру окна"></button><button type="button" class="cp-plus" aria-label="Увеличить">+</button></div><button type="button" class="cp-reset" aria-label="Сбросить" title="Сбросить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Открыть прототип</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Вернуться к кейсу</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Найди и добавь виджеты" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=library"></iframe></div><div class="ba-compare" data-ba-compare>
+            
             <img class="compare-before" src="/assets/track/widget-picker.webp" width="2400" height="1350" alt="Выбор виджетов в первой версии Track" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">До</span>
             <span class="ba-compare-label ba-compare-label--after">После</span>
             <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить библиотеки виджетов">
             <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div>
-        <figcaption class="ba-compare-caption"><span class="track-caption-text">Сравните сетку виджетов первой версии с поиском, категориями и счётчиком выбранных в новой библиотеке.</span> <a class="track-full-link" href="/assets/track/v2/03-library.webp" aria-label="Открыть макет 2.0 в полном размере — Сравнить библиотеки виджетов">Открыть макет 2.0 в полном размере</a></figcaption>
+          </div><button class="cp-tap" type="button" aria-label="Открыть прототип"></button></div></div></div>
+<figcaption class="ba-compare-caption"><span class="track-caption-text">Сравните сетку виджетов первой версии с поиском, категориями и счётчиком выбранных в новой библиотеке.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="customisation">
@@ -233,14 +230,12 @@
   <p>Настройки одного виджета открываются в боковой панели. Можно изменить тип графика, период или число строк и сразу увидеть результат в превью. Сам дашборд остаётся на месте.</p>
 </section></div>
 
-<figure class="track-figure">
-  <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/04-edit.webp" alt="Режим редактирования раскладки дашборда">
-  <figcaption><span class="track-caption-text">В режиме раскладки можно переместить виджеты и сохранить или отменить изменения.</span> <a class="track-full-link" href="/assets/track/v2/04-edit.webp" aria-label="Открыть макет в полном размере — Режим редактирования раскладки дашборда">Открыть макет в полном размере</a></figcaption>
+<figure class="track-figure"><div class="cp-demo" id="track-demo-6" data-scene="edit" data-height="1380" style="--height:1380"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Перенеси виджет или измени размер</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Уменьшить">−</button><button type="button" class="cp-fit" aria-label="По размеру окна"></button><button type="button" class="cp-plus" aria-label="Увеличить">+</button></div><button type="button" class="cp-reset" aria-label="Сбросить" title="Сбросить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Открыть прототип</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Вернуться к кейсу</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Перенеси виджет или измени размер" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=edit"></iframe></div><button class="cp-tap" type="button" aria-label="Открыть прототип"></button></div></div></div>
+<figcaption><span class="track-caption-text">В режиме раскладки можно переместить виджеты и сохранить или отменить изменения.</span></figcaption>
 </figure>
 
-<figure class="track-figure">
-  <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/05-settings.webp" alt="Настройки виджета с живым превью">
-  <figcaption><span class="track-caption-text">В боковой панели виден результат настройки до нажатия Apply.</span> <a class="track-full-link" href="/assets/track/v2/05-settings.webp" aria-label="Открыть макет в полном размере — Настройки виджета с живым превью">Открыть макет в полном размере</a></figcaption>
+<figure class="track-figure"><div class="cp-demo" id="track-demo-7" data-scene="settings" data-height="940" style="--height:940"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Измени тип графика в настройках</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Уменьшить">−</button><button type="button" class="cp-fit" aria-label="По размеру окна"></button><button type="button" class="cp-plus" aria-label="Увеличить">+</button></div><button type="button" class="cp-reset" aria-label="Сбросить" title="Сбросить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Открыть прототип</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Вернуться к кейсу</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Измени тип графика в настройках" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=settings"></iframe></div><button class="cp-tap" type="button" aria-label="Открыть прототип"></button></div></div></div>
+<figcaption><span class="track-caption-text">В боковой панели виден результат настройки до нажатия Apply.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="widget-states">
@@ -250,9 +245,8 @@
   <p>Если за период нет данных, можно изменить период. При сбое источника можно повторить загрузку, а при ограничении прав — запросить доступ. Даже если один источник недоступен, остальные виджеты продолжают показывать данные.</p>
 </section></div>
 
-<figure class="track-figure">
-  <img class="study-image" loading="lazy" decoding="async" src="/assets/track/v2/07-states.webp" alt="Состояния виджетов и наложения">
-  <figcaption><span class="track-caption-text">Пустая выборка, недоступный источник и ограничение прав предлагают разные действия.</span> <a class="track-full-link" href="/assets/track/v2/07-states.webp" aria-label="Открыть макет в полном размере — Состояния виджетов и наложения">Открыть макет в полном размере</a></figcaption>
+<figure class="track-figure"><div class="cp-demo" id="track-demo-8" data-scene="states" data-height="840" style="--height:840"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Проверь повторную загрузку и выбор дат</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Уменьшить">−</button><button type="button" class="cp-fit" aria-label="По размеру окна"></button><button type="button" class="cp-plus" aria-label="Увеличить">+</button></div><button type="button" class="cp-reset" aria-label="Сбросить" title="Сбросить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Открыть прототип</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Вернуться к кейсу</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Проверь повторную загрузку и выбор дат" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=1#view=states"></iframe></div><button class="cp-tap" type="button" aria-label="Открыть прототип"></button></div></div></div>
+<figcaption><span class="track-caption-text">Пустая выборка, недоступный источник и ограничение прав предлагают разные действия.</span></figcaption>
 </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
