@@ -1,48 +1,4 @@
-(()=>{
- const work=document.querySelector('.home-page .work');if(!work)return;
- const english=[
- {"name": "Elsewhere", "type": "Personal project · Fintech · iOS", "role": "Product Designer", "stage": "In development", "title": "Budgeting for a move abroad", "about": "An iOS app that helps renters compare the upfront costs of two apartments before signing a lease.", "contribution": "I reviewed 16 services, defined the scope of the first release and designed the iOS app.", "result": "One budget for two apartments", "outcome": "Change a transfer date once and both forecasts show how much you’ll have left on move-in day."},
- {name:'remate',type:'B2C · Sports · iOS',role:'Senior Product Designer',title:'Find a game and book a court',about:'An iOS app for padel, tennis and pickleball players in Spain.',contribution:'I contributed to eight player interviews and designed partner matching, court booking, invitations and split payments.',result:'Games without group-chat logistics',outcome:'Skill matching, filling the roster and splitting costs in one flow. Handed off to development.'},
- {name:'CoPilot',type:'B2B · Cybersecurity · AI',role:'Sole Product Designer',title:'AI-assisted vulnerability triage',about:'CoPilot helps security analysts distinguish real vulnerabilities from false positives.',contribution:'I brought AI findings and supporting evidence into one view so analysts could check each recommendation and decide whether to confirm or dismiss it.',result:'About 60% less time spent on triage',outcome:'Analysts’ time logs showed that a large scan took 2–3 hours to review after launch, down from 6–8.'},
- {name:'Track 2.0',type:'B2B · Cybersecurity · SaaS',role:'Product Designer',title:'A dashboard for prioritising vulnerabilities',about:'Our seven-person team shipped a redesign of the existing Track dashboards to help engineers prioritise fixes.',contribution:'I audited the existing dashboards and designed role-based templates, shared filters, widget configuration and the path from charts to actionable details.',result:'One click from a chart to affected applications',outcome:'The redesigned detail view keeps the filters and shows available fixes and application owners.'}
- ];
- const ru=document.documentElement.lang==='ru';
- const russian=[
- {"name": "Elsewhere", "type": "Пет-проект · Финтех · iOS", "role": "Продуктовый дизайнер", "stage": "В разработке", "title": "Планировщик переезда", "about": "Приложение для сравнения условий аренды до подписания договора.", "contribution": "Я изучила 16 сервисов, выбрала задачу для первой версии и спроектировала интерфейс для iOS.", "result": "Один бюджет на две квартиры", "outcome": "Если дата перевода меняется, приложение пересчитывает остаток в день въезда сразу для обоих вариантов."},
- {name:'remate',type:'B2C · Спорт · iOS',role:'Старший продуктовый дизайнер',title:'Поиск игры и бронирование корта',about:'Приложение для любителей падела, тенниса и пиклбола в Испании.',contribution:'Участвовала в интервью с 8 игроками. Спроектировала поиск партнёров, бронирование, приглашения и раздельную оплату.',result:'Игра без организации в чатах',outcome:'Подбор соперников по уровню, сбор состава и раздельная оплата в одном сценарии. Продукт передан в разработку.'},
- {name:'CoPilot',type:'B2B · Кибербезопасность · ИИ',role:'Единственный дизайнер',title:'Разбор уязвимостей с помощью ИИ',about:'CoPilot помогает аналитикам безопасности отличать реальные уязвимости от ложных срабатываний.',contribution:'Собрала выводы ИИ и данные для их проверки в одном окне. Аналитик видит основания рекомендации и сам решает, подтвердить находку или отклонить.',result:'Примерно на 60% меньше времени на разбор',outcome:'По записям аналитиков в трекере, после запуска проверка крупного скана стала занимать 2–3 часа вместо 6–8.'},
- {name:'Track 2.0',type:'B2B · Кибербезопасность · SaaS',role:'Продуктовый дизайнер',title:'Дашборд для приоритизации уязвимостей',about:'Командой из семи человек мы выпустили редизайн дашбордов Track. Новый обзор помогает инженеру выбрать, что исправлять первым.',contribution:'Провела аудит дашбордов. Спроектировала шаблоны по ролям, общие фильтры, настройки виджетов и переход к списку уязвимостей.',result:'От графика к списку приложений в один клик',outcome:'В Track 2.0 детализация сохраняет фильтры и показывает доступные исправления и владельцев приложений.'}
- ];
- const data=ru?russian:english;
- const mk=(tag,cl,txt)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(txt)el.textContent=txt;return el};
- const h=document.querySelector('.selected-cases-heading')||work.querySelector('h2')||mk('h2');h.textContent=ru?'Избранные проекты':'Selected work';
- const header=mk('div','split-heading');header.append(h,mk('span','split-count','2024–2026 / 04'));work.prepend(header);
- [...work.querySelectorAll('.case-card')].forEach((card,i)=>{
- const d=data[i],old=card.querySelector('.case-copy'),image=card.querySelector(':scope > .case-cover, :scope > .case-texture-frame'),logo=old.querySelector('.case-logo').cloneNode(true);
- const body=mk('span','split-info'),brand=mk('span','split-brand');logo.classList.add('split-logo');logo.loading='eager';brand.append(logo,mk('span','split-name',d.name));
- const top=mk('span','split-top');top.append(brand,mk('span','split-index',String(i+1).padStart(2,'0')));
- const details=mk('span','split-details');details.append(mk('span','split-title',d.title),mk('span','split-about',d.about));
- const contribution=mk('span','split-contribution');contribution.append(mk('span','split-subhead',ru?'Моя роль':'My contribution'),mk('span','split-about',d.contribution));
- const bottom=mk('span','split-bottom');bottom.append(mk('span','split-result',d.result),mk('span','split-outcome',d.outcome));
- body.append(top,mk('span','split-meta',d.type+' · '+(d.stage||d.role)),details,contribution,bottom);
- old.replaceWith(body);card.prepend(body);
- if(image)image.classList.add('split-visual');
- const v=card.querySelector('video');if(v){
-   v.removeAttribute('autoplay');v.pause();
-   const still=document.createElement('img');still.className='split-poster';still.alt='';still.setAttribute('aria-hidden','true');
-   const sync=()=>{if(v.poster&&still.src!==v.poster)still.src=v.poster;};
-   sync();new MutationObserver(sync).observe(v,{attributes:true,attributeFilter:['poster']});image.append(still);
-   if(new URLSearchParams(location.search).get('cases')==='classic'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-     let hovering=false;
-     image.addEventListener('pointerenter',()=>{hovering=true;v.play().then(()=>{if(hovering)still.classList.add('playing');}).catch(()=>{});});
-     image.addEventListener('pointerleave',()=>{hovering=false;still.classList.remove('playing');v.pause();});
-   }
- }
- // Only the outermost frame owns the animated chrome rim.
- if(image)image.querySelectorAll('.portfolio-beam').forEach(b=>{if(b.parentElement!==image)b.remove()});
-
- });
-})();
+/* Project covers and captions are rendered in the page markup. */
 /* The original lightbox remains active; turn the gallery into a keyboard-accessible masonry collection. */
 (()=>{
  const work=document.querySelector('#cases-panel'), concepts=document.querySelector('#concepts-panel');
