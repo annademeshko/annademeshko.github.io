@@ -12,8 +12,8 @@
  function mount(d){
    const old=inside(d),f=old.cloneNode(false);
    f.addEventListener('load',()=>tell(d));
-   f.loading='eager';
-   f.src='/assets/copilot-air-v8/app.html#view='+d.dataset.scene+'&restart='+Date.now();
+   f.loading='lazy';
+   f.src='/assets/copilot-air-v8/app.html?v=9#view='+d.dataset.scene+'&restart='+Date.now();
    old.replaceWith(f);
  }
  function size(d,align=false){
