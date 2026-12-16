@@ -15,7 +15,7 @@
     const dark=()=>document.documentElement.dataset.theme==='dark';
     const paint=()=>f.contentWindow?.postMessage({channel:'track-air',dark:dark()},location.origin);
     f.addEventListener('load',paint);
-    f.src='/assets/track-air/app.html?v=2#view=dashboard&theme='+(dark()?'dark':'light');
+    f.src='/assets/track-air/app.html?v=3#view=dashboard&theme='+(dark()?'dark':'light');
     new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
     target.replaceChildren(f);resize.observe(target);
  }

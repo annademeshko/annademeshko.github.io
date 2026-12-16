@@ -45,7 +45,8 @@ const categories=[1,1,5,1,3,4,2,2,1], sizes=[4,8,6,4,4,6,4,4,4];
 const sev=['Critical','High','Medium','Low','Info'],colors=['#f36078','#ff9959','#edc055','#59c4b5','#8e9be6'];
 const templates=[[0,1,2,5,4,6,7,8],[4,6,7,0,1,2],[5,2,4,6,7]];
 const def=[0,1,2,5,4,6,7];
-const build=ids=>ids.map(id=>({id,title:names[id],w:sizes[id],h:1,top:id===4||id===6?6:5,levels:[0,1],use:true,fixed:id===7,compare:false,hide:false,period:id===7?'Last 90 days':'Last 30 days'}));
+let widgetSerial=0;
+const build=ids=>ids.map(id=>({id,uid:++widgetSerial,title:names[id],w:sizes[id],h:1,top:id===4||id===6?6:5,levels:[0,1],use:true,fixed:id===7,compare:false,hide:false,period:id===7?'Last 90 days':'Last 30 days'}));
 const dashboards=[['Security overview',def],['My dashboard',[]],['AppSec weekly',templates[1]],['Compliance Q4',templates[2]]].map(([title,ids])=>({title,widgets:build(ids)}));
 let di=scene==='empty'?1:0, page=scene==='drill'?'drill':scene==='states'?'states':'dash', overlay='',editing=false,dirty=false,widgets=dashboards[di].widgets, selected=[],category=0,cfg,idx=0,expanded=false,menu='',pending=null,origin,period='30d',range='',filters={},severity=[0,1],cursor=1,sort=2,desc=true,template=0;
 const startBoard=dashboards[0].widgets;
@@ -96,7 +97,9 @@ function trend(k,c){
  const labels=vals.map((_,i)=>days===1?String(Math.round(i*23/(count-1))).padStart(2,'0')+':00':new Date(end-Math.round((count-1-i)*(days<=8?1:days<=91?7:(days-1)/(count-1)))*86400000).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'}));
  return `<div class="trend"><div class="row"><strong class="big">${fmt(1842*k)}</strong><small>new ${days===1?'this hour':days<=8?'today':'last week'}</small>${badge('↗ 6%','red')}<span class="space"></span>${legendFor()}</div><div class="plot"><div class="axis">${[2400,1800,1200,600,0].map(x=>`<small>${fmt(x*k)}</small>`).join('')}</div><div class="stacks">${vals.map((v,i)=>{
    let shares=[.065+i%4*.006,.15-i%3*.008,.34+i%3*.015,.30-i%4*.008];shares.push(1-shares.reduce((a,b)=>a+b,0));
-   return `<div class="week" data-tip="${labels[i]} · ${fmt(v*k)} open"><div>${shares.map((n,j)=>`<i style="height:${(n*v/2400)*100}%;background:${colors[j]}" data-tip="${labels[i]} · ${sev[j]} · ${fmt(n*v*k)} findings"></i>`).join('')}</div><small>${count>8&&i%2?'':labels[i]}</small></div>`
+   let cumulative=0,allocated=0;
+   const parts=shares.map(p=>{cumulative+=p;const next=Math.round(cumulative*Math.round(v*k)),part=next-allocated;allocated=next;return part});
+   return `<div class="week" data-day="${labels[i]}" data-total="${fmt(v*k)}" data-tip="${labels[i]} · ${fmt(v*k)} open"><div>${shares.map((n,j)=>`<i data-count="${fmt(n*v*k)}" style="height:${(n*v/2400)*100}%;background:${colors[j]}" data-tip="${labels[i]} · ${sev[j]} · ${fmt(parts[j])} findings"></i>`).join('')}</div><small>${count>8&&i%2?'':labels[i]}</small></div>`
  }).join('')}</div></div></div>`
 }
 
@@ -137,7 +140,7 @@ function appBars(list,levels){
 function widget(c,i){
  const descriptions=['Open findings grouped by severity','New findings grouped by date and severity','Affected applications by severity. Select a row for its owner and fixes.','Open critical findings','Component requests blocked by policy','How often a policy blocked, quarantined or flagged a component','Components with the most requests','Share of requests for each ecosystem','Average time taken to resolve a finding'];
  const tools=editing?b('config:'+i,'','edit','quiet','Configure widget')+b('dup:'+i,'','copy','quiet','Duplicate widget')+b('remove:'+i,'','close','quiet','Remove widget'):b('open:'+i,'','full','quiet expand','Open full view')+b('widget:'+i,'','more','quiet','Widget options');
- return `<article data-index="${i}" style="--span:${c.w};--tall:${c.h}" class="card widget" data-kind="${c.id}">
+ return `<article data-index="${i}" data-chart-id="widget-${c.uid}" style="--span:${c.w};--tall:${c.h}" class="card widget" data-kind="${c.id}">
  <div class="row heading">${editing?b('move:'+i,'','grip','plain drag','Drag to move or click for position controls'):''}${b('open:'+i,esc(c.title),'','plain title','Open full view')}${editing?'':b('explain:'+i,'','info','quiet about',descriptions[c.id])}<span class="space"></span>${c.fixed&&!editing?badge(esc(c.period.replace(' days',' d'))):''}${tools}</div>
  <div class="bodyChart">${chart(c)}</div>
  ${c.compare?`<small>Previous period · ${fmt(.94*(c.id===2?rows(c).length:1842*scale(c)))} ${c.id===2?'applications':'findings'}</small>`:''}
@@ -163,7 +166,7 @@ function dashboard(){
  let k=scale();
  return `${editing?`<div class="editing row"><b>Editing “${name}”</b><span>Drag by the handle to move · pull the corner to resize</span><div class="space"></div>${dirty?'<span>Unsaved changes</span>':''}${b('default','Reset to default')}${b('discard','Cancel')}${b('save','Save layout','','primary','Save changes to this dashboard')}</div>`:''}
  <div class="row top"><div><h1>${b('boards',name+icon('down',21),'','plain','Switch dashboard')}</h1><small>${summary}</small></div><div class="space"></div>${empty?'':periods()}${editing?'':b('share','Share','share','light','Manage who can access this dashboard')}${empty||editing?'':b('edit','Edit layout','edit','light','Rearrange or resize widgets')+b('library','Add widget','plus','primary','Browse the widget library')}</div>
- ${empty?welcome():filterRow()+`<section class="kpis">${[['Open findings',fmt(25648*k),'↗ 3.2%',fmt(4812*k)+' unique CVEs','red'],['Critical',fmt(1954*k),'↘ 8.1%',fmt(37*k)+' exploited (KEV)','green'],['Blocked components',fmt(327*k),'','+'+fmt(14*k)+' this week',''],['Mean time to remediate',k?'4.2 d':'—','↘ 0.6 d','SLA 7 d','green']].map(([l,num,change,detail,tone],i)=>`<div class="card kpi">${b('kpi:'+i,`<div class="row"><span class="symbol ${['blue','red','violet','green'][i]}">${icon(['shield','alert','box','clock'][i],15)}</span>${l}</div><div class="row"><strong class="big">${num}</strong>${change&&k?badge(change,tone):''}</div><small>${detail}</small>${spark(i)}`,'','plain kpiMain','View '+l.toLowerCase())}${b('kpiMenu:'+i,'','more','quiet','Indicator options')}</div>`).join('')}</section><section class="widgets ${editing?'edit':''} ${widgets.length===7&&widgets[2]?.overview&&widgets[2]?.w===6&&widgets[2]?.top===8?'overview':''}">${widgets.map(widget).join('')}${editing?b('library','Add widget <small>or choose one from the library</small>','plus','add'):''}</section>`}`
+ ${empty?welcome():filterRow()+`<section class="kpis">${[['Open findings',fmt(25648*k),'↗ 3.2%',fmt(4812*k)+' unique CVEs','red'],['Critical',fmt(1954*k),'↘ 8.1%',fmt(37*k)+' exploited (KEV)','green'],['Blocked components',fmt(327*k),'','+'+fmt(14*k)+' this week',''],['Mean time to remediate',k?'4.2 d':'—','↘ 0.6 d','SLA 7 d','green']].map(([l,num,change,detail,tone],i)=>`<div class="card kpi" data-chart-id="kpi-${i}">${b('kpi:'+i,`<div class="row"><span class="symbol ${['blue','red','violet','green'][i]}">${icon(['shield','alert','box','clock'][i],15)}</span>${l}</div><div class="row"><strong class="big">${num}</strong>${change&&k?badge(change,tone):''}</div><small>${detail}</small>${spark(i)}`,'','plain kpiMain','View '+l.toLowerCase())}${b('kpiMenu:'+i,'','more','quiet','Indicator options')}</div>`).join('')}</section><section class="widgets ${editing?'edit':''} ${widgets.length===7&&widgets[2]?.overview&&widgets[2]?.w===6&&widgets[2]?.top===8?'overview':''}">${widgets.map(widget).join('')}${editing?b('library','Add widget <small>or choose one from the library</small>','plus','add'):''}</section>`}`
 }
 function welcome(){
  return `<div class="welcome card"><div class="gem">${icon('grid',28)}</div><h1>Build your security dashboard</h1><p>Start with a ready-made template for your role or pick widgets one by one.<br>You can rearrange, resize and filter everything later.</p><div class="templates">${['Security overview','Supply chain risk','Policy compliance'].map((name,i)=>b('template:'+i,`<div class="between">${icon(['shield','box','flag'][i],24)}${i?'':badge('Recommended','blue')}</div><div class="preview">${mini([1,0,5][i])}</div><strong>${name}</strong><small>${templates[i].length} widgets · ${['AppSec lead','DevSecOps','Compliance'][i]}</small>`,'',template===i?'picked':'light','Select '+name,`aria-pressed="${template===i}"`)).join('')}</div><div class="row centered">${b('use','Use template','','primary')}${b('library','Add widgets manually','plus','light')}</div></div>`
@@ -218,22 +221,24 @@ function calendar(){
 }
 let restored={},requested=false;
 function states(){
- return `<section class="states"><div class="between"><h1>Widget states &amp; overlays</h1>${b('home','Security overview','grid','light')}</div><div class="tiles">${['Loading','Empty','Error','No permission'].map((l,i)=>`<div><small class="cap">${l}</small><div class="card"><h3>Blocked requests</h3>${restored[i]?rank(rankings[4],1,4):['<div class="skeleton"><i></i><i></i><i></i><i></i></div>',`<div class="noData">${icon('ban',24)}<b>Nothing blocked in this period</b>${b('restore:1','Show last 90 days','','link')}</div>`,`<div class="noData">${icon('alert',24)}<b>Couldn’t load data</b>${b('restore:2','Retry','refresh','light')}</div>`,`<div class="noData">${icon('lock',24)}<b>Restricted widget</b><small>You need the “Repositories: read” permission to see this data.</small>${b('request',requested?'Access requested':'Request access','','light','Simulate requesting access',requested?'disabled':'')}</div>`][i]}</div></div>`).join('')}</div><div class="tiles">${['Dashboard switcher','Custom period','Share “Security overview”','Widget menu'].map((l,i)=>`<div><small class="cap">${l}</small><div class="card menu">${[boards(),calendar(),share(),widgetActions()][i]}</div></div>`).join('')}</div></section>`
+ return `<section class="states"><div class="between"><h1>Widget states &amp; overlays</h1>${b('home','Security overview','grid','light')}</div><div class="tiles">${['Loading','Empty','Error','No permission'].map((l,i)=>`<div class="demo-state"><small class="cap">${l}</small><div class="card"><h3>Blocked requests</h3>${restored[i]?rank(rankings[4],1,4):['<div class="skeleton"><i></i><i></i><i></i><i></i></div>',`<div class="noData">${icon('ban',24)}<b>Nothing blocked in this period</b>${b('restore:1','Show last 90 days','','link')}</div>`,`<div class="noData">${icon('alert',24)}<b>Couldn’t load data</b>${b('restore:2','Retry','refresh','light')}</div>`,`<div class="noData">${icon('lock',24)}<b>Restricted widget</b><small>You need the “Repositories: read” permission to see this data.</small>${b('request',requested?'Access requested':'Request access','','light','Simulate requesting access',requested?'disabled':'')}</div>`][i]}</div></div>`).join('')}</div><div class="tiles">${['Dashboard switcher','Custom period','Share “Security overview”','Widget menu'].map((l,i)=>`<div><small class="cap">${l}</small><div class="card menu">${[boards(),calendar(),share(),widgetActions()][i]}</div></div>`).join('')}</div></section>`
 }
 function showPanel(kind,title,body,foot='',sub='',cls=''){
+ chartFocus.release();
  if(!overlay)origin=document.activeElement;
  overlay=kind;hideMenu();$('#app').inert=true;
  $('#panel').innerHTML=`<div class="veil ${cls}"><section class="dialog card" role="dialog" aria-modal="true" aria-labelledby="modalName"><div class="row dhead"><div><h2 id="modalName">${esc(title)}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div>${closeBtn}</div><div class="dcontent">${body}</div>${foot?`<div class="foot row">${foot}</div>`:''}</section></div>`;
+ if(kind!=='config')chartMotion.mount($('#panel'),'panel-'+kind+'-'+title);
  if(expanded||document.hasFocus()){const h=$('#modalName');h.tabIndex=-1;h.focus({preventScroll:true})}
 }
-function dismiss(){hideMenu();$('#panel').innerHTML='';overlay='';$('#app').inert=false;origin?.focus?.({preventScroll:true})}
+function dismiss(){chartFocus.release();chartMotion.clear($('#panel'));hideMenu();$('#panel').innerHTML='';overlay='';$('#app').inert=false;origin?.focus?.({preventScroll:true})}
 const cancel=b('cancel','Cancel','','quiet'),spacer='<div class="space"></div>';
 function lib(pre=false){category=0;selected=pre?[1,3,5]:[];showPanel('lib','Add widgets',library(),`<b id="chosen"></b>${b('unselect','Clear selection','','link')}${spacer}${cancel}${b('add','Add widgets','','primary')}`,'Choose what to track. Widgets inherit dashboard filters and can be configured after adding.','catalog');updateLibrary()}
 function configure(i=idx,fresh=true){
  if(fresh){idx=i;cfg=structuredClone(widgets[i]);cfg.overview=false;cfg.mode??=['Donut','Line','Bar','Number','Bar','Bar','Bar','Donut','Number'][cfg.id]}
  let y=$('.dcontent')?.scrollTop||0;
  showPanel('config','Widget settings',settings(),b('remove:'+i,'Remove','trash','red quiet','Remove this widget')+spacer+cancel+b('apply','Apply','','primary','Apply changes to this widget'),names[cfg.id],'drawer');
- sample();if(!fresh)$('.dcontent').scrollTop=y
+ sample();chartMotion.mount($('#panel'),'preview-'+idx);if(!fresh)$('.dcontent').scrollTop=y
 }
 function ask(title,note,cta,run,danger=false){
  hideMenu();pending=run;$('#app').inert=$('#panel').inert=true;
@@ -268,11 +273,13 @@ function saveCSV(data,name){
 
 let timer;
 function notify(s){clearTimeout(timer);$('#toast').textContent=s;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,2700)}
-function render(top=false){
+function render(top=false,refresh=''){
+ chartFocus.release();
  hideMenu();root.classList.remove('drawerOpen');
  const scroll=top?0:$('#main')?.scrollTop||0;
  $('#app').innerHTML=page==='states'?`<main id="main">${states()}</main>`:`${side()}<div class="scrim" data-do="nav"></div><main id="main">${header()}${page==='dash'?dashboard():drill()}</main>`;
- $('#main').scrollTop=scroll
+ $('#main').scrollTop=scroll;
+ chartMotion.mount($('#app'),di+'-'+page,!!overlay||(!booted&&['library','settings'].includes(scene)),refresh)
 }
 function change(msg){
  if(editing)dirty=true;else board().widgets=widgets;
@@ -373,7 +380,7 @@ function action(el){
  case 'place':return place(i,j);
  case 'resize':return popHere([4,6,8,12].map(v=>b('width:'+i+':'+v,v+' columns',c.w===v?'check':'','wide quiet')).join(''));
  case 'width':c.w=j;return change();
- case 'dup':widgets.splice(i+1,0,{...structuredClone(c),title:c.title+' (copy)'});return change('Widget duplicated');
+ case 'dup':widgets.splice(i+1,0,{...structuredClone(c),uid:++widgetSerial,title:c.title+' (copy)'});return change('Widget duplicated');
  case 'remove':return ask('Remove “'+c.title+'”?','This removes the widget from '+board().title+'. Its source data will remain available.','Remove widget',()=>{widgets.splice(i,1);change('Widget removed')},true);
  case 'config':return configure(i);
  case 'mode':cfg.mode=n;break;
@@ -384,14 +391,14 @@ function action(el){
  case 'apply':widgets[idx]=cfg;return change('Widget updated');
  case 'open':return openWidget(c);
  case 'explain':return showPanel('help',c.title,'<p>'+esc(el.dataset.tip)+'</p>',spacer+b('open:'+i,'Open full view','full','primary'));
- case 'kpiMenu':return popHere(b('kpi:'+i,'Open full view','full','quiet wide')+b('reload','Refresh data','refresh','quiet wide')+b('metricCSV:'+i,'Export CSV','download','quiet wide'));
+ case 'kpiMenu':return popHere(b('kpi:'+i,'Open full view','full','quiet wide')+b('reload','Refresh data','refresh','quiet wide','',`data-metric="${i}"`)+b('metricCSV:'+i,'Export CSV','download','quiet wide'));
  case 'metricCSV':{const k=$('.kpiMain')[i];return saveCSV([['Indicator','Value'],[k.firstElementChild.textContent,k.querySelector('strong').textContent]],'indicator')}
  case 'kpi':if(i===0||i===1){severity=i?[0]:[0,1,2,3,4];return jump('drill')}return openWidget(build([i===2?4:8])[0]);
  case 'rank':{
    if(i===4){filters.Repository=rankings[4][j][0];dismiss();page='dash';return render(true)}
    if(!rankings[i])return openWidget(build([i])[0]);
    let [l,num]=rankings[i][j];return showPanel('item',l,`<div class="metric"><strong>${fmt(num*scale())}</strong><p>${i===5?'Policy violations · '+outcomes[j]:'Component requests'} in this period</p></div>`,spacer+b('drill','View applications','box','primary'),names[i])}
- case 'reload':if(page==='states')restored[0]=true;render();return notify('Data refreshed');
+ case 'reload':if(page==='states')restored[0]=true;render(false,el.dataset.metric!=null?'kpi-'+el.dataset.metric:'widget-'+c?.uid);return notify('Data refreshed');
  case 'app':return showApp(i);
  case 'drill':return jump('drill');
  case 'sort':desc=sort===i?!desc:![0,1,8,10].includes(i);sort=i;cursor=1;return render();
@@ -425,7 +432,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
  let t=e.target,v=t.value;
  switch(t.dataset.input){
- case 'title':cfg.title=v;return sample();
+ case 'title':cfg.title=v;$('#sample h3').textContent=cfg.title||names[cfg.id];$('[data-do=apply]').disabled=!cfg.title.trim();return;
  case 'widgets':return updateLibrary();
  case 'search':$('#results').innerHTML=results(v);return;
  case 'boards':$$('.board').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(v.toLowerCase()))
@@ -434,7 +441,8 @@ document.addEventListener('input',e=>{
 const tell=data=>{if(parent!==window)parent.postMessage({channel:'track-air',...data},location.origin)};
 window.addEventListener('message',e=>{
  if(e.source!==parent||e.origin!==location.origin||e.data?.channel!=='track-air')return;
- expanded=!!e.data.large;root.classList.toggle('night',!!e.data.dark)
+ expanded=!!e.data.large;root.classList.toggle('night',!!e.data.dark);
+ chartMotion.expand(expanded)
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(pending)answer(false);else if(menu)hideMenu();else if(overlay)dismiss();else if(root.classList.contains('drawerOpen'))root.classList.remove('drawerOpen');else tell({type:'escape'});return}
@@ -448,8 +456,19 @@ let hover;
 function tooltip(el){
  clearTimeout(hover);const tip=$('#tip');tip.hidden=true;
  if(!el||drag)return;
- hover=setTimeout(()=>{if(!el.isConnected||drag)return;tip.textContent=el.dataset.tip;tip.hidden=false;
- let r=el.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-6,r.left+(r.width-tip.offsetWidth)/2))+'px';tip.style.top=(r.top>tip.offsetHeight+12?r.top-tip.offsetHeight-7:Math.min(innerHeight-tip.offsetHeight-5,r.bottom+7))+'px'},350)
+ hover=setTimeout(()=>{if(!el.isConnected||drag)return;const week=el.closest('.week');
+ tip.classList.toggle('breakdown',!!week);
+ if(week){
+   tip.innerHTML=`<div class="between"><span>${esc(week.dataset.day)}</span><b>${esc(week.dataset.total)}</b></div>`+
+     Array.from(week.querySelectorAll('i')).map((part,i)=>`<div class="between ${part===el?'focus':''}"><span>${dot(colors[i])}${sev[i]}</span><span>${esc(part.dataset.count)}</span></div>`).join('')
+ }else tip.textContent=el.dataset.tip;
+ tip.hidden=false;
+ let r=(week||el).getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-6,r.left+(r.width-tip.offsetWidth)/2))+'px';tip.style.top=(r.top>tip.offsetHeight+12?r.top-tip.offsetHeight-7:Math.min(innerHeight-tip.offsetHeight-5,r.bottom+7))+'px';
+ if(week){
+   const side=r.right+tip.offsetWidth+12<=innerWidth?r.right+9:r.left-tip.offsetWidth-9;
+   if(side>4){tip.style.left=side+'px';tip.style.top=Math.max(5,Math.min(innerHeight-tip.offsetHeight-6,r.bottom-tip.offsetHeight))+'px'}
+ }
+ },el.closest('.week')?110:320)
 }
 document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')tooltip(e.target.closest('[data-tip]'))});
 document.addEventListener('pointerout',e=>{if(!e.relatedTarget)tooltip(null)});
@@ -471,5 +490,7 @@ if(scene==='drill'){
  if(hash.get('period')==='Custom'&&+hash.get('from')>0&&+hash.get('to')>=+hash.get('from')&&+hash.get('to')<1e13){saved=[+hash.get('from'),+hash.get('to')];period='Custom';range=saved.map(dateStr).join(' – ')}
 }
 root.classList.toggle('night',hash.get('theme')==='dark'||(parent===window&&matchMedia('(prefers-color-scheme: dark)').matches));
+let booted=false;
 render();if(scene==='library')lib(true);if(scene==='settings')configure(2);
+booted=true;
 tell({type:'ready'})

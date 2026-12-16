@@ -13,7 +13,7 @@
    const old=inside(d),f=old.cloneNode(false);
    f.addEventListener('load',()=>tell(d));
    f.loading='lazy';
-   f.src='/assets/track-air/app.html?v=2#view='+d.dataset.scene+'&restart='+Date.now();
+   f.src='/assets/track-air/app.html?v=3#view='+d.dataset.scene+'&restart='+Date.now();
    old.replaceWith(f);
  }
  function size(d,align=false){
