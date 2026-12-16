@@ -1,0 +1,14 @@
+{
+  "name": "Amaurel · Дневник эмоций",
+  "short_name": "Amaurel",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#eff4f5",
+  "theme_color": "#eff4f5",
+  "icons": [
+    {"src": "./icons/mist-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "./icons/mist-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
