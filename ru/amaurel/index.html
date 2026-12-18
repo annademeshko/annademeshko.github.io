@@ -1,0 +1,292 @@
+<!doctype html>
+<html data-theme="dark" lang="ru" class="portfolio-profile" data-accent-font="unbounded" data-body-font="golos" data-hero-layout="profile">
+  <head>
+    <script>
+      // The legacy Worker cannot serve every shared asset; use the direct site.
+      if (location.hostname === 'ru.annademeshko.com') {
+        var path = location.pathname;
+        if (!path.startsWith('/ru/')) path = '/ru' + path;
+        location.replace('https://annademeshko.com' + path + location.search + location.hash);
+      }
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Личный проект Анны Демешко. Как я перенесла дневник с бумаги в Telegram, дала каждому чувству свою шкалу и продумала, что показывать на встрече с психологом.">
+    <title>Amaurel — как я создала дневник чувств в Telegram · Anna Demeshko</title>
+    <link rel="canonical" href="https://annademeshko.com/ru/amaurel/"><link rel="alternate" hreflang="ru" href="https://annademeshko.com/ru/amaurel/"><link rel="alternate" hreflang="en" href="https://annademeshko.com/amaurel/">
+<meta property="og:type" content="article"><meta property="og:title" content="Amaurel — как я создала дневник чувств в Telegram · Anna Demeshko"><meta property="og:description" content="Личный проект Анны Демешко. Как я перенесла дневник с бумаги в Telegram, дала каждому чувству свою шкалу и продумала, что показывать на встрече с психологом."><meta property="og:image" content="https://annademeshko.com/assets/amaurel/ru-cover.webp"><meta property="og:url" content="https://annademeshko.com/ru/amaurel/">
+    <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://annademeshko.com">
+    <link rel="dns-prefetch" href="//annademeshko.com">
+      <style>
+      /* Footer, same as the Russian homepage: hand-lettered "Давайте знакомиться" and the contact tray. */
+      .footer-lettering { display: block; width: min(760px, calc(100% - 32px)); margin: 0 auto; line-height: 0; }
+      .footer-lettering img { display: none; width: 100%; height: auto; }
+      html[data-theme="light"] .footer-lettering .name-lettering--light,
+      html[data-theme="dark"] .footer-lettering .name-lettering--dark,
+      html:not([data-theme]) .footer-lettering .name-lettering--light { display: block; }
+      .site-footer .contact-dock {
+        background: #ed2e8e; border-color: #ed2e8e; box-shadow: none;
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+        --dock-divider: rgba(0,0,0,.22); --dock-caption: #000;
+      }
+      html[data-theme="dark"] .site-footer .contact-dock {
+        background: #fbfcfc; border-color: #fbfcfc;
+        --dock-divider: rgba(0,0,0,.16); --dock-caption: #111;
+      }
+      .site-footer .contact-dock::before { display: none; }
+      @media (max-width: 640px) {
+        .site-footer .contact-dock .dock-label,
+        .site-footer .contact-dock .dock-item.is-copied .dock-label--done { display: none !important; }
+        .site-footer .contact-dock { padding: 12px; border-radius: 24px; width: fit-content; column-gap: 16px; }
+        .site-footer .contact-dock .dock-icon { width: 56px; height: 56px; border-radius: 13px; }
+      }
+    </style>
+  <link rel="stylesheet" href="/contact-glass.css?v=20261122-13">
+  <script>
+(function(){
+ var root=document.documentElement, ru=root.lang==="ru";
+ var bilingual=ru||root.classList.contains("lang-switch-enabled")||new URLSearchParams(location.search).get("langswitch")==="1"||(history.state||{}).langSwitchFromRu===true;
+ root.classList.add("case-chrome",bilingual?"bilingual-home":"standalone-english");
+ root.setAttribute("data-direction","01");
+ try {var t=localStorage.getItem("theme");root.dataset.theme=t==="light"||t==="dark"||(!bilingual&&t==="pink")?t:"dark";}catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="/case-chrome-20261126.css?v=1">
+<link rel="stylesheet" href="/en-theme-parity.css?v=20261123-pink-unified-3">
+<link rel="stylesheet" href="/en-bilingual-parity.css?v=20261123-ru-match-1">
+<link rel="stylesheet" href="/cursor-light-monochrome.css?v=20261123-black-white-1">
+<link rel="stylesheet" href="/theme-wave.css?v=20261123-mobile-instant-12">
+<link rel="stylesheet" href="/booking-dock.css?v=20261123-3">
+<link rel="stylesheet" href="/en-home-20261126.css?v=22">
+<link rel="stylesheet" href="/bilingual-home-20261126.css?v=1">
+<link rel="stylesheet" href="/case-editorial-20261203.css?v=1">
+<link rel="stylesheet" href="/case-flow-20261203.css?v=2">
+
+<link rel="stylesheet" href="/spectrum-flow.css?v=9">
+<script defer src="/spectrum-flow.js?v=5"></script>
+<link rel="stylesheet" href="/contact-trace.css?v=1">
+<script defer src="/contact-trace.js?v=1"></script>
+<link rel="stylesheet" href="/portfolio-profile.css?v=4">
+<link rel="stylesheet" href="/command-cursor.css?v=1">
+<script defer src="/command-cursor.js?v=1"></script>
+<link rel="stylesheet" href="/case-reader.css?v=rome13">
+<script defer src="/case-reader.js?v=amaurel1"></script>
+<link rel="stylesheet" href="/assets/amaurel/study.css?v=1">
+<script defer src="/assets/amaurel/study.js?v=1"></script>
+</head>
+  <body>
+    <div class="site-controls">
+<div class="theme-switch liquid-metal-border liquid-metal-border--hover" role="radiogroup" aria-label="Theme"><button class="theme-btn" type="button" role="radio" data-theme-set="light" aria-label="White theme" title="White"></button><button class="theme-btn" type="button" role="radio" data-theme-set="pink" aria-label="Pink theme" title="Pink"></button><button class="theme-btn" type="button" role="radio" data-theme-set="dark" aria-label="Black theme" title="Black"></button></div>
+      <div class="lang-switch" role="group" aria-label="Язык / Language">
+        <a class="lang-btn" href="/ru/amaurel/" data-lang-set="ru" aria-pressed="true">RU</a>
+        <a class="lang-btn" href="/amaurel/?langswitch=1" data-lang-set="en" aria-pressed="false">EN</a>
+      </div>
+    </div>
+
+    <main class="page case-page amaurel-case" aria-label="Кейс Amaurel">
+<article class="case-study">
+<header class="case-hero">
+  <h1>Как я сделала дневник чувств в Telegram</h1>
+  <p class="case-hero-lead">Я вела дневник на бумаге. Когда хотелось что-то записать, блокнот часто оставался дома, а телефон был под рукой. Так я придумала и запустила Amaurel. В нём можно отметить сразу несколько чувств, а подробности дописать позже.</p>
+  <p class="case-meta">Amaurel · Личный проект · Telegram Mini App · 2026</p>
+</header>
+<section class="overview" aria-labelledby="project-overview">
+  <h2 id="project-overview">О проекте</h2>
+  <dl><div><dt>Моя роль</dt><dd>Продуктовый дизайн и разработка</dd></div><div><dt>Продукт</dt><dd>Дневник чувств</dd></div><div><dt>Языки</dt><dd>Русский и английский</dd></div><div><dt>Приложение</dt><dd><a href="https://t.me/amaurel_bot?startapp" class="am-link" target="_blank" rel="noopener noreferrer">Открыть в Telegram<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></dd></div></dl>
+</section>
+<div class="am-top">
+  <figure class="am-cover">
+    <div class="am-word"><span><img src="/assets/amaurel/joy.webp" width="58" height="58" alt="">Amaurel</span><span>Telegram Mini App / 2026</span></div>
+    <div class="am-trio">
+     <button class="zoom" type="button" aria-label="Увеличить · Выбор нескольких чувств"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-feelings.webp" alt="Выбор нескольких чувств" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button>
+     <button class="zoom" type="button" aria-label="Увеличить · Радость 82% и тревога 56%"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-hero.webp" alt="Радость 82% и тревога 56%" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button>
+     <button class="zoom" type="button" aria-label="Увеличить · Дневник за неделю"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-diary-dark.webp" alt="Дневник за неделю" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button>
+    </div>
+  </figure>
+</div>
+<section class="study study-block case-editorial-section" aria-labelledby="context">
+  <p class="eyebrow">Контекст</p>
+  <h2 id="context">Что я оставила на первом экране</h2>
+  <p>В дневнике мне важно было сохранить и само событие, и то, как я его восприняла. Но на ходу я могла назвать чувство гораздо быстрее, чем объяснить, что со мной произошло. Поэтому я разделила запись на два шага.</p>
+  <p>На первом экране я выбираю чувства, отмечаю силу каждого и сохраняю запись. Если есть время, могу сразу добавить подробности. Если нет, возвращаюсь к ним позже через дневник.</p>
+</section>
+<section class="study study-block case-editorial-section" aria-labelledby="feelings">
+  <p class="eyebrow">Логика продукта</p>
+  <h2 id="feelings">Как сохранить радость и тревогу в одной записи</h2>
+  <p>Допустим, меня пригласили выступить на конференции. Я очень рада и уже волнуюсь. В ранней версии, когда я добавляла второе чувство, оценка первого сбрасывалась. Я заметила это, когда сама пользовалась дневником.</p>
+  <p>Я привязала каждую оценку к конкретному чувству. Чтобы сэкономить место, на главном экране оставила один ползунок. Он меняет силу только выбранного чувства. Для сравнения можно развернуть все шкалы сразу.</p>
+</section>
+<div class="demo"><div class="pair"><div class="feeling joy" data-glass="3">
+    <div class="object"><img class="fallback" src="/assets/amaurel/joy.webp" width="760" height="760" loading="lazy" alt=""><canvas aria-hidden="true" width="440" height="440"></canvas></div>
+    <div class="level"><label for="joy">Радость</label><span class="value" aria-hidden="true">82%</span></div>
+    <input id="joy" min="1" max="100" step="1" value="82" type="range" style="--pct:82%" aria-valuetext="82%">
+   </div><div class="feeling anxiety" data-glass="1">
+    <div class="object"><img class="fallback" src="/assets/amaurel/anxiety.webp" width="760" height="760" loading="lazy" alt=""><canvas aria-hidden="true" width="440" height="440"></canvas></div>
+    <div class="level"><label for="anxiety">Тревога</label><span class="value" aria-hidden="true">56%</span></div>
+    <input id="anxiety" min="1" max="100" step="1" value="56" type="range" style="--pct:56%" aria-valuetext="56%">
+   </div></div>
+ <div class="tools"><span data-hint>Измени одну оценку. Вторая останется на месте.</span><button type="button" class="reset" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.2 8.1"/></svg>Сбросить</button></div></div>
+<section class="study study-block case-editorial-section" aria-labelledby="motion">
+  <p class="eyebrow">Визуальный язык</p>
+  <h2 id="motion">Как различить чувства на графике</h2>
+  <p>На графике за неделю мало места для подписей. Я дала каждому чувству свой силуэт и сохранила его на всех экранах. Например, у радости пять лучей, а у тревоги три округлых угла. Так я могу узнать чувство и в списке, и на графике.</p>
+  <p>Я собрала эти формы в WebGL. Сила чувства влияет на ритм движения, а рядом со шкалой всегда видно точное значение. В примере выше работает тот же шейдер, что и в приложении.</p>
+</section>
+<section class="study study-block case-editorial-section" aria-labelledby="note">
+  <p class="eyebrow">Заметка</p>
+  <h2 id="note">Сначала рассказать, потом разобрать</h2>
+  <p>У меня было пять вопросов о событии, мыслях, ощущениях в теле, реакции и том, что изменилось позже. В момент волнения заполнять пять полей было неудобно. Я добавила возможность написать или надиктовать всё одной заметкой.</p>
+  <p>Разбор предлагает, куда отнести каждую фразу. «Меня пригласили выступить» — это событие, а «Вдруг я забуду слова?» — мысль. Перед сохранением можно поправить текст, перенести фразу в другое поле или оставить заметку целиком.</p>
+</section>
+<div class="paper gallery"><figure><button class="zoom" type="button" aria-label="Увеличить экран · Свободная заметка"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-voice.webp" alt="В поле заметки три предложения, выбраны тревога и радость." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Свободная заметка</figcaption></figure><figure><button class="zoom" type="button" aria-label="Увеличить экран · Проверка разбора"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-review.webp" alt="Ситуация, мысль и ощущения в теле. Для каждой фразы можно изменить поле." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Проверка разбора</figcaption></figure><figure><button class="zoom" type="button" aria-label="Увеличить экран · Запись в дневнике"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-detail.webp" alt="В записи остались обе оценки и три фразы." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Запись в дневнике</figcaption></figure></div>
+<section class="study study-block case-editorial-section" aria-labelledby="session">
+  <p class="eyebrow">Режим встречи</p>
+  <h2 id="session">Как показать психологу только часть записи</h2>
+  <p>Если передать телефон с открытым дневником, собеседник увидит и соседние записи. Даже в одной заметке может быть что-то, что я хочу оставить при себе.</p>
+  <p>Поэтому я разделила подготовку и показ. Сначала выбираешь запись, затем отмечаешь отдельные поля и проверяешь подборку. Во время показа листать дневник нельзя. После завершения приложение снова просит пароль.</p>
+</section>
+<div class="session"><div role="tablist" aria-label="Этапы встречи"><button role="tab" id="step0" aria-controls="panel0" aria-selected="true" tabindex="0" type="button"><small>01</small>Подготовка</button><button role="tab" id="step1" aria-controls="panel1" aria-selected="false" tabindex="-1" type="button"><small>02</small>Выбор полей</button><button role="tab" id="step2" aria-controls="panel2" aria-selected="false" tabindex="-1" type="button"><small>03</small>Показ</button><button role="tab" id="step3" aria-controls="panel3" aria-selected="false" tabindex="-1" type="button"><small>04</small>Завершение</button></div><div role="tabpanel" id="panel0" aria-labelledby="step0" ><div class="session-copy"><p>Выбираю запись и добавляю вопрос для встречи. Почему я боюсь выступать?</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Увеличить экран · Подготовка"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-next-dark.webp" alt="Выбираю запись и добавляю вопрос для встречи. Почему я боюсь выступать?" loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div><div role="tabpanel" id="panel1" aria-labelledby="step1" hidden><div class="session-copy"><p>Отмечаю три поля. Дату и ощущения в теле оставляю скрытыми.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Увеличить экран · Выбор полей"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-choose-dark.webp" alt="Отмечаю три поля. Дату и ощущения в теле оставляю скрытыми." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div><div role="tabpanel" id="panel2" aria-labelledby="step2" hidden><div class="session-copy"><p>На экране только выбранные фрагменты. Перейти из подборки в дневник нельзя.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Увеличить экран · Показ"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-show-dark.webp" alt="На экране только выбранные фрагменты. Перейти из подборки в дневник нельзя." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div><div role="tabpanel" id="panel3" aria-labelledby="step3" hidden><div class="session-copy"><p>После нажатия «Завершить показ» для входа в дневник снова нужен пароль.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Увеличить экран · Завершение"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-locked-dark.webp" alt="После нажатия «Завершить показ» для входа в дневник снова нужен пароль." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div></div>
+<section class="study study-block case-editorial-section" aria-labelledby="outcome">
+  <p class="eyebrow">Результат</p>
+  <h2 id="outcome">Что я выпустила и проверила</h2>
+  <p>Я спроектировала Amaurel, написала код с помощью ИИ и выпустила приложение в Telegram на русском и английском. В тестовой среде я проверила на обоих языках сценарий с выступлением. Когда я открыла запись заново, радость осталась на 82%, а тревога на 56%. В режиме встречи на экране были только три поля, которые я выбрала.</p>
+  <p>Первым пользователем была я. Теперь хочу выяснить, когда другие люди возвращаются к короткой отметке, чтобы дописать, что произошло. В профиле я оставила ссылку на чат со мной, чтобы об этом можно было рассказать прямо из приложения.</p>
+  <p><a href="https://t.me/amaurel_bot?startapp" class="am-link" target="_blank" rel="noopener noreferrer">Открыть в Telegram<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p>
+</section>
+</article>
+</main>
+<dialog id="am-zoom" aria-label="Экран приложения"><form method="dialog"><button class="close" aria-label="Закрыть"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form><div class="detail"></div></dialog>
+    <footer class="site-footer site-footer--case">
+      <h2 class="footer-title serif-title"><span data-lang="ru">Давайте знакомиться</span><span data-lang="en">Let’s connect</span></h2>
+      <script>
+        (function () {
+          var el = document.currentScript.previousElementSibling;
+          function fit() {
+            el.style.fontSize = "";
+            var w = el.clientWidth, s = el.scrollWidth;
+            if (s > w) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * w / s * 0.98) + "px";
+          }
+          fit();
+          window.addEventListener("resize", fit);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        })();
+      </script>
+      <nav class="contact-dock contact-dock--glass contact-dock--footer" aria-label="Контакты" data-aria-ru="Контакты" data-aria-en="Contacts">
+          <a class="dock-item" data-cv href="/assets/anna-demeshko-product-designer-ru-20261103.pdf" target="_blank" rel="noreferrer"><svg class="dock-icon" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="dkNotes2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFEFEC"/></linearGradient><linearGradient id="dkNotes2t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE27A"/><stop offset="1" stop-color="#F6CB45"/></linearGradient><clipPath id="dkNotes2c"><rect width="56" height="56" rx="13"/></clipPath></defs><g clip-path="url(#dkNotes2c)"><rect width="56" height="56" fill="url(#dkNotes2b)"/><rect width="56" height="16.5" fill="url(#dkNotes2t)"/><line x1="4" y1="18.6" x2="54" y2="18.6" stroke="#BDBDB8" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 3"/><path d="M9 30h38M9 40.5h38" stroke="#CDCDC9" stroke-width="1.6" stroke-linecap="round"/></g><rect x=".5" y=".5" width="55" height="55" rx="12.5" fill="none" stroke="rgba(0,0,0,.06)"/></svg><span class="dock-label"><span data-lang="ru">Резюме</span><span data-lang="en">CV</span></span></a>
+          <span class="dock-divider" aria-hidden="true"></span>
+          <a class="dock-item" href="https://www.linkedin.com/in/anna-demeshko-534755238/" target="_blank" rel="noreferrer"><img class="dock-icon" src="/assets/contacts/linkedin.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">LinkedIn</span><span data-lang="en">LinkedIn</span></span></a>
+          <a class="dock-item" href="https://t.me/annademeshko" target="_blank" rel="noreferrer"><img class="dock-icon" src="/assets/contacts/telegram.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Telegram</span><span data-lang="en">Telegram</span></span></a>
+          <a class="dock-item" data-booking-link href="https://calendly.com/annademeshko-v/let-s-discuss-your-design-project" target="_blank" rel="noopener noreferrer" aria-label="Book a Meeting" data-aria-ru="Забронировать встречу" data-aria-en="Book a Meeting"><img class="dock-icon" src="/assets/contacts/booking-dark.svg" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Забронировать встречу</span><span data-lang="en">Book a Meeting</span></span></a>
+          <button class="dock-item" type="button" data-copy-email="annademeshko.v@gmail.com" aria-label="Email: annademeshko.v@gmail.com"><img class="dock-icon" src="/assets/contacts/mail.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Почта</span><span data-lang="en">Email</span></span><span class="dock-label dock-label--done"><span data-lang="ru">Скопировано</span><span data-lang="en">Copied</span></span></button>
+        </nav>
+    </footer>
+
+    <div class="bottom-fade" aria-hidden="true"></div>
+    <nav class="case-nav" aria-label="Навигация по кейсам">
+      <a class="case-nav-link case-nav-prev" href="/ru/track/" aria-label="Предыдущий кейс"><img class="case-nav-icon prev-icon" src="/assets/icon-external.svg" alt=""><span class="case-nav-label">Предыдущий кейс</span></a>
+      <a class="case-nav-link case-nav-home" href="/ru/">На главную</a>
+      <span class="case-nav-spacer" aria-hidden="true"></span>
+    </nav>
+    <script>
+(function(){
+ var root=document.documentElement,group=document.querySelector(".site-controls .theme-switch");if(!group)return;
+ var ru=root.lang==="ru",bilingual=root.classList.contains("bilingual-home");
+ if(bilingual)group.querySelector('[data-theme-set="pink"]')?.remove();
+ group.setAttribute("aria-label",ru?"Тема":"Theme");
+ for(var b of group.querySelectorAll(".theme-btn")){
+  b.textContent="";b.removeAttribute("title");
+  if(ru)b.setAttribute("aria-label",b.dataset.themeSet==="light"?"Светлая тема":"Тёмная тема");
+  b.insertAdjacentHTML("beforeend",'<svg class="swatch-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8l3 3 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+ }
+ for(var item of document.querySelectorAll(".site-footer .dock-item")){
+  var label=item.querySelector('.dock-label [data-lang="'+root.lang+'"]')||item.querySelector(".dock-label");
+  if(label&&!item.getAttribute("aria-label"))item.setAttribute("aria-label",label.textContent.trim());
+ }
+})();
+</script>
+<script src="/theme-wave-gpu.js?v=20261123-mobile-instant-12"></script>
+<script src="/script.js?v=20261123-mobile-instant-12"></script>
+    <script src="/pixels.js?v=20261029-notrail" defer></script>
+
+    <!-- Cloudflare Web Analytics (self-exclusion via ?noanalytics=1) -->
+    <script>
+      (function () {
+        try {
+          var p = new URLSearchParams(location.search);
+          if (p.get("noanalytics") === "1") localStorage.setItem("cf-noanalytics", "1");
+          if (p.get("noanalytics") === "0") localStorage.removeItem("cf-noanalytics");
+          if (localStorage.getItem("cf-noanalytics") === "1") return;
+        } catch (e) {}
+        var s = document.createElement("script");
+        s.defer = true;
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", '{"token": "e99ab9de70814c0e9089a11ad2a2fd46"}');
+        document.head.appendChild(s);
+      })();
+    </script>
+    <!-- End Cloudflare Web Analytics -->
+      <script src="/language-position.js?v=journey10"></script>
+
+</body>
+</html>

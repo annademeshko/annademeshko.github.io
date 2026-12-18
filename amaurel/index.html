@@ -1,0 +1,357 @@
+<!doctype html>
+<html data-theme="dark" lang="en" class="portfolio-profile" data-accent-font="unbounded" data-body-font="golos" data-hero-layout="profile">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A personal project by Anna Demeshko. How I went from a paper journal to a Telegram Mini App for tracking mixed feelings and choosing what to share in a session.">
+    <title>Amaurel — Designing and building a feelings journal in Telegram · Anna Demeshko</title>
+  <link rel="canonical" href="https://annademeshko.com/amaurel/"><link rel="alternate" hreflang="ru" href="https://annademeshko.com/ru/amaurel/"><link rel="alternate" hreflang="en" href="https://annademeshko.com/amaurel/">
+<meta property="og:type" content="article"><meta property="og:title" content="Amaurel — Designing and building a feelings journal in Telegram · Anna Demeshko"><meta property="og:description" content="A personal project by Anna Demeshko. How I went from a paper journal to a Telegram Mini App for tracking mixed feelings and choosing what to share in a session."><meta property="og:image" content="https://annademeshko.com/assets/amaurel/en-cover.webp"><meta property="og:url" content="https://annademeshko.com/amaurel/">
+    <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          document.documentElement.setAttribute("data-theme", t === "dark" || t === "light" ? t : "dark");
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      .lang-switch--conditional { display: none; }
+      html.lang-switch-enabled .lang-switch--conditional { display: inline-flex; }
+    </style>
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(location.search);
+          var state = history.state || {};
+          var enabled = params.get("langswitch") === "1" || state.langSwitchFromRu === true;
+
+          if (!enabled) return;
+
+          document.documentElement.classList.add("lang-switch-enabled");
+          // Bilingual cases share the Russian portfolio's two-theme mode.
+          document.documentElement.setAttribute("data-theme", document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+          var nextState = Object.assign({}, state, { langSwitchFromRu: true });
+          if (params.get("langswitch") === "1") {
+            params.delete("langswitch");
+            var cleanUrl =
+              location.pathname +
+              (params.toString() ? "?" + params.toString() : "") +
+              location.hash;
+            history.replaceState(nextState, "", cleanUrl);
+          } else {
+            history.replaceState(nextState, "", location.href);
+          }
+
+          var preconnect = document.createElement("link");
+          preconnect.rel = "preconnect";
+          preconnect.href = "https://annademeshko.com";
+          document.head.appendChild(preconnect);
+
+          var prefetch = document.createElement("link");
+          prefetch.rel = "prefetch";
+          prefetch.href = "/ru/amaurel/";
+          document.head.appendChild(prefetch);
+        } catch (e) {}
+      })();
+    </script>
+      <style>
+      /* Footer, same as the English homepage: "Let's connect" in the hand-lettered face and theme-coloured contact tray. */
+      @font-face { font-family: "Covered By Your Grace"; src: url("/assets/fonts/covered-by-your-grace.woff2") format("woff2"); font-display: block; }
+      .site-footer .footer-title {
+        font-family: "Covered By Your Grace", "Inter", cursive;
+        font-weight: 400;
+        font-stretch: normal;
+        font-size: clamp(30px, 7.4vw, 86px);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+      .footer-lettering { display: block; width: min(760px, calc(100% - 32px)); margin: 0 auto; line-height: 0; }
+      .footer-lettering img { display: none; width: 100%; height: auto; }
+      html[data-theme="light"] .footer-lettering .name-lettering--light,
+      html[data-theme="dark"] .footer-lettering .name-lettering--dark,
+      html:not([data-theme]) .footer-lettering .name-lettering--light { display: block; }
+      .site-footer .contact-dock {
+        background: #f13385; border-color: #f13385; box-shadow: none;
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+        --dock-divider: rgba(0,0,0,.22); --dock-caption: #000;
+      }
+      html[data-theme="dark"] .site-footer .contact-dock {
+        background: #fbfcfc; border-color: #fbfcfc;
+        --dock-divider: rgba(0,0,0,.16); --dock-caption: #111;
+      }
+      html[data-theme="pink"] .site-footer .contact-dock {
+        background: #090909; border-color: #090909;
+        --dock-divider: rgba(255,255,255,.2); --dock-caption: #f4f4f4;
+      }
+      .site-footer .contact-dock::before { display: none; }
+      @media (max-width: 640px) {
+        .site-footer .contact-dock .dock-label,
+        .site-footer .contact-dock .dock-item.is-copied .dock-label--done { display: none !important; }
+        .site-footer .contact-dock { padding: 12px; border-radius: 24px; width: fit-content; column-gap: 16px; }
+        .site-footer .contact-dock .dock-icon { width: 56px; height: 56px; border-radius: 13px; }
+      }
+    </style>
+  <link rel="stylesheet" href="/contact-glass.css?v=20261122-13">
+  <script>
+(function(){
+ var root=document.documentElement, ru=root.lang==="ru";
+ var bilingual=ru||root.classList.contains("lang-switch-enabled")||new URLSearchParams(location.search).get("langswitch")==="1"||(history.state||{}).langSwitchFromRu===true;
+ root.classList.add("case-chrome",bilingual?"bilingual-home":"standalone-english");
+ root.setAttribute("data-direction","01");
+ try {var t=localStorage.getItem("theme");root.dataset.theme=t==="light"||t==="dark"?t:"dark";}catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="/case-chrome-20261126.css?v=1">
+<link rel="stylesheet" href="/en-theme-parity.css?v=20261123-pink-unified-3">
+<link rel="stylesheet" href="/en-bilingual-parity.css?v=20261123-ru-match-1">
+<link rel="stylesheet" href="/cursor-light-monochrome.css?v=20261123-black-white-1">
+<link rel="stylesheet" href="/theme-wave.css?v=20261123-mobile-instant-12">
+<link rel="stylesheet" href="/booking-dock.css?v=20261123-3">
+<link rel="stylesheet" href="/en-home-20261126.css?v=22">
+<link rel="stylesheet" href="/bilingual-home-20261126.css?v=1">
+
+<link rel="stylesheet" href="/case-editorial-20261203.css?v=1">
+<link rel="stylesheet" href="/case-flow-20261203.css?v=2">
+
+    <link rel="stylesheet" href="/spectrum-flow.css?v=9">
+    <script defer src="/spectrum-flow.js?v=5"></script>
+  <link rel="stylesheet" href="/contact-trace.css?v=1">
+<script defer src="/contact-trace.js?v=1"></script>
+<link rel="stylesheet" href="/portfolio-profile.css?v=4">
+<link rel="stylesheet" href="/command-cursor.css?v=1">
+<script defer src="/command-cursor.js?v=1"></script>
+<link rel="stylesheet" href="/case-reader.css?v=rome13">
+<script defer src="/case-reader.js?v=amaurel1"></script>
+<link rel="stylesheet" href="/assets/amaurel/study.css?v=1">
+<script defer src="/assets/amaurel/study.js?v=1"></script>
+</head>
+  <body>
+    <div class="site-controls">
+      <div class="theme-switch liquid-metal-border liquid-metal-border--hover" role="radiogroup" aria-label="Theme"><button class="theme-btn" type="button" role="radio" data-theme-set="light" aria-label="White theme" title="White"></button><button class="theme-btn" type="button" role="radio" data-theme-set="dark" aria-label="Black theme" title="Black"></button></div>
+      <div class="lang-switch lang-switch--conditional" role="group" aria-label="Language">
+        <a class="lang-btn" href="/ru/amaurel/" data-lang-set="ru" aria-pressed="false">RU</a>
+        <a class="lang-btn" href="/amaurel/" data-lang-set="en" aria-pressed="true">EN</a>
+      </div>
+    </div>
+
+    <main class="page case-page amaurel-case" aria-label="Amaurel case study">
+<article class="case-study">
+<header class="case-hero">
+  <h1>How I built a feelings journal in Telegram</h1>
+  <p class="case-hero-lead">My paper journal was usually at home when I needed it. My phone was in my pocket. So I designed and built Amaurel, a Telegram Mini App where I can record several feelings at once and fill in the details later.</p>
+  <p class="case-meta">Amaurel · Personal project · Telegram Mini App · 2026</p>
+</header>
+<section class="overview" aria-labelledby="project-overview">
+  <h2 id="project-overview">Project overview</h2>
+  <dl><div><dt>My role</dt><dd>Product design and development</dd></div><div><dt>Product</dt><dd>Feelings journal</dd></div><div><dt>Languages</dt><dd>Russian and English</dd></div><div><dt>Try it</dt><dd><a href="https://t.me/amaurel_bot?startapp" class="am-link" target="_blank" rel="noopener noreferrer">Open in Telegram<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></dd></div></dl>
+</section>
+<div class="am-top">
+  <figure class="am-cover">
+    <div class="am-word"><span><img src="/assets/amaurel/joy.webp" width="58" height="58" alt="">Amaurel</span><span>Telegram Mini App / 2026</span></div>
+    <div class="am-trio">
+     <button class="zoom" type="button" aria-label="Enlarge · Selecting several feelings"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-feelings.webp" alt="Selecting several feelings" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button>
+     <button class="zoom" type="button" aria-label="Enlarge · Joy at 82% and anxiety at 56%"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-hero.webp" alt="Joy at 82% and anxiety at 56%" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button>
+     <button class="zoom" type="button" aria-label="Enlarge · A week in the diary"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-diary-dark.webp" alt="A week in the diary" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button>
+    </div>
+  </figure>
+</div>
+<section class="study study-block case-editorial-section" aria-labelledby="context">
+  <p class="eyebrow">Context</p>
+  <h2 id="context">What earned a place on the first screen</h2>
+  <p>I wanted to remember both what happened and how I reacted. On the go, I could name a feeling long before I could explain it. That gave me two distinct moments to design for.</p>
+  <p>I can choose my feelings, rate each one and save the entry on a single screen. I can add details straight away or open the entry in my journal later.</p>
+</section>
+<section class="study study-block case-editorial-section" aria-labelledby="feelings">
+  <p class="eyebrow">Product design</p>
+  <h2 id="feelings">How to record joy and anxiety together</h2>
+  <p>Imagine being invited to speak at a conference. I’m thrilled and already nervous. While using an early version of Amaurel, I noticed that adding the second feeling reset the rating I’d given the first.</p>
+  <p>I tied each rating to a specific feeling. The main screen has one slider for whichever feeling is active. Expanding it shows all the scales together for comparison.</p>
+</section>
+<div class="demo"><div class="pair"><div class="feeling joy" data-glass="3">
+    <div class="object"><img class="fallback" src="/assets/amaurel/joy.webp" width="760" height="760" loading="lazy" alt=""><canvas aria-hidden="true" width="440" height="440"></canvas></div>
+    <div class="level"><label for="joy">Joy</label><span class="value" aria-hidden="true">82%</span></div>
+    <input id="joy" min="1" max="100" step="1" value="82" type="range" style="--pct:82%" aria-valuetext="82%">
+   </div><div class="feeling anxiety" data-glass="1">
+    <div class="object"><img class="fallback" src="/assets/amaurel/anxiety.webp" width="760" height="760" loading="lazy" alt=""><canvas aria-hidden="true" width="440" height="440"></canvas></div>
+    <div class="level"><label for="anxiety">Anxiety</label><span class="value" aria-hidden="true">56%</span></div>
+    <input id="anxiety" min="1" max="100" step="1" value="56" type="range" style="--pct:56%" aria-valuetext="56%">
+   </div></div>
+ <div class="tools"><span data-hint>Move either slider. The other rating stays put.</span><button type="button" class="reset" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.2 8.1"/></svg>Reset</button></div></div>
+<section class="study study-block case-editorial-section" aria-labelledby="motion">
+  <p class="eyebrow">Visual design</p>
+  <h2 id="motion">Recognising feelings on the chart</h2>
+  <p>There’s little room for labels on a weekly chart, so I gave each feeling a silhouette that carries through the app. Joy has five points. Anxiety has three rounded corners. I can recognise each shape in the picker and again in the diary.</p>
+  <p>I built the shapes in WebGL. The rating changes the pace of the motion, while the number beside the slider gives the exact value. The example above uses the same shader as the app.</p>
+</section>
+<section class="study study-block case-editorial-section" aria-labelledby="note">
+  <p class="eyebrow">Note entry</p>
+  <h2 id="note">Speak first, sort it out later</h2>
+  <p>I had five prompts about the event, my thoughts, physical sensations, how I reacted and what changed later. Answering them one by one felt like a lot when I was anxious. I added a way to type or dictate a single note.</p>
+  <p>Amaurel suggests where each sentence belongs. “I was invited to speak” is an event. “What if I forget my lines?” is a thought. I can edit a sentence, move it to another field or keep the whole note as I wrote it.</p>
+</section>
+<div class="paper gallery"><figure><button class="zoom" type="button" aria-label="Enlarge screen · Free-form note"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-voice.webp" alt="Three sentences dictated with anxiety and joy selected." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Free-form note</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge screen · Reviewing the suggestions"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-review.webp" alt="The situation, thought and physical sensation are each editable." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Reviewing the suggestions</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge screen · The saved entry"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-detail.webp" alt="Both ratings and all three sentences in one entry." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>The saved entry</figcaption></figure></div>
+<section class="study study-block case-editorial-section" aria-labelledby="session">
+  <p class="eyebrow">Session mode</p>
+  <h2 id="session">Sharing just part of an entry</h2>
+  <p>If I hand someone my phone with the diary open, they can see the entries around the one I want to discuss. Even within that entry, there might be details I’d prefer to keep to myself.</p>
+  <p>I separated preparation from presentation. First, choose an entry, select the fields and preview the result. The person looking at the screen can’t browse the rest of the diary. Ending the session locks the journal again.</p>
+</section>
+<div class="session"><div role="tablist" aria-label="Session steps"><button role="tab" id="step0" aria-controls="panel0" aria-selected="true" tabindex="0" type="button"><small>01</small>Prepare</button><button role="tab" id="step1" aria-controls="panel1" aria-selected="false" tabindex="-1" type="button"><small>02</small>Select fields</button><button role="tab" id="step2" aria-controls="panel2" aria-selected="false" tabindex="-1" type="button"><small>03</small>Show</button><button role="tab" id="step3" aria-controls="panel3" aria-selected="false" tabindex="-1" type="button"><small>04</small>Finish</button></div><div role="tabpanel" id="panel0" aria-labelledby="step0" ><div class="session-copy"><p>I choose an entry and add a question for the session. Why am I afraid of public speaking?</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Enlarge screen · Prepare"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-next-dark.webp" alt="I choose an entry and add a question for the session. Why am I afraid of public speaking?" loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div><div role="tabpanel" id="panel1" aria-labelledby="step1" hidden><div class="session-copy"><p>I select three fields and leave out the date and physical sensations.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Enlarge screen · Select fields"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-choose-dark.webp" alt="I select three fields and leave out the date and physical sensations." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div><div role="tabpanel" id="panel2" aria-labelledby="step2" hidden><div class="session-copy"><p>Only the selected details are visible. There’s no way to browse the rest of the diary from this view.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Enlarge screen · Show"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-show-dark.webp" alt="Only the selected details are visible. There’s no way to browse the rest of the diary from this view." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div><div role="tabpanel" id="panel3" aria-labelledby="step3" hidden><div class="session-copy"><p>Once I end the session view, I need my password to reopen the diary.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Enlarge screen · Finish"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-locked-dark.webp" alt="Once I end the session view, I need my password to reopen the diary." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div></div>
+<section class="study study-block case-editorial-section" aria-labelledby="outcome">
+  <p class="eyebrow">Outcome</p>
+  <h2 id="outcome">What I shipped</h2>
+  <p>I designed Amaurel, wrote the code with AI assistance and launched it in Telegram in English and Russian. I ran the conference example in a test environment in both languages. When I reopened the entry, joy was still at 82% and anxiety at 56%. Session mode showed only the three fields I’d picked.</p>
+  <p>I was the first person to use the journal. Next, I want to learn when other people return to a quick check-in to write about what happened. I added a link to my Telegram chat in the profile so they can tell me directly.</p>
+  <p><a href="https://t.me/amaurel_bot?startapp" class="am-link" target="_blank" rel="noopener noreferrer">Open in Telegram<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p>
+</section>
+</article>
+</main>
+<dialog id="am-zoom" aria-label="App screen"><form method="dialog"><button class="close" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form><div class="detail"></div></dialog>
+    <footer class="site-footer site-footer--case">
+      <h2 class="footer-title serif-title"><span data-lang="ru">Давайте знакомиться</span><span data-lang="en">Let’s connect</span></h2>
+      <script>
+        (function () {
+          var el = document.currentScript.previousElementSibling;
+          function fit() {
+            el.style.fontSize = "";
+            var w = el.clientWidth, s = el.scrollWidth;
+            if (s > w) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * w / s * 0.98) + "px";
+          }
+          fit();
+          window.addEventListener("resize", fit);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        })();
+      </script>
+      <nav class="contact-dock contact-dock--glass contact-dock--footer" aria-label="Контакты" data-aria-ru="Контакты" data-aria-en="Contacts">
+          <a class="dock-item" data-cv href="/assets/anna-demeshko-product-designer-en-20261215.pdf" target="_blank" rel="noreferrer"><svg class="dock-icon" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="dkNotes2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFEFEC"/></linearGradient><linearGradient id="dkNotes2t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE27A"/><stop offset="1" stop-color="#F6CB45"/></linearGradient><clipPath id="dkNotes2c"><rect width="56" height="56" rx="13"/></clipPath></defs><g clip-path="url(#dkNotes2c)"><rect width="56" height="56" fill="url(#dkNotes2b)"/><rect width="56" height="16.5" fill="url(#dkNotes2t)"/><line x1="4" y1="18.6" x2="54" y2="18.6" stroke="#BDBDB8" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 3"/><path d="M9 30h38M9 40.5h38" stroke="#CDCDC9" stroke-width="1.6" stroke-linecap="round"/></g><rect x=".5" y=".5" width="55" height="55" rx="12.5" fill="none" stroke="rgba(0,0,0,.06)"/></svg><span class="dock-label"><span data-lang="ru">Резюме</span><span data-lang="en">CV</span></span></a>
+          <span class="dock-divider" aria-hidden="true"></span>
+          <a class="dock-item" href="https://www.linkedin.com/in/anna-demeshko-534755238/" target="_blank" rel="noreferrer"><img class="dock-icon" src="/assets/contacts/linkedin.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">LinkedIn</span><span data-lang="en">LinkedIn</span></span></a>
+          <a class="dock-item" href="https://t.me/annademeshko" target="_blank" rel="noreferrer"><img class="dock-icon" src="/assets/contacts/telegram.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Telegram</span><span data-lang="en">Telegram</span></span></a>
+          <a class="dock-item" data-booking-link href="https://calendly.com/annademeshko-v/let-s-discuss-your-design-project" target="_blank" rel="noopener noreferrer" aria-label="Book a Meeting" data-aria-ru="Забронировать встречу" data-aria-en="Book a Meeting"><img class="dock-icon" src="/assets/contacts/booking-dark.svg" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Забронировать встречу</span><span data-lang="en">Book a Meeting</span></span></a>
+          <button class="dock-item" type="button" data-copy-email="annademeshko.v@gmail.com" aria-label="Email: annademeshko.v@gmail.com"><img class="dock-icon" src="/assets/contacts/mail.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Почта</span><span data-lang="en">Email</span></span><span class="dock-label dock-label--done"><span data-lang="ru">Скопировано</span><span data-lang="en">Copied</span></span></button>
+        </nav>
+    </footer>
+
+    <div class="bottom-fade" aria-hidden="true"></div>
+    <nav class="case-nav" aria-label="Case navigation">
+      <a class="case-nav-link case-nav-prev" href="/track/" aria-label="Previous case"><img class="case-nav-icon prev-icon" src="/assets/icon-external.svg" alt=""><span class="case-nav-label">Previous case</span></a>
+      <a class="case-nav-link case-nav-home" href="/">Home</a>
+      <span class="case-nav-spacer" aria-hidden="true"></span>
+      </nav>
+    <script>
+(function(){
+ var root=document.documentElement,group=document.querySelector(".site-controls .theme-switch");if(!group)return;
+ var ru=root.lang==="ru",bilingual=root.classList.contains("bilingual-home");
+ if(bilingual)group.querySelector('[data-theme-set="pink"]')?.remove();
+ group.setAttribute("aria-label",ru?"Тема":"Theme");
+ for(var b of group.querySelectorAll(".theme-btn")){
+  b.textContent="";b.removeAttribute("title");
+  if(ru)b.setAttribute("aria-label",b.dataset.themeSet==="light"?"Светлая тема":"Тёмная тема");
+  b.insertAdjacentHTML("beforeend",'<svg class="swatch-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8l3 3 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+ }
+ for(var item of document.querySelectorAll(".site-footer .dock-item")){
+  var label=item.querySelector('.dock-label [data-lang="'+root.lang+'"]')||item.querySelector(".dock-label");
+  if(label&&!item.getAttribute("aria-label"))item.setAttribute("aria-label",label.textContent.trim());
+ }
+})();
+</script>
+<script src="/theme-wave-gpu.js?v=20261123-mobile-instant-12"></script>
+<script src="/script.js?v=20261215-cv"></script>
+    <script src="/pixels.js?v=20261029-notrail" defer></script>
+
+    <!-- Cloudflare Web Analytics (self-exclusion via ?noanalytics=1) -->
+    <script>
+      (function () {
+        try {
+          var p = new URLSearchParams(location.search);
+          if (p.get("noanalytics") === "1") localStorage.setItem("cf-noanalytics", "1");
+          if (p.get("noanalytics") === "0") localStorage.removeItem("cf-noanalytics");
+          if (localStorage.getItem("cf-noanalytics") === "1") return;
+        } catch (e) {}
+        var s = document.createElement("script");
+        s.defer = true;
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", '{"token": "e99ab9de70814c0e9089a11ad2a2fd46"}');
+        document.head.appendChild(s);
+      })();
+    </script>
+    <!-- End Cloudflare Web Analytics -->
+
+    <script>
+      (function () {
+        if (!document.documentElement.classList.contains("lang-switch-enabled")) return;
+
+        document.addEventListener("click", function (event) {
+          var link = event.target.closest && event.target.closest("a[href]");
+          if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+
+          try {
+            var url = new URL(link.href, location.href);
+            if (url.origin !== location.origin) return;
+            if (url.pathname.indexOf("/assets/") === 0) return;
+            if (url.pathname === location.pathname && url.hash) return;
+
+            url.searchParams.set("langswitch", "1");
+            link.href = url.href;
+          } catch (e) {}
+        }, true);
+      })();
+    </script>
+      <script src="/language-position.js?v=journey10"></script>
+
+</body>
+</html>

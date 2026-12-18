@@ -4,6 +4,7 @@ if(!article)return;
 const ru=document.documentElement.lang==='ru';
 const name=location.pathname.split('/').filter(Boolean).pop();
 const indexes={
+ amaurel:[[2,'Mixed feelings','Смешанные чувства'],[3,'Visual design','Визуальный язык'],[4,'Note entry','Заметка'],[5,'Session mode','Режим встречи']],
  elsewhere:[[2,'Research','Исследование'],[3,'Product design','Логика продукта'],[4,'Interface','Интерфейс'],[5,'Key decision','Ключевое решение'],[6,'Payment status','Статусы'],[7,'Other scenarios','Другие сценарии']],
  remate:[[2,'Research','Исследование'],[3,'Find a match','Поиск игры'],[5,'Payments','Оплата'],[7,'Invitations','Приглашения'],[8,'Book a court','Бронь корта']],
  track:[[1,'Research','Исследование'],[2,'Chart details','Детализация'],[3,'Templates','Шаблоны'],[4,'Library','Библиотека'],[5,'Editing','Настройка'],[6,'States','Состояния']],
