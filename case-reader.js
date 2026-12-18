@@ -19,6 +19,9 @@ if (article.querySelector('h2#job-graph') && article.querySelector('h2#prototype
 }
 const heads=[...article.querySelectorAll('h2')];
 const links=[[0,'Overview','О проекте'],...(['track','copilot'].includes(name)?[]:[[1,'Context','Контекст']]),...indexes[name],[heads.length-1,...(name==='elsewhere'?['Next steps','Что дальше']:['Outcome','Результат'])]];
+if(article.dataset.chapters==='compact'){
+  links.splice(0,links.length,...heads.map((h,i)=>[i,h.textContent.trim(),h.textContent.trim()]));
+}
 const nav=document.createElement('nav');nav.id='reader';const label=ru?'Разделы':'Sections';nav.setAttribute('aria-label',ru?'Разделы кейса':'Case sections');
 nav.innerHTML='<button type="button" aria-expanded="false" aria-controls="chapters"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h.3M2 9h.3M2 14h.3M6 4h10M6 9h10M6 14h7"/></svg>'+label+'</button><div id="chapters" class="chapters"></div>';
 const btn=nav.firstChild,menu=nav.lastChild;const toggle=v=>btn.setAttribute('aria-expanded',String(v));

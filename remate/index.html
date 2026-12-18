@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Anna Demeshko’s design case study on Remate. How players find a match at their level, take a spot and see when they’ll be charged.">
-    <title data-ru="Remate — как собрать матч и разделить оплату" data-en="Remate — filling a match and splitting the court fee">Remate — filling a match and splitting the court fee</title>
+    <meta name="description" content="Anna Demeshko’s design work on Remate. Finding an open match, understanding when a player pays and keeping the evening open if a game falls through.">
+    <title data-ru="Remate — как найти игру в падел на вечер" data-en="Remate — finding a padel match for tonight">Remate — finding a padel match for tonight</title>
   <link rel="canonical" href="https://annademeshko.com/remate/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
     <link rel="stylesheet" href="/styles.css">
@@ -152,11 +152,91 @@
 <link rel="stylesheet" href="/portfolio-profile.css?v=4">
 <link rel="stylesheet" href="/command-cursor.css?v=1">
 <script defer src="/command-cursor.js?v=1"></script>
-<style>
-.pay-review{margin:36px 0 8px;min-width:0}.pay-review h3{font:inherit;font-weight:650;font-size:1.28em;line-height:1.25;letter-spacing:-.03em}.pay-review table{margin:24px 0;width:100%;border-spacing:0;text-align:left;table-layout:fixed;font-size:clamp(14px,1.05vw,16px);line-height:1.44}.pay-review th,.pay-review td{vertical-align:top;padding:14px 12px;overflow-wrap:anywhere}.pay-review th{font-weight:600}.pay-review thead{opacity:.68}.pay-review tbody tr:last-child{background:rgba(233,46,140,.09)}.pay-review small{font-weight:500}.pay-review tr:last-child th{border-radius:14px 0 0 14px}.pay-review tr:last-child td:last-child{border-radius:0 14px 14px 0}
-@media(max-width:650px){.pay-review thead{display:none}.pay-review tbody,.pay-review tr,.pay-review th,.pay-review td{display:block}.pay-review tr{padding:12px 14px;border-radius:16px}.pay-review th,.pay-review td{padding:4px 0}.pay-review td:last-child:before{content:"Risk · ";font-weight:600}}
-</style><link rel="stylesheet" href="/case-reader.css?v=rome13">
-<script defer src="/case-reader.js?v=rome13"></script>
+<link rel="stylesheet" href="/case-reader.css?v=rome13">
+<script defer src="/case-reader.js?v=remate61"></script>
+<style id="job-map-styles">.case-page .case-study .case-hero h1,.case-page .case-study .study-block h2[id]{text-wrap:balance}.case-page .case-study .case-hero-lead,.case-page .case-study .study-block>p,.case-page .case-study figcaption{text-wrap:pretty}.case-page .case-study .study-block h2[id]{scroll-margin-top:94px}
+.case-page .job-section{--marker:#b41f67}[data-theme=dark] .case-page .job-section{--marker:#ff68b1}.case-page .case-study .job-section>.eyebrow{color:var(--marker)}.case-page .case-study .job-section h2{text-wrap:balance}
+.case-page .job-map{
+ --accent:var(--marker);--ink:var(--heading);--canvas:#faf9fb;--paper:#fff;--line:#c3bec6;
+ --edge:#d8d5dc;--faint:#645e6b;--grid:#25173015;
+ --space:16px;--gutter:22px;--lift:0 2px 3px #24103107,0 1px 1px #24103109;
+ margin:18px 0 0;width:100%;isolation:isolate;color:var(--ink);font:inherit;letter-spacing:-.014em;
+}
+[data-theme=dark] .case-page .job-map{--canvas:#111114;--paper:#1f1f24;--line:#74747f;--faint:#b5b4be;--edge:#3e3d45;--grid:#ebebff1b;--lift:0 2px 5px #0001}
+.job-map *,.job-map *::before,.job-map *::after{box-sizing:border-box}
+.job-map button{appearance:none;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:none;background:none;min-width:0;margin:0;padding:0;text-align:center;letter-spacing:inherit;text-transform:none;color:inherit;font:inherit;outline-offset:3px}
+.job-map button:focus-visible{outline:2px solid var(--accent)}
+.job-map .jm-frame{border-radius:16px;border:1px solid var(--edge);background:var(--canvas)}
+.job-map .jm-canvas{position:relative;padding:22px var(--gutter) 23px;border-radius:inherit;background-image:radial-gradient(circle,var(--grid) .85px,transparent 1px);background-size:16px 16px;background-position:center}
+.job-map .jm-flow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:stretch;margin-inline:calc(-.5 * var(--space))}
+.job-map .jm-node{
+ position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ padding:11px 9px;min-height:73px;gap:4px;margin:0 calc(.5 * var(--space));
+ color:var(--ink);box-shadow:var(--lift);border-radius:10px;border:1px solid var(--edge);background:var(--paper);
+ transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.job-map .jm-tier-0 .jm-node{margin:auto;min-width:53%;max-width:90%;padding-inline:19px}
+.job-map .jm-node .jm-level{font-size:12px;line-height:16px;font-weight:510;color:var(--faint);letter-spacing:.006em}
+.job-map .jm-node .jm-task{display:block;font-size:15px;font-weight:565;line-height:1.28;text-wrap:balance;max-width:100%}
+.job-map .jm-tier-0 .jm-task{font-size:16px}
+.job-map .jm-node[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--accent) 10%,var(--paper));border-color:var(--accent);box-shadow:0 0 0 .4px var(--accent),0 2px 10px color-mix(in srgb,var(--accent) 9%,transparent)}
+.job-map .jm-node[aria-pressed=true] .jm-level{color:var(--accent)}
+.job-map .jm-node[aria-pressed=true] .jm-level:before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin:0 5px 2px 0}
+.job-map .jm-node:before,.job-map .jm-node:after{content:'';width:7px;height:7px;position:absolute;left:50%;border:1.5px solid var(--line);background:var(--paper);border-radius:50%;transform:translateX(-50%)}
+.job-map .jm-node:before{top:-4px}
+.job-map .jm-node:after{bottom:-4px}
+.job-map .jm-node[data-in]:before,.job-map .jm-node[data-out]:after{border-color:var(--accent);background:var(--accent)}
+.job-map .jm-tier-0 .jm-node:before,.job-map .jm-tier-2 .jm-node:after{display:none}
+.job-map .jm-lines{margin-inline:calc(-.5 * var(--space));height:48px;display:block;position:relative;z-index:0}
+.job-map .jm-lines svg{display:block;width:100%;height:100%;overflow:visible}
+.job-map .jm-lines path{fill:none;stroke:var(--line);stroke-width:1.35;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:stroke .14s linear}
+.job-map .jm-lines path[data-lit]{stroke:var(--accent);stroke-width:1.8}
+.job-map .jm-help{font-size:13px;font-weight:430;line-height:1.4;color:var(--faint);display:flex;gap:7px;align-items:center;justify-content:center;text-align:center;padding:0 var(--gutter) 18px}
+.job-map .jm-help svg{flex-shrink:0;width:15px;height:15px}
+.job-map .jm-readout{border-top:1px solid var(--edge);padding:19px var(--gutter) 20px;background:var(--paper);border-radius:0 0 15px 15px}
+.job-map .jm-detail{display:grid;gap:6px;align-content:start}
+.job-map .jm-detail[hidden]{display:none}
+.job-map .jm-detail>strong{font-size:17px;font-weight:615;line-height:1.35;color:var(--ink);text-wrap:balance}
+.job-map .jm-text{display:block;color:var(--text);font-size:15px;line-height:1.53;text-wrap:pretty}
+@media(hover:hover){
+ .job-map .jm-node:hover{border-color:var(--accent)}
+}
+@media(max-width:680px){
+ .case-page .job-map{--space:9px;--gutter:13px;margin-top:14px}
+ .job-map .jm-node{padding:7px 5px;min-height:68px;gap:3px;border-radius:8px}
+ .job-map .jm-tier-1{padding:0}
+ .job-map .jm-tier-0 .jm-node{padding-inline:9px;max-width:94%;min-width:74%;min-height:56px}
+ .job-map .jm-lines{height:30px}
+ .job-map .jm-node .jm-task{font-size:14px}
+ .job-map .jm-tier-0 .jm-task{font-size:15px}
+ .job-map .jm-node .jm-level{font-size:11.5px}
+ .job-map .jm-canvas{padding:15px var(--gutter) 12px}
+ .job-map .jm-help{font-size:12px;gap:6px;padding:0 8px 12px}
+ .job-map .jm-readout{padding:14px 14px 16px}
+ .job-map .jm-detail>strong{font-size:16px}
+}
+@media(max-width:405px){
+ .case-page .job-map{--space:7px;--gutter:9px}
+ .job-map .jm-tier-2 .jm-task{font-size:13px}
+}
+@media(max-width:359px){
+ .case-page .job-map{--space:5px;--gutter:6px}
+ .job-map .jm-tier-2 .jm-task{font-size:12px;overflow-wrap:anywhere}
+ .job-map .jm-tier-1 .jm-task{font-size:13px}
+ .job-map .jm-node{padding-inline:3px}
+ .job-map .jm-help svg{display:none}
+}
+@media(max-width:680px) and (max-height:730px){
+ .job-map .jm-lines{height:24px}
+ .job-map .jm-canvas{padding-block:11px 9px}
+ .job-map .jm-help{padding-bottom:9px}
+ .job-map .jm-readout{padding-block:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){.job-map .jm-node,.job-map .jm-lines path{transition:none}}
+
+.case-page #job-graph{scroll-margin-top:94px}
+</style>
+<link rel="stylesheet" href="/remate/match.css?v=61">
 </head>
   <body>
     <div class="site-controls">
@@ -168,10 +248,10 @@
     </div>
 
     <main class="page case-page remate-case" aria-label="remate" data-aria-ru="Кейс remate" data-aria-en="remate case study">
-      <article class="case-study">
+      <article class="case-study" data-chapters="compact">
 <header class="case-hero">
-  <h1>Designing match sign-up when the fourth player hasn’t joined yet</h1>
-  <p class="case-hero-lead">Two players have signed up for padel. A third wants to join, but what will they pay if a fourth player never signs up? In Remate, I connected match discovery, booking and payment so players could see the terms before committing.</p>
+  <h1>Finding a padel match without a partner</h1>
+  <p class="case-hero-lead">I designed the open match experience in Remate so a solo player can tell which games they can confirm by joining and which ones still need a fourth player.</p>
   <p class="case-meta">Remate · iOS · Sports · Spain</p>
 </header>
 
@@ -181,7 +261,7 @@
     <div><dt>My role</dt><dd>Senior Product Designer</dd></div>
     <div><dt>Team</dt><dd>7 people, including 2 designers</dd></div>
     <div><dt>Product</dt><dd>Padel, tennis and pickleball in Spain</dd></div>
-    <div><dt>Stage</dt><dd>Designs handed off to engineering</dd></div>
+    <div><dt>Stage</dt><dd>Prototype iteration after design handoff</dd></div>
   </dl>
   <div class="project-team"><h3>Project team</h3>
     <ul>
@@ -195,254 +275,249 @@
   </div>
 </section></div>
 
-<section class="remate-rule" aria-labelledby="match-rule">
-  <p id="match-rule">Payment in a four-player match</p>
-  <dl><div><dt>3 of 4</dt><dd>The player’s share is on hold.</dd></div>
-  <div><dt>4 of 4</dt><dd>The roster is full and payment goes through.</dd></div></dl>
-</section>
-
 <figure class="remate-film">
-          <video controls autoplay muted loop playsinline preload="metadata" poster="../assets/remate/hero-poster.webp" aria-label="Remate animation and three key app screens">
-            <source src="../assets/remate/hero.mp4" type="video/mp4">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="../assets/remate/screens-58/hero-poster.webp" aria-label="Remate animation and three key app screens">
+            <source src="../assets/remate/screens-58/hero.mp4" type="video/mp4">
           </video>
         </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
-  <p class="eyebrow">Context</p>
-  <h2 id="context">An available court still needs players</h2>
-  <p>Players arranged games in group chats. One person found a court, checked who could come and collected the money. Even when everyone agreed on a time, an empty spot could put the match in doubt and leave the organiser to decide whether to cover the cost.</p>
-  <p>The team wanted more matches to fill and more players to come back for another game. I was responsible for finding and joining matches, court booking, split payments and invitations.</p>
+<h2 id="context">Context</h2>
+<p>A doubles match needs four players. By the time the group finds a fourth, other games might be full.</p>
+<p>I owned discovery, booking and payments. I focused on the decision a solo player has to make before joining. Is this game worth waiting for?</p>
 </section></div>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="research">
-  <p class="eyebrow">Discovery</p>
-  <h2 id="research">What players need to know before joining</h2>
-  <p>I took part in the team’s research. We ran eight interviews with beginners, regular players, organisers and club representatives. We compared their accounts with game-planning chats, Playtomic reviews and the founders’ conversations with players.</p>
-  <p>Three questions came up repeatedly. Will the other players be at my level? Who has already joined? Could I end up paying for someone else? The first two shaped the match feed and detail screen. The third shaped the rules I put on the payment screen.</p>
+<h2 id="research">Discovery</h2>
+<p>I compared Padel Mates and Playtomic. Padel Mates lets players find a game at their level and split the cost. In Playtomic, the number of players affects both the court reservation and the cancellation rules.</p>
+<p>I mapped two decisions. Which game should I pick? Is it worth putting money on hold? Both depend on knowing when the game will be confirmed.</p>
 </section></div>
 
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="find-a-match">
-  <p class="eyebrow">Match discovery</p>
-  <h2 id="find-a-match">Let players choose a match first</h2>
-  <p>Someone looking for people to play with needs more than a list of available courts. I made open games the main entry point. The feed shows the time, skill level, spots available and price per person. Opening a match reveals the line-up so the player can decide whether to join.</p>
+<div class="study-stack"><section class="study-block story-chapter job-section" aria-labelledby="job-graph"><h3 id="job-graph" class="eyebrow">Job Graph</h3>
+<div class="job-map" role="group" aria-label="Finding a game and securing a spot"><div class="jm-frame">
+<div class="jm-canvas">
+<div class="jm-flow jm-tier-0" style="--n:1"><button type="button" class="jm-node" id="job-0" aria-pressed="false" aria-controls="job-note" aria-description="Player goal"><span class="jm-level" lang="en">Big Job</span><span class="jm-task">Play tonight without a partner</span></button></div>
+<div class="jm-lines" aria-hidden="true"><svg viewBox="0 0 600 48" preserveAspectRatio="none"><path data-source="0" data-target="1" d="M300 0 C300 29 150 19 150 48" data-lit/><path data-source="0" data-target="2" d="M300 0 C300 29 450 19 450 48" data-lit/></svg></div>
+<div class="jm-flow jm-tier-1" style="--n:2"><button type="button" class="jm-node" id="job-1" aria-pressed="false" aria-controls="job-note" aria-description="In order to — Play tonight without a partner"><span class="jm-level" lang="en">Core Job</span><span class="jm-task">Find a suitable game</span></button><button type="button" class="jm-node" id="job-2" aria-pressed="false" aria-controls="job-note" aria-description="In order to — Play tonight without a partner"><span class="jm-level" lang="en">Core Job</span><span class="jm-task">Secure a spot</span></button></div>
+<div class="jm-lines" aria-hidden="true"><svg viewBox="0 0 600 48" preserveAspectRatio="none"><path data-source="1" data-target="3" d="M150 0 C150 29 100 19 100 48"/><path data-source="1" data-target="4" d="M150 0 C150 29 300 19 300 48" data-lit/><path data-source="2" data-target="4" d="M450 0 C450 29 300 19 300 48" data-lit/><path data-source="2" data-target="5" d="M450 0 C450 29 500 19 500 48"/></svg></div>
+<div class="jm-flow jm-tier-2" style="--n:3"><button type="button" class="jm-node" id="job-3" aria-pressed="false" aria-controls="job-note" aria-description="In order to — Find a suitable game"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Check my level</span></button><button type="button" class="jm-node" id="job-4" aria-pressed="true" aria-controls="job-note" aria-description="In order to — Find a suitable game · Secure a spot"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Know when it’s on</span></button><button type="button" class="jm-node" id="job-5" aria-pressed="false" aria-controls="job-note" aria-description="In order to — Secure a spot"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Check when I pay</span></button></div>
+</div><div class="jm-help"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 4-4.5 1.5L9 15zM4 1v1.5M1 4h1.5M1.8 1.8l1 1M9 2 7.7 3.3M2 9l1.3-1.3"/></svg><span>Select a job to see the design decision</span></div>
+<div class="jm-readout" id="job-note" aria-live="polite" aria-atomic="true">
+<div class="jm-detail" role="group" aria-labelledby="job-0" hidden><strong>A cancellation can leave time for another game</strong><span class="jm-text">If the group falls short, the evening may still be free. I kept the path to another game open after cancellation.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-1" hidden><strong>What matters before joining</strong><span class="jm-text">Players can compare times, skill ranges, distance and price in the list. The match page shows the teams.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-2" hidden><strong>What am I committing to?</strong><span class="jm-text">Players see whether they’ll take the last spot before they pay. That determines whether they’ll see a charge or a temporary hold.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-3" hidden><strong>Am I a good fit?</strong><span class="jm-text">I used playing experience to estimate a rating and showed skill ranges on the cards so first-time players can compare games.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-4"><strong>When will I know whether to go?</strong><span class="jm-text">A player can choose a match that fills as soon as they join. If they can wait, the ticket tells them when to expect an answer.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-5" hidden><strong>What if the match is cancelled?</strong><span class="jm-text">If the fourth player never joins, the hold is released. I show the final charge before offering another game.</span></div>
+</div></div></div>
 </section></div>
 
-<div class="remate-phones remate-phones--2">
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="prototype">
+<h2 id="prototype">Prototyping</h2>
+<p>My first prototype showed the number of open spots. Players had to count themselves in to see if the game would go ahead. I made that clear on each card and added a filter for games that confirm immediately.</p>
+</section></div>
+
+<div class="remate-phones" id="find-a-match">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/explore.webp" aria-label="Enlarge screen — The feed shows level, time, price per player and spots left."><img src="/assets/remate/explore.webp" width="720" height="1472" alt="The feed shows level, time, price per player and spots left." loading="lazy" decoding="async"></a>
-    <figcaption>The feed shows level, time, price per player and spots left.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/explore.webp" aria-label="View screen — Each game shows whether booking a spot will complete the line-up."><img src="/assets/remate/screens-58/explore.webp" width="1284" height="2700" alt="Each game shows whether booking a spot will complete the line-up." loading="lazy" decoding="async"></a>
+    <figcaption>All matches</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/join.webp" aria-label="Enlarge screen — The match details show who is playing and what one spot costs."><img src="/assets/remate/join.webp" width="720" height="1472" alt="The match details show who is playing and what one spot costs." loading="lazy" decoding="async"></a>
-    <figcaption>The match details show who is playing and what one spot costs.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/explore-instant.webp" aria-label="View screen — The filter shows only games that need one more player."><img src="/assets/remate/screens-58/explore-instant.webp" width="1284" height="2700" alt="The filter shows only games that need one more player." loading="lazy" decoding="async"></a>
+    <figcaption>Instant confirmation</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/join.webp" aria-label="View screen — Choosing one or two spots updates the line-up and the payment terms."><img src="/assets/remate/screens-58/join.webp" width="1284" height="2700" alt="Choosing one or two spots updates the line-up and the payment terms." loading="lazy" decoding="async"></a>
+    <figcaption>Line-up after joining</figcaption>
   </figure>
 </div>
 
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="skill-level">
-  <p class="eyebrow">Skill matching</p>
-  <h2 id="skill-level">Finding suitable opponents before the first game</h2>
-  <p>A new player can describe how they play even if they don’t know their rating. I used three short questions about playing experience to establish a starting level. The result screen shows which matches suit the player and why the rating is provisional. Confirmed match scores help refine it over time.</p>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="solution">
+<h2 id="solution">Solution</h2>
+<p>I separated reserving a spot from confirming the game. While the group waits for a fourth player, the ticket shows the amount on hold and the deadline. Once all four spots are taken, it confirms the match and shows the charge.</p>
 </section></div>
 
-<div class="remate-phones remate-phones--2">
+<div class="remate-phones" id="payment-hold">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/level-experience.webp" aria-label="Enlarge screen — The player picks the description that best fits their experience."><img src="/assets/remate/level-experience.webp" width="720" height="1472" alt="The player picks the description that best fits their experience." loading="lazy" decoding="async"></a>
-    <figcaption>The player picks the description that best fits their experience.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/checkout-hold.webp" aria-label="View screen — If nobody takes the last spot by 17:30, the hold will be released."><img src="/assets/remate/screens-58/checkout-hold.webp" width="1284" height="2700" alt="If nobody takes the last spot by 17:30, the hold will be released." loading="lazy" decoding="async"></a>
+    <figcaption>Payment terms</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/level-result.webp" aria-label="Enlarge screen — A provisional rating of 3.2 opens matches from 2.7 to 3.7. The first three matches help refine it."><img src="/assets/remate/level-result.webp" width="720" height="1472" alt="A provisional rating of 3.2 opens matches from 2.7 to 3.7. The first three matches help refine it." loading="lazy" decoding="async"></a>
-    <figcaption>A provisional rating of 3.2 opens matches from 2.7 to 3.7. The first three matches help refine it.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/youre-in.webp" aria-label="View screen — Blue ticket. The spot is held, with a decision due by 17:30."><img src="/assets/remate/screens-58/youre-in.webp" width="1284" height="2700" alt="Blue ticket. The spot is held, with a decision due by 17:30." loading="lazy" decoding="async"></a>
+    <figcaption>Waiting for one more</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/fourth-joined.webp" aria-label="View screen — The fourth player joined. The payment went through and the match is on."><img src="/assets/remate/screens-58/fourth-joined.webp" width="1284" height="2700" alt="The fourth player joined. The payment went through and the match is on." loading="lazy" decoding="async"></a>
+    <figcaption>Match confirmed</figcaption>
   </figure>
 </div>
 
-<details class="remate-extra"><summary>First launch and feed preferences</summary>
+<div class="study-stack"><section class="study-block story-chapter" id="second-chance"><p>If the game falls through, I offer another match that evening within the same skill range and distance. Players see the price difference before they decide whether to book.</p></section></div>
+<div class="remate-phones">
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/expired.webp" aria-label="View screen — No charge. Another game meets the distance and skill criteria."><img src="/assets/remate/screens-58/expired.webp" width="1284" height="2700" alt="No charge. Another game meets the distance and skill criteria." loading="lazy" decoding="async"></a>
+    <figcaption>A game falls through</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/join-second-late.webp" aria-label="View screen — The player can confirm another match by taking its last spot."><img src="/assets/remate/screens-58/join-second-late.webp" width="1284" height="2700" alt="The player can confirm another match by taking its last spot." loading="lazy" decoding="async"></a>
+    <figcaption>Another game nearby</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/fourth-joined-second-late.webp" aria-label="View screen — The player paid for one spot in the new match. All four players are in."><img src="/assets/remate/screens-58/fourth-joined-second-late.webp" width="1284" height="2700" alt="The player paid for one spot in the new match. All four players are in." loading="lazy" decoding="async"></a>
+    <figcaption>New booking</figcaption>
+  </figure>
+</div>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
+<h2 id="outcome">Outcome</h2>
+<p>I tested three paths through the prototype. The fourth player joins, the group falls short and the player finds another match, or someone takes the last spot first. Each path ends with a clear booking and payment status.</p>
+<p>After launch, I’d compare same-evening rebookings with and without a suggested match. I’d also check whether the new filter makes it harder for groups with two open spots to fill up.</p>
+</section></div>
+
+<div class="rm-appendix">
+<details class="remate-extra" id="skill-level"><summary>First match and skill rating</summary>
+<div class="remate-phones remate-phones--2">
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/level-experience.webp" aria-label="View screen — The player picks the description that best fits their experience."><img src="/assets/remate/screens-58/level-experience.webp" width="1284" height="2700" alt="The player picks the description that best fits their experience." loading="lazy" decoding="async"></a>
+    <figcaption>Playing experience</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/level-result.webp" aria-label="View screen — A starting level of 3.5 suggests matches between 3.0 and 4.0. The first three results help refine this estimate."><img src="/assets/remate/screens-58/level-result.webp" width="1284" height="2700" alt="A starting level of 3.5 suggests matches between 3.0 and 4.0. The first three results help refine this estimate." loading="lazy" decoding="async"></a>
+    <figcaption>Provisional rating</figcaption>
+  </figure>
+</div>
+
 <figure class="remate-motion">
           <div class="remate-motion-stage">
             <video controls muted loop playsinline preload="metadata" poster="../assets/remate/welcome-motion-poster.webp" aria-label="Remate first-launch animation">
               <source src="../assets/remate/welcome-motion.mp4" type="video/mp4">
             </video>
           </div>
-          <figcaption>Four players come together on one court in the first-launch animation.</figcaption>
-        </figure>
-<div class="remate-phones">
+          <figcaption>First launch</figcaption>
+        </figure><div class="remate-phones">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/signup.webp" aria-label="Enlarge screen — Sign in with Apple, Google or email."><img src="/assets/remate/signup.webp" width="720" height="1472" alt="Sign in with Apple, Google or email." loading="lazy" decoding="async"></a>
-    <figcaption>Sign in with Apple, Google or email.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/signup.webp" aria-label="View screen — Sign in with Apple, Google or email."><img src="/assets/remate/screens-58/signup.webp" width="1284" height="2700" alt="Sign in with Apple, Google or email." loading="lazy" decoding="async"></a>
+    <figcaption>Sign-in options</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/enter-code.webp" aria-label="Enlarge screen — Email sign-in uses a one-time code."><img src="/assets/remate/enter-code.webp" width="720" height="1472" alt="Email sign-in uses a one-time code." loading="lazy" decoding="async"></a>
-    <figcaption>Email sign-in uses a one-time code.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/enter-code.webp" aria-label="View screen — Email sign-in uses a one-time code."><img src="/assets/remate/screens-58/enter-code.webp" width="1284" height="2700" alt="Email sign-in uses a one-time code." loading="lazy" decoding="async"></a>
+    <figcaption>Email verification</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/about-you.webp" aria-label="Enlarge screen — The profile shows age and keeps the date of birth private."><img src="/assets/remate/about-you.webp" width="720" height="1472" alt="The profile shows age and keeps the date of birth private." loading="lazy" decoding="async"></a>
-    <figcaption>The profile shows age and keeps the date of birth private.</figcaption>
-  </figure>
-</div>
-<div class="remate-phones">
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/sport.webp" aria-label="Enlarge screen — The player chooses a sport and a city."><img src="/assets/remate/sport.webp" width="720" height="1472" alt="The player chooses a sport and a city." loading="lazy" decoding="async"></a>
-    <figcaption>The player chooses a sport and a city.</figcaption>
-  </figure>
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/goals.webp" aria-label="Enlarge screen — The player’s goals shape the home screen."><img src="/assets/remate/goals.webp" width="720" height="1472" alt="The player’s goals shape the home screen." loading="lazy" decoding="async"></a>
-    <figcaption>The player’s goals shape the home screen.</figcaption>
-  </figure>
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/location.webp" aria-label="Enlarge screen — The player can choose an area manually."><img src="/assets/remate/location.webp" width="720" height="1472" alt="The player can choose an area manually." loading="lazy" decoding="async"></a>
-    <figcaption>The player can choose an area manually.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/about-you.webp" aria-label="View screen — Other players see a first name and a rating. The date of birth stays private."><img src="/assets/remate/screens-58/about-you.webp" width="1284" height="2700" alt="Other players see a first name and a rating. The date of birth stays private." loading="lazy" decoding="async"></a>
+    <figcaption>Player profile</figcaption>
   </figure>
 </div>
+
+<div class="remate-phones">
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/sport.webp" aria-label="View screen — The player chooses a sport and a city."><img src="/assets/remate/screens-58/sport.webp" width="1284" height="2700" alt="The player chooses a sport and a city." loading="lazy" decoding="async"></a>
+    <figcaption>Sport and city</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/goals.webp" aria-label="View screen — The player’s goals shape the home screen."><img src="/assets/remate/screens-58/goals.webp" width="1284" height="2700" alt="The player’s goals shape the home screen." loading="lazy" decoding="async"></a>
+    <figcaption>Playing goals</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/location.webp" aria-label="View screen — The player can choose an area manually."><img src="/assets/remate/screens-58/location.webp" width="1284" height="2700" alt="The player can choose an area manually." loading="lazy" decoding="async"></a>
+    <figcaption>Preferred area</figcaption>
+  </figure>
+</div>
+
 </details>
-
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="payment-hold">
-  <p class="eyebrow">Design decision</p>
-  <h2 id="payment-hold">When to hold a payment and when to charge it</h2>
-  <p>I separated claiming a spot from filling the match. When a player takes the third of four spots, for example, the app places a €7 hold. Before confirming, the player can see what triggers the charge and when the hold will be released if the last spot stays empty.</p>
-<div class="pay-review">
-<h3>Who takes the risk if the fourth player never joins?</h3>
-<p>Looking back at the open-match flow, I compared the design we handed off with two alternatives. Each puts the cost of an incomplete match in a different place.</p>
-<table aria-label="Payment options for an open match"><thead><tr><th>Payment model</th><th>What it solves</th><th>What can go wrong</th></tr></thead>
-<tbody><tr><th scope="row">Organiser pays upfront</th><td>The club gets one payment.</td><td>The organiser may have to cover the empty spot or chase repayments.</td></tr>
-<tr><th scope="row">Charge each player on joining</th><td>No one fronts the full fee.</td><td>If the match falls through, players have to wait for refunds.</td></tr>
-<tr><th scope="row">Hold each share<br><small>Our design</small></th><td>Players commit only their share. The charge waits for a full roster.</td><td>The hold reduces available funds and can look like a charge.</td></tr></tbody></table>
-<p>I put the amount, the condition for charging and the release deadline together before confirmation. The player can see exactly what joining means for their €7.</p>
-<p>Two questions remain open. Does the hold discourage players from joining? And if a match falls through, does the club have enough time to rebook the court? I’d check drop-off at confirmation and how often clubs refill released slots.</p>
-</div>
-</section></div>
-
-<div class="remate-phones remate-phones--2">
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/checkout-hold.webp" aria-label="Enlarge screen — The third spot costs €7. If the roster is still incomplete at 17:30, the hold is released."><img src="/assets/remate/checkout-hold.webp" width="720" height="1472" alt="The third spot costs €7. If the roster is still incomplete at 17:30, the hold is released." loading="lazy" decoding="async"></a>
-    <figcaption>The third spot costs €7. If the roster is still incomplete at 17:30, the hold is released.</figcaption>
-  </figure>
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/youre-in.webp" aria-label="Enlarge screen — The spot is secured. Three of four players have joined and €7 is still on hold."><img src="/assets/remate/youre-in.webp" width="720" height="1472" alt="The spot is secured. Three of four players have joined and €7 is still on hold." loading="lazy" decoding="async"></a>
-    <figcaption>The spot is secured. Three of four players have joined and €7 is still on hold.</figcaption>
-  </figure>
-</div>
-
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="full-roster">
-  <p class="eyebrow">A full roster</p>
-  <h2 id="full-roster">Why taking the last two spots triggers a €14 charge</h2>
-  <p>When someone takes the final two spots for themselves and a friend, the roster is full. I showed the total for both spots and explained at checkout that the charge would go through immediately. The player can name their guest after paying. The guest picker shows whose level fits the match.</p>
-</section></div>
-
+<details class="remate-extra" id="full-roster"><summary>Joining with a friend</summary>
 <div class="remate-phones remate-phones--4">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/join-friend.webp" aria-label="Enlarge screen — A player can take the two open spots for themselves and a friend."><img src="/assets/remate/join-friend.webp" width="720" height="1472" alt="A player can take the two open spots for themselves and a friend." loading="lazy" decoding="async"></a>
-    <figcaption>A player can take the two open spots for themselves and a friend.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/join-friend.webp" aria-label="View screen — A player can take the two open spots for themselves and a friend."><img src="/assets/remate/screens-58/join-friend.webp" width="1284" height="2700" alt="A player can take the two open spots for themselves and a friend." loading="lazy" decoding="async"></a>
+    <figcaption>Joining with a friend</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/checkout-2-spots.webp" aria-label="Enlarge screen — Two €7 spots fill the roster. Checkout shows that €14 will be charged now."><img src="/assets/remate/checkout-2-spots.webp" width="720" height="1472" alt="Two €7 spots fill the roster. Checkout shows that €14 will be charged now." loading="lazy" decoding="async"></a>
-    <figcaption>Two €7 spots fill the roster. Checkout shows that €14 will be charged now.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/checkout-2-spots.webp" aria-label="View screen — Two €7 spots fill the roster. Checkout shows that €14 will be charged now."><img src="/assets/remate/screens-58/checkout-2-spots.webp" width="1284" height="2700" alt="Two €7 spots fill the roster. Checkout shows that €14 will be charged now." loading="lazy" decoding="async"></a>
+    <figcaption>Payment for two</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/its-on.webp" aria-label="Enlarge screen — The match is on and both spots are paid for. The guest can be named later."><img src="/assets/remate/its-on.webp" width="720" height="1472" alt="The match is on and both spots are paid for. The guest can be named later." loading="lazy" decoding="async"></a>
-    <figcaption>The match is on and both spots are paid for. The guest can be named later.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/its-on.webp" aria-label="View screen — The match is on and both spots are paid for. The guest can be named later."><img src="/assets/remate/screens-58/its-on.webp" width="1284" height="2700" alt="The match is on and both spots are paid for. The guest can be named later." loading="lazy" decoding="async"></a>
+    <figcaption>Match confirmed</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/who-is-plus-one.webp" aria-label="Enlarge screen — The guest picker shows which players meet the match’s level requirement."><img src="/assets/remate/who-is-plus-one.webp" width="720" height="1472" alt="The guest picker shows which players meet the match’s level requirement." loading="lazy" decoding="async"></a>
-    <figcaption>The guest picker shows which players meet the match’s level requirement.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/who-is-plus-one.webp" aria-label="View screen — The guest picker shows which players meet the match’s level requirement."><img src="/assets/remate/screens-58/who-is-plus-one.webp" width="1284" height="2700" alt="The guest picker shows which players meet the match’s level requirement." loading="lazy" decoding="async"></a>
+    <figcaption>Guest selection</figcaption>
   </figure>
 </div>
 
-<details class="remate-extra"><summary>Choosing a payment method</summary>
-<div class="remate-phones remate-phones--2">
+<div class="remate-phones" id="invitations">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/add-card.webp" aria-label="Enlarge screen — A payment card is an alternative to Apple Pay."><img src="/assets/remate/add-card.webp" width="720" height="1472" alt="A payment card is an alternative to Apple Pay." loading="lazy" decoding="async"></a>
-    <figcaption>A payment card is an alternative to Apple Pay.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/booked-match.webp" aria-label="View screen — After booking, the player gets a link they can share with friends."><img src="/assets/remate/screens-58/booked-match.webp" width="1284" height="2700" alt="After booking, the player gets a link they can share with friends." loading="lazy" decoding="async"></a>
+    <figcaption>Invitation link</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/pay-with.webp" aria-label="Enlarge screen — The saved payment method can be changed before confirming."><img src="/assets/remate/pay-with.webp" width="720" height="1472" alt="The saved payment method can be changed before confirming." loading="lazy" decoding="async"></a>
-    <figcaption>The saved payment method can be changed before confirming.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/accept.webp" aria-label="View screen — The friend can check who is playing, when and how much it costs before joining."><img src="/assets/remate/screens-58/accept.webp" width="1284" height="2700" alt="The friend can check who is playing, when and how much it costs before joining." loading="lazy" decoding="async"></a>
+    <figcaption>Invitation in App Clip</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/app-clip.webp" aria-label="View screen — The friend has paid for the final spot and the match is confirmed."><img src="/assets/remate/screens-58/app-clip.webp" width="1284" height="2700" alt="The friend has paid for the final spot and the match is confirmed." loading="lazy" decoding="async"></a>
+    <figcaption>App Clip confirmation</figcaption>
   </figure>
 </div>
+
+<div class="remate-phones remate-phones--2">
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/add-card.webp" aria-label="View screen — A payment card is an alternative to Apple Pay."><img src="/assets/remate/screens-58/add-card.webp" width="1284" height="2700" alt="A payment card is an alternative to Apple Pay." loading="lazy" decoding="async"></a>
+    <figcaption>Add a card</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/pay-with.webp" aria-label="View screen — The saved payment method can be changed before confirming."><img src="/assets/remate/screens-58/pay-with.webp" width="1284" height="2700" alt="The saved payment method can be changed before confirming." loading="lazy" decoding="async"></a>
+    <figcaption>Payment method</figcaption>
+  </figure>
+</div>
+
 </details>
-
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="invitations">
-  <p class="eyebrow">Invitations</p>
-  <h2 id="invitations">How a friend can claim and pay for their own spot</h2>
-  <p>I also designed for a player who books just their own spot and sends a friend a link. The invitation opens a specific match, and the friend can pay their share in an App Clip without installing the full app. Invite-to-payment conversion would show how often friends complete that journey.</p>
-</section></div>
-
-<div class="remate-phones remate-phones--2">
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/booked-match.webp" aria-label="Enlarge screen — After booking, the player gets a link they can share with friends."><img src="/assets/remate/booked-match.webp" width="720" height="1472" alt="After booking, the player gets a link they can share with friends." loading="lazy" decoding="async"></a>
-    <figcaption>After booking, the player gets a link they can share with friends.</figcaption>
-  </figure>
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/app-clip.webp" aria-label="Enlarge screen — On the guest’s side, the App Clip confirms the spot and the amount paid."><img src="/assets/remate/app-clip.webp" width="720" height="1472" alt="On the guest’s side, the App Clip confirms the spot and the amount paid." loading="lazy" decoding="async"></a>
-    <figcaption>On the guest’s side, the App Clip confirms the spot and the amount paid.</figcaption>
-  </figure>
-</div>
-
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="court-booking">
-  <p class="eyebrow">Court booking</p>
-  <h2 id="court-booking">A group that already has its players can start with a court</h2>
-  <p>People bringing their own group can go straight to the list of clubs. I surfaced available slots there so they can check the time before opening a club, then compare courts by surface and photo.</p>
-</section></div>
-
+<details class="remate-extra" id="court-booking"><summary>Booking a court and splitting the cost</summary>
 <div class="remate-phones">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/courts.webp" aria-label="Enlarge screen — Available times can be compared directly in the club list."><img src="/assets/remate/courts.webp" width="720" height="1472" alt="Available times can be compared directly in the club list." loading="lazy" decoding="async"></a>
-    <figcaption>Available times can be compared directly in the club list.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/courts.webp" aria-label="View screen — Available times can be compared directly in the club list."><img src="/assets/remate/screens-58/courts.webp" width="1284" height="2700" alt="Available times can be compared directly in the club list." loading="lazy" decoding="async"></a>
+    <figcaption>Availability by club</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/club-slot.webp" aria-label="Enlarge screen — The club screen shows the date, duration and price of a slot."><img src="/assets/remate/club-slot.webp" width="720" height="1472" alt="The club screen shows the date, duration and price of a slot." loading="lazy" decoding="async"></a>
-    <figcaption>The club screen shows the date, duration and price of a slot.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/club-slot.webp" aria-label="View screen — The club screen shows the date, duration and price of a slot."><img src="/assets/remate/screens-58/club-slot.webp" width="1284" height="2700" alt="The club screen shows the date, duration and price of a slot." loading="lazy" decoding="async"></a>
+    <figcaption>Club schedule</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/choose-court.webp" aria-label="Enlarge screen — Photos and surface type help the group choose a court."><img src="/assets/remate/choose-court.webp" width="720" height="1472" alt="Photos and surface type help the group choose a court." loading="lazy" decoding="async"></a>
-    <figcaption>Photos and surface type help the group choose a court.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/choose-court.webp" aria-label="View screen — Photos and surface type help the group choose a court."><img src="/assets/remate/screens-58/choose-court.webp" width="1284" height="2700" alt="Photos and surface type help the group choose a court." loading="lazy" decoding="async"></a>
+    <figcaption>Court selection</figcaption>
   </figure>
 </div>
 
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="court-payment">
-  <p class="eyebrow">Paying for a court</p>
-  <h2 id="court-payment">How an organiser chooses what to pay</h2>
-  <p>For a €32 court, the organiser can pay their €8 share and send the others a payment link, or pay the full €32 up front. Before confirming, they see exactly what will be charged to them. The booking confirmation keeps the invitation link and cancellation deadline together.</p>
-</section></div>
-
-<div class="remate-phones remate-phones--2">
+<div class="remate-phones remate-phones--2" id="court-payment">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/checkout-court.webp" aria-label="Enlarge screen — For a €32 court, the organiser can pay their €8 share or cover the whole booking."><img src="/assets/remate/checkout-court.webp" width="720" height="1472" alt="For a €32 court, the organiser can pay their €8 share or cover the whole booking." loading="lazy" decoding="async"></a>
-    <figcaption>For a €32 court, the organiser can pay their €8 share or cover the whole booking.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/checkout-court.webp" aria-label="View screen — For a €32 court, the organiser can pay their €8 share or cover the whole booking."><img src="/assets/remate/screens-58/checkout-court.webp" width="1284" height="2700" alt="For a €32 court, the organiser can pay their €8 share or cover the whole booking." loading="lazy" decoding="async"></a>
+    <figcaption>Split payment</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/booked-court.webp" aria-label="Enlarge screen — The confirmation keeps the booking details, invitation link and cancellation deadline together."><img src="/assets/remate/booked-court.webp" width="720" height="1472" alt="The confirmation keeps the booking details, invitation link and cancellation deadline together." loading="lazy" decoding="async"></a>
-    <figcaption>The confirmation keeps the booking details, invitation link and cancellation deadline together.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/booked-court.webp" aria-label="View screen — The organiser has paid €8 of €32. The three other players can each pay €8 via a shared link."><img src="/assets/remate/screens-58/booked-court.webp" width="1284" height="2700" alt="The organiser has paid €8 of €32. The three other players can each pay €8 via a shared link." loading="lazy" decoding="async"></a>
+    <figcaption>Booking and invitations</figcaption>
   </figure>
 </div>
 
-<details class="remate-extra"><summary>Tournaments and city selection</summary>
+</details>
+<details class="remate-extra" id="tournaments"><summary>Tournaments and location</summary>
 <div class="remate-phones">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/tournaments.webp" aria-label="Enlarge screen — Players can browse tournaments suited to their level."><img src="/assets/remate/tournaments.webp" width="720" height="1472" alt="Players can browse tournaments suited to their level." loading="lazy" decoding="async"></a>
-    <figcaption>Players can browse tournaments suited to their level.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/tournaments.webp" aria-label="View screen — Players can browse tournaments suited to their level."><img src="/assets/remate/screens-58/tournaments.webp" width="1284" height="2700" alt="Players can browse tournaments suited to their level." loading="lazy" decoding="async"></a>
+    <figcaption>Tournaments by level</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/tournament-day.webp" aria-label="Enlarge screen — On tournament day, the player sees the next match time, court and check-in deadline."><img src="/assets/remate/tournament-day.webp" width="720" height="1472" alt="On tournament day, the player sees the next match time, court and check-in deadline." loading="lazy" decoding="async"></a>
-    <figcaption>On tournament day, the player sees the next match time, court and check-in deadline.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/tournament-day.webp" aria-label="View screen — On tournament day, the player sees the next match time, court and check-in deadline."><img src="/assets/remate/screens-58/tournament-day.webp" width="1284" height="2700" alt="On tournament day, the player sees the next match time, court and check-in deadline." loading="lazy" decoding="async"></a>
+    <figcaption>Tournament day</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/city-picker.webp" aria-label="Enlarge screen — Selecting a different city changes the games the player can browse."><img src="/assets/remate/city-picker.webp" width="720" height="1472" alt="Selecting a different city changes the games the player can browse." loading="lazy" decoding="async"></a>
-    <figcaption>Selecting a different city changes the games the player can browse.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/city-picker.webp" aria-label="View screen — Selecting a different city changes the games the player can browse."><img src="/assets/remate/screens-58/city-picker.webp" width="1284" height="2700" alt="Selecting a different city changes the games the player can browse." loading="lazy" decoding="async"></a>
+    <figcaption>Change city</figcaption>
   </figure>
 </div>
-</details>
 
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
-  <p class="eyebrow">Outcome</p>
-  <h2 id="outcome">What we handed off and how we would evaluate it</h2>
-  <p>We handed engineering the connected journeys for finding a game, taking a spot, booking a court and inviting friends. My designs show which spots are taken, how much is on hold and when the payment changes state.</p>
-  <p>We proposed three measures for after launch:</p>
-  <ul class="remate-metrics">
-    <li><strong>Share of matches that fill.</strong> How often an open match gets a full roster.</li>
-    <li><strong>Invite-to-payment conversion.</strong> What proportion of people who follow an invitation link pay for a spot.</li>
-    <li><strong>Repeat games with the same players.</strong> Whether people choose to get together for another match.</li>
-  </ul>
-  <p><strong>My takeaway.</strong> Before tapping Join, a player needs to know what they’re committing to. That meant connecting two things on screen: how many spots are left and what will happen to their money.</p>
-</section></div>
+</details>
+</div>
 </article>
     </main>
     <dialog class="remate-dialog" aria-label="Screen detail"><img alt=""><button type="button">Close</button></dialog>
@@ -537,6 +612,6 @@
       })();
     </script>
       <script src="/language-position.js?v=20261102-reading-position2"></script>
-    <script src="/remate/gallery.js?v=20261208-story" defer></script>
+    <script src="/remate/match.js?v=61" defer></script>
   </body>
 </html>

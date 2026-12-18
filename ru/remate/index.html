@@ -11,8 +11,8 @@
     </script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Кейс Анны Демешко о дизайне Remate. Как игрок выбирает соперников своего уровня, занимает место и узнаёт, когда спишутся деньги.">
-    <title data-ru="Remate — как собрать матч и разделить оплату" data-en="Remate — filling a match and splitting the court fee">Remate — как собрать матч и разделить оплату</title>
+    <meta name="description" content="Кейс Анны Демешко о Remate. Как выбрать открытый матч, понять условия оплаты и найти другую игру, если состав не собрался.">
+    <title data-ru="Remate — как найти игру в падел на вечер" data-en="Remate — finding a padel match for tonight">Remate — как найти игру в падел на вечер</title>
   <link rel="canonical" href="https://annademeshko.com/ru/remate/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
     <link rel="stylesheet" href="/styles.css">
@@ -96,7 +96,90 @@
 <link rel="stylesheet" href="/command-cursor.css?v=1">
 <script defer src="/command-cursor.js?v=1"></script>
 <link rel="stylesheet" href="/case-reader.css?v=rome13">
-<script defer src="/case-reader.js?v=rome13"></script>
+<script defer src="/case-reader.js?v=remate61"></script>
+<style id="job-map-styles">.case-page .case-study .case-hero h1,.case-page .case-study .study-block h2[id]{text-wrap:balance}.case-page .case-study .case-hero-lead,.case-page .case-study .study-block>p,.case-page .case-study figcaption{text-wrap:pretty}.case-page .case-study .study-block h2[id]{scroll-margin-top:94px}
+.case-page .job-section{--marker:#b41f67}[data-theme=dark] .case-page .job-section{--marker:#ff68b1}.case-page .case-study .job-section>.eyebrow{color:var(--marker)}.case-page .case-study .job-section h2{text-wrap:balance}
+.case-page .job-map{
+ --accent:var(--marker);--ink:var(--heading);--canvas:#faf9fb;--paper:#fff;--line:#c3bec6;
+ --edge:#d8d5dc;--faint:#645e6b;--grid:#25173015;
+ --space:16px;--gutter:22px;--lift:0 2px 3px #24103107,0 1px 1px #24103109;
+ margin:18px 0 0;width:100%;isolation:isolate;color:var(--ink);font:inherit;letter-spacing:-.014em;
+}
+[data-theme=dark] .case-page .job-map{--canvas:#111114;--paper:#1f1f24;--line:#74747f;--faint:#b5b4be;--edge:#3e3d45;--grid:#ebebff1b;--lift:0 2px 5px #0001}
+.job-map *,.job-map *::before,.job-map *::after{box-sizing:border-box}
+.job-map button{appearance:none;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:none;background:none;min-width:0;margin:0;padding:0;text-align:center;letter-spacing:inherit;text-transform:none;color:inherit;font:inherit;outline-offset:3px}
+.job-map button:focus-visible{outline:2px solid var(--accent)}
+.job-map .jm-frame{border-radius:16px;border:1px solid var(--edge);background:var(--canvas)}
+.job-map .jm-canvas{position:relative;padding:22px var(--gutter) 23px;border-radius:inherit;background-image:radial-gradient(circle,var(--grid) .85px,transparent 1px);background-size:16px 16px;background-position:center}
+.job-map .jm-flow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:stretch;margin-inline:calc(-.5 * var(--space))}
+.job-map .jm-node{
+ position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ padding:11px 9px;min-height:73px;gap:4px;margin:0 calc(.5 * var(--space));
+ color:var(--ink);box-shadow:var(--lift);border-radius:10px;border:1px solid var(--edge);background:var(--paper);
+ transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.job-map .jm-tier-0 .jm-node{margin:auto;min-width:53%;max-width:90%;padding-inline:19px}
+.job-map .jm-node .jm-level{font-size:12px;line-height:16px;font-weight:510;color:var(--faint);letter-spacing:.006em}
+.job-map .jm-node .jm-task{display:block;font-size:15px;font-weight:565;line-height:1.28;text-wrap:balance;max-width:100%}
+.job-map .jm-tier-0 .jm-task{font-size:16px}
+.job-map .jm-node[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--accent) 10%,var(--paper));border-color:var(--accent);box-shadow:0 0 0 .4px var(--accent),0 2px 10px color-mix(in srgb,var(--accent) 9%,transparent)}
+.job-map .jm-node[aria-pressed=true] .jm-level{color:var(--accent)}
+.job-map .jm-node[aria-pressed=true] .jm-level:before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin:0 5px 2px 0}
+.job-map .jm-node:before,.job-map .jm-node:after{content:'';width:7px;height:7px;position:absolute;left:50%;border:1.5px solid var(--line);background:var(--paper);border-radius:50%;transform:translateX(-50%)}
+.job-map .jm-node:before{top:-4px}
+.job-map .jm-node:after{bottom:-4px}
+.job-map .jm-node[data-in]:before,.job-map .jm-node[data-out]:after{border-color:var(--accent);background:var(--accent)}
+.job-map .jm-tier-0 .jm-node:before,.job-map .jm-tier-2 .jm-node:after{display:none}
+.job-map .jm-lines{margin-inline:calc(-.5 * var(--space));height:48px;display:block;position:relative;z-index:0}
+.job-map .jm-lines svg{display:block;width:100%;height:100%;overflow:visible}
+.job-map .jm-lines path{fill:none;stroke:var(--line);stroke-width:1.35;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:stroke .14s linear}
+.job-map .jm-lines path[data-lit]{stroke:var(--accent);stroke-width:1.8}
+.job-map .jm-help{font-size:13px;font-weight:430;line-height:1.4;color:var(--faint);display:flex;gap:7px;align-items:center;justify-content:center;text-align:center;padding:0 var(--gutter) 18px}
+.job-map .jm-help svg{flex-shrink:0;width:15px;height:15px}
+.job-map .jm-readout{border-top:1px solid var(--edge);padding:19px var(--gutter) 20px;background:var(--paper);border-radius:0 0 15px 15px}
+.job-map .jm-detail{display:grid;gap:6px;align-content:start}
+.job-map .jm-detail[hidden]{display:none}
+.job-map .jm-detail>strong{font-size:17px;font-weight:615;line-height:1.35;color:var(--ink);text-wrap:balance}
+.job-map .jm-text{display:block;color:var(--text);font-size:15px;line-height:1.53;text-wrap:pretty}
+@media(hover:hover){
+ .job-map .jm-node:hover{border-color:var(--accent)}
+}
+@media(max-width:680px){
+ .case-page .job-map{--space:9px;--gutter:13px;margin-top:14px}
+ .job-map .jm-node{padding:7px 5px;min-height:68px;gap:3px;border-radius:8px}
+ .job-map .jm-tier-1{padding:0}
+ .job-map .jm-tier-0 .jm-node{padding-inline:9px;max-width:94%;min-width:74%;min-height:56px}
+ .job-map .jm-lines{height:30px}
+ .job-map .jm-node .jm-task{font-size:14px}
+ .job-map .jm-tier-0 .jm-task{font-size:15px}
+ .job-map .jm-node .jm-level{font-size:11.5px}
+ .job-map .jm-canvas{padding:15px var(--gutter) 12px}
+ .job-map .jm-help{font-size:12px;gap:6px;padding:0 8px 12px}
+ .job-map .jm-readout{padding:14px 14px 16px}
+ .job-map .jm-detail>strong{font-size:16px}
+}
+@media(max-width:405px){
+ .case-page .job-map{--space:7px;--gutter:9px}
+ .job-map .jm-tier-2 .jm-task{font-size:13px}
+}
+@media(max-width:359px){
+ .case-page .job-map{--space:5px;--gutter:6px}
+ .job-map .jm-tier-2 .jm-task{font-size:12px;overflow-wrap:anywhere}
+ .job-map .jm-tier-1 .jm-task{font-size:13px}
+ .job-map .jm-node{padding-inline:3px}
+ .job-map .jm-help svg{display:none}
+}
+@media(max-width:680px) and (max-height:730px){
+ .job-map .jm-lines{height:24px}
+ .job-map .jm-canvas{padding-block:11px 9px}
+ .job-map .jm-help{padding-bottom:9px}
+ .job-map .jm-readout{padding-block:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){.job-map .jm-node,.job-map .jm-lines path{transition:none}}
+
+.case-page #job-graph{scroll-margin-top:94px}
+</style>
+<link rel="stylesheet" href="/remate/match.css?v=61">
 </head>
   <body>
     <div class="site-controls">
@@ -108,10 +191,10 @@
     </div>
 
     <main class="page case-page remate-case" aria-label="remate" data-aria-ru="Кейс remate" data-aria-en="remate case study">
-      <article class="case-study">
+      <article class="case-study" data-chapters="compact">
 <header class="case-hero">
-  <h1>Как я спроектировала запись на матч, когда четвёртого игрока ещё нет</h1>
-  <p class="case-hero-lead">Два человека уже записались на падел. Третий готов присоединиться, но хочет знать, сколько он заплатит, если четвёртый так и не найдётся. В Remate я связала выбор матча, бронирование места и оплату так, чтобы условия были видны до записи.</p>
+  <h1>Как сыграть в падел без своей компании</h1>
+  <p class="case-hero-lead">Я спроектировала поиск открытых матчей в Remate. Ещё до записи видно, какая игра подтвердится сразу, а где придётся подождать четвёртого игрока.</p>
   <p class="case-meta">Remate · iOS · Спортивные приложения · Испания</p>
 </header>
 
@@ -121,7 +204,7 @@
     <div><dt>Моя роль</dt><dd>Senior Product Designer</dd></div>
     <div><dt>Команда</dt><dd>7 человек, включая двух дизайнеров</dd></div>
     <div><dt>Продукт</dt><dd>Падел, теннис и пиклбол в Испании</dd></div>
-    <div><dt>Этап</dt><dd>Дизайн передан в разработку</dd></div>
+    <div><dt>Этап</dt><dd>Новая итерация прототипа после передачи в разработку</dd></div>
   </dl>
   <div class="project-team"><h3>Состав команды</h3>
     <ul>
@@ -135,244 +218,249 @@
   </div>
 </section></div>
 
-<section class="remate-rule" aria-labelledby="match-rule">
-  <p id="match-rule">Оплата в матче на четверых</p>
-  <dl><div><dt>3 из 4</dt><dd>Сумма за место остаётся в резерве.</dd></div>
-  <div><dt>4 из 4</dt><dd>Состав заполнен, оплата проходит.</dd></div></dl>
-</section>
-
 <figure class="remate-film">
-          <video controls autoplay muted loop playsinline preload="metadata" poster="/assets/remate/hero-poster.webp" aria-label="Анимация Remate и три ключевых экрана приложения">
-            <source src="/assets/remate/hero.mp4" type="video/mp4">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="/assets/remate/screens-58/hero-poster.webp" aria-label="Анимация Remate и три ключевых экрана приложения">
+            <source src="/assets/remate/screens-58/hero.mp4" type="video/mp4">
           </video>
         </figure>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
-  <p class="eyebrow">Контекст</p>
-  <h2 id="context">Свободный корт ещё не гарантирует игру</h2>
-  <p>Раньше игроки договаривались в чатах. Один человек находил корт, уточнял, кто придёт, и собирал деньги. Даже если время устраивало всех, матч мог сорваться из-за пустого места, а организатору приходилось решать, платить ли за остальных.</p>
-  <p>Команда хотела, чтобы больше игр собирались полностью и люди возвращались играть снова. В моей зоне ответственности были поиск матча, запись, бронь корта, раздельная оплата и приглашения.</p>
+<h2 id="context">Контекст</h2>
+<p>Для парного матча нужны четверо. Пока группа ищет последнего игрока, места в других играх могут закончиться.</p>
+<p>Я отвечала за поиск матча, запись и оплату. В центре кейса — игрок без напарника, которому нужно решить, стоит ли ждать.</p>
 </section></div>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="research">
-  <p class="eyebrow">Исследование</p>
-  <h2 id="research">Что игрок хочет знать до записи</h2>
-  <p>Я участвовала в исследовании команды. Мы провели восемь интервью с новичками, регулярными игроками, организаторами и представителями клубов. Сопоставили их рассказы с перепиской в игровых чатах, отзывами о Playtomic и материалами разговоров основателей с игроками.</p>
-  <p>Повторялись три вопроса. Подойдёт ли мне уровень соперников? Кто уже в составе? Придётся ли платить за других? Первые два вопроса определили содержание ленты и карточки матча. Третий — правила, которые я вынесла на экран оплаты.</p>
+<h2 id="research">Discovery</h2>
+<p>Я сравнила, как устроена запись в Padel Mates и Playtomic. В первом сервисе можно подобрать игру по уровню и разделить расходы. Во втором от состава группы зависят бронь корта и условия отмены.</p>
+<p>Чтобы выбрать матч и решить, стоит ли оставлять деньги в резерве, игроку нужен ответ на один вопрос. Когда станет ясно, что игра состоится?</p>
 </section></div>
 
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="find-a-match">
-  <p class="eyebrow">Поиск игры</p>
-  <h2 id="find-a-match">Сначала выбрать матч</h2>
-  <p>Если человек ищет, с кем сыграть, адреса свободных кортов ему недостаточно. Я сделала открытые матчи основной точкой входа. В ленте видны время, уровень, свободные места и цена за человека. В карточке можно рассмотреть состав и решить, стоит ли присоединяться.</p>
+<div class="study-stack"><section class="study-block story-chapter job-section" aria-labelledby="job-graph"><h3 id="job-graph" class="eyebrow">Job Graph</h3>
+<div class="job-map" role="group" aria-label="Как выбрать матч и договориться об игре"><div class="jm-frame">
+<div class="jm-canvas">
+<div class="jm-flow jm-tier-0" style="--n:1"><button type="button" class="jm-node" id="job-0" aria-pressed="false" aria-controls="job-note" aria-description="Цель игрока"><span class="jm-level" lang="en">Big Job</span><span class="jm-task">Сыграть сегодня без напарника</span></button></div>
+<div class="jm-lines" aria-hidden="true"><svg viewBox="0 0 600 48" preserveAspectRatio="none"><path data-source="0" data-target="1" d="M300 0 C300 29 150 19 150 48" data-lit/><path data-source="0" data-target="2" d="M300 0 C300 29 450 19 450 48" data-lit/></svg></div>
+<div class="jm-flow jm-tier-1" style="--n:2"><button type="button" class="jm-node" id="job-1" aria-pressed="false" aria-controls="job-note" aria-description="Для чего — Сыграть сегодня без напарника"><span class="jm-level" lang="en">Core Job</span><span class="jm-task">Подобрать матч</span></button><button type="button" class="jm-node" id="job-2" aria-pressed="false" aria-controls="job-note" aria-description="Для чего — Сыграть сегодня без напарника"><span class="jm-level" lang="en">Core Job</span><span class="jm-task">Закрепить место</span></button></div>
+<div class="jm-lines" aria-hidden="true"><svg viewBox="0 0 600 48" preserveAspectRatio="none"><path data-source="1" data-target="3" d="M150 0 C150 29 100 19 100 48"/><path data-source="1" data-target="4" d="M150 0 C150 29 300 19 300 48" data-lit/><path data-source="2" data-target="4" d="M450 0 C450 29 300 19 300 48" data-lit/><path data-source="2" data-target="5" d="M450 0 C450 29 500 19 500 48"/></svg></div>
+<div class="jm-flow jm-tier-2" style="--n:3"><button type="button" class="jm-node" id="job-3" aria-pressed="false" aria-controls="job-note" aria-description="Для чего — Подобрать матч"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Сверить уровень</span></button><button type="button" class="jm-node" id="job-4" aria-pressed="true" aria-controls="job-note" aria-description="Для чего — Подобрать матч · Закрепить место"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Узнать срок набора</span></button><button type="button" class="jm-node" id="job-5" aria-pressed="false" aria-controls="job-note" aria-description="Для чего — Закрепить место"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Узнать, когда платить</span></button></div>
+</div><div class="jm-help"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 4-4.5 1.5L9 15zM4 1v1.5M1 4h1.5M1.8 1.8l1 1M9 2 7.7 3.3M2 9l1.3-1.3"/></svg><span>Выберите задачу, чтобы увидеть решение</span></div>
+<div class="jm-readout" id="job-note" aria-live="polite" aria-atomic="true">
+<div class="jm-detail" role="group" aria-labelledby="job-0" hidden><strong>Успеть сыграть, даже если планы изменились</strong><span class="jm-text">Если группа не собралась, у человека всё ещё свободен вечер. Поэтому я продолжила сценарий после отмены матча.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-1" hidden><strong>Что важно до записи</strong><span class="jm-text">Время, уровень, расстояние и стоимость места можно сравнить прямо в ленте. Состав команд я оставила в деталях игры.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-2" hidden><strong>Что именно я подтверждаю</strong><span class="jm-text">До оплаты видно, займёт ли игрок последнее место. От этого зависит, спишется ли сумма сразу или останется в резерве.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-3" hidden><strong>Как оценить свои силы</strong><span class="jm-text">Первую оценку я связала с игровым опытом. Диапазон в карточке помогает понять, подходит ли группа.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-4"><strong>Когда станет ясно, ехать ли на корт</strong><span class="jm-text">До записи игрок может выбрать матч с немедленным подтверждением. Если он готов ждать, в билете будет срок, к которому придёт ответ.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-5" hidden><strong>Что будет с деньгами при отмене</strong><span class="jm-text">Если четвёртый игрок не нашёлся, резерв снимается. Перед выбором другой игры я показываю итоговое списание за первую.</span></div>
+</div></div></div>
 </section></div>
 
-<div class="remate-phones remate-phones--2">
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="prototype">
+<h2 id="prototype">Прототипирование</h2>
+<p>В первом прототипе по числу свободных мест приходилось вычислять, соберётся ли группа после записи. Я вынесла ответ в ленту. Для тех, кто не готов ждать, добавила фильтр игр с мгновенным подтверждением.</p>
+</section></div>
+
+<div class="remate-phones" id="find-a-match">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/explore.webp" aria-label="Увеличить экран — Уровень, время, цена за игрока и свободные места видны в ленте."><img src="/assets/remate/explore.webp" width="720" height="1472" alt="Уровень, время, цена за игрока и свободные места видны в ленте." loading="lazy" decoding="async"></a>
-    <figcaption>Уровень, время, цена за игрока и свободные места видны в ленте.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/explore.webp" aria-label="Увеличить экран — Видно, какая игра подтвердится сразу, а какая зависит от четвёртого игрока."><img src="/assets/remate/screens-58/explore.webp" width="1284" height="2700" alt="Видно, какая игра подтвердится сразу, а какая зависит от четвёртого игрока." loading="lazy" decoding="async"></a>
+    <figcaption>Все матчи</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/join.webp" aria-label="Увеличить экран — В карточке матча можно посмотреть состав и стоимость своего места."><img src="/assets/remate/join.webp" width="720" height="1472" alt="В карточке матча можно посмотреть состав и стоимость своего места." loading="lazy" decoding="async"></a>
-    <figcaption>В карточке матча можно посмотреть состав и стоимость своего места.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/explore-instant.webp" aria-label="Увеличить экран — Фильтр оставляет матчи, где игрок займёт последнее место."><img src="/assets/remate/screens-58/explore-instant.webp" width="1284" height="2700" alt="Фильтр оставляет матчи, где игрок займёт последнее место." loading="lazy" decoding="async"></a>
+    <figcaption>Подтверждение сразу</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/join.webp" aria-label="Увеличить экран — Можно выбрать одно или два места и сразу узнать, как изменятся состав и оплата."><img src="/assets/remate/screens-58/join.webp" width="1284" height="2700" alt="Можно выбрать одно или два места и сразу узнать, как изменятся состав и оплата." loading="lazy" decoding="async"></a>
+    <figcaption>Состав после записи</figcaption>
   </figure>
 </div>
 
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="skill-level">
-  <p class="eyebrow">Подбор по уровню</p>
-  <h2 id="skill-level">Как подобрать соперников до первого матча</h2>
-  <p>Новичок может описать, как играет, даже если ещё не знает свой рейтинг. Поэтому в онбординге я предложила три коротких вопроса об опыте. На экране результата видно, какие игры подойдут сейчас и почему оценка пока предварительная. Дальше её уточняют подтверждённые результаты матчей.</p>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="solution">
+<h2 id="solution">Решение</h2>
+<p>Я разделила бронь места и подтверждение матча. Пока группа ждёт четвёртого, деньги в резерве. Рядом с суммой я указала срок ожидания. Когда состав собран, игрок видит подтверждение игры и списание.</p>
 </section></div>
 
-<div class="remate-phones remate-phones--2">
+<div class="remate-phones" id="payment-hold">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/level-experience.webp" aria-label="Увеличить экран — Игрок выбирает описание, которое ближе всего к его опыту."><img src="/assets/remate/level-experience.webp" width="720" height="1472" alt="Игрок выбирает описание, которое ближе всего к его опыту." loading="lazy" decoding="async"></a>
-    <figcaption>Игрок выбирает описание, которое ближе всего к его опыту.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/checkout-hold.webp" aria-label="Увеличить экран — Если до 17:30 никто не займёт последнее место, резерв снимут."><img src="/assets/remate/screens-58/checkout-hold.webp" width="1284" height="2700" alt="Если до 17:30 никто не займёт последнее место, резерв снимут." loading="lazy" decoding="async"></a>
+    <figcaption>Условия оплаты</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/level-result.webp" aria-label="Увеличить экран — Стартовой оценке 3,2 соответствует диапазон игр 2,7–3,7. Первые три матча помогают её уточнить."><img src="/assets/remate/level-result.webp" width="720" height="1472" alt="Стартовой оценке 3,2 соответствует диапазон игр 2,7–3,7. Первые три матча помогают её уточнить." loading="lazy" decoding="async"></a>
-    <figcaption>Стартовой оценке 3,2 соответствует диапазон игр 2,7–3,7. Первые три матча помогают её уточнить.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/youre-in.webp" aria-label="Увеличить экран — Синий билет. Место за игроком, ответ придёт до 17:30. Сумма пока в резерве."><img src="/assets/remate/screens-58/youre-in.webp" width="1284" height="2700" alt="Синий билет. Место за игроком, ответ придёт до 17:30. Сумма пока в резерве." loading="lazy" decoding="async"></a>
+    <figcaption>Ждём четвёртого</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/fourth-joined.webp" aria-label="Увеличить экран — Четвёртый участник присоединился. Оплата прошла, матч подтверждён."><img src="/assets/remate/screens-58/fourth-joined.webp" width="1284" height="2700" alt="Четвёртый участник присоединился. Оплата прошла, матч подтверждён." loading="lazy" decoding="async"></a>
+    <figcaption>Матч подтверждён</figcaption>
   </figure>
 </div>
 
-<details class="remate-extra"><summary>Первый запуск и настройка ленты</summary>
+<div class="study-stack"><section class="study-block story-chapter" id="second-chance"><p>Если игра срывается, я предлагаю другой матч на тот же вечер с учётом уровня и расстояния. Цену можно сравнить сразу. Решение об оплате остаётся за игроком.</p></section></div>
+<div class="remate-phones">
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/expired.webp" aria-label="Увеличить экран — Списано 0 €. В пределах трёх километров есть ещё один матч подходящего уровня."><img src="/assets/remate/screens-58/expired.webp" width="1284" height="2700" alt="Списано 0 €. В пределах трёх километров есть ещё один матч подходящего уровня." loading="lazy" decoding="async"></a>
+    <figcaption>Отмена и замена</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/join-second-late.webp" aria-label="Увеличить экран — В другой группе осталось одно место. Запись сразу подтвердит матч."><img src="/assets/remate/screens-58/join-second-late.webp" width="1284" height="2700" alt="В другой группе осталось одно место. Запись сразу подтвердит матч." loading="lazy" decoding="async"></a>
+    <figcaption>Другой матч рядом</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/fourth-joined-second-late.webp" aria-label="Увеличить экран — Оплачено одно место в новом матче, команда в сборе."><img src="/assets/remate/screens-58/fourth-joined-second-late.webp" width="1284" height="2700" alt="Оплачено одно место в новом матче, команда в сборе." loading="lazy" decoding="async"></a>
+    <figcaption>Новое бронирование</figcaption>
+  </figure>
+</div>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
+<h2 id="outcome">Результат</h2>
+<p>В прототипе я проверила три исхода. Матч подтвердился, игрок нашёл замену после отмены или последнее место успели занять. Для каждого исхода определила, что происходит с бронью и оплатой.</p>
+<p>После запуска я бы сравнила долю повторных записей на тот же вечер с подсказкой и без неё. Ещё проверила бы, не мешает ли новый фильтр собирать группы, которым не хватает двоих.</p>
+</section></div>
+
+<div class="rm-appendix">
+<details class="remate-extra" id="skill-level"><summary>Первый матч и оценка уровня</summary>
+<div class="remate-phones remate-phones--2">
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/level-experience.webp" aria-label="Увеличить экран — Игрок выбирает описание, которое ближе всего к его опыту."><img src="/assets/remate/screens-58/level-experience.webp" width="1284" height="2700" alt="Игрок выбирает описание, которое ближе всего к его опыту." loading="lazy" decoding="async"></a>
+    <figcaption>Оценка игрового опыта</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/level-result.webp" aria-label="Увеличить экран — Стартовый уровень 3,5 позволяет подобрать игры в диапазоне от 3,0 до 4,0. Оценка уточняется после первых трёх матчей."><img src="/assets/remate/screens-58/level-result.webp" width="1284" height="2700" alt="Стартовый уровень 3,5 позволяет подобрать игры в диапазоне от 3,0 до 4,0. Оценка уточняется после первых трёх матчей." loading="lazy" decoding="async"></a>
+    <figcaption>Предварительный уровень</figcaption>
+  </figure>
+</div>
+
 <figure class="remate-motion">
           <div class="remate-motion-stage">
             <video controls muted loop playsinline preload="metadata" poster="/assets/remate/welcome-motion-poster.webp" aria-label="Анимация первого запуска Remate">
               <source src="/assets/remate/welcome-motion.mp4" type="video/mp4">
             </video>
           </div>
-          <figcaption>Четыре игрока собираются на одном корте в анимации первого запуска.</figcaption>
-        </figure>
-<div class="remate-phones">
+          <figcaption>Анимация первого запуска</figcaption>
+        </figure><div class="remate-phones">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/signup.webp" aria-label="Увеличить экран — Вход через Apple, Google или почту."><img src="/assets/remate/signup.webp" width="720" height="1472" alt="Вход через Apple, Google или почту." loading="lazy" decoding="async"></a>
-    <figcaption>Вход через Apple, Google или почту.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/signup.webp" aria-label="Увеличить экран — Вход через Apple, Google или почту."><img src="/assets/remate/screens-58/signup.webp" width="1284" height="2700" alt="Вход через Apple, Google или почту." loading="lazy" decoding="async"></a>
+    <figcaption>Способ входа</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/enter-code.webp" aria-label="Увеличить экран — Для входа по почте приходит одноразовый код."><img src="/assets/remate/enter-code.webp" width="720" height="1472" alt="Для входа по почте приходит одноразовый код." loading="lazy" decoding="async"></a>
-    <figcaption>Для входа по почте приходит одноразовый код.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/enter-code.webp" aria-label="Увеличить экран — Для входа по почте приходит одноразовый код."><img src="/assets/remate/screens-58/enter-code.webp" width="1284" height="2700" alt="Для входа по почте приходит одноразовый код." loading="lazy" decoding="async"></a>
+    <figcaption>Подтверждение почты</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/about-you.webp" aria-label="Увеличить экран — В профиле виден возраст, дата рождения остаётся скрытой."><img src="/assets/remate/about-you.webp" width="720" height="1472" alt="В профиле виден возраст, дата рождения остаётся скрытой." loading="lazy" decoding="async"></a>
-    <figcaption>В профиле виден возраст, дата рождения остаётся скрытой.</figcaption>
-  </figure>
-</div>
-<div class="remate-phones">
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/sport.webp" aria-label="Увеличить экран — Игрок выбирает вид спорта и город."><img src="/assets/remate/sport.webp" width="720" height="1472" alt="Игрок выбирает вид спорта и город." loading="lazy" decoding="async"></a>
-    <figcaption>Игрок выбирает вид спорта и город.</figcaption>
-  </figure>
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/goals.webp" aria-label="Увеличить экран — Выбор целей помогает настроить главный экран."><img src="/assets/remate/goals.webp" width="720" height="1472" alt="Выбор целей помогает настроить главный экран." loading="lazy" decoding="async"></a>
-    <figcaption>Выбор целей помогает настроить главный экран.</figcaption>
-  </figure>
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/location.webp" aria-label="Увеличить экран — Район можно выбрать вручную."><img src="/assets/remate/location.webp" width="720" height="1472" alt="Район можно выбрать вручную." loading="lazy" decoding="async"></a>
-    <figcaption>Район можно выбрать вручную.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/about-you.webp" aria-label="Увеличить экран — Другим игрокам видны имя и уровень. Дата рождения остаётся скрытой."><img src="/assets/remate/screens-58/about-you.webp" width="1284" height="2700" alt="Другим игрокам видны имя и уровень. Дата рождения остаётся скрытой." loading="lazy" decoding="async"></a>
+    <figcaption>Профиль игрока</figcaption>
   </figure>
 </div>
+
+<div class="remate-phones">
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/sport.webp" aria-label="Увеличить экран — Игрок выбирает вид спорта и город."><img src="/assets/remate/screens-58/sport.webp" width="1284" height="2700" alt="Игрок выбирает вид спорта и город." loading="lazy" decoding="async"></a>
+    <figcaption>Вид спорта и город</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/goals.webp" aria-label="Увеличить экран — Выбор целей помогает настроить главный экран."><img src="/assets/remate/screens-58/goals.webp" width="1284" height="2700" alt="Выбор целей помогает настроить главный экран." loading="lazy" decoding="async"></a>
+    <figcaption>Цели игрока</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/location.webp" aria-label="Увеличить экран — Район можно выбрать вручную."><img src="/assets/remate/screens-58/location.webp" width="1284" height="2700" alt="Район можно выбрать вручную." loading="lazy" decoding="async"></a>
+    <figcaption>Выбор района</figcaption>
+  </figure>
+</div>
+
 </details>
-
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="payment-hold">
-  <p class="eyebrow">Ключевое решение</p>
-  <h2 id="payment-hold">Когда резервировать деньги, а когда списывать</h2>
-  <p>Я разделила два события: игрок занял место и матч набрал полный состав. Например, если игрок занимает третье место из четырёх, приложение резервирует его €7. До подтверждения игрок видит, когда пройдёт списание и в какой момент резерв снимут, если место останется пустым.</p>
-</section></div>
-
-<div class="remate-phones remate-phones--2">
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/checkout-hold.webp" aria-label="Увеличить экран — Третье место стоит €7. Если к 17:30 состав останется неполным, резерв снимут."><img src="/assets/remate/checkout-hold.webp" width="720" height="1472" alt="Третье место стоит €7. Если к 17:30 состав останется неполным, резерв снимут." loading="lazy" decoding="async"></a>
-    <figcaption>Третье место стоит €7. Если к 17:30 состав останется неполным, резерв снимут.</figcaption>
-  </figure>
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/youre-in.webp" aria-label="Увеличить экран — Место закреплено. В составе трое из четырёх, €7 пока в резерве."><img src="/assets/remate/youre-in.webp" width="720" height="1472" alt="Место закреплено. В составе трое из четырёх, €7 пока в резерве." loading="lazy" decoding="async"></a>
-    <figcaption>Место закреплено. В составе трое из четырёх, €7 пока в резерве.</figcaption>
-  </figure>
-</div>
-
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="full-roster">
-  <p class="eyebrow">Полный состав</p>
-  <h2 id="full-roster">Почему за два последних места списываются €14</h2>
-  <p>Если игрок берёт два оставшихся места для себя и друга, состав сразу заполнен. Поэтому на экране оплаты я указала сумму за обоих и объяснила, что деньги спишутся сейчас. Имя второго игрока можно добавить после оплаты. При выборе друга приложение показывает, подходит ли его уровень для этого матча.</p>
-</section></div>
-
+<details class="remate-extra" id="full-roster"><summary>Запись вдвоём и приглашения</summary>
 <div class="remate-phones remate-phones--4">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/join-friend.webp" aria-label="Увеличить экран — Можно взять два свободных места для себя и друга."><img src="/assets/remate/join-friend.webp" width="720" height="1472" alt="Можно взять два свободных места для себя и друга." loading="lazy" decoding="async"></a>
-    <figcaption>Можно взять два свободных места для себя и друга.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/join-friend.webp" aria-label="Увеличить экран — Можно взять два свободных места для себя и друга."><img src="/assets/remate/screens-58/join-friend.webp" width="1284" height="2700" alt="Можно взять два свободных места для себя и друга." loading="lazy" decoding="async"></a>
+    <figcaption>Запись с другом</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/checkout-2-spots.webp" aria-label="Увеличить экран — Два места по €7 заполняют состав. До подтверждения видно, что €14 спишутся сразу."><img src="/assets/remate/checkout-2-spots.webp" width="720" height="1472" alt="Два места по €7 заполняют состав. До подтверждения видно, что €14 спишутся сразу." loading="lazy" decoding="async"></a>
-    <figcaption>Два места по €7 заполняют состав. До подтверждения видно, что €14 спишутся сразу.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/checkout-2-spots.webp" aria-label="Увеличить экран — Два места по €7 заполняют состав. До подтверждения видно, что €14 спишутся сразу."><img src="/assets/remate/screens-58/checkout-2-spots.webp" width="1284" height="2700" alt="Два места по €7 заполняют состав. До подтверждения видно, что €14 спишутся сразу." loading="lazy" decoding="async"></a>
+    <figcaption>Оплата двух мест</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/its-on.webp" aria-label="Увеличить экран — Матч подтверждён, оба места оплачены. Друга можно указать позже."><img src="/assets/remate/its-on.webp" width="720" height="1472" alt="Матч подтверждён, оба места оплачены. Друга можно указать позже." loading="lazy" decoding="async"></a>
-    <figcaption>Матч подтверждён, оба места оплачены. Друга можно указать позже.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/its-on.webp" aria-label="Увеличить экран — Матч подтверждён, оба места оплачены. Друга можно указать позже."><img src="/assets/remate/screens-58/its-on.webp" width="1284" height="2700" alt="Матч подтверждён, оба места оплачены. Друга можно указать позже." loading="lazy" decoding="async"></a>
+    <figcaption>Матч подтверждён</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/who-is-plus-one.webp" aria-label="Увеличить экран — При выборе гостя видны игроки, которые проходят по уровню матча."><img src="/assets/remate/who-is-plus-one.webp" width="720" height="1472" alt="При выборе гостя видны игроки, которые проходят по уровню матча." loading="lazy" decoding="async"></a>
-    <figcaption>При выборе гостя видны игроки, которые проходят по уровню матча.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/who-is-plus-one.webp" aria-label="Увеличить экран — При выборе гостя видны игроки, которые проходят по уровню матча."><img src="/assets/remate/screens-58/who-is-plus-one.webp" width="1284" height="2700" alt="При выборе гостя видны игроки, которые проходят по уровню матча." loading="lazy" decoding="async"></a>
+    <figcaption>Выбор второго игрока</figcaption>
   </figure>
 </div>
 
-<details class="remate-extra"><summary>Выбор способа оплаты</summary>
-<div class="remate-phones remate-phones--2">
+<div class="remate-phones" id="invitations">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/add-card.webp" aria-label="Увеличить экран — Карту можно добавить как альтернативу Apple Pay."><img src="/assets/remate/add-card.webp" width="720" height="1472" alt="Карту можно добавить как альтернативу Apple Pay." loading="lazy" decoding="async"></a>
-    <figcaption>Карту можно добавить как альтернативу Apple Pay.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/booked-match.webp" aria-label="Увеличить экран — После бронирования доступна ссылка, которую можно отправить друзьям."><img src="/assets/remate/screens-58/booked-match.webp" width="1284" height="2700" alt="После бронирования доступна ссылка, которую можно отправить друзьям." loading="lazy" decoding="async"></a>
+    <figcaption>Приглашение по ссылке</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/pay-with.webp" aria-label="Увеличить экран — Сохранённый способ оплаты можно сменить перед подтверждением."><img src="/assets/remate/pay-with.webp" width="720" height="1472" alt="Сохранённый способ оплаты можно сменить перед подтверждением." loading="lazy" decoding="async"></a>
-    <figcaption>Сохранённый способ оплаты можно сменить перед подтверждением.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/accept.webp" aria-label="Увеличить экран — Друг видит состав, время и стоимость своего места до подтверждения."><img src="/assets/remate/screens-58/accept.webp" width="1284" height="2700" alt="Друг видит состав, время и стоимость своего места до подтверждения." loading="lazy" decoding="async"></a>
+    <figcaption>Приглашение в App Clip</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/app-clip.webp" aria-label="Увеличить экран — Друг оплатил своё место, и теперь в матче четыре участника."><img src="/assets/remate/screens-58/app-clip.webp" width="1284" height="2700" alt="Друг оплатил своё место, и теперь в матче четыре участника." loading="lazy" decoding="async"></a>
+    <figcaption>Подтверждение в App Clip</figcaption>
   </figure>
 </div>
+
+<div class="remate-phones remate-phones--2">
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/add-card.webp" aria-label="Увеличить экран — Карту можно добавить как альтернативу Apple Pay."><img src="/assets/remate/screens-58/add-card.webp" width="1284" height="2700" alt="Карту можно добавить как альтернативу Apple Pay." loading="lazy" decoding="async"></a>
+    <figcaption>Добавление карты</figcaption>
+  </figure>
+  <figure class="remate-phone">
+    <a class="remate-zoom" href="/assets/remate/screens-58/pay-with.webp" aria-label="Увеличить экран — Сохранённый способ оплаты можно сменить перед подтверждением."><img src="/assets/remate/screens-58/pay-with.webp" width="1284" height="2700" alt="Сохранённый способ оплаты можно сменить перед подтверждением." loading="lazy" decoding="async"></a>
+    <figcaption>Способ оплаты</figcaption>
+  </figure>
+</div>
+
 </details>
-
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="invitations">
-  <p class="eyebrow">Приглашения</p>
-  <h2 id="invitations">Как друг занимает своё место по ссылке</h2>
-  <p>Я предусмотрела и другой сценарий: игрок бронирует место только для себя и отправляет ссылку другу. Друг видит приглашение в конкретную игру и может оплатить свою долю через App Clip без установки полного приложения. Проверить эту гипотезу можно по тому, сколько приглашённых доходят до оплаты.</p>
-</section></div>
-
-<div class="remate-phones remate-phones--2">
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/booked-match.webp" aria-label="Увеличить экран — После бронирования доступна ссылка, которую можно отправить друзьям."><img src="/assets/remate/booked-match.webp" width="720" height="1472" alt="После бронирования доступна ссылка, которую можно отправить друзьям." loading="lazy" decoding="async"></a>
-    <figcaption>После бронирования доступна ссылка, которую можно отправить друзьям.</figcaption>
-  </figure>
-  <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/app-clip.webp" aria-label="Увеличить экран — Со стороны приглашённого App Clip подтверждает место и оплаченную сумму."><img src="/assets/remate/app-clip.webp" width="720" height="1472" alt="Со стороны приглашённого App Clip подтверждает место и оплаченную сумму." loading="lazy" decoding="async"></a>
-    <figcaption>Со стороны приглашённого App Clip подтверждает место и оплаченную сумму.</figcaption>
-  </figure>
-</div>
-
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="court-booking">
-  <p class="eyebrow">Бронирование</p>
-  <h2 id="court-booking">Если компания уже собралась, начать можно с корта</h2>
-  <p>Игрокам со своим составом не нужно искать открытый матч. Для них я оставила вход через клубы. Доступные слоты видны уже в списке, дальше можно сравнить корты по покрытию и фото и выбрать время.</p>
-</section></div>
-
+<details class="remate-extra" id="court-booking"><summary>Корт и раздельная оплата</summary>
 <div class="remate-phones">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/courts.webp" aria-label="Увеличить экран — В списке клубов можно сразу сравнить свободные слоты."><img src="/assets/remate/courts.webp" width="720" height="1472" alt="В списке клубов можно сразу сравнить свободные слоты." loading="lazy" decoding="async"></a>
-    <figcaption>В списке клубов можно сразу сравнить свободные слоты.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/courts.webp" aria-label="Увеличить экран — В списке клубов можно сразу сравнить свободные слоты."><img src="/assets/remate/screens-58/courts.webp" width="1284" height="2700" alt="В списке клубов можно сразу сравнить свободные слоты." loading="lazy" decoding="async"></a>
+    <figcaption>Свободное время по клубам</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/club-slot.webp" aria-label="Увеличить экран — В клубе видны дата, длительность и цена слота."><img src="/assets/remate/club-slot.webp" width="720" height="1472" alt="В клубе видны дата, длительность и цена слота." loading="lazy" decoding="async"></a>
-    <figcaption>В клубе видны дата, длительность и цена слота.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/club-slot.webp" aria-label="Увеличить экран — В клубе видны дата, длительность и цена слота."><img src="/assets/remate/screens-58/club-slot.webp" width="1284" height="2700" alt="В клубе видны дата, длительность и цена слота." loading="lazy" decoding="async"></a>
+    <figcaption>Расписание клуба</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/choose-court.webp" aria-label="Увеличить экран — Фото и покрытие помогают выбрать конкретный корт."><img src="/assets/remate/choose-court.webp" width="720" height="1472" alt="Фото и покрытие помогают выбрать конкретный корт." loading="lazy" decoding="async"></a>
-    <figcaption>Фото и покрытие помогают выбрать конкретный корт.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/choose-court.webp" aria-label="Увеличить экран — Фото и покрытие помогают выбрать конкретный корт."><img src="/assets/remate/screens-58/choose-court.webp" width="1284" height="2700" alt="Фото и покрытие помогают выбрать конкретный корт." loading="lazy" decoding="async"></a>
+    <figcaption>Выбор корта</figcaption>
   </figure>
 </div>
 
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="court-payment">
-  <p class="eyebrow">Оплата корта</p>
-  <h2 id="court-payment">У своей компании тоже есть выбор, как платить</h2>
-  <p>В примере с кортом за €32 организатор может заплатить свои €8 и отправить остальным ссылку для оплаты или сразу оплатить все €32. До подтверждения видно, сколько спишется у него. В подтверждении брони под рукой ссылка для участников и срок отмены.</p>
-</section></div>
-
-<div class="remate-phones remate-phones--2">
+<div class="remate-phones remate-phones--2" id="court-payment">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/checkout-court.webp" aria-label="Увеличить экран — За корт стоимостью €32 можно внести свою долю €8 или оплатить всё бронирование."><img src="/assets/remate/checkout-court.webp" width="720" height="1472" alt="За корт стоимостью €32 можно внести свою долю €8 или оплатить всё бронирование." loading="lazy" decoding="async"></a>
-    <figcaption>За корт стоимостью €32 можно внести свою долю €8 или оплатить всё бронирование.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/checkout-court.webp" aria-label="Увеличить экран — За корт стоимостью €32 можно внести свою долю €8 или оплатить всё бронирование."><img src="/assets/remate/screens-58/checkout-court.webp" width="1284" height="2700" alt="За корт стоимостью €32 можно внести свою долю €8 или оплатить всё бронирование." loading="lazy" decoding="async"></a>
+    <figcaption>Раздельная оплата</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/booked-court.webp" aria-label="Увеличить экран — В подтверждении собраны данные брони, ссылка для друзей и срок отмены."><img src="/assets/remate/booked-court.webp" width="720" height="1472" alt="В подтверждении собраны данные брони, ссылка для друзей и срок отмены." loading="lazy" decoding="async"></a>
-    <figcaption>В подтверждении собраны данные брони, ссылка для друзей и срок отмены.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/booked-court.webp" aria-label="Увеличить экран — Организатор внёс свои €8 из €32. Он может отправить остальным трём игрокам ссылку для оплаты."><img src="/assets/remate/screens-58/booked-court.webp" width="1284" height="2700" alt="Организатор внёс свои €8 из €32. Он может отправить остальным трём игрокам ссылку для оплаты." loading="lazy" decoding="async"></a>
+    <figcaption>Бронь и приглашения</figcaption>
   </figure>
 </div>
 
-<details class="remate-extra"><summary>Турниры и выбор города</summary>
+</details>
+<details class="remate-extra" id="tournaments"><summary>Турниры и выбор города</summary>
 <div class="remate-phones">
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/tournaments.webp" aria-label="Увеличить экран — Турниры можно подобрать по уровню игроков."><img src="/assets/remate/tournaments.webp" width="720" height="1472" alt="Турниры можно подобрать по уровню игроков." loading="lazy" decoding="async"></a>
-    <figcaption>Турниры можно подобрать по уровню игроков.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/tournaments.webp" aria-label="Увеличить экран — Турниры можно подобрать по уровню игроков."><img src="/assets/remate/screens-58/tournaments.webp" width="1284" height="2700" alt="Турниры можно подобрать по уровню игроков." loading="lazy" decoding="async"></a>
+    <figcaption>Турниры по уровню</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/tournament-day.webp" aria-label="Увеличить экран — В день турнира видны время следующего матча, корт и срок регистрации на месте."><img src="/assets/remate/tournament-day.webp" width="720" height="1472" alt="В день турнира видны время следующего матча, корт и срок регистрации на месте." loading="lazy" decoding="async"></a>
-    <figcaption>В день турнира видны время следующего матча, корт и срок регистрации на месте.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/tournament-day.webp" aria-label="Увеличить экран — В день турнира видны время следующего матча, корт и срок регистрации на месте."><img src="/assets/remate/screens-58/tournament-day.webp" width="1284" height="2700" alt="В день турнира видны время следующего матча, корт и срок регистрации на месте." loading="lazy" decoding="async"></a>
+    <figcaption>День турнира</figcaption>
   </figure>
   <figure class="remate-phone">
-    <a class="remate-zoom" href="/assets/remate/city-picker.webp" aria-label="Увеличить экран — При смене города обновляется выбор доступных игр."><img src="/assets/remate/city-picker.webp" width="720" height="1472" alt="При смене города обновляется выбор доступных игр." loading="lazy" decoding="async"></a>
-    <figcaption>При смене города обновляется выбор доступных игр.</figcaption>
+    <a class="remate-zoom" href="/assets/remate/screens-58/city-picker.webp" aria-label="Увеличить экран — При смене города обновляется выбор доступных игр."><img src="/assets/remate/screens-58/city-picker.webp" width="1284" height="2700" alt="При смене города обновляется выбор доступных игр." loading="lazy" decoding="async"></a>
+    <figcaption>Смена города</figcaption>
   </figure>
 </div>
-</details>
 
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
-  <p class="eyebrow">Результат</p>
-  <h2 id="outcome">Что передали в разработку и как оценить результат</h2>
-  <p>В разработку передали связанные сценарии поиска игры, записи, бронирования корта и приглашения. В макетах я показала, какие места заняты, какая сумма зарезервирована и когда меняется статус платежа.</p>
-  <p>Для оценки после запуска предложены три показателя:</p>
-  <ul class="remate-metrics">
-    <li><strong>Доля матчей с полным составом.</strong> Покажет, как часто открытой игре удаётся набрать всех участников.</li>
-    <li><strong>Переход из приглашения в оплату.</strong> Покажет, какая доля перешедших по ссылке оплачивает место.</li>
-    <li><strong>Повторные игры с теми же людьми.</strong> Помогут оценить, захотели ли игроки снова собраться вместе.</li>
-  </ul>
-  <p><strong>Мой вывод.</strong> До нажатия «Записаться» игрок должен понимать, за что он отвечает. Для этого я связала два состояния: сколько мест ещё свободно и что сейчас произойдёт с его деньгами.</p>
-</section></div>
+</details>
+</div>
 </article>
     </main>
     <dialog class="remate-dialog" aria-label="Макет крупным планом"><img alt=""><button type="button">Закрыть</button></dialog>
@@ -446,6 +534,6 @@
     </script>
     <!-- End Cloudflare Web Analytics -->
       <script src="/language-position.js?v=20261102-reading-position2"></script>
-    <script src="/remate/gallery.js?v=20261208-story" defer></script>
+    <script src="/remate/match.js?v=61" defer></script>
   </body>
 </html>
