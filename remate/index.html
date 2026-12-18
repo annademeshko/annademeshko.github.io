@@ -154,6 +154,41 @@
 <script defer src="/command-cursor.js?v=1"></script>
 <link rel="stylesheet" href="/case-reader.css?v=rome13">
 <script defer src="/case-reader.js?v=remate61"></script>
+<style id="case-narrative">
+.case-page .case-study .study-block p strong.story-key{font:inherit;font-weight:600;color:var(--heading);letter-spacing:inherit}
+.case-page .case-study details>summary{scroll-margin-top:94px}
+.case-page .case-study details .story-note{display:block;width:min(680px,100%);box-sizing:border-box;margin:6px auto 22px;letter-spacing:-.012em;font:400 16px/1.5 "Golos Text",system-ui,sans-serif;color:var(--heading);text-wrap:pretty}
+.case-page .case-study details[open]>.story-note{margin-top:4px}
+.case-page .case-study details[open]:has(>.story-note)>summary{margin-bottom:10px!important}
+.case-page .case-study details .story-note + .row{margin-top:8px}
+.case-page .case-study :is(#decision,#comparison,#proposal,#booking-terms,#second-chance){scroll-margin-top:94px}
+@media (max-width:700px){.case-page .case-study details .story-note{font-size:15px;margin-bottom:16px}}
+.case-page .case-study .study-block .next-checks{
+ margin:clamp(13px,1.3vw,20px) 0 0;padding:0;display:block;width:100%;max-width:680px;
+ color:var(--text);font:inherit;letter-spacing:inherit;text-align:left
+}
+.case-page .case-study .study-block .next-checks>h3{
+ margin:0 0 16px;padding:0;color:var(--heading);font:600 17px/1.35 "Golos Text",system-ui,sans-serif;
+ letter-spacing:-.02em;text-wrap:balance
+}
+.case-page .case-study .study-block .next-checks>dl{
+ display:grid;grid-template-columns: minmax(118px,23%) minmax(0,1fr);
+ column-gap:22px;row-gap:16px;margin:0;padding:0;align-items:baseline
+}
+.case-page .case-study .study-block .next-checks>dl>:is(dt,dd){
+ margin:0;padding:0;font:400 16px/1.5 "Golos Text",system-ui,sans-serif;letter-spacing:-.015em;
+ color:inherit;text-wrap:pretty;min-width:0
+}
+.case-page .case-study .study-block .next-checks>dl>dt{color:var(--heading);font-weight:550;display:flex;align-items:baseline;gap:8px}
+.case-page .case-study .study-block .next-checks>dl>dt::before{content:"";display:inline-block;flex:none;width:6px;height:6px;transform:translateY(-2px);border-radius:50%;background:#b41f67}
+[data-theme=dark] .case-page .case-study .study-block .next-checks>dl>dt::before{background:#ff68b1}
+@media(max-width:600px){
+ .case-page .case-study .study-block .next-checks>dl{grid-template-columns:minmax(0,1fr);row-gap:4px}
+ .case-page .case-study .study-block .next-checks>dl>dt:not(:first-child){margin-top:11px}
+ .case-page .case-study .study-block .next-checks>dl>dd{font-size:15px;line-height:1.48;padding-left:14px}
+ .case-page .case-study .study-block .next-checks>h3{margin-bottom:13px}
+}
+</style>
 <style id="job-map-styles">.case-page .case-study .case-hero h1,.case-page .case-study .study-block h2[id]{text-wrap:balance}.case-page .case-study .case-hero-lead,.case-page .case-study .study-block>p,.case-page .case-study figcaption{text-wrap:pretty}.case-page .case-study .study-block h2[id]{scroll-margin-top:94px}
 .case-page .job-section{--marker:#b41f67}[data-theme=dark] .case-page .job-section{--marker:#ff68b1}.case-page .case-study .job-section>.eyebrow{color:var(--marker)}.case-page .case-study .job-section h2{text-wrap:balance}
 .case-page .job-map{
@@ -251,7 +286,7 @@
       <article class="case-study" data-chapters="compact">
 <header class="case-hero">
   <h1>Finding a padel match without a partner</h1>
-  <p class="case-hero-lead">I designed the open match experience in Remate so a solo player can tell which games they can confirm by joining and which ones still need a fourth player.</p>
+  <p class="case-hero-lead">I designed open match booking in Remate. Solo players can weigh an earlier start against a later game they can confirm immediately. If a group falls short, they still have a chance to play that evening.</p>
   <p class="case-meta">Remate · iOS · Sports · Spain</p>
 </header>
 
@@ -283,14 +318,15 @@
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
 <h2 id="context">Context</h2>
-<p>A doubles match needs four players. By the time the group finds a fourth, other games might be full.</p>
-<p>I owned discovery, booking and payments. I focused on the decision a solo player has to make before joining. Is this game worth waiting for?</p>
+<p>Doubles takes four. When three people in a club chat agree on a time, each has a choice. Wait for a fourth or take the last spot in another game?</p>
+<p>I designed match search, booking and payments. Players want to settle their plans for the evening. For Remate, I’d measure <strong class="story-key">the share of open matches that fill up</strong>. Split four players across two courts and the service gets four bookings but no games.</p>
 </section></div>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="research">
 <h2 id="research">Discovery</h2>
-<p>I compared Padel Mates and Playtomic. Padel Mates lets players find a game at their level and split the cost. In Playtomic, the number of players affects both the court reservation and the cancellation rules.</p>
-<p>I mapped two decisions. Which game should I pick? Is it worth putting money on hold? Both depend on knowing when the game will be confirmed.</p>
+<p>I compared how players join games in Padel Mates and Playtomic. Padel Mates suggests games by skill level and favourite club. In Playtomic, even with three players, a court reservation depends on how soon the game starts.</p>
+<p>In a review on the Spanish App Store, a Playtomic player reported calling the club when a match with three players was cancelled earlier than expected. I looked at what players could tell from our own match cards.</p>
+<p>My first design showed two spots left. If I join alone, we still need a fourth player. If I bring a friend, the game is on. I wanted to see whether showing <strong class="story-key">the line-up after joining</strong> and a confirmation deadline would make that choice easier.</p>
 </section></div>
 
 <div class="study-stack"><section class="study-block story-chapter job-section" aria-labelledby="job-graph"><h3 id="job-graph" class="eyebrow">Job Graph</h3>
@@ -303,18 +339,19 @@
 <div class="jm-flow jm-tier-2" style="--n:3"><button type="button" class="jm-node" id="job-3" aria-pressed="false" aria-controls="job-note" aria-description="In order to — Find a suitable game"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Check my level</span></button><button type="button" class="jm-node" id="job-4" aria-pressed="true" aria-controls="job-note" aria-description="In order to — Find a suitable game · Secure a spot"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Know when it’s on</span></button><button type="button" class="jm-node" id="job-5" aria-pressed="false" aria-controls="job-note" aria-description="In order to — Secure a spot"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Check when I pay</span></button></div>
 </div><div class="jm-help"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 4-4.5 1.5L9 15zM4 1v1.5M1 4h1.5M1.8 1.8l1 1M9 2 7.7 3.3M2 9l1.3-1.3"/></svg><span>Select a job to see the design decision</span></div>
 <div class="jm-readout" id="job-note" aria-live="polite" aria-atomic="true">
-<div class="jm-detail" role="group" aria-labelledby="job-0" hidden><strong>A cancellation can leave time for another game</strong><span class="jm-text">If the group falls short, the evening may still be free. I kept the path to another game open after cancellation.</span></div>
-<div class="jm-detail" role="group" aria-labelledby="job-1" hidden><strong>What matters before joining</strong><span class="jm-text">Players can compare times, skill ranges, distance and price in the list. The match page shows the teams.</span></div>
-<div class="jm-detail" role="group" aria-labelledby="job-2" hidden><strong>What am I committing to?</strong><span class="jm-text">Players see whether they’ll take the last spot before they pay. That determines whether they’ll see a charge or a temporary hold.</span></div>
-<div class="jm-detail" role="group" aria-labelledby="job-3" hidden><strong>Am I a good fit?</strong><span class="jm-text">I used playing experience to estimate a rating and showed skill ranges on the cards so first-time players can compare games.</span></div>
-<div class="jm-detail" role="group" aria-labelledby="job-4"><strong>When will I know whether to go?</strong><span class="jm-text">A player can choose a match that fills as soon as they join. If they can wait, the ticket tells them when to expect an answer.</span></div>
-<div class="jm-detail" role="group" aria-labelledby="job-5" hidden><strong>What if the match is cancelled?</strong><span class="jm-text">If the fourth player never joins, the hold is released. I show the final charge before offering another game.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-0" hidden><strong>What counts as success?</strong><span class="jm-text">Players know in time whether to keep the evening free. If a game falls through, another one nearby may still work.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-1" hidden><strong>An earlier start or a sure thing?</strong><span class="jm-text">Someone willing to wait may prefer the earlier game. I kept both in the feed and made instant confirmation optional.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-2" hidden><strong>What am I booking?</strong><span class="jm-text">My spot can be held while the game is still in doubt. The ticket distinguishes those two states.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-3" hidden><strong>Will I fit in?</strong><span class="jm-text">New to the app doesn’t mean new to padel. Familiar situations on the court help players estimate their level.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-4"><strong>When do I need to leave?</strong><span class="jm-text">The card shows what confirms the game. The deadline at checkout tells players whether they’ll have time to find another match.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-5" hidden><strong>What will I pay now?</strong><span class="jm-text">A second spot can complete the group. The total and payment terms change before the player commits.</span></div>
 </div></div></div>
 </section></div>
 
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="prototype">
-<h2 id="prototype">Prototyping</h2>
-<p>My first prototype showed the number of open spots. Players had to count themselves in to see if the game would go ahead. I made that clear on each card and added a filter for games that confirm immediately.</p>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="solution">
+<h2 id="solution">Solution</h2>
+<p>Putting every game with one spot left at the top would help solo players confirm a match quickly. It would also push groups looking for two players further down the list.</p>
+<p>I kept the feed in time order. Each card shows what happens if one person joins. Players who need to make plans now can <strong class="story-key">filter for instant confirmation</strong>.</p>
 </section></div>
 
 <div class="remate-phones" id="find-a-match">
@@ -332,10 +369,10 @@
   </figure>
 </div>
 
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="solution">
-<h2 id="solution">Solution</h2>
-<p>I separated reserving a spot from confirming the game. While the group waits for a fourth player, the ticket shows the amount on hold and the deadline. Once all four spots are taken, it confirms the match and shows the charge.</p>
-</section></div>
+<div class="study-stack"><div class="study-block story-chapter" id="booking-terms">
+<p>I separated holding a spot from confirming the game. Selecting a second spot updates the line-up, price and payment terms together. If that fills the group, the player pays for both spots immediately.</p>
+<p>While the group waits for a fourth, the bank puts a hold on the money. Players can’t use it for another match, so I showed the deadline beside the amount at checkout and again on the ticket.</p>
+</div></div>
 
 <div class="remate-phones" id="payment-hold">
   <figure class="remate-phone">
@@ -352,7 +389,10 @@
   </figure>
 </div>
 
-<div class="study-stack"><section class="study-block story-chapter" id="second-chance"><p>If the game falls through, I offer another match that evening within the same skill range and distance. Players see the price difference before they decide whether to book.</p></section></div>
+<div class="study-stack"><section class="study-block story-chapter" id="second-chance">
+<p>My first design sent players back to search after a cancellation. I kept the date, skill range and search radius and offered a replacement on the cancellation screen.</p>
+<p>Moving a player automatically could commit them to a different time or a higher price. Players see that the cancelled game cost them nothing, compare the new offer and approve the payment themselves.</p>
+</section></div>
 <div class="remate-phones">
   <figure class="remate-phone">
     <a class="remate-zoom" href="/assets/remate/screens-58/expired.webp" aria-label="View screen — No charge. Another game meets the distance and skill criteria."><img src="/assets/remate/screens-58/expired.webp" width="1284" height="2700" alt="No charge. Another game meets the distance and skill criteria." loading="lazy" decoding="async"></a>
@@ -370,12 +410,12 @@
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
 <h2 id="outcome">Outcome</h2>
-<p>I tested three paths through the prototype. The fourth player joins, the group falls short and the player finds another match, or someone takes the last spot first. Each path ends with a clear booking and payment status.</p>
-<p>After launch, I’d compare same-evening rebookings with and without a suggested match. I’d also check whether the new filter makes it harder for groups with two open spots to fill up.</p>
+<p>After handoff, I built an interactive prototype for the next iteration. Players can confirm a game, wait for a fourth or book a replacement. I also checked what happens if someone else takes the last spot. The player can see that neither game incurred a charge.</p><div class="next-checks"><h3 id="validation">What I’d test after launch</h3><dl aria-labelledby="validation"><dt>Filter</dt><dd>I’d compare the share of matches that fill up by the deadline across similar clubs with and without the filter. Both groups would see the same card copy.</dd><dt>Groups at risk</dt><dd>I’d track games with two players booked 24 hours before the start. If fewer of those fill up and the overall rate stays flat, I’d keep the card copy and remove the filter.</dd><dt>Cancellations</dt><dd>For players with a suitable alternative, I’d test a specific suggestion against the full list and compare the share who book another match that evening.</dd></dl></div>
 </section></div>
 
 <div class="rm-appendix">
 <details class="remate-extra" id="skill-level"><summary>First match and skill rating</summary>
+<p class="story-note">An experienced player may have no rating yet. I used familiar situations on the court to estimate a starting level and show which games would be a good fit.</p>
 <div class="remate-phones remate-phones--2">
   <figure class="remate-phone">
     <a class="remate-zoom" href="/assets/remate/screens-58/level-experience.webp" aria-label="View screen — The player picks the description that best fits their experience."><img src="/assets/remate/screens-58/level-experience.webp" width="1284" height="2700" alt="The player picks the description that best fits their experience." loading="lazy" decoding="async"></a>
@@ -426,6 +466,7 @@
 
 </details>
 <details class="remate-extra" id="full-roster"><summary>Joining with a friend</summary>
+<p class="story-note">Paying for two secures both spots. The player can add their partner’s name later. If a friend pays separately, the invitation opens the match in an App Clip and the spot stays open until payment.</p>
 <div class="remate-phones remate-phones--4">
   <figure class="remate-phone">
     <a class="remate-zoom" href="/assets/remate/screens-58/join-friend.webp" aria-label="View screen — A player can take the two open spots for themselves and a friend."><img src="/assets/remate/screens-58/join-friend.webp" width="1284" height="2700" alt="A player can take the two open spots for themselves and a friend." loading="lazy" decoding="async"></a>
@@ -473,6 +514,7 @@
 
 </details>
 <details class="remate-extra" id="court-booking"><summary>Booking a court and splitting the cost</summary>
+<p class="story-note">For a group of four, I prioritised time slots and court prices. The organiser can pay for everyone or just their own share. The button shows exactly what they’ll pay now.</p>
 <div class="remate-phones">
   <figure class="remate-phone">
     <a class="remate-zoom" href="/assets/remate/screens-58/courts.webp" aria-label="View screen — Available times can be compared directly in the club list."><img src="/assets/remate/screens-58/courts.webp" width="1284" height="2700" alt="Available times can be compared directly in the club list." loading="lazy" decoding="async"></a>

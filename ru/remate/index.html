@@ -97,6 +97,41 @@
 <script defer src="/command-cursor.js?v=1"></script>
 <link rel="stylesheet" href="/case-reader.css?v=rome13">
 <script defer src="/case-reader.js?v=remate61"></script>
+<style id="case-narrative">
+.case-page .case-study .study-block p strong.story-key{font:inherit;font-weight:600;color:var(--heading);letter-spacing:inherit}
+.case-page .case-study details>summary{scroll-margin-top:94px}
+.case-page .case-study details .story-note{display:block;width:min(680px,100%);box-sizing:border-box;margin:6px auto 22px;letter-spacing:-.012em;font:400 16px/1.5 "Golos Text",system-ui,sans-serif;color:var(--heading);text-wrap:pretty}
+.case-page .case-study details[open]>.story-note{margin-top:4px}
+.case-page .case-study details[open]:has(>.story-note)>summary{margin-bottom:10px!important}
+.case-page .case-study details .story-note + .row{margin-top:8px}
+.case-page .case-study :is(#decision,#comparison,#proposal,#booking-terms,#second-chance){scroll-margin-top:94px}
+@media (max-width:700px){.case-page .case-study details .story-note{font-size:15px;margin-bottom:16px}}
+.case-page .case-study .study-block .next-checks{
+ margin:clamp(13px,1.3vw,20px) 0 0;padding:0;display:block;width:100%;max-width:680px;
+ color:var(--text);font:inherit;letter-spacing:inherit;text-align:left
+}
+.case-page .case-study .study-block .next-checks>h3{
+ margin:0 0 16px;padding:0;color:var(--heading);font:600 17px/1.35 "Golos Text",system-ui,sans-serif;
+ letter-spacing:-.02em;text-wrap:balance
+}
+.case-page .case-study .study-block .next-checks>dl{
+ display:grid;grid-template-columns: minmax(118px,23%) minmax(0,1fr);
+ column-gap:22px;row-gap:16px;margin:0;padding:0;align-items:baseline
+}
+.case-page .case-study .study-block .next-checks>dl>:is(dt,dd){
+ margin:0;padding:0;font:400 16px/1.5 "Golos Text",system-ui,sans-serif;letter-spacing:-.015em;
+ color:inherit;text-wrap:pretty;min-width:0
+}
+.case-page .case-study .study-block .next-checks>dl>dt{color:var(--heading);font-weight:550;display:flex;align-items:baseline;gap:8px}
+.case-page .case-study .study-block .next-checks>dl>dt::before{content:"";display:inline-block;flex:none;width:6px;height:6px;transform:translateY(-2px);border-radius:50%;background:#b41f67}
+[data-theme=dark] .case-page .case-study .study-block .next-checks>dl>dt::before{background:#ff68b1}
+@media(max-width:600px){
+ .case-page .case-study .study-block .next-checks>dl{grid-template-columns:minmax(0,1fr);row-gap:4px}
+ .case-page .case-study .study-block .next-checks>dl>dt:not(:first-child){margin-top:11px}
+ .case-page .case-study .study-block .next-checks>dl>dd{font-size:15px;line-height:1.48;padding-left:14px}
+ .case-page .case-study .study-block .next-checks>h3{margin-bottom:13px}
+}
+</style>
 <style id="job-map-styles">.case-page .case-study .case-hero h1,.case-page .case-study .study-block h2[id]{text-wrap:balance}.case-page .case-study .case-hero-lead,.case-page .case-study .study-block>p,.case-page .case-study figcaption{text-wrap:pretty}.case-page .case-study .study-block h2[id]{scroll-margin-top:94px}
 .case-page .job-section{--marker:#b41f67}[data-theme=dark] .case-page .job-section{--marker:#ff68b1}.case-page .case-study .job-section>.eyebrow{color:var(--marker)}.case-page .case-study .job-section h2{text-wrap:balance}
 .case-page .job-map{
@@ -194,7 +229,7 @@
       <article class="case-study" data-chapters="compact">
 <header class="case-hero">
   <h1>Как сыграть в падел без своей компании</h1>
-  <p class="case-hero-lead">Я спроектировала поиск открытых матчей в Remate. Ещё до записи видно, какая игра подтвердится сразу, а где придётся подождать четвёртого игрока.</p>
+  <p class="case-hero-lead">Я спроектировала поиск открытых матчей в Remate. Ещё до записи видно, какая игра подтвердится сразу, а где придётся подождать четвёртого. Если матч отменят, можно подобрать замену на тот же вечер.</p>
   <p class="case-meta">Remate · iOS · Спортивные приложения · Испания</p>
 </header>
 
@@ -226,14 +261,15 @@
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
 <h2 id="context">Контекст</h2>
-<p>Для парного матча нужны четверо. Пока группа ищет последнего игрока, места в других играх могут закончиться.</p>
-<p>Я отвечала за поиск матча, запись и оплату. В центре кейса — игрок без напарника, которому нужно решить, стоит ли ждать.</p>
+<p>Для парного матча нужны четверо. Когда в клубном чате уже договорились трое, у каждого есть выбор — подождать ещё одного игрока или занять последнее место в другой группе.</p>
+<p>В Remate я отвечала за поиск матча, запись и оплату. Игроку важно вовремя определиться с планами. У сервиса есть ещё одна задача. Если четыре человека запишутся по двое на разные корты, получится четыре записи и ни одной игры. Поэтому я предложила оценивать <strong class="story-key">долю матчей, в которых собрались все четверо</strong>.</p>
 </section></div>
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="research">
 <h2 id="research">Discovery</h2>
-<p>Я сравнила, как устроена запись в Padel Mates и Playtomic. В первом сервисе можно подобрать игру по уровню и разделить расходы. Во втором от состава группы зависят бронь корта и условия отмены.</p>
-<p>Чтобы выбрать матч и решить, стоит ли оставлять деньги в резерве, игроку нужен ответ на один вопрос. Когда станет ясно, что игра состоится?</p>
+<p>Я сравнила, как устроена запись в Padel Mates и Playtomic. В первом сервисе подбор учитывает уровень и любимый клуб. Во втором даже при трёх участниках бронь корта зависит от того, сколько времени осталось до игры.</p>
+<p>В испанском App Store игрок Playtomic рассказал, что матч с тремя участниками отменили раньше, чем он ожидал. Чтобы разобраться, пришлось звонить в клуб. Я решила проверить, насколько понятны условия у нас.</p>
+<p>В первой версии Remate я показывала число свободных мест. Допустим, их два. Если я иду одна, мы ждём четвёртого. Если с другом, игра подтверждается сразу. Я предположила, что игроку будет проще выбрать матч, если показать <strong class="story-key">состав после записи</strong> и срок ожидания.</p>
 </section></div>
 
 <div class="study-stack"><section class="study-block story-chapter job-section" aria-labelledby="job-graph"><h3 id="job-graph" class="eyebrow">Job Graph</h3>
@@ -246,18 +282,19 @@
 <div class="jm-flow jm-tier-2" style="--n:3"><button type="button" class="jm-node" id="job-3" aria-pressed="false" aria-controls="job-note" aria-description="Для чего — Подобрать матч"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Сверить уровень</span></button><button type="button" class="jm-node" id="job-4" aria-pressed="true" aria-controls="job-note" aria-description="Для чего — Подобрать матч · Закрепить место"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Узнать срок набора</span></button><button type="button" class="jm-node" id="job-5" aria-pressed="false" aria-controls="job-note" aria-description="Для чего — Закрепить место"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Узнать, когда платить</span></button></div>
 </div><div class="jm-help"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 4-4.5 1.5L9 15zM4 1v1.5M1 4h1.5M1.8 1.8l1 1M9 2 7.7 3.3M2 9l1.3-1.3"/></svg><span>Выберите задачу, чтобы увидеть решение</span></div>
 <div class="jm-readout" id="job-note" aria-live="polite" aria-atomic="true">
-<div class="jm-detail" role="group" aria-labelledby="job-0" hidden><strong>Успеть сыграть, даже если планы изменились</strong><span class="jm-text">Если группа не собралась, у человека всё ещё свободен вечер. Поэтому я продолжила сценарий после отмены матча.</span></div>
-<div class="jm-detail" role="group" aria-labelledby="job-1" hidden><strong>Что важно до записи</strong><span class="jm-text">Время, уровень, расстояние и стоимость места можно сравнить прямо в ленте. Состав команд я оставила в деталях игры.</span></div>
-<div class="jm-detail" role="group" aria-labelledby="job-2" hidden><strong>Что именно я подтверждаю</strong><span class="jm-text">До оплаты видно, займёт ли игрок последнее место. От этого зависит, спишется ли сумма сразу или останется в резерве.</span></div>
-<div class="jm-detail" role="group" aria-labelledby="job-3" hidden><strong>Как оценить свои силы</strong><span class="jm-text">Первую оценку я связала с игровым опытом. Диапазон в карточке помогает понять, подходит ли группа.</span></div>
-<div class="jm-detail" role="group" aria-labelledby="job-4"><strong>Когда станет ясно, ехать ли на корт</strong><span class="jm-text">До записи игрок может выбрать матч с немедленным подтверждением. Если он готов ждать, в билете будет срок, к которому придёт ответ.</span></div>
-<div class="jm-detail" role="group" aria-labelledby="job-5" hidden><strong>Что будет с деньгами при отмене</strong><span class="jm-text">Если четвёртый игрок не нашёлся, резерв снимается. Перед выбором другой игры я показываю итоговое списание за первую.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-0" hidden><strong>Что считать успехом</strong><span class="jm-text">Игрок успел договориться на вечер. Если первая игра сорвалась, ему всё ещё может подойти другая в том же районе.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-1" hidden><strong>Время или уверенность</strong><span class="jm-text">Кому-то важнее начать пораньше, даже если придётся ждать ответа. Я сохранила общую ленту и дала выбор тем, кому нужна гарантия.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-2" hidden><strong>Что именно я бронирую</strong><span class="jm-text">Место может быть за мной, пока матч ещё под вопросом. В билете я разделила эти два состояния.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-3" hidden><strong>Подойду ли я группе?</strong><span class="jm-text">Новичок в приложении может быть опытным игроком. Оценить уровень помогают знакомые ситуации на корте.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-4"><strong>Когда решать, ехать ли на корт?</strong><span class="jm-text">Я вынесла в карточку условие подтверждения, а перед оплатой указала крайний срок. Так можно решить, сколько времени оставить на поиск замены.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-5" hidden><strong>Сколько спишут сейчас?</strong><span class="jm-text">При выборе второго места состав может стать полным. Поэтому сумма и условия оплаты обновляются до подтверждения.</span></div>
 </div></div></div>
 </section></div>
 
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="prototype">
-<h2 id="prototype">Прототипирование</h2>
-<p>В первом прототипе по числу свободных мест приходилось вычислять, соберётся ли группа после записи. Я вынесла ответ в ленту. Для тех, кто не готов ждать, добавила фильтр игр с мгновенным подтверждением.</p>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="solution">
+<h2 id="solution">Решение</h2>
+<p>Я могла поднять в ленте все матчи с одним свободным местом. Тогда игроку без напарника было бы проще определиться, а группы, которым нужны двое, получали бы меньше внимания.</p>
+<p>Поэтому я сохранила сортировку по времени. По умолчанию в карточке видно, подтвердится ли матч, если записаться одному. Для тех, кому нужно определиться заранее, я добавила <strong class="story-key">фильтр матчей с мгновенным подтверждением</strong>.</p>
 </section></div>
 
 <div class="remate-phones" id="find-a-match">
@@ -275,10 +312,10 @@
   </figure>
 </div>
 
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="solution">
-<h2 id="solution">Решение</h2>
-<p>Я разделила бронь места и подтверждение матча. Пока группа ждёт четвёртого, деньги в резерве. Рядом с суммой я указала срок ожидания. Когда состав собран, игрок видит подтверждение игры и списание.</p>
-</section></div>
+<div class="study-stack"><div class="study-block story-chapter" id="booking-terms">
+<p>Я разделила бронь места и подтверждение матча. Если игрок берёт два последних места, он подтверждает игру для всей четвёрки. В момент выбора я показываю, что деньги за двоих спишутся сразу.</p>
+<p>Пока группа ждёт четвёртого, деньги в резерве. Их нельзя потратить на другую игру. Поэтому я показала срок ожидания рядом с суммой до оплаты и повторила его в билете.</p>
+</div></div>
 
 <div class="remate-phones" id="payment-hold">
   <figure class="remate-phone">
@@ -295,7 +332,10 @@
   </figure>
 </div>
 
-<div class="study-stack"><section class="study-block story-chapter" id="second-chance"><p>Если игра срывается, я предлагаю другой матч на тот же вечер с учётом уровня и расстояния. Цену можно сравнить сразу. Решение об оплате остаётся за игроком.</p></section></div>
+<div class="study-stack"><section class="study-block story-chapter" id="second-chance">
+<p>Раньше после отмены игрок начинал поиск заново. Я сохранила день, уровень и радиус поиска и предложила замену прямо на экране отмены.</p>
+<p>Переводить игрока в другой матч автоматически рискованно. Время и цена могут измениться. Сначала человек видит, что за первую игру ничего не списали, затем сравнивает варианты и сам подтверждает новую оплату.</p>
+</section></div>
 <div class="remate-phones">
   <figure class="remate-phone">
     <a class="remate-zoom" href="/assets/remate/screens-58/expired.webp" aria-label="Увеличить экран — Списано 0 €. В пределах трёх километров есть ещё один матч подходящего уровня."><img src="/assets/remate/screens-58/expired.webp" width="1284" height="2700" alt="Списано 0 €. В пределах трёх километров есть ещё один матч подходящего уровня." loading="lazy" decoding="async"></a>
@@ -313,12 +353,12 @@
 
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
 <h2 id="outcome">Результат</h2>
-<p>В прототипе я проверила три исхода. Матч подтвердился, игрок нашёл замену после отмены или последнее место успели занять. Для каждого исхода определила, что происходит с бронью и оплатой.</p>
-<p>После запуска я бы сравнила долю повторных записей на тот же вечер с подсказкой и без неё. Ещё проверила бы, не мешает ли новый фильтр собирать группы, которым не хватает двоих.</p>
+<p>После передачи дизайна в разработку я собрала интерактивный прототип следующей версии. В нём можно подтвердить матч, дождаться четвёртого или найти замену после отмены. Отдельно проверила, что будет, если последнее место уже заняли. На одном экране видно, что случилось с обеими бронями и что денег не списали.</p><div class="next-checks"><h3 id="validation">Что проверила бы после запуска</h3><dl aria-labelledby="validation"><dt>Фильтр</dt><dd>В похожих клубах с фильтром и без него сравнила бы долю матчей, собравших четвёрку до конца набора. Подсказка в карточке остаётся в обеих группах.</dd><dt>Два места</dt><dd>Отдельно проверила бы игры, где за сутки до начала свободны два места. Если они собираются реже, а общая доля не растёт, фильтр стоит убрать.</dd><dt>После отмены</dt><dd>При наличии замены я бы проверила, кто чаще бронирует другую игру на тот же вечер — те, кто увидел конкретный матч, или те, кто вернулся к списку.</dd></dl></div>
 </section></div>
 
 <div class="rm-appendix">
 <details class="remate-extra" id="skill-level"><summary>Первый матч и оценка уровня</summary>
+<p class="story-note">У игрока может быть опыт, но ещё не быть рейтинга. Я предложила оценить себя по знакомым ситуациям на корте и сразу показала, какие матчи подойдут для первого раза.</p>
 <div class="remate-phones remate-phones--2">
   <figure class="remate-phone">
     <a class="remate-zoom" href="/assets/remate/screens-58/level-experience.webp" aria-label="Увеличить экран — Игрок выбирает описание, которое ближе всего к его опыту."><img src="/assets/remate/screens-58/level-experience.webp" width="1284" height="2700" alt="Игрок выбирает описание, которое ближе всего к его опыту." loading="lazy" decoding="async"></a>
@@ -369,6 +409,7 @@
 
 </details>
 <details class="remate-extra" id="full-roster"><summary>Запись вдвоём и приглашения</summary>
+<p class="story-note">Если игрок платит за двоих, оба места закреплены и имя напарника можно указать позже. Если друг платит сам, ссылка открывает матч в App Clip, а место остаётся свободным до оплаты.</p>
 <div class="remate-phones remate-phones--4">
   <figure class="remate-phone">
     <a class="remate-zoom" href="/assets/remate/screens-58/join-friend.webp" aria-label="Увеличить экран — Можно взять два свободных места для себя и друга."><img src="/assets/remate/screens-58/join-friend.webp" width="1284" height="2700" alt="Можно взять два свободных места для себя и друга." loading="lazy" decoding="async"></a>
@@ -416,6 +457,7 @@
 
 </details>
 <details class="remate-extra" id="court-booking"><summary>Корт и раздельная оплата</summary>
+<p class="story-note">Когда вся четвёрка уже в сборе, я начинаю поиск со свободных часов и цены корта. Организатор может заплатить за всех или только за себя. На кнопке видна именно та сумма, которую спишут у него.</p>
 <div class="remate-phones">
   <figure class="remate-phone">
     <a class="remate-zoom" href="/assets/remate/screens-58/courts.webp" aria-label="Увеличить экран — В списке клубов можно сразу сравнить свободные слоты."><img src="/assets/remate/screens-58/courts.webp" width="1284" height="2700" alt="В списке клубов можно сразу сравнить свободные слоты." loading="lazy" decoding="async"></a>
