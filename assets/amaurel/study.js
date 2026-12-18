@@ -1,30 +1,95 @@
 (()=>{
  const root=document.documentElement;
  const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
- const panelButtons=all('.session [role=tab]'),panels=all('.session [role=tabpanel]');
- function select(i,focus){
-  panelButtons.forEach((b,j)=>{
-   const active=i===j;
+ const session=$('.session'),steps=all('.am-pager [role=tab]'),panels=all('.session [role=tabpanel]');
+ const ring=$('.am-thread');
+ let activeStep=0,visibleScene=false;
+ // The two interwoven loops on Amaurel's own meeting screen. Draw only on a
+ // scene, size or palette change, so the case needs no continuous animation.
+ function drawLoops(){
+  if(!visibleScene)return;
+  const theme=root.dataset.theme;
+  session.querySelectorAll(theme==='dark'?'.am-night':'.am-day').forEach(img=>{if(img.loading!=='eager')img.loading='eager'});
+  const w=ring.clientWidth,h=ring.clientHeight,ctx=ring.getContext('2d');
+  if(!w||!h||!ctx)return;
+  const scale=Math.min(devicePixelRatio||1,2.4),unit=Math.min(w/212,h/174);
+  ring.width=Math.round(w*scale);ring.height=Math.round(h*scale);
+  const dark=theme==='dark',phase=.44;
+  ctx.translate(ring.width/2,ring.height/2);
+  ctx.scale(scale*unit,scale*unit);ctx.rotate(-.62);
+  const colors=[['#f27062','#ffb46f','#ff9787','#ef70a2','#dc70bf','#8369dd'],
+                ['#8e57d7','#9a69ec','#e2c6ff','#806ef3','#65b2ff','#21adca']];
+  for(let layer=0;layer<2;layer++)for(let side=0;side<2;side++){
+   const sign=side?1:-1,start=(layer^side)*Math.PI;
+   const ink=ctx.createLinearGradient(-42,-58,30,66);
+   colors[side].forEach((color,k)=>ink.addColorStop(k/5,color));
+   ctx.lineCap='round';
+   for(let j=0;j<56;j++){
+    const angle=Math.PI*2*j/56,glint=(.5+.5*Math.cos(angle*3+phase))**5;
+    const edge=j===23||j===48;
+    ctx.strokeStyle=edge?'#fff':ink;
+    ctx.lineWidth=edge ? .58 : .7;
+    ctx.globalAlpha=edge ? .85 : (.12+.53*glint)*(layer ? 1 : .8)*(dark ? 1.24 : 1);
+    ctx.beginPath();
+    for(let k=0;k<=125;k++){
+     const t=start+Math.PI*k/125,a=angle+phase*sign+2*t+.48*Math.sin(3*t+phase);
+     const r=46+3.5*Math.sin(3*t+phase*sign)+11.4*Math.cos(a)+1.4*Math.sin(a*2);
+     const x=sign*(29+2.6*Math.sin(phase))+r*Math.cos(t)+4.8*Math.sin(a)*Math.sin(t);
+     const y=(1.03+.04*Math.cos(phase))*r*Math.sin(t)+8*Math.sin(a)*Math.cos(t)+3*Math.cos(t*2-phase);
+     if(k)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+    }
+    ctx.stroke();
+   }
+  }
+ }
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{
+   visibleScene=entry.isIntersecting;if(visibleScene)drawLoops();
+  },{rootMargin:'420px'}).observe(session);
+ }else{visibleScene=true;drawLoops()}
+ new ResizeObserver(drawLoops).observe(ring);
+ new MutationObserver(drawLoops).observe(root,{attributes:true,attributeFilter:['data-theme']});
+ function select(index,focus=false){
+  const n=steps.length,next=(index+n)%n;
+  if(activeStep===next)return;
+  const dir=index<activeStep?-1:1;
+  if(steps[activeStep]===document.activeElement)focus=true;
+  activeStep=next;
+  steps.forEach((b,j)=>{
+   const active=next===j;
    b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;
    panels[j].hidden=!active;
   });
-  if(focus)panelButtons[i].focus({preventScroll:true});
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-   panels[i].animate?.([{opacity:0.65,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:225,easing:'ease-out'});
+  if(focus)steps[next].focus({preventScroll:true});
+  session.style.setProperty('--am-enter',dir*9+'px');
  }
- panelButtons.forEach((b,i)=>{
-  b.onclick=()=>select(i,false);
+ $('.am-prev').onclick=()=>select(activeStep-1);
+ $('.am-next').onclick=()=>select(activeStep+1);
+ steps.forEach((b,i)=>{
+  b.onclick=()=>select(i);
   b.addEventListener('keydown',e=>{
-   const n=panelButtons.length;
-   let j=({ArrowUp:(i+n-1)%n,ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,ArrowDown:(i+1)%n,Home:0,End:n-1})[e.key];
+   const j=({ArrowUp:i-1,ArrowLeft:i-1,ArrowRight:i+1,ArrowDown:i+1,Home:0,End:steps.length-1})[e.key];
    if(j===undefined)return;
    e.preventDefault();select(j,true);
-  })
+  });
  });
+ let gesture=null;
+ session.addEventListener('touchstart',e=>{
+   gesture=e.touches.length===1&&!e.target.closest('.am-pager')?e.touches[0]:null;
+ },{passive:true});
+ session.addEventListener('touchcancel',()=>gesture=null,{passive:true});
+ session.addEventListener('touchend',e=>{
+   if(!gesture)return;
+   const end=e.changedTouches[0],x=end.clientX-gesture.clientX,y=end.clientY-gesture.clientY;
+   gesture=null;
+   if(Math.abs(x)<40||Math.abs(x)<1.6*Math.abs(y))return;
+   if(e.cancelable)e.preventDefault();
+   select(activeStep+(x<0?1:-1));
+ },{passive:false});
  const zoom=$('#am-zoom'),detail=$('.detail');
  all('.zoom').forEach(btn=>btn.onclick=()=>{
   const item=btn.firstElementChild.cloneNode(true);
-  item.querySelector('img').loading='eager';
+  item.querySelectorAll('img').forEach(img=>img.loading='eager');
   detail.replaceChildren(item);zoom.showModal();
  });
  zoom.addEventListener('click',e=>{if(e.target===zoom||detail.contains(e.target)) zoom.close()});
