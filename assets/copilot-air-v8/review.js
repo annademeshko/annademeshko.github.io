@@ -12,7 +12,7 @@ Object.assign(paths,{
  sparkle:'m10 3 2.3 6.7L19 12l-6.7 2.3L10 21l-2.3-6.7L1 12l6.7-2.3L10 3Zm9 0v5m-2.5-2.5h5'
 });
 const escapeText=value=>String(value).replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
-const tabLabels=['Details','Paths','Status history','State history','Branches','Comments','Recommendations'];
+const tabLabels=['Details','Paths','Decisions','Detections','Branches','Comments','Review'];
 const specs=[
  ['javax.servlet','javax.servlet-api','3.1.0','gateway','provided'],
  ['org.apache.tomcat','tomcat-servlet-api','9.0.20','web','provided'],
@@ -75,7 +75,7 @@ function commentsFor(i,a=spec(i)){
 function eventsFor(i){
  return [
   ...logFor(i).events,
-  ['In review','Alex Kim',stamp()+' · 17:02','Reopened for review after a new scan.'],
+  ['In review','Alex Kim',stamp()+' · 17:02','Reopened after the latest scan detected the component again.'],
   ['Rejected','Mia Chen',stamp(-7)+' · 14:26','The previous release did not include this component.'],
   ['In review','Mia Chen',stamp(-8)+' · 10:34','Started checking the release scope.'],
   ['Open','HUB Engine',stamp(-8)+' · 09:47','Created a finding for the first match.']
@@ -91,11 +91,10 @@ function lifeFor(){
  ].filter(v=>v[1]+r.id>0)
 }
 function checksFor(a){
- const scope=a.scope==='test'?'Compare test and release artifacts':a.scope==='provided'?'Check the runtime provided by the server':'Check the release artifact';
+ const scope=a.scope==='test'?'Check the release build':a.scope==='provided'?'Check the runtime provided by the server':'Check the release artifact';
  return [
  [a.lib?'Verify the dependency':'Verify the source',a.lib?'Compare '+a.short+' in '+a.file+' with the version in the build inventory.':'Compare '+a.file+' with the revision used for the last release.'],
- [scope,a.scope==='test'?'Check whether the test fixture also ships with the release. Test scope alone is insufficient to close this finding.':'Ask the owner of '+a.module+' to verify whether this component is present in the deployed build.'],
- ['Record the decision','Use Confirm or Reject and add the reference to the build or review ticket in your note.']
+ [scope,a.scope==='test'?'Check whether the test dependency ships with this release.':'Ask the owner of '+a.module+' to verify whether this component is present in the deployed build.']
  ]
 }
 function summaryFor(a){
@@ -104,10 +103,10 @@ function summaryFor(a){
 function params(i){
  const a=spec(i),events=eventsFor(i),latest=events[0];
  const pairs=arr=>'<div class=pairs>'+arr.map(([k,v])=>'<div class=pair><span>'+k+'</span><b>'+escapeText(v)+'</b></div>').join('')+'</div>';
- return '<div class=params><h3>Parameters</h3>'+pairs([['Type',a.lib?'SCA Security':'SAST'],['Status',statusFor(i)],['State','Detected'],['Severity',a.level],['Found by','HUB Engine'],['Scope',scopeText(a)],['Module',a.module],['Language','Java'],['Codebase','#4715 checkout-api'],['Branch','main'],['Created',stamp(-8)],['Updated',latest[2]]])+'<h3>Latest review</h3>'+pairs([['Reviewer',latest[1]],['Decision',latest[0]],['Note',latest[3]]])+'</div>'
+ return '<div class=params><h3>Parameters</h3>'+pairs([['Type',a.lib?'SCA Security':'SAST'],['Status',statusFor(i)],['State','Detected'],['Severity',a.level],['Found by','HUB Engine'],['Scope',scopeText(a)],['Module',a.module],['Language','Java'],['Codebase','#4715 checkout-api'],['Branch','main'],['Created',stamp(-8)],['Last scan',stamp()]])+'<h3>Latest review</h3>'+pairs([['Reviewer',latest[1]],['Updated',latest[2]]])+'<p class=eventNote>'+escapeText(latest[3])+'</p><button class=textAction onclick="inspect('+i+');setTab(6,true)">Review finding '+icon('next')+'</button></div>'
 }
 function actionIcons(i,inDetail=false){
- return '<div class="flex actions review-actions">'+(inDetail?'':btn('more','View details','inspect('+i+')'))+btn('done','Confirm vulnerability','askDecision('+i+',0)')+btn('fail','Reject vulnerability','askDecision('+i+',1)')+btn('ignore','Ignore for next scan','ignore('+i+')')+'</div>'
+ return '<div class="flex actions review-actions">'+(inDetail?'':btn('more','View details','inspect('+i+')'))+'<span class="directActions">'+btn('done','Confirm vulnerability','askDecision('+i+',0)')+btn('fail','Reject vulnerability','askDecision('+i+',1)')+'</span>'+btn('ignore','Ignore in future scans','ignore('+i+')')+'</div>'
 }
 function line(i){
  const a=spec(i),c=cats(r),open=expanded===i;
@@ -117,8 +116,8 @@ function line(i){
 function decisionHeader(i){
  const a=spec(i);
  return `<div class="detailHeading">
- <div class="detailName"><div class="findingName" data-tip="${escapeText(title(i))}"><span>#${a.number}</span> ${escapeText(a.short)}</div>
- ${actionIcons(i,true)}${btn('close','Back to findings','uninspect()')}</div>
+ <div class="detailName">${btn('prev','Back to findings','uninspect()')}<div class="findingName"  data-tip="${escapeText(title(i))}"><span>#${a.number}</span> ${escapeText(a.short)}</div>
+ ${actionIcons(i,true)}</div>
  <div class="detailInfo">${statePill(a.level)}${statePill(statusFor(i))}<span>${icon('branch')}main</span><span>${a.lib?'SCA':'SAST'}</span></div></div>`
 }
 function counts(i){
@@ -132,34 +131,34 @@ function detailsView(){
  <div class="tabControls">${btn('prev','Previous tab','setTab(tab-1)')}${btn('next','Next tab','setTab(tab+1)')}
  <select id=moreTabs aria-label="All tabs" onchange="setTab(this.selectedIndex,true)">${tabLabels.map((t,k)=>`<option ${k===tab?'selected':''}>${t}${nums[k]!=null?' · '+nums[k]:''}</option>`).join('')}</select></div></div><div id=block class="block reviewBody" role="tabpanel" tabindex="0" aria-labelledby="rt${tab}"></div>`);
  const rail=document.querySelector('.tabs');
- rail.addEventListener('scroll',()=>fadeTabs(rail),{passive:true});
+
  rail.addEventListener('keydown',event=>{
   const k={ArrowRight:(tab+1)%7,ArrowLeft:(tab+6)%7,Home:0,End:6}[event.key];
   if(k!=null){event.preventDefault();setTab(k,true)}
  });
- rail.addEventListener('wheel',e=>{
-   if(rail.scrollWidth<=rail.clientWidth||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
-   if(e.deltaY>0?rail.scrollLeft+rail.clientWidth<rail.scrollWidth-1:rail.scrollLeft>0){e.preventDefault();e.stopPropagation();rail.scrollLeft+=e.deltaY}
- },{passive:false});
  enhance();
  const all=$('moreTabs').trigger;
  all.dataset.tip='All tabs';all.innerHTML=icon('tabs')+icon('down');
  fitTabs();renderContent()
 }
-function fadeTabs(rail){
- const left=rail.scrollLeft>1,right=rail.scrollWidth-rail.clientWidth-rail.scrollLeft>1;
- rail.style.setProperty('--fade-start',left?'18px':'0px');
- rail.style.setProperty('--fade-end',right?'18px':'0px')
-}
 function fitTabs(){
  const active=$('rt'+tab);if(!active)return;
- const rail=active.parentNode, bar=rail.parentNode;
- bar.classList.toggle('fit',rail.scrollWidth<=bar.clientWidth-48);
- const dx=active.getBoundingClientRect().left-rail.getBoundingClientRect().left;
- if(dx<18||dx+active.offsetWidth>rail.clientWidth-18)rail.scrollLeft+=dx-(rail.clientWidth-active.offsetWidth)/2;
- fadeTabs(rail);
+ const rail=active.parentNode, bar=rail.parentNode,items=Array.from(rail.children);
+ bar.classList.remove('fit');
+ for(const b of items)b.style.display='';
+ const gap=parseFloat(getComputedStyle(rail).columnGap)||0;
+ const widths=items.map(b=>b.getBoundingClientRect().width);
+ const room=rail.clientWidth-1;
+ const matches=widths.reduce((sum,w)=>sum+w+gap,0)-gap<=bar.clientWidth-58;
+ bar.classList.toggle('fit',matches);
+ if(!matches){
+   let i=tab,j=tab,used=widths[tab];
+   while(i>0&&used+widths[i-1]+gap<=room)used+=widths[--i]+gap;
+   while(j<items.length-1&&used+widths[j+1]+gap<=room)used+=widths[++j]+gap;
+   items.forEach((b,k)=>{if(k<i||k>j)b.style.display='none'});
+ }
  const buttons=bar.querySelectorAll('.tabControls .icon');
- buttons[0].disabled=tab===0;buttons[1].disabled=tab===6
+ buttons[0].disabled=tab===0;buttons[1].disabled=tab===6;
 }
 new ResizeObserver(()=>fitTabs()).observe($('report'));
 document.fonts.ready.then(fitTabs);
@@ -213,11 +212,12 @@ function renderContent(){
  }
 }
 function detailsBody(a){
- return `<div class="reviewLead"><h3>Finding summary</h3><p>${summaryFor(a)}</p></div>
+ return `<div class="reviewLead"><h3>Finding summary</h3><p>${summaryFor(a)}</p><button class=textAction onclick="setTab(6,true)">Review finding ${icon('next')}</button></div>
+ ${reviewContext()}
  <dl class="facts">${[['Project','checkout-api'],['Module',a.module],['Scanner','HUB Engine'],['Scope',scopeText(a)],['Last detected',stamp()],['State','Detected']].map(([key,v])=>`<div><dt>${key}</dt><dd>${v}</dd></div>`).join('')}</dl>
  <div class="sectionHead"><h3>Source</h3><button class="textAction" onclick="setTab(1,true)">View paths ${icon('next')}</button></div>
  <div class="code evidence"><div class="codeTools"><span>${icon('file')}${a.file}:${a.step}</span><div class="flex actions">${btn('copy','Copy code','copyText()')}${btn('edit','Edit sample','editText()')}${btn('expand','Expand code','expandCode()')}</div></div><pre id=sampleCode aria-label="Source excerpt" spellcheck="false"></pre></div>
- <div class="reviewHint">${icon('sparkle')}<div><h3>Suggested review</h3><p>${checksFor(a)[1][1]}</p><button class="textAction" onclick="setTab(6,true)">Recommendations ${icon('next')}</button></div></div>`
+ `
 }
 function sectionHead(title,summary){
  return `<div class="sectionIntro"><h3>${title}</h3><p>${summary}</p></div>`
@@ -238,7 +238,7 @@ function copyPath(j){
  copyValue(path.file+':'+path.line,$('route'+j).previousElementSibling.querySelector('button span'))
 }
 function statusBody(){
- return sectionHead('Review decisions','Who reviewed this finding and why the status changed.')+'<ol class="timeline">'+eventsFor(detail).map(([v,author,date,note])=>`<li><div class="eventHead">${statePill(v)}<time>${escapeText(date)}</time></div><div class="byline">${escapeText(author)}</div><p>${escapeText(note)}</p></li>`).join('')+'</ol>'
+ return sectionHead('Decision history','Changes to the review status and the reasons behind them.')+'<ol class="timeline">'+eventsFor(detail).map(([v,author,date,note])=>`<li><div class="eventHead">${statePill(v)}<time>${escapeText(date)}</time></div><div class="byline">${escapeText(author)}</div><p>${escapeText(note)}</p></li>`).join('')+'</ol>'
 }
 function stateBody(){
  return sectionHead('Detection history','Scan results for this finding, independent of review decisions.')+'<ol class="timeline">'+lifeFor().map(([v,d,ref,reason])=>`<li><div class="eventHead">${statePill(v)}<time>${stamp(d)} · 16:59</time></div><div class="byline">Report #${r.id+d}<span class="branchLabel">${icon('branch')}${ref}</span></div><p>${reason}</p></li>`).join('')+'</ol>'
@@ -254,16 +254,33 @@ function commentsBody(a,log){
 }
 function postComment(){
  const log=logFor(detail),v=log.draft.trim();if(!v)return;
- log.messages.push(['You','YO',nowLabel(),v]);log.draft='';renderContent();refreshCounts();
+ log.messages.push(['You','YO',nowLabel(),v]);log.draft='';renderContent();refreshCounts();fitTabs();
  $('block').scrollTop=$('block').scrollHeight;$('commentDraft').focus({preventScroll:true})
 }
+function reviewContext(){
+ const ev=eventsFor(detail),last=ev[0],saved=last[0]!=='In review';
+ const previous=ev.find(e=>e[0]==='Rejected');
+ const heading=saved?'Review decision':'Reopened after a new scan';
+ const reason=saved?last[3]:'The component was detected again. '+previous[3];
+ const by=saved?last[1]+' · '+last[2]:'Last rejected by '+previous[1]+' · '+previous[2].split(' · ')[0];
+ return `<div class="reviewContext" aria-live="polite">
+ <div class="eventHead"><b>${heading}</b><button class="textAction" onclick="setTab(2,true)">History ${icon('next')}</button></div>
+ <p>${escapeText(reason)}</p><small>${escapeText(by)}</small></div>`
+}
 function adviceBody(a,log){
- const items=checksFor(a);
- return sectionHead('Review checklist','Use the evidence below to guide your decision. Checking an item does not change the finding status.')+`<div class="reviewProgress"><progress id="steps" max="${items.length}" value="${log.checks.filter(Boolean).length}"></progress><span id="stepsCount">${log.checks.filter(Boolean).length} of ${items.length}</span></div>`+items.map(([t,h],j)=>`<label class="checkLine"><input type="checkbox" ${log.checks[j]?'checked':''} onchange="markStep(${j},this.checked)"><span><b>${t}</b><span>${h}</span></span></label>`).join('')
+ const items=checksFor(a),done=log.checks.filter(Boolean).length;
+ return reviewContext()+`<div class="sectionHead checksHead"><h3>Evidence checks</h3>
+ <span id="stepsCount" aria-live="polite">${done} of ${items.length}</span></div>
+ <div class="reviewProgress"><progress id="steps" aria-label="Evidence checks" max="${items.length}" value="${done}"></progress></div>`+
+ items.map(([t,h],j)=>`<label class="checkLine"><input type="checkbox" ${log.checks[j]?'checked':''} onchange="markStep(${j},this.checked)"><span><b>${t}</b><span>${h}</span></span></label>`).join('')+
+ `<div class="reviewResult"><div class="eventHead"><h3>Decision</h3>${statePill(statusFor(detail))}</div>
+ <div class="reviewButtons"><button onclick="askDecision(detail,0)">${icon('done')}Confirm</button><button onclick="askDecision(detail,1)">${icon('fail')}Reject</button>
+ <button class="textAction" onclick="setTab(0,true)">Source ${icon('next')}</button></div></div>`
 }
 function markStep(j,v){
  const log=logFor(detail);log.checks[j]=v;
- $('steps').value=log.checks.filter(Boolean).length;$('stepsCount').textContent=$('steps').value+' of '+$('steps').max
+ $('steps').value=log.checks.filter(Boolean).length;
+ $('stepsCount').textContent=$('steps').value+' of '+$('steps').max
 }
 async function copyValue(str,el){
  try{await navigator.clipboard.writeText(str);notice('Copied to clipboard')}catch{getSelection().selectAllChildren(el);notice('Text selected. Use your keyboard to copy it.')}
@@ -288,13 +305,13 @@ function askDecision(i,k){
  hideToast();hideTip();dismiss();const a=spec(i);
  const words=['Confirm','Reject','Ignore'],current=statusFor(i);
  const description=[
- 'This marks the finding as a true positive. The decision will appear in Status history.',
- 'This marks the finding as a false positive. The decision will appear in Status history.',
+ 'This marks the finding as a true positive. The decision will appear in Decisions.',
+ 'This marks the finding as a false positive. The decision will appear in Decisions.',
  'This finding will be ignored in future scans. Its previous review history will remain available.'
  ];
  pendingDecision={report:r,i,k,origin:document.activeElement};
  m.innerHTML=`<form id="reviewDecision" class="decisionForm">
- <div class="row"><h2 id="modalHeading">${k===2?'Ignore for next scan?':words[k]+' vulnerability?'}</h2><button class="icon" type="button" aria-label="Close dialog" onclick="modal.close()">${icon('close')}</button></div>
+ <div class="row"><h2 id="modalHeading">${k===2?'Ignore in future scans?':words[k]+' vulnerability?'}</h2><button class="icon" type="button" aria-label="Close dialog" onclick="modal.close()">${icon('close')}</button></div>
  <div class="decisionSubject"><b>#${a.number} · ${escapeText(a.short)}</b><span>Report #${r.id} · ${a.module} · main</span></div>
  <div class="decisionChange">${current===['Confirmed','Rejected','Ignored'][k]?'Current decision · '+statePill(current):statePill(current)+icon('next')+statePill(['Confirmed','Rejected','Ignored'][k])}</div>
  <p id="decisionHelp">${description[k]}</p>
@@ -309,8 +326,11 @@ function askDecision(i,k){
  m.showModal()
 }
 function restoreReviewFocus(p){
- const label=['Confirm vulnerability','Reject vulnerability','Ignore for next scan'][p.k];
+ const label=['Confirm vulnerability','Reject vulnerability','Ignore in future scans'][p.k];
  const scope=detail>=0?document.querySelector('.detailHeading'):$('issue'+p.i);
+ if(tab===6&&detail===p.i&&p.k<2&&$('block')?.querySelector('.reviewButtons')){
+   $('block').querySelectorAll('.reviewButtons button')[p.k].focus({preventScroll:true});return
+ }
  if(scope){
    const b=scope.querySelector('[aria-label="'+label+'"]');
    (p.origin?.isConnected&&p.origin!==document.body?p.origin:b||scope.querySelector('button'))?.focus({preventScroll:true})
@@ -332,12 +352,12 @@ function record(i,k,note=''){
  if(detail===i){
   document.querySelector('.detailHeading').outerHTML=decisionHeader(i);
   refreshCounts();fitTabs();
-  if(tab===2||tab===5){const box=$('block'),y=box.scrollTop;renderContent();box.scrollTop=y}
+  if([0,2,5,6].includes(tab)){const box=$('block'),y=box.scrollTop;renderContent();box.scrollTop=tab===2||tab===6?0:y}
  }else if($('issue'+i)){
    const box=$('items'),y=box.scrollTop;
    $('issue'+i).innerHTML=line(i)+(expanded===i?params(i):'');box.scrollTop=y;
  }
- notice(k===2?'Object '+title(i)+' will be ignored in the following scans.':'#'+spec(i).number+' · '+name+' · Saved in Status history')
+ notice(k===2?'#'+spec(i).number+' · Ignored in future scans':'#'+spec(i).number+' · '+name+' · Saved in Decisions')
 }
 /* One hint layer, including controls in dialogs and dynamically rendered rows. */
 const tip=document.createElement('div');

@@ -191,3 +191,78 @@ progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress
 @container(min-width:326px) and (max-width:395px){
  .detailName{flex-wrap:nowrap}.findingName{min-width:0}
 }
+
+/* The active review keeps evidence and the saved decision separate. */
+.directActions{display:contents}
+#report:has(#rt6.on) .detailHeading .directActions{display:none}
+.eventNote{font-size:12.5px;line-height:1.45;color:var(--body);margin-top:5px;overflow-wrap:anywhere;white-space:pre-wrap}
+.reviewContext{margin:15px 0;padding:11px 15px 13px;border-radius:14px;background:var(--summary);color:var(--body)}
+.reviewLead+.reviewContext{margin-top:0}
+.reviewContext .eventHead>b{font-size:14px;color:var(--ink);font-weight:620;letter-spacing:-.02em}
+.reviewContext .textAction{flex:none;padding:3px 0}
+.reviewContext p{margin:4px 0 7px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.reviewContext small{font-size:12px;line-height:1.4;color:var(--muted)}
+.checksHead{margin:18px 0 8px}
+#stepsCount{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.reviewProgress{padding:0 0 3px}
+.reviewProgress progress{height:5px}
+.checkLine{padding:14px 0}
+.checkLine span span{margin-top:2px;line-height:1.45}
+.reviewResult{padding:15px 0}
+.reviewResult .tag{font-size:12px;border-radius:7px}
+.reviewButtons{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.reviewButtons button:not(.textAction){font-size:13px;font-weight:555;box-shadow:inset 0 0 0 1px var(--line);background:var(--raised);color:var(--ink);padding:8px 14px;min-height:36px}
+.reviewButtons button:enabled:hover{background:var(--tint)}
+.reviewButtons .textAction{margin-left:auto}
+.reviewButtons svg{height:16px;width:16px}
+.reviewButtons button:not(.textAction) svg{color:var(--body)}
+.reviewBody .reviewContext .eventHead{align-items:center}
+@container(max-width:375px){
+ .reviewContext{padding:10px 11px}.reviewContext .eventHead{align-items:flex-start;flex-wrap:wrap;gap:1px 9px}
+ .reviewButtons button:not(.textAction){padding:8px 10px}.reviewButtons{gap:6px}
+}
+
+@media(max-width:759px){
+ body,body.slim{--bar:48px;--gutter:6px;--curve:16px;--space:9px;min-width:0;grid-template-columns:1fr auto;overflow:hidden}
+ .brand,.slim .brand{justify-content:flex-start;grid-area:1/1;padding:0 6px;font-size:19px}
+ .brand .mark{width:29px;height:26px}
+ .slim .brand span{display:inline}
+ header{grid-area:1/2;padding-right:6px}.user{width:30px;font-size:11px}
+ nav,.panels.split section,.panels.split #grip,.split #big,.slim main>h1{display:none}
+ main{grid-column:1/-1}
+ .reportTitle{margin:0 0 7px}.reportTitle h2{flex-direction:column;gap:2px;font-size:16px}
+ .reportTitle .icon{min-width:31px;min-height:32px}.reportTitle .actions{gap:1px}
+ .split .segments button{min-height:34px}.split .segments{margin-bottom:1px}
+ .findingName{overflow-wrap:anywhere}
+ .reviewBody,.reviewBody p,.reviewBody .checkLine{font-size:13px}
+ .reviewBody .checkLine{padding-block:12px}
+ .reviewBody .reviewContext{margin-top:12px}.reviewResult{padding-top:12px}
+ .reviewBody .reviewButtons button:not(.textAction){min-height:40px}
+ .detailHeading .icon,.tabShell .tabControls button{min-height:34px;min-width:30px}
+ .tabShell .tabs button{padding-block:11px}
+ .tools{min-height:0;padding:10px 12px}.tools:before{content:'Reports';font-weight:620;font-size:17px;letter-spacing:-.03em;margin-right:auto}
+ .tools button{font-size:12px}
+ #grid{--cell:8px}#grid td,#grid th{height:42px}
+ .grid .icon{visibility:visible}
+ .grid table{font-size:12.5px}
+ .decisionForm textarea,.reviewBody textarea{font-size:16px}
+ #toast:not(:empty){bottom:12px}
+ .codeTools>span{white-space:normal;overflow-wrap:anywhere}
+ footer{height:auto}.finding .link{text-align:left}
+}
+@media(max-width:360px){
+ body{--pad:10px}.reportTitle h2 small{font-size:10px}
+ .reviewButtons button:not(.textAction){padding-inline:9px}.reviewButtons button{gap:5px}
+}
+
+.tabShell .tabs{overflow:hidden;mask-image:none}
+.detailName>.icon[aria-label="Back to findings"]{margin:0 3px 0 0;flex:none}
+.detailName .findingName{flex:1;min-width:0}
+.detailName{flex-wrap:nowrap}
+@container(max-width:355px){
+ .detailName{gap:4px}
+ .findingName{font-size:14px}.findingName span{font-size:12px}
+ .detailName .review-actions{gap:0}
+ .detailName .icon{min-width:26px;padding-inline:5px}
+ .detailName .review-actions .icon{min-width:25px;padding-inline:3px}
+}

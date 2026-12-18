@@ -3,21 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Anna Demeshko case study: CoPilot — AI vulnerability triage that cut scan review from 6–8 to 2–3 hours.">
+    <meta name="description" content="Anna Demeshko’s design for CoPilot. How analysts check AI predictions against the source and record their decisions.">
     <title>CoPilot: AI vulnerability triage</title>
   <link rel="canonical" href="https://annademeshko.com/copilot/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
     <link rel="stylesheet" href="/styles.css">
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
+
+
+
+
     <style>
       .case-summary { box-sizing: border-box; width: min(680px, 100%); margin: 8px 0 56px; }
       .case-summary-table { margin: 0; }
@@ -134,7 +134,7 @@
         } catch (e) {}
       })();
     </script>
-  
+
     <style>
       .lang-switch--conditional { display: none; }
       html.lang-switch-enabled .lang-switch--conditional { display: inline-flex; }
@@ -243,22 +243,211 @@
 <link rel="stylesheet" href="/command-cursor.css?v=1">
 <script defer src="/command-cursor.js?v=1"></script>
 <link rel="stylesheet" href="/case-reader.css?v=rome13">
-<script defer src="/case-reader.js?v=rome13"></script>
+<script defer src="/case-reader.js?v=jobs34"></script>
 <link rel="stylesheet" href="/assets/copilot-air-v8/case.css">
-    <script defer src="/assets/copilot-air-v8/preview.js?v=9"></script>
-    <script defer src="/assets/copilot-air-v8/case.js?v=9"></script>
-  </head>
+    <script defer src="/assets/copilot-air-v8/preview.js?v=12"></script>
+    <script defer src="/assets/copilot-air-v8/case.js?v=12"></script>
+  <style id="case-inline-comparisons">.case-page .case-study {
+ --marker:var(--copilot-label,#bf256e);
+ --hair:color-mix(in srgb,var(--heading) 16%, transparent);
+ --subtle:color-mix(in srgb,var(--heading) 72%, transparent);
+ --case-media-extra:8px;
+}
+[data-theme=dark] .case-page .case-study{--marker:#ff68b1}
+.case-page .study-block h2[id]{scroll-margin-top:94px;text-wrap:balance}
+.case-page .case-hero h1{text-wrap:balance}
+.case-page .case-hero .case-hero-lead,.case-page .study-block p{text-wrap:pretty}
+.case-page .study-block>.eyebrow{color:var(--marker)}
+.case-page .case-study>.study-stack:has(.study-block)+:is(figure,.copilot-states-grid){margin-top:0}
+.case-page .case-study>.study-stack:has(.study-block){margin-bottom:0}
+.case-page .case-study>.study-stack:has(.study-block)+.study-stack{margin-top:8px}
+.case-page .case-study>figure+.study-stack:has(.study-block){margin-top:18px}
+.case-page .case-study .study-block h2{line-height:1.24;margin:7px 0 10px}
+.case-page .case-study .study-block .research-methods{display:block;width:100%;margin:19px 0 0;padding:0;color:inherit;text-align:left}
+.case-page .case-study .research-methods>div{display:grid;grid-template-columns:clamp(128px,24%,164px) minmax(0,1fr);column-gap:clamp(18px,3vw,34px);align-items:baseline;border-top:1px solid var(--hair);padding:16px 0}
+.case-page .case-study .research-methods :is(dt,dd){margin:0;padding:0;letter-spacing:-.012em;font-family:inherit;text-align:left;text-wrap:pretty;line-height:1.55}
+.case-page .case-study .research-methods dt{font-size:15px;line-height:1.4;font-weight:600;color:var(--heading);text-wrap:balance}
+.case-page .case-study .research-methods dd{font-size:clamp(16px,1.42vw,18px);font-weight:400;color:inherit}
+.case-page .case-study .study-block .research-example{font-size:clamp(19px,1.65vw,23px);line-height:1.3;font-weight:580;letter-spacing:-.025em;color:var(--heading);margin:18px 0 10px;padding:0;text-wrap:balance}
+@media(max-width:680px){
+.case-page .case-study .study-block .research-methods{margin-top:13px}
+.case-page .case-study .research-methods>div{grid-template-columns:minmax(0,1fr);row-gap:5px;padding:13px 0}
+.case-page .case-study .research-methods dd{font-size:15px;line-height:1.56}
+.case-page .case-study .study-block .research-example{margin-top:13px}
+}
+/* Same layout for both products. Node centres match the six ports below. */
+.case-page .case-study .study-stack:has(.job-section){margin-top:30px}
+.case-page .case-study .study-stack:has(.job-section)+.study-stack{margin-top:34px}
+.case-page .case-study .study-block .research-methods{margin-bottom:0}
+.case-page .case-study .study-block .research-methods>div:last-child{padding-bottom:0}
+.case-page .case-study .study-block .research-methods dd{font-size:16px;line-height:1.55}
+.case-page .job-map{
+ --accent:var(--marker);--ink:var(--heading);--canvas:#faf9fb;--paper:#fff;--line:#c3bec6;
+ --edge:#d8d5dc;--faint:#645e6b;--grid:#25173015;
+ --space:16px;--gutter:22px;--lift:0 2px 3px #24103107,0 1px 1px #24103109;
+ margin:18px 0 0;width:100%;isolation:isolate;color:var(--ink);font:inherit;letter-spacing:-.014em;
+}
+[data-theme=dark] .case-page .job-map{--canvas:#111114;--paper:#1f1f24;--line:#74747f;--faint:#b5b4be;--edge:#3e3d45;--grid:#ebebff1b;--lift:0 2px 5px #0001}
+.job-map *,.job-map *::before,.job-map *::after{box-sizing:border-box}
+.job-map button{appearance:none;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:none;background:none;min-width:0;margin:0;padding:0;text-align:center;letter-spacing:inherit;text-transform:none;color:inherit;font:inherit;outline-offset:3px}
+.job-map button:focus-visible{outline:2px solid var(--accent)}
+.job-map .jm-frame{border-radius:16px;border:1px solid var(--edge);background:var(--canvas)}
+.job-map .jm-canvas{position:relative;padding:22px var(--gutter) 23px;border-radius:inherit;background-image:radial-gradient(circle,var(--grid) .85px,transparent 1px);background-size:16px 16px;background-position:center}
+.job-map .jm-flow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:stretch;margin-inline:calc(-.5 * var(--space))}
+.job-map .jm-node{
+ position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ padding:11px 9px;min-height:73px;gap:4px;margin:0 calc(.5 * var(--space));
+ color:var(--ink);box-shadow:var(--lift);border-radius:10px;border:1px solid var(--edge);background:var(--paper);
+ transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.job-map .jm-tier-0 .jm-node{margin:auto;min-width:53%;max-width:90%;padding-inline:19px}
+.job-map .jm-node .jm-level{font-size:12px;line-height:16px;font-weight:510;color:var(--faint);letter-spacing:.006em}
+.job-map .jm-node .jm-task{display:block;font-size:15px;font-weight:565;line-height:1.28;text-wrap:balance;max-width:100%}
+.job-map .jm-tier-0 .jm-task{font-size:16px}
+.job-map .jm-node[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--accent) 10%,var(--paper));border-color:var(--accent);box-shadow:0 0 0 .4px var(--accent),0 2px 10px color-mix(in srgb,var(--accent) 9%,transparent)}
+.job-map .jm-node[aria-pressed=true] .jm-level{color:var(--accent)}
+.job-map .jm-node[aria-pressed=true] .jm-level:before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin:0 5px 2px 0}
+.job-map .jm-node:before,.job-map .jm-node:after{content:'';width:7px;height:7px;position:absolute;left:50%;border:1.5px solid var(--line);background:var(--paper);border-radius:50%;transform:translateX(-50%)}
+.job-map .jm-node:before{top:-4px}
+.job-map .jm-node:after{bottom:-4px}
+.job-map .jm-node[data-in]:before,.job-map .jm-node[data-out]:after{border-color:var(--accent);background:var(--accent)}
+.job-map .jm-tier-0 .jm-node:before,.job-map .jm-tier-2 .jm-node:after{display:none}
+.job-map .jm-lines{margin-inline:calc(-.5 * var(--space));height:48px;display:block;position:relative;z-index:0}
+.job-map .jm-lines svg{display:block;width:100%;height:100%;overflow:visible}
+.job-map .jm-lines path{fill:none;stroke:var(--line);stroke-width:1.35;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:stroke .14s linear}
+.job-map .jm-lines path[data-lit]{stroke:var(--accent);stroke-width:1.8}
+.job-map .jm-help{font-size:13px;font-weight:430;line-height:1.4;color:var(--faint);display:flex;gap:7px;align-items:center;justify-content:center;text-align:center;padding:0 var(--gutter) 18px}
+.job-map .jm-help svg{flex-shrink:0;width:15px;height:15px}
+.job-map .jm-readout{border-top:1px solid var(--edge);padding:19px var(--gutter) 20px;background:var(--paper);border-radius:0 0 15px 15px}
+.job-map .jm-detail{display:grid;gap:6px;align-content:start}
+.job-map .jm-detail[hidden]{display:none}
+.job-map .jm-detail>strong{font-size:17px;font-weight:615;line-height:1.35;color:var(--ink);text-wrap:balance}
+.job-map .jm-text{display:block;color:var(--text);font-size:15px;line-height:1.53;text-wrap:pretty}
+.case-page .study-block .jm-test{border-top:1px solid var(--hair);margin:22px 0 0;padding:18px 0 0}
+.case-page .study-block .jm-test summary{display:flex;align-items:baseline;justify-content:space-between;gap:14px;cursor:pointer;color:var(--heading);font-size:17px;line-height:1.38;font-weight:590;list-style:none;padding-bottom:10px}
+.jm-test summary::-webkit-details-marker{display:none}
+.jm-test summary:after{content:'+';font-size:22px;font-weight:400;line-height:1;color:var(--marker)}
+.jm-test[open] summary:after{content:'−'}
+@media(hover:hover){
+ .job-map .jm-node:hover{border-color:var(--accent)}
+}
+@media(max-width:680px){
+ .case-page .case-study .study-block .research-methods dd{font-size:15px}
+ .case-page .job-map{--space:9px;--gutter:13px;margin-top:14px}
+ .job-map .jm-node{padding:7px 5px;min-height:68px;gap:3px;border-radius:8px}
+ .job-map .jm-tier-1{padding:0}
+ .job-map .jm-tier-0 .jm-node{padding-inline:9px;max-width:94%;min-width:74%;min-height:56px}
+ .job-map .jm-lines{height:30px}
+ .job-map .jm-node .jm-task{font-size:14px}
+ .job-map .jm-tier-0 .jm-task{font-size:15px}
+ .job-map .jm-node .jm-level{font-size:11.5px}
+ .job-map .jm-canvas{padding:15px var(--gutter) 12px}
+ .job-map .jm-help{font-size:12px;gap:6px;padding:0 8px 12px}
+ .job-map .jm-readout{padding:14px 14px 16px}
+ .job-map .jm-detail>strong{font-size:16px}
+}
+@media(max-width:405px){
+ .case-page .job-map{--space:7px;--gutter:9px}
+ .job-map .jm-tier-2 .jm-task{font-size:13px}
+}
+@media(max-width:359px){
+ .case-page .job-map{--space:5px;--gutter:6px}
+ .job-map .jm-tier-2 .jm-task{font-size:12px;overflow-wrap:anywhere}
+ .job-map .jm-tier-1 .jm-task{font-size:13px}
+ .job-map .jm-node{padding-inline:3px}
+ .job-map .jm-help svg{display:none}
+}
+@media(max-width:680px) and (max-height:730px){
+ .job-map .jm-lines{height:24px}
+ .job-map .jm-canvas{padding-block:11px 9px}
+ .job-map .jm-help{padding-bottom:9px}
+ .job-map .jm-readout{padding-block:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){.job-map .jm-node,.job-map .jm-lines path{transition:none}}
+
+.case-page .study-block .read-compare{color:var(--heading);display:block;width:100%;margin:19px 0 16px;padding:0 0 15px;border-bottom:1px solid var(--hair);font-size:15px;line-height:1.4;letter-spacing:-.012em}
+.read-compare *{box-sizing:border-box}
+.read-compare button{font:inherit;text-align:inherit;background:none;cursor:pointer;color:inherit;margin:0;box-shadow:none;padding:0;border:0}
+.read-compare button:focus-visible{outline:2px solid var(--marker);outline-offset:3px}
+.read-compare .layout-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.read-compare .layout-choices button{display:grid;grid-template-columns:1fr;gap:10px;justify-items:stretch;align-content:start;color:var(--subtle);line-height:1.28;font-size:14px;font-weight:510;text-align:left}
+.read-compare .layout-choices button[aria-pressed=true]{color:var(--marker);font-weight:620}
+.read-compare .mini-layout{height:94px;display:grid;grid-template-columns:var(--left,1fr) 1fr;border:1px solid var(--hair);border-radius:8px;gap:6px;padding:9px;background:color-mix(in srgb,var(--heading) 3%,transparent);transition:border-color .15s,background .15s}
+.read-compare .layout-choices button:hover .mini-layout{border-color:currentColor}
+.read-compare .layout-choices button[aria-pressed=true] .mini-layout{border-color:var(--marker);background:color-mix(in srgb,var(--marker) 5%,transparent);box-shadow:0 0 0 .4px var(--marker)}
+.read-compare .mini-layout i{position:relative;display:block;min-width:0;height:100%}
+.read-compare .mini-layout i:first-child{background:repeating-linear-gradient(0deg,transparent 0 17%,var(--hair) 17% 19.5%,transparent 19.5% 20%)}
+.read-compare .mini-layout i:first-child:before{content:'';position:absolute;top:40%;left:0;right:0;height:19%;background:currentColor;opacity:.65;border-radius:2px}
+.read-compare .mini-layout i:last-child{border:1px solid var(--hair);border-radius:4px;background:color-mix(in srgb,var(--heading) 5%,transparent);overflow:hidden}
+.read-compare .mini-layout i:last-child:before{content:'';position:absolute;left:8%;top:12%;width:57%;height:8%;border-radius:2px;background:currentColor;opacity:.95}
+.read-compare .mini-layout i:last-child:after{content:'';position:absolute;inset:32% 8% 12%;background:linear-gradient(to bottom, var(--hair) 0 11%,transparent 11% 22%,var(--hair) 22% 33%,transparent 33% 52%,var(--hair) 52%);border-radius:1px}
+.read-compare .mini-layout.wide{grid-template-columns:1fr}
+.read-compare .mini-layout.wide i:first-child{display:none}
+.read-compare .mini-layout.narrow{--left:2.2fr}
+.read-compare .layout-note{margin-top:12px;min-height:1.4em;font-size:15px;line-height:1.45;color:var(--subtle)}
+.case-page .read-compare .risk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.read-compare .risk-head>span{font-size:13px;color:var(--subtle)}
+.read-compare .risk-head div{display:inline-flex;gap:15px}
+.read-compare .risk-head button{font-size:14px;min-height:37px;display:flex;align-items:center;font-weight:520;position:relative;letter-spacing:-.01em;border-radius:0;color:var(--subtle)}
+.read-compare .risk-head button[aria-pressed=true]{color:var(--marker);box-shadow:inset 0 -2px var(--marker)}
+.read-compare .risk-head button:hover{color:var(--marker)}
+.read-compare .risk-row{display:grid;align-items:center;grid-template-columns:111px minmax(0,1fr) 29px;gap:12px;margin:12px 0;font-size:15px}
+.read-compare .risk-row:last-child{margin-bottom:5px}
+.read-compare .risk-row .risk-bar{height:10px;background:color-mix(in srgb,var(--heading) 10%,transparent);border-radius:2px;overflow:hidden}
+.read-compare .risk-bar>i{background:var(--marker);height:100%;display:block;border-radius:2px;transition:width .24s ease}
+.read-compare .risk-row b{text-align:right;font-size:17px;font-variant-numeric:tabular-nums;font-weight:580}
+.read-compare .risk-row span{font-weight:500;letter-spacing:-.02em}
+.case-page .study-block .scene-dates{padding:0;margin:13px 0 14px;display:grid;font-size:15px;line-height:1.45;color:var(--heading)}
+.scene-dates>div{display:grid;grid-template-columns:105px 1fr;gap:14px;position:relative;padding:8px 0 8px 21px}
+.scene-dates>div:before{content:'';position:absolute;left:1px;top:15px;width:7px;height:7px;background:var(--marker);border-radius:50%}
+.scene-dates>div:first-child:before{opacity:.55}
+.scene-dates>div:first-child:after{content:'';position:absolute;top:24px;bottom:-13px;left:4px;width:1px;background:var(--hair)}
+.scene-dates dt,.scene-dates dd{font:inherit;margin:0;text-align:left;padding:0}
+.scene-dates dt{font-weight:590}.scene-dates dd{color:var(--subtle)}
+.case-page .study-block>p strong{font-weight:610;color:var(--heading)}
+.case-page .project-overview .project-team{margin-top:12px}
+.case-page .case-study .cp-tip span{overflow:visible;text-overflow:unset;white-space:normal}
+.case-page .copilot-states-grid{margin-top:0}
+.case-page .case-study>.copilot-impact{padding-bottom:0}
+.case-page .case-study .track-figure>figcaption,.case-page .case-study .ba-compare-caption{margin-top:0}
+.site-footer--case .case-mail{font:inherit;color:var(--heading);font-size:16px;background:none;border:0;padding:13px 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto}
+.site-footer--case .case-mail svg{width:17px;height:17px}
+.site-footer--case .case-mail:hover{color:var(--copilot-label,#cc2470)}
+@media(max-width:620px){
+ .case-page .study-block .read-compare{margin:12px 0 14px;padding-bottom:13px}
+ .read-compare .layout-choices{gap:9px}
+ .read-compare .layout-choices button{font-size:13px;gap:8px}
+ .read-compare .mini-layout{height:65px;padding:6px;gap:4px;border-radius:6px}
+ .read-compare .layout-note{font-size:14px;min-height:2.9em}
+ .read-compare .risk-row{font-size:14px;gap:9px;grid-template-columns:96px minmax(0,1fr) 23px;margin:10px 0}
+ .read-compare .risk-row b{font-size:16px}
+ .read-compare .risk-head>span{font-size:12px}
+ .read-compare .risk-head div{gap:11px}
+ .read-compare .risk-head button{font-size:13px;min-height:40px}
+ .case-page .read-compare .risk-head{gap:2px 9px;margin-bottom:8px}
+ .case-page .study-block .scene-dates{font-size:14px}
+ .scene-dates>div{grid-template-columns:79px 1fr;gap:7px;padding-left:17px}
+ .case-page .case-study>figure+.study-stack:has(.study-block){margin-top:10px}
+ .case-page .case-study .cp-demo:not(.cp-live) .cp-tip{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.read-compare *{transition:none!important}}
+.site-footer--case .case-mail span{display:none}
+.site-footer--case .case-mail.is-copied span{display:inline}
+.site-footer--case .case-mail.is-copied svg{display:none}
+@media(max-width:440px){.site-footer--case .case-mail{font-size:14px;flex-wrap:wrap}}
+</style>
+</head>
   <body>
     <div class="site-controls">
       <div class="theme-switch liquid-metal-border liquid-metal-border--hover" role="radiogroup" aria-label="Theme"><button class="theme-btn" type="button" role="radio" data-theme-set="light" aria-label="White theme" title="White"></button><button class="theme-btn" type="button" role="radio" data-theme-set="dark" aria-label="Black theme" title="Black"></button></div>
       <div class="lang-switch lang-switch--conditional" role="group" aria-label="Language">
-        <a class="lang-btn" href="https://annademeshko.com/ru/copilot/?v=air9" data-lang-set="ru" aria-pressed="false">RU</a>
-        <a class="lang-btn" href="/copilot/?v=air9" data-lang-set="en" aria-pressed="true">EN</a>
+        <a class="lang-btn" href="/ru/copilot/?v=air10" data-lang-set="ru" aria-pressed="false">RU</a>
+        <a class="lang-btn" href="/copilot/?v=air10" data-lang-set="en" aria-pressed="true">EN</a>
       </div>
     </div>
 
     <main class="page case-page copilot-case" aria-label="CoPilot case study"><article class="case-study">
-<header class="case-hero"><h1>Reducing scan triage time without compromising security</h1><p class="case-hero-lead">CoPilot is a commercial AppSec product that uses AI to help security analysts distinguish real vulnerabilities from false positives. I owned the design from discovery to implementation review.</p><p class="case-meta">2025 · Product Designer · In production</p></header>
+<header class="case-hero"><h1>What if a dismissed finding comes back?</h1><p class="case-hero-lead">An analyst dismissed a finding last week. A new scan has flagged the same component again. As the sole designer on CoPilot, I designed the workflow from starting a scan to reviewing the AI recommendation and recording a decision.</p><p class="case-meta">2025 · Product Designer · In production</p></header>
 <div class="study-stack">
   <section class="project-overview" aria-labelledby="project-overview-title">
     <h2 id="project-overview-title">Project overview</h2>
@@ -272,31 +461,31 @@
       <h3>Cross-functional team</h3>
       <ul>
         <li class="project-person project-person--me">
-          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 18.7 5.9 16.6 3 3l13.6 2.9 2.1 6.8"/><path d="m3.5 3.5 6.3 6.3"/><circle cx="11" cy="11" r="1.8"/><path d="m12.5 18.5 6-6L21 15l-6 6-2.5-2.5Z"/></svg></span>
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 18.7 5.9 16.6 3 3l13.6 2.9 2.1 6.8"></path><path d="m3.5 3.5 6.3 6.3"></path><circle cx="11" cy="11" r="1.8"></circle><path d="m12.5 18.5 6-6L21 15l-6 6-2.5-2.5Z"></path></svg></span>
           <span>Designer</span>
           <small>My role</small>
         </li>
         <li class="project-person">
-          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/></svg></span>
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"></rect><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="M9 11h6m-6 4h6"></path></svg></span>
           <span>PM</span>
         </li>
         <li class="project-person">
-          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6m5 6V10m5 10v-8m5 8V5M4 10l5-5 5 3 6-5"/></svg></span>
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6m5 6V10m5 10v-8m5 8V5M4 10l5-5 5 3 6-5"></path></svg></span>
           <span>Analyst</span>
         </li>
         <li class="project-person">
-          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8M8 9l-2 2 2 2m8-4 2 2-2 2"/></svg></span>
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M12 17v4m-4 0h8M8 9l-2 2 2 2m8-4 2 2-2 2"></path></svg></span>
           <span>Frontend</span>
         </li>
         <li class="project-person">
-          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+          <span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg></span>
           <span>Backend</span>
         </li>
       </ul>
     </div>
   </section>
 </div>
-<section class="copilot-impact" aria-label="Business impact"><div><p class="eyebrow">Measured outcome</p><p class="copilot-impact-value">~60<span>%</span></p><p>Less time spent triaging a scan</p></div><div class="copilot-impact-context"><p class="copilot-impact-time">6–8h <span>→</span> 2–3h</p><p>Reported by analysts using task-tracker records before and after the new product was introduced. The combined AI workflow reduced manual review time, creating capacity for more security work.</p></div></section>
+<section class="copilot-impact" aria-label="Analyst estimate"><div><p class="eyebrow">Analyst estimate</p><p class="copilot-impact-value">~60<span>%</span></p><p>less time per review</p></div><div class="copilot-impact-context"><p class="copilot-impact-time">6–8h <span>→</span> 2–3h</p><p>Time to review a large scan before and after CoPilot.</p></div></section>
 <figure class="theme-compare-wrap">
           <div class="theme-compare" data-theme-compare>
             <span class="compare-dark air-preview" data-air-preview="night" role="img" aria-label="CoPilot in dark theme: report list and vulnerability review"></span>
@@ -306,57 +495,98 @@
             <input class="theme-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare light and dark theme">
             <span class="theme-compare-handle" aria-hidden="true"></span>
           </div>
-          <figcaption class="theme-compare-caption">Drag the slider to compare the light and dark themes. The screens below follow the site theme. The interactive prototypes below use sample data.</figcaption>
+
         </figure>
-<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Context</p><h2>From manual security review to AI-assisted triage</h2><p>CoPilot is part of the AppSec Solutions ecosystem, a commercial B2B platform for application security. Security scanners can return hundreds of findings, including false positives. Analysts must verify which vulnerabilities are real before deciding what needs attention.</p><p>A large scan took 6–8 hours to review. The business goal was to reduce manual effort and increase review capacity without compromising the reliability or traceability of security decisions.</p></section></div>
-<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Discovery</p><h2>Understanding the analysts’ workflow</h2><p>Alongside the technical brief, I interviewed analysts and explored scenarios with the team. I identified three recurring issues: context switching, fragmented evidence and difficulty verifying AI results. These became the focus of my design work.</p></section></div>
-<figure class="cp-demo" id="demo-report" data-scene="report"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Select a report or open a finding by name</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Select a report or open a finding by name" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=9#view=report"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></figure>
-<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Hypotheses & decisions</p><h2>Make faster decisions, not automatic ones</h2><p>Working with analysts, I explored how a unified workspace could reduce context switching and how visible evidence could make AI conclusions easier to verify.</p><div class='copilot-tradeoffs'><p><strong>One verdict vs. separate signals</strong> — I separated predictions and explanations so uncertainty remained visible.</p><p><strong>Automatic closure vs. expert review</strong> — we retained human decisions and their history. The cost of a missed vulnerability outweighed the convenience of automatic closure.</p></div></section></div>
-<figure class="cp-demo" id="demo-parameters" data-scene="parameters"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Open a finding, then confirm or reject it</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Open a finding, then confirm or reject it" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=9#view=parameters"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></figure>
-<figure class="copilot-detail-figure theme-shot">
-          <button class="cp-cut cp-data" type="button" data-show="parameters" data-jump="parameters"><strong>Parameters <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></strong><span><em>Type</em><b>SCA Security</b></span><span><em>Status</em><b>In review</b></span><span><em>State</em><b>Detected</b></span><span><em>Severity</em><b>Critical</b></span><span><em>Found by</em><b>HUB Engine</b></span><span><em>Scope</em><b>Test</b></span><span><em>Module</em><b>checkout</b></span><span><em>Language</em><b>Java</b></span><span><em>Codebase</em><b>#4715 checkout-api</b></span><span><em>Branch</em><b>main</b></span><span><em>Created</em><b>30 Sept 2024</b></span><span><em>Updated</em><b>8 Oct 2024 · 17:02</b></span><strong>Latest review</strong><span><em>Reviewer</em><b>Alex Kim</b></span><span><em>Decision</em><b>In review</b></span><span><em>Note</em><b>Reopened for review after a new scan.</b></span></button>
-          <figcaption>Evidence and decision history stay together in one place.</figcaption>
-        </figure>
-<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Prioritization</p><h2>Balance user value, effort and security</h2><p>I worked with backend engineers to understand data structures and feasibility. With the team, I weighed feature value and current user needs against development time and cost. We simplified or deferred lower-priority functionality without compromising security.</p><p>For example, selectable check depth supported both quick triage and deeper investigation rather than requiring full processing every time.</p></section></div>
-<figure class="cp-demo" id="demo-setup" data-scene="setup"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Choose a mode and select Check report</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Choose a mode and select Check report" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=9#view=setup"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></figure>
-<figure class="cp-demo" id="demo-reports" data-scene="reports"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Open a report at any processing stage</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Open a report at any processing stage" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=9#view=reports"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></figure>
-<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Validation</p><h2>Refine the workflow with analysts</h2><p>I ran three rounds of usability testing. Following the second round, we refined the solution in response to user feedback, focusing on the analysts’ actual workflow. The aim was to keep relevant evidence and review context accessible while making the AI results easier to assess.</p></section></div>
-<figure class="cp-demo" id="demo-ignore" data-scene="ignore"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Confirm the action or cancel it</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Confirm the action or cancel it" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=9#view=ignore"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></figure>
-<div class="study-stack"><div class="copilot-sequence copilot-sequence--actions"><figure class="theme-shot">
-              <div class="copilot-detail-card">
-                <div class="cp-cut cp-action"><strong>Ignore for next scan</strong><span>Do you confirm that the current object will be ignored in the following scans?</span><div><button type="button" data-show="ignore" data-jump="success">Ignore</button><button type="button" data-show="ignore" data-jump="cancel">Cancel</button></div></div>
-              </div>
-              <figcaption>The consequence is explicit before confirmation.</figcaption>
-            </figure><figure class="theme-shot">
-              <div class="copilot-detail-card">
-                <button type="button" class="cp-cut cp-action cp-toast" data-show="ignore" data-jump="success"><strong><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-4-7M8 11l4 4 9-10"/></svg> Success</strong><span>Object #1902 : apache-log4j : log4j : 1.2.14 will be ignored in the following scans.</span></button>
-              </div>
-              <figcaption>The product confirms that the rule applies to following scans.</figcaption>
-            </figure></div></div>
-<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Implementation & quality</p><h2>Design for failure, not just success</h2><p>Incomplete processing and errors are normal in asynchronous security workflows. I defined a shared state model that keeps partial results accessible and makes recovery understandable, reducing the need to restart work unnecessarily.</p><p>I initiated custom components, extended existing states and documented usage rules for other designers. I presented decisions to the Product Owner and reviewed the implemented interfaces with frontend engineering.</p></section></div>
-<figure class="cp-demo" id="demo-failure" data-scene="failure"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Review RL and LLM results or restart the check</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Review RL and LLM results or restart the check" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=9#view=failure"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></figure>
-<figure class="copilot-detail-figure theme-shot">
-          <div class="cp-cut cp-process"><button type="button" data-show="reports" data-jump="processing" data-index="100"><span>253</span><i class="cp-track" data-n="0"><i></i><i></i><i></i></i><strong>Waiting</strong><span>–</span><span>–</span><span>HUB mini</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" data-show="reports" data-jump="processing" data-index="102"><span>251</span><i class="cp-track" data-n="1"><i></i><i></i><i></i></i><strong>RL in progress</strong><span>–</span><span>–</span><span>HUB mini</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" data-show="reports" data-jump="processing" data-index="103"><span>250</span><i class="cp-track" data-n="2"><i></i><i></i><i></i></i><strong>LLM in progress</strong><span>–</span><span>–</span><span>HUB mini</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" data-show="reports" data-jump="processing" data-index="104"><span>249</span><i class="cp-track" data-n="3"><i></i><i></i><i></i></i><strong>Advice service in progress</strong><span>67%</span><span>98%</span><span>HUB mini</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" data-show="reports" data-jump="processing" data-index="105"><span>248</span><i class="cp-track" data-n="4"><i></i><i></i><i></i></i><strong>Completed</strong><span>78%</span><span>70%</span><span>SARIF</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" data-show="reports" data-jump="processing" data-index="107"><span>246</span><i class="cp-track" data-n="5"><i></i><i></i><i></i></i><strong>Failed</strong><span>73%</span><span>88%</span><span>SARIF</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-          <figcaption>One state model shows both the current stage and the status of each step.</figcaption>
-        </figure>
-<figure class="copilot-system-figure theme-shot">
-          <div class="cp-cut cp-system"><div class="cp-switch"><button type="button" aria-pressed="false" data-state="0">Waiting</button><button type="button" aria-pressed="false" data-state="1">In progress</button><button type="button" aria-pressed="true" data-state="2">Completed</button><button type="button" aria-pressed="false" data-state="3">Skipped</button><button type="button" aria-pressed="false" data-state="4">Failed</button><button type="button" aria-pressed="false" data-state="5">Broken</button></div><div class="cp-sample" aria-live="polite"></div></div>
-          <figcaption>Reusable semantic states instead of one-off solutions for every screen.</figcaption>
-        </figure>
+<div class="study-stack"><section class="study-block copilot-editorial" aria-labelledby="research">
+<p class="eyebrow">Research</p>
+<h2 id="research">When a previous decision expires</h2>
+<p>I traced a repeat review of finding #1902. The team had used a library for testing and left it out of the last release. The analyst now has to check the contents of the new build and explain the decision to a teammate.</p>
+<dl class="research-methods">
+<div><dt>Competitive analysis</dt><dd>I looked at how GitHub Code Scanning ties an alert to a line of code and how SonarQube presents activity and comments. In CoPilot I kept both sources of evidence within the finding.</dd></div>
+<div><dt>User research</dt><dd>One participant in a published study of static analysis users described how a new problem could resemble a familiar false positive. I wanted reviewers to see why a previous analyst had dismissed the finding.</dd></div>
+<div><dt>Systems analysis</dt><dd>I used the systems analyst’s specifications to separate the status of a report, each analysis stage and the finding itself. That distinction lets reviewers see both the available evidence and the human decision.</dd></div>
+</dl>
+</section></div>
+<div class="study-stack"><section class="study-block copilot-editorial job-section" aria-labelledby="job-graph">
+<p class="eyebrow">Job Graph</p>
+<h2 id="job-graph">Why revisit an earlier decision?</h2>
+<p>I expected the previous rationale to help analysts spot changes in a new build and explain their decision to a teammate.</p>
+<div class="job-map" role="group" aria-label="Jobs a security analyst performs when a finding returns"><div class="jm-frame">
+<div class="jm-canvas">
+<div class="jm-flow jm-tier-0" style="--n:1"><button type="button" class="jm-node" id="job-0" aria-pressed="false" aria-controls="job-note" aria-description="Team objective"><span class="jm-level" lang="en">Big Job</span><span class="jm-task">Reduce release risk</span></button></div>
+<div class="jm-lines" aria-hidden="true"><svg viewBox="0 0 600 48" preserveAspectRatio="none"><path data-source="0" data-target="1" d="M300 0 C300 29 150 19 150 48" data-lit/><path data-source="0" data-target="2" d="M300 0 C300 29 450 19 450 48" data-lit/></svg></div>
+<div class="jm-flow jm-tier-1" style="--n:2"><button type="button" class="jm-node" id="job-1" aria-pressed="false" aria-controls="job-note" aria-description="Purpose — Reduce release risk"><span class="jm-level" lang="en">Core Job</span><span class="jm-task">Reassess the finding</span></button><button type="button" class="jm-node" id="job-2" aria-pressed="false" aria-controls="job-note" aria-description="Purpose — Reduce release risk"><span class="jm-level" lang="en">Core Job</span><span class="jm-task">Explain the decision to a teammate</span></button></div>
+<div class="jm-lines" aria-hidden="true"><svg viewBox="0 0 600 48" preserveAspectRatio="none"><path data-source="1" data-target="3" d="M150 0 C150 29 100 19 100 48"/><path data-source="1" data-target="4" d="M150 0 C150 29 300 19 300 48" data-lit/><path data-source="2" data-target="4" d="M450 0 C450 29 300 19 300 48" data-lit/><path data-source="2" data-target="5" d="M450 0 C450 29 500 19 500 48"/></svg></div>
+<div class="jm-flow jm-tier-2" style="--n:3"><button type="button" class="jm-node" id="job-3" aria-pressed="false" aria-controls="job-note" aria-description="Purpose — Reassess the finding"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Check the build</span></button><button type="button" class="jm-node" id="job-4" aria-pressed="true" aria-controls="job-note" aria-description="Purpose — Reassess the finding · Explain the decision to a teammate"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Review history</span></button><button type="button" class="jm-node" id="job-5" aria-pressed="false" aria-controls="job-note" aria-description="Purpose — Explain the decision to a teammate"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Record a reason</span></button></div>
+</div><div class="jm-help"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 4-4.5 1.5L9 15zM4 1v1.5M1 4h1.5M1.8 1.8l1 1M9 2 7.7 3.3M2 9l1.3-1.3"/></svg><span>Select a job to see the design decision</span></div>
+<div class="jm-readout" id="job-note" aria-live="polite" aria-atomic="true">
+<div class="jm-detail" role="group" aria-labelledby="job-0" hidden><strong>Where CoPilot’s role ends</strong><span class="jm-text">The analyst reviews findings and records decisions. The release team decides whether to ship. They need to know which checks have finished before they can make that call.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-1" hidden><strong>Verify the AI prediction against the code</strong><span class="jm-text">I kept the queue on the left and the code and finding details on the right. Analysts can examine the evidence and return to the same report.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-2" hidden><strong>What the next reviewer will see</strong><span class="jm-text">The history records the status, reviewer and time. I added a field where reviewers can explain what evidence informed their decision.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-3" hidden><strong>Is the Test label enough?</strong><span class="jm-text">The label tells us why the library was added. The analyst still has to check the current build. They can leave a question in the comments and keep the finding in review.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-4"><strong>Two histories for one finding</strong><span class="jm-text">I separated the two histories. Detection history shows when the component reappeared. Decision history shows why the analyst dismissed the earlier finding.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-5" hidden><strong>Checking both boxes leaves the finding open</strong><span class="jm-text">I separated evidence checks from the final decision. When analysts confirm or reject a finding, they can explain what they verified in the new build.</span></div>
+</div></div></div>
+</section></div>
+<div class="study-stack"><section class="study-block copilot-editorial" aria-labelledby="prototype">
+<p class="eyebrow">Prototyping</p>
+<h2 id="prototype">Where should the details open?</h2>
+<p>I compared three layouts using the same finding. I checked how much code was visible and whether reviewers could return to the report without searching for it again.</p>
+<div class="read-compare" data-case-compare="layouts" role="group" aria-label="Compare layouts"><div class="layout-choices"><button type="button" aria-pressed="false" data-variant="wide" data-note="The full code excerpt fits, but the report queue is hidden." aria-controls="demo-details"><span class="mini-layout wide" aria-hidden="true"><i></i><i></i></span><span>Full screen</span></button><button type="button" aria-pressed="false" data-variant="narrow" data-note="The queue stays visible. The facts take three rows and push the source down." aria-controls="demo-details"><span class="mini-layout narrow" aria-hidden="true"><i></i><i></i></span><span>Narrow panel</span></button><button type="button" aria-pressed="true" data-variant="split" data-note="The selected report, previous decision and source are all visible." aria-controls="demo-details"><span class="mini-layout split" aria-hidden="true"><i></i><i></i></span><span>Split view</span></button></div><div class="layout-note" aria-live="polite">The selected report, previous decision and source are all visible.</div></div>
+<p>Full screen gave the code room but hid the queue. On a 1,440-pixel display, the narrow panel wrapped the parameters across three rows instead of two, pushing code below the fold.</p>
+<p>I chose <strong>two resizable panels</strong>. The report stays selected on the left. The analyst can make more room for source code or decision history on the right.</p>
+</section></div>
+<figure class="cp-demo" id="demo-details" data-scene="details"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Check the source</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Check the source" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=12#view=details"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></figure>
+<div class="study-stack"><section class="study-block copilot-editorial" aria-labelledby="testing">
+<p class="eyebrow">Scenario analysis · Sample data</p>
+<h2 id="testing">When to keep a finding in review</h2>
+<p>I used two events from a single finding in the prototype. The original decision applied to one specific build.</p>
+<dl class="scene-dates">
+ <div><dt>1 October</dt><dd>The analyst rejected the finding. The component did not ship.</dd></div>
+ <div><dt>8 October</dt><dd>A new scan flagged it again. The current build needs checking.</dd></div></dl>
+<p>I put the earlier reason beside the evidence checks. If the contents of the new build are unknown, the analyst can leave a question in the comments and resume later.</p>
+<p><strong>Checking the boxes doesn’t change the status.</strong> Analysts confirm or reject the finding separately and can add a note to explain why.</p>
+</section></div>
+<figure class="cp-demo" id="demo-review" data-scene="review"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Review finding #1902</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Review finding #1902" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=12#view=review"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></figure>
+<div class="study-stack"><section class="study-block copilot-editorial" aria-labelledby="setup">
+<p class="eyebrow">Working with engineering</p>
+<h2 id="setup">Choosing how much to run</h2>
+<p>We had about a month for the first release. The backend engineer and I mapped which stages could run independently and what each mode could return.</p>
+<p>I put the choice of scan mode beside the report selection. Analysts can run one engine for a quick assessment or use both engines and the advice service for a deeper review.</p>
+
+</section></div>
+<figure class="cp-demo" id="demo-setup" data-scene="setup"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Choose a scan mode</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Choose a scan mode" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=12#view=setup"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></figure>
+<figure class="cp-demo" id="demo-reports" data-scene="reports"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Open a report</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Open a report" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=12#view=reports"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></figure>
+<div class="study-stack"><section class="study-block copilot-editorial" aria-labelledby="stages">
+<p class="eyebrow">Progress</p>
+<h2 id="stages">Can a review start with partial results?</h2>
+<p>In report #246 both engines finished, but the advice service timed out. A single Failed label could suggest that the entire scan needed to run again.</p>
+<p>I gave each stage its own status. Analysts can open the RL and LLM results while recommendations are unavailable and decide whether to retry.</p>
+</section></div>
+<figure class="cp-demo" id="demo-failure" data-scene="failure"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Open the RL or LLM result</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Open the RL or LLM result" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=12#view=failure"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></figure>
 <div class="copilot-states-grid"><figure class="theme-shot">
-            <div class="cp-demo cp-small" id="demo-empty" data-scene="empty"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Run your first check</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Run your first check" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=9#view=empty"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
-            <figcaption>Empty: the first run explains where to start.</figcaption>
+            <div class="cp-demo cp-small" id="demo-empty" data-scene="empty"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>First run</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · First run" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=12#view=empty"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></div>
+
           </figure><figure class="theme-shot">
-            <div class="cp-demo cp-small" id="demo-clean" data-scene="clean"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Select another report</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Select another report" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=9#view=clean"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
-            <figcaption>Zero findings is a result, not a blank screen.</figcaption>
+            <div class="cp-demo cp-small" id="demo-clean" data-scene="clean"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>No findings</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · No findings" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=12#view=clean"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></div>
+
           </figure><figure class="theme-shot">
-            <div class="cp-demo cp-small" id="demo-loading" data-scene="loading"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Expand to watch reports load</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Expand to watch reports load" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=9#view=loading"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
-            <figcaption>Loading mirrors the table structure, so the screen doesn't jump.</figcaption>
+            <div class="cp-demo cp-small" id="demo-loading" data-scene="loading"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Loading</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Loading" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=12#view=loading"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></div>
+
           </figure><figure class="theme-shot">
-            <div class="cp-demo cp-small" id="demo-offline" data-scene="offline"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Retry the connection</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Retry the connection" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=9#view=offline"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
-            <figcaption>Connection error: a clear reason and one next step.</figcaption>
+            <div class="cp-demo cp-small" id="demo-offline" data-scene="offline"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Connection error</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="CoPilot · Connection error" loading="lazy" allow="clipboard-write" src="/assets/copilot-air-v8/app.html?v=12#view=offline"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></div>
+
           </figure></div>
-<div class="study-stack"><section class="study-block copilot-editorial"><p class="eyebrow">Business impact</p><h2>More review capacity, with decisions still accountable</h2><p>Analysts reported a reduction from 6–8 to 2–3 hours per large scan after rollout. This represents approximately 60% less review time and a potential reduction in operational effort. Financial savings and changes in overall throughput were not measured separately.</p><p><strong>What I learned:</strong> in AI security products, the strongest design decisions reduce the cost of manual work without removing the expert’s ability to understand and challenge the system.</p></section></div>
+<div class="study-stack"><section class="study-block copilot-editorial" aria-labelledby="outcome">
+<p class="eyebrow">Outcome</p>
+<h2 id="outcome">What remains after a review</h2>
+<p>I documented report and finding states in the design system for the first release. After implementation, the frontend engineer and I checked the behaviour against the designs.</p>
+<p>Analysts estimated that a large scan took 2–3 hours to review, down from 6–8. That estimate covers all of CoPilot. I’d evaluate the contribution of decision history separately.</p>
+<details class="jm-test"><summary>How I’d test decision history</summary>
+<p>I’d give analysts two comparable reports. One shows the previous reason immediately. The other requires opening the history. In both cases, the contents of the new build have changed.</p>
+<p>I’d first compare how often analysts spot the change and assess the finding correctly. Then I’d compare the time it takes to reach a decision they can justify.</p>
+</details>
+</section></div>
 </article></main>
 
     <footer class="site-footer site-footer--case">
@@ -374,14 +604,7 @@
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
         })();
       </script>
-      <nav class="contact-dock contact-dock--glass contact-dock--footer" aria-label="Контакты" data-aria-ru="Контакты" data-aria-en="Contacts">
-          <a class="dock-item" data-cv href="/assets/anna-demeshko-product-designer-en-20261215.pdf" target="_blank" rel="noreferrer"><svg class="dock-icon" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="dkNotes2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFEFEC"/></linearGradient><linearGradient id="dkNotes2t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE27A"/><stop offset="1" stop-color="#F6CB45"/></linearGradient><clipPath id="dkNotes2c"><rect width="56" height="56" rx="13"/></clipPath></defs><g clip-path="url(#dkNotes2c)"><rect width="56" height="56" fill="url(#dkNotes2b)"/><rect width="56" height="16.5" fill="url(#dkNotes2t)"/><line x1="4" y1="18.6" x2="54" y2="18.6" stroke="#BDBDB8" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 3"/><path d="M9 30h38M9 40.5h38" stroke="#CDCDC9" stroke-width="1.6" stroke-linecap="round"/></g><rect x=".5" y=".5" width="55" height="55" rx="12.5" fill="none" stroke="rgba(0,0,0,.06)"/></svg><span class="dock-label"><span data-lang="ru">Резюме</span><span data-lang="en">CV</span></span></a>
-          <span class="dock-divider" aria-hidden="true"></span>
-          <a class="dock-item" href="https://www.linkedin.com/in/anna-demeshko-534755238/" target="_blank" rel="noreferrer"><img class="dock-icon" src="/assets/contacts/linkedin.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">LinkedIn</span><span data-lang="en">LinkedIn</span></span></a>
-          <a class="dock-item" href="https://t.me/annademeshko" target="_blank" rel="noreferrer"><img class="dock-icon" src="/assets/contacts/telegram.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Telegram</span><span data-lang="en">Telegram</span></span></a>
-          <a class="dock-item" data-booking-link href="https://calendly.com/annademeshko-v/let-s-discuss-your-design-project" target="_blank" rel="noopener noreferrer" aria-label="Book a Meeting" data-aria-ru="Забронировать встречу" data-aria-en="Book a Meeting"><img class="dock-icon" src="/assets/contacts/booking-dark.svg" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Забронировать встречу</span><span data-lang="en">Book a Meeting</span></span></a>
-          <button class="dock-item" type="button" data-copy-email="annademeshko.v@gmail.com" aria-label="Email: annademeshko.v@gmail.com"><img class="dock-icon" src="/assets/contacts/mail.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Почта</span><span data-lang="en">Email</span></span><span class="dock-label dock-label--done"><span data-lang="ru">Скопировано</span><span data-lang="en">Copied</span></span></button>
-        </nav>
+      <button class="case-mail" type="button" aria-label="Copy email annademeshko.v@gmail.com" data-copy-email="annademeshko.v@gmail.com">annademeshko.v@gmail.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1"/></svg><span role="status">Copied</span></button>
     </footer>
 
     <div class="bottom-fade" aria-hidden="true"></div>
@@ -455,7 +678,7 @@
       })();
     </script>
     <!-- End Cloudflare Web Analytics -->
-  
+
     <script>
       (function () {
         if (!document.documentElement.classList.contains("lang-switch-enabled")) return;
@@ -477,5 +700,47 @@
       })();
     </script>
       <script src="/language-position.js?v=20261102-reading-position2"></script>
-  </body>
+  <script>(()=>{
+ const root=document.querySelector('[data-case-compare]');
+ if(!root)return;
+ const buttons=[...root.querySelectorAll('button')];
+ const stage=document.getElementById('demo-details');
+ const note=root.querySelector('.layout-note');
+ const language=document.documentElement.lang;
+ let mode='split',custom=false;
+ function select(item){
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b===item))
+ }
+ function applyLayout(){
+  const f=stage?.querySelector('iframe'),w=f?.contentWindow;
+  if(!w||typeof w.ratio!=='function'||typeof w.full!=='function')return;
+  const pan=w.document.querySelector('#panels');
+  if(!pan)return;
+  if(!w.document.querySelector('.detailHeading')){w.pick(107);w.inspect(2)}
+  w.ratio(mode==='narrow'?69:49);
+  if(pan.classList.contains('full')!==(mode==='wide'))w.full()
+ }
+ for (const b of buttons)b.addEventListener('click',()=>{
+   select(b);
+   if(stage){
+    custom=true;mode=b.dataset.variant;note.textContent=b.dataset.note;
+    applyLayout()
+   }else{
+    const rows=[...root.querySelectorAll('.risk-row')];
+    const numbers=b.dataset.values.split(',').map(Number);
+    rows.forEach((row,i)=>{
+      row.querySelector('b').textContent=numbers[i];
+      row.querySelector('i').style.width=100*numbers[i]/50+'%';
+    });
+    root.querySelector('.risk-list').setAttribute('aria-label',b.textContent)
+   }
+ });
+ if(!stage)return;
+ stage.addEventListener('load',e=>{if(custom&&e.target.matches('iframe'))applyLayout()},true);
+ stage.querySelector('.cp-reset')?.addEventListener('click',()=>{
+   custom=false;mode='split';select(buttons[2]);note.textContent=buttons[2].dataset.note
+ });
+})();
+</script>
+</body>
 </html>

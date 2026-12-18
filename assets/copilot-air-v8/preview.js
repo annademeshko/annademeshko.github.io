@@ -12,7 +12,7 @@
     f.loading='lazy';
     f.title='CoPilot '+target.dataset.airPreview;
     f.style.cssText='display:block;position:absolute;inset:0;width:1536px;height:864px;transform-origin:0 0;max-width:none;max-height:none;pointer-events:none;border:0';
-    f.src='/assets/copilot-air-v8/app.html?v=9#view=parameters&still&theme='+target.dataset.airPreview;
+    f.src='/assets/copilot-air-v8/app.html?v=12#view=parameters&still&theme='+target.dataset.airPreview;
     target.replaceChildren(f);resize.observe(target);
  }
 })();

@@ -147,7 +147,7 @@ input::placeholder{color:var(--dim)}.input{color:var(--dim);gap:8px}.input input
 .count-face:after{content:attr(data-now);position:absolute;inset:0;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;text-align:inherit;white-space:nowrap}
 .ring .count-face{justify-self:center}
 .ring .count-face:after{left:50%;right:auto;transform:translateX(-50%)}
-.stat .count-face,.policy .count-face,.legend .count-face{float:right}
+.policy .count-face,.legend .count-face{float:right}
 .stat .count-face:after,.policy .count-face:after,.legend .count-face:after{right:0;left:auto}
 .kpiMain[data-do="kpi:0"] .big{min-width:4.95ch}
 .kpiMain[data-do="kpi:1"] .big{min-width:3.98ch}
@@ -185,3 +185,47 @@ input::placeholder{color:var(--dim)}.input{color:var(--dim);gap:8px}.input input
 
 @media(max-width:620px){.kpiMain[data-do="kpi:0"] .big{min-width:4.8ch}.kpiMain[data-do="kpi:1"] .big{min-width:3.9ch}}
 
+
+/* Findings in the selected severities and the application-wide total. */
+.stat .appCount{text-align:right;white-space:nowrap;color:var(--dim);font-weight:450}
+.stat .appCount b{color:var(--ink)}
+.barlist.filtered .stat{grid-template-columns:minmax(0,30%) 1fr 8.6em}
+.table .muted,.table td[data-col="6"]{color:var(--dim);font-weight:450}
+.table .included{font-weight:600}
+.table .current,.table td[data-col="6"] b{color:var(--link)}
+.table td[data-col="6"] b{font-weight:680}
+.sortApps{display:none}
+@media(min-width:1011px) and (max-width:1310px),(max-width:1010px){
+ .table th,.table td{padding-inline:5px}
+ .table{padding-inline:9px}
+}
+@media(min-width:1011px) and (max-width:1220px),(max-width:960px){
+ .table{padding:9px 16px}.sortApps{display:flex;align-items:center;justify-content:space-between;color:var(--dim)}
+ .sortApps select{font:inherit;font-weight:600;color:var(--ink);border:0;background:transparent;min-height:36px}
+ .sortApps option{background:var(--paper)}.sortApps button{font-size:18px;padding:4px 12px}
+ .table table,.table tbody{display:block}.table thead{display:none}
+ .table tr{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));align-items:center;row-gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+ .table td{border:0;padding:0;grid-column:span 2;text-align:center}
+ .table td[data-col="0"]{grid-area:1/1/2/6;text-align:left}
+ .table td[data-col="1"]{grid-area:1/6/2/8;color:var(--dim)}
+ .table td[data-col="6"]{grid-area:1/8/2/11;text-align:right}
+ .table td.included:before,.table td.muted:before{content:attr(data-field);display:block;letter-spacing:0;font-size:11px;font-weight:500;line-height:1.75}
+ .table td.included:before{color:var(--ink);font-weight:630}
+ .table td[data-col="7"]{text-align:left}
+ .table td[data-col="8"]{grid-column:span 3}
+ .table td[data-col="9"]{grid-column:span 1}
+ .table td[data-col="10"]{grid-column:span 4;text-align:right}
+ .table td[data-col="10"]:before{content:"Owner ";font-size:11px;color:var(--dim)}
+ .pagination{border-top:1px solid var(--line)}
+}
+@media(max-width:620px){
+ .barlist.filtered .stat{grid-template-columns:minmax(0,38%) 1fr 7.6em}
+ .drillCharts .stat span:first-child{white-space:normal;overflow-wrap:anywhere}
+ .drillCharts .stat{min-height:36px}.drillCharts .legend{min-width:0}
+ .drillCharts .heading{gap:7px}.drillCharts .heading small{font-size:11px}
+ .drillCharts .heading .dot{margin-right:4px}
+ .table{padding:7px 12px}.table td[data-col="0"] button{overflow-wrap:anywhere;white-space:normal}
+ .table td[data-col="10"]:before{display:none}
+ .table td[data-col="10"]{white-space:normal}
+ .filters [data-do="severities"]{max-width:100%;text-align:left}
+}

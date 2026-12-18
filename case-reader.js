@@ -6,13 +6,18 @@ const name=location.pathname.split('/').filter(Boolean).pop();
 const indexes={
  elsewhere:[[2,'Research','Исследование'],[3,'Product design','Логика продукта'],[4,'Interface','Интерфейс'],[5,'Key decision','Ключевое решение'],[6,'Payment status','Статусы'],[7,'Other scenarios','Другие сценарии']],
  remate:[[2,'Research','Исследование'],[3,'Find a match','Поиск игры'],[5,'Payments','Оплата'],[7,'Invitations','Приглашения'],[8,'Book a court','Бронь корта']],
- track:[[2,'UX audit','Аудит'],[3,'Priorities','Приоритеты'],[4,'Drill-down','Детализация'],[5,'Templates','Шаблоны'],[7,'Editing','Настройка'],[8,'States','Состояния']],
+ track:[[1,'Research','Исследование'],[2,'Chart details','Детализация'],[3,'Templates','Шаблоны'],[4,'Library','Библиотека'],[5,'Editing','Настройка'],[6,'States','Состояния']],
  nova:[[2,'Requirements','Требования'],[3,'Resume','Возврат'],[4,'Verification','Проверка'],[6,'Deposit','Депозит'],[7,'Validation','Прототип']],
- copilot:[[2,'Research','Исследование'],[3,'Decisions','Решения'],[4,'Priorities','Приоритеты'],[5,'Testing','Тестирование'],[6,'Delivery','Реализация']]
+ copilot:[[1,'Research','Исследование'],[2,'Review','Решение'],[3,'Scan mode','Режим проверки'],[4,'Stages','Статусы']]
 };
 if(!indexes[name])return;
+if (article.querySelector('h2#job-graph') && article.querySelector('h2#prototype')) {
+  const overview=indexes[name];
+  indexes[name]=[overview[0],[2,'Job Graph','Job Graph'],[3,'Prototype','Прототип'],
+    ...overview.slice(1).map(([i,en,r])=>[i+2,en,r])];
+}
 const heads=[...article.querySelectorAll('h2')];
-const links=[[0,'Overview','О проекте'],[1,'Context','Контекст'],...indexes[name],[heads.length-1,...(name==='elsewhere'?['Next steps','Что дальше']:['Outcome','Результат'])]];
+const links=[[0,'Overview','О проекте'],...(['track','copilot'].includes(name)?[]:[[1,'Context','Контекст']]),...indexes[name],[heads.length-1,...(name==='elsewhere'?['Next steps','Что дальше']:['Outcome','Результат'])]];
 const nav=document.createElement('nav');nav.id='reader';const label=ru?'Разделы':'Sections';nav.setAttribute('aria-label',ru?'Разделы кейса':'Case sections');
 nav.innerHTML='<button type="button" aria-expanded="false" aria-controls="chapters"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h.3M2 9h.3M2 14h.3M6 4h10M6 9h10M6 14h7"/></svg>'+label+'</button><div id="chapters" class="chapters"></div>';
 const btn=nav.firstChild,menu=nav.lastChild;const toggle=v=>btn.setAttribute('aria-expanded',String(v));
@@ -542,4 +547,45 @@ reduce.addEventListener('change',wake);
 new ResizeObserver(()=>update(true)).observe($('.panorama'));
 new MutationObserver(()=>update(true)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 addEventListener('resize',()=>update(true));addEventListener('scroll',update,{passive:true});addEventListener('load',()=>update(true));update(true);
+})();
+;(() => {
+ const map = document.querySelector('.job-map');
+ if (!map) return;
+ const jobs = [...map.querySelectorAll('.jm-node')];
+ const paths = [...map.querySelectorAll('path[data-source]')];
+ const details = [...map.querySelectorAll('.jm-detail')];
+ const branches = [[0,1,2,3,4,5],[0,2,3],[1,4,5],[0,2],[0,1,3,4],[1,5]];
+ function choose(index) {
+   const on = branches[index];
+   jobs.forEach((job,i)=>{
+     job.setAttribute('aria-pressed',String(i===index));
+     job.removeAttribute('data-in');job.removeAttribute('data-out');
+     details[i].hidden = i!==index;
+   });
+   paths.forEach((edge,i)=>{
+     edge.toggleAttribute('data-lit',on.includes(i));
+     if(!on.includes(i))return;
+     jobs[+edge.dataset.source].setAttribute('data-out','');
+     jobs[+edge.dataset.target].setAttribute('data-in','');
+   });
+ }
+ jobs.forEach((job,i)=>{
+   job.addEventListener('click',()=>{
+     choose(i);
+     if(!matchMedia('(max-width:680px)').matches) return;
+     const bottom=details[i].getBoundingClientRect().bottom;
+     const inset=window.visualViewport?.height || innerHeight;
+     const delta=Math.min(job.getBoundingClientRect().top-68,bottom+101-inset);
+     if(delta>0)window.scrollBy({top:Math.ceil(delta),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+   });
+   job.addEventListener('keydown',event=>{
+     if(event.altKey || event.ctrlKey || event.metaKey)return;
+     const nav={'ArrowRight':(i+1)%6,'ArrowLeft':(i+5)%6,'ArrowUp':[0,0,0,1,1,2][i],'ArrowDown':[1,3,5,3,4,5][i],'Home':0,'End':5};
+     if(!Object.hasOwn(nav,event.key))return;
+     event.preventDefault();
+     jobs[nav[event.key]].focus({preventScroll:true});
+     choose(nav[event.key]);
+   });
+ });
+ choose(4);
 })();

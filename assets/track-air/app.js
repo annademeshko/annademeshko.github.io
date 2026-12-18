@@ -74,6 +74,8 @@ const periodScale=()=>({'24h':.06,'7d':.32,'30d':1,'90d':2.13,Custom:range?Math.
 function rows(c={}){const f=c.use===false?{}:filters;return apps.filter((a,i)=>(!f.Ecosystem||a[1]===f.Ecosystem)&&(!f.Owner||a[10]===f.Owner)&&(!f.Fix||a[8]===f.Fix)&&(!f.Exploited||a[7])&&(!f.Repository||i%opts.Repository.length===opts.Repository.indexOf(f.Repository))&&(!f['Repository manager']||i%3===opts['Repository manager'].indexOf(f['Repository manager']))&&(!c.hide||a[8]!=='Fix available')).map(a=>{let r=a.slice(),k=c.fixed?parseInt(c.period.split(' ')[1])/30:periodScale();[2,3,4,5,6,7].forEach(i=>r[i]=Math.round(r[i]*k));r[6]=Math.max(r[6],r[2]+r[3]+r[4]+r[5]);return r})}
 function scale(c={}){return (c.fixed?parseInt(c.period.split(' ')[1])/30:periodScale())*(c.use===false||!Object.values(filters).some(Boolean)?1:rows(c).length/64)}
 const value=(a,i)=>i===4?a[6]-a[2]-a[3]-a[4]-a[5]:a[i+2];
+const countFor=(a,levels)=>levels.reduce((sum,i)=>sum+value(a,i),0);
+const sortedApps=(list,levels)=>list.filter(a=>countFor(a,levels)).sort((a,b)=>countFor(b,levels)-countFor(a,levels));
 const dot=color=>`<i class="dot" style="background:${color}"></i>`;
 const badge=(label,k='')=>`<span class="badge ${k}">${label}</span>`;
 function spark(i=0){
@@ -123,19 +125,21 @@ const noData=()=>`<div class="noData">${icon('search',25)}<b>No matching data</b
 function chart(c,full=false){
  let k=scale(c),id=c.id,ls=c.levels,top=full?10:c.top;
  if(!k)return noData();
- let pairs=id===2?rows(c).slice(0,top).map(a=>[a[0],ls.reduce((v,i)=>v+value(a,i),0)]):id===0?sev.map((l,i)=>[l,[1954,4120,9874,6400,3300][i]*k]):id===7?['maven','pypi','npm','deb','nuget'].map((l,i)=>[l,[38,26,18,12,6][i]]):rankings[id]?.map(a=>[a[0],a[1]*k])||[['Oct 5',1560*k],['Oct 12',1207*k],['Oct 19',1738*k],['Oct 26',1470*k],['Nov 2',1842*k]];
+ const ranked=id===2?sortedApps(rows(c),ls).slice(0,top):null;
+ if(ranked&&!ranked.length)return noData();
+ let pairs=id===2?ranked.map(a=>[a[0],countFor(a,ls)]):id===0?sev.map((l,i)=>[l,[1954,4120,9874,6400,3300][i]*k]):id===7?['maven','pypi','npm','deb','nuget'].map((l,i)=>[l,[38,26,18,12,6][i]]):rankings[id]?.map(a=>[a[0],a[1]*k])||[['Oct 5',1560*k],['Oct 12',1207*k],['Oct 19',1738*k],['Oct 26',1470*k],['Nov 2',1842*k]];
  const total=pairs.reduce((v,p)=>v+p[1],0),mode=c.mode||(['Donut','Line','Bar','Number','Bar','Bar','Bar','Donut','Number'][id]);
  if(mode==='Number')return `<div class="metric"><strong>${id===8?'4.2 d':fmt(id===3?1954*k:total)}</strong>${spark(id)}<small>${id===8?'SLA · 7 days':id===3?fmt(37*k)+' exploited (KEV)':'Combined total'}</small></div>`;
  if(mode==='Donut')return donut(pairs.map(a=>a[0]),pairs.map(a=>a[1]),id===0?colors:['#617cf2','#65c6c1','#b294ec','#ffb478','#87b7f9','#f38298','#7599a3','#e6ce65','#5f6db4','#e67f51'],id===7?(48.2*(c.use?scale({...c,fixed:false})/periodScale():1)*(c.fixed?parseInt(c.period.split(' ')[1])/90:periodScale()/3)).toFixed(1)+'k':fmt(total),id===7?'requests':id===2?'findings':'open');
  if(mode==='Table')return `<table class="compact"><tbody>${pairs.map(a=>`<tr><td>${esc(a[0])}</td><td>${fmt(a[1])}</td></tr>`).join('')}</tbody></table>`;
  if(mode==='Line')return trend(k,c);
- if(id===2)return (c.overview?legendFor(ls):'')+appBars(rows(c).slice(0,top),ls);
+ if(id===2)return (c.overview?legendFor(ls):'')+appBars(ranked,ls);
  return rank(pairs,1,id,top)
 }
-function appBars(list,levels){
+function appBars(list,levels,detail=false){
  if(!list.length)return noData();
- let sum=a=>levels.reduce((v,i)=>v+value(a,i),0),max=Math.max(1,...list.map(sum));
- return `<div class="barlist">${list.map(a=>b('app:'+apps.findIndex(x=>x[0]===a[0]),`<span>${a[0]}</span><i>${levels.map(j=>`<em style="width:${100*value(a,j)/max}%;background:${colors[j]}"></em>`).join('')}</i><b>${sum(a)}</b>`,'','plain stat',levels.map(i=>`${sev[i]} ${value(a,i)}`).join(' · ')+' · Click to open application')).join('')}</div>`
+ let sum=a=>countFor(a,levels),max=Math.max(1,...list.map(sum)),partial=detail&&levels.length<sev.length;
+ return `<div class="barlist${partial?' filtered':''}">${list.map(a=>b('app:'+apps.findIndex(x=>x[0]===a[0]),`<span>${a[0]}</span><i>${levels.map(j=>`<em style="width:${100*value(a,j)/max}%;background:${colors[j]}"></em>`).join('')}</i><span class="appCount"><b>${fmt(sum(a))}</b>${partial?' of '+fmt(a[6]):''}</span>`,'','plain stat',levels.map(i=>`${sev[i]} ${value(a,i)}`).join(' · ')+' · Click to open application')).join('')}</div>`
 }
 function widget(c,i){
  const descriptions=['Open findings grouped by severity','New findings grouped by date and severity','Affected applications by severity. Select a row for its owner and fixes.','Open critical findings','Component requests blocked by policy','How often a policy blocked, quarantined or flagged a component','Components with the most requests','Share of requests for each ecosystem','Average time taken to resolve a finding'];
@@ -171,16 +175,53 @@ function dashboard(){
 function welcome(){
  return `<div class="welcome card"><div class="gem">${icon('grid',28)}</div><h1>Build your security dashboard</h1><p>Start with a ready-made template for your role or pick widgets one by one.<br>You can rearrange, resize and filter everything later.</p><div class="templates">${['Security overview','Supply chain risk','Policy compliance'].map((name,i)=>b('template:'+i,`<div class="between">${icon(['shield','box','flag'][i],24)}${i?'':badge('Recommended','blue')}</div><div class="preview">${mini([1,0,5][i])}</div><strong>${name}</strong><small>${templates[i].length} widgets · ${['AppSec lead','DevSecOps','Compliance'][i]}</small>`,'',template===i?'picked':'light','Select '+name,`aria-pressed="${template===i}"`)).join('')}</div><div class="row centered">${b('use','Use template','','primary')}${b('library','Add widgets manually','plus','light')}</div></div>`
 }
+// Keep the app model unchanged. Two derived fields are used in the drill-down and export.
+const INFO=11, MATCH=12, fields=['Application','Ecosystem',...sev.slice(0,4),'Total','Exploited','Fix','Trend','Owner','Info','Selected'];
+const order=[0,1,2,3,4,5,INFO,6,7,8,9,10];
+const counts=(a,levels)=>[...a,value(a,4),countFor(a,levels)];
+function matches(){
+ return rows().map(a=>counts(a,severity)).filter(a=>a[MATCH]>0).sort((a,b)=>{
+  const diff=typeof a[sort]==='string'?a[sort].localeCompare(b[sort]):a[sort]-b[sort];
+  return (desc?-1:1)*diff||b[MATCH]-a[MATCH]
+ })
+}
+function resultTable(sub){
+ const partial=severity.length<sev.length;
+ const level=i=>i===INFO?4:i>=2&&i<=5?i-2:-1;
+ const tone=i=>level(i)===-1?'':severity.includes(level(i))?'included':'muted';
+ const keys=order.flatMap(i=>i===6&&partial?[MATCH,6]:[i]);
+ const arrow=desc?' ↓':' ↑';
+ const sorter=i=>b('sort:'+i,fields[i]+(sort===i?arrow:''),'','plain'+(sort===i?' current':''),'Sort by '+fields[i]);
+ const heads=order.map(i=>{
+   const active=sort===i||(i===6&&sort===MATCH);
+   const name=i===6&&partial?sorter(MATCH)+' / '+sorter(6):sorter(i);
+   return `<th scope="col" class="${tone(i)}"${active?' aria-sort="'+(desc?'descending':'ascending')+'"':''}>${name}</th>`
+ }).join('');
+ const cells=a=>{
+   const idx=apps.findIndex(x=>x[0]===a[0]);
+   return `<tr data-row="${idx}">${order.map(i=>{
+    const v=a[i];
+    const label=i===0?b('app:'+idx,v,'','link plain'):i===6?(partial?'<b>'+fmt(a[MATCH])+'</b> of ':'')+fmt(v):
+      i===7?(v?badge(v+' KEV','red'):'–'):i===8?badge(v,v==='Fix available'?'green':v==='Partial fix'?'gold':''):
+      i===9?`<span class="${v==='↑'?'red':'green'}">${v}</span>`:typeof v==='number'?fmt(v):v;
+    return `<td class="${tone(i)}" data-col="${i}" data-field="${fields[i]}">${label}</td>`
+   }).join('')}</tr>`
+ };
+ const mobile=`<div class="sortApps"><label>Sort by <select data-input="sortApp">${keys.map(i=>`<option value="${i}" ${sort===i?'selected':''}>${fields[i]}</option>`).join('')}</select></label>${b('sort:'+sort,arrow,'','quiet','Reverse sort','aria-label="Reverse sort"')}</div>`;
+ return `${mobile}<div class="scroll"><table aria-label="Findings by application"><thead><tr>${heads}</tr></thead><tbody>${sub.map(cells).join('')}</tbody></table></div>`
+}
 function drill(){
- let list=rows().filter(a=>severity.some(i=>value(a,i)>0)).sort((a,b)=>(desc?-1:1)*(typeof a[sort]==='string'?a[sort].localeCompare(b[sort]):a[sort]-b[sort])),end=Math.max(1,Math.ceil(list.length/7));
+ if(sort===MATCH&&severity.length===sev.length)sort=6;
+ const list=matches(),end=Math.max(1,Math.ceil(list.length/7));
  cursor=Math.min(cursor,end);
- let sub=list.slice((cursor-1)*7,cursor*7),k=scale(),total=Object.values(filters).some(Boolean)?list.reduce((v,a)=>v+a[6],0):25648*k;
- let fixes=[1634,414,253].map((v,i)=>!filters.Fix||filters.Fix===opts.Fix[i]?Math.round(v*k):0),pct=Math.round(100*fixes[0]/Math.max(1,fixes.reduce((a,v)=>a+v,0)));
+ const sub=list.slice((cursor-1)*7,cursor*7),total=list.reduce((v,a)=>v+a[6],0);
+ const fixes=opts.Fix.map(label=>list.reduce((v,a)=>v+(a[8]===label?a[MATCH]:0),0));
+ const matched=fixes.reduce((a,v)=>a+v,0),pct=Math.round(100*fixes[0]/Math.max(1,matched));
  let pages=Array.from({length:end},(_,i)=>i+1).filter(i=>i<=3||i===end||Math.abs(i-cursor)<=1);
- return `${b('home','Back to '+esc(board().title),'back','plain link')}<div class="row top"><div><h1>Most vulnerable applications</h1><small>${list.length} applications · ${fmt(total)} open findings</small></div><div class="space"></div>${periods()}${b('csv','Export CSV','download','light','Download the filtered table')}${b('link','Copy link','link','primary','Copy a link to this filtered view')}</div>${filterRow(true)}
- ${list.length?`<div class="drillCharts"><section class="card"><div class="row heading"><h3>Open issues by application</h3><span class="space"></span>${severity.map(i=>`<small>${dot(colors[i])}${sev[i]}</small>`).join('')}</div>${appBars(sub,severity)}</section>
- <section class="card"><h3>Fix availability</h3>${donut(['Fix available — upgrade','Workaround only','No fix yet'],fixes,['#42b5a2','#f1b666','#99a5c4'],pct+'%','fix available')}${b('plan','Generate remediation plan','spark','light wide','Preview priorities for these applications')}</section></div>
- <section class="card table"><div class="scroll"><table><thead><tr>${['Application','Ecosystem','Critical','High','Medium','Low','Total','Exploited','Fix','Trend','Owner'].map((l,i)=>`<th>${b('sort:'+i,l+(sort===i?desc?' ↓':' ↑':''),'','plain','Sort by '+l)}</th>`).join('')}</tr></thead><tbody>${sub.map(a=>`<tr data-row="${apps.findIndex(x=>x[0]===a[0])}">${a.map((v,j)=>`<td>${!j?b('app:'+apps.findIndex(x=>x[0]===v),v,'','link plain'):j===7?(v?badge(v+' KEV','red'):'–'):j===8?badge(v,v==='Fix available'?'green':v==='Partial fix'?'gold':''):j===9?`<span class="${v==='↑'?'red':'green'}">${v}</span>`:v}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="row pagination"><small>Showing ${(cursor-1)*7+1}–${(cursor-1)*7+sub.length} of ${list.length}</small><div class="space"></div>${b('page:'+(cursor-1),'','left','quiet','Previous page',cursor===1?'disabled':'')}${pages.map((p,i)=>(i&&pages[i-1]<p-1?'…':'')+b('page:'+p,p,'',p===cursor?'active':'quiet')).join('')}${b('page:'+(cursor+1),'','right','quiet','Next page',cursor===end?'disabled':'')}</div></section>`:noData()}`
+ return `${b('home','Back to '+esc(board().title),'back','plain link')}<div class="row top"><div><h1>Most vulnerable applications</h1><small aria-live="polite">${list.length} application${list.length===1?'':'s'} · ${matched===total?'':fmt(matched)+' of '}${fmt(total)} open findings</small></div><div class="space"></div>${periods()}${b('csv','Export CSV','download','light','Download the filtered table')}${b('link','Copy link','link','primary','Copy a link to this filtered view')}</div>${filterRow(true)}
+ ${list.length?`<div class="drillCharts"><section class="card"><div class="row heading"><h3>Open issues by application</h3><span class="space"></span>${severity.map(i=>`<small>${dot(colors[i])}${sev[i]}</small>`).join('')}</div>${appBars(sub,severity,true)}</section>
+ <section class="card"><h3>Fix availability</h3>${donut(opts.Fix,fixes,['#42b5a2','#f1b666','#99a5c4'],pct+'%','fix available')}${b('plan','Generate remediation plan','spark','light wide','Preview priorities for these applications')}</section></div>
+ <section class="card table">${resultTable(sub)}<div class="row pagination"><small>Showing ${(cursor-1)*7+1}–${(cursor-1)*7+sub.length} of ${list.length}</small><div class="space"></div>${b('page:'+(cursor-1),'','left','quiet','Previous page',cursor===1?'disabled':'')}${pages.map((p,i)=>(i&&pages[i-1]<p-1?'…':'')+b('page:'+p,p,'',p===cursor?'active':'quiet')).join('')}${b('page:'+(cursor+1),'','right','quiet','Next page',cursor===end?'disabled':'')}</div></section>`:noData()}`
 }
 
 
@@ -259,7 +300,7 @@ function options(prefix,list,chosen){
 }
 function showApp(i){
  let a=rows().find(x=>x[0]===apps[i][0])||apps[i];
- showPanel('app',a[0],`<div class="info">${[['Ecosystem',a[1]],['Owner',a[10]],['Open findings',a[6]],...sev.map((l,j)=>[dot(colors[j])+l,value(a,j)]),['Exploited',a[7]+' KEV'],['Fix availability',a[8]]].map(([l,v])=>`<div class="between"><span>${l}</span><b>${v}</b></div>`).join('')}</div>`,spacer+b('drill','All applications','table','light')+b('plan','Remediation plan','spark','primary'),'Application overview')
+ showPanel('app',a[0],`<div class="info">${[['Ecosystem',a[1]],['Owner',a[10]],['Open findings',page==='drill'&&severity.length<sev.length?fmt(countFor(a,severity))+' of '+fmt(a[6]):fmt(a[6])],...sev.map((l,j)=>[dot(colors[j])+l,value(a,j)]),['Exploited',a[7]+' KEV'],['Fix availability',a[8]]].map(([l,v])=>`<div class="between"><span>${l}</span><b>${v}</b></div>`).join('')}</div>`,spacer+b('drill','All applications','table','light')+b('plan','Remediation plan','spark','primary'),'Application overview')
 }
 function results(q=''){
  let list=[...apps.map((a,i)=>[a[0],a[1]+' · '+a[10],'app:'+i]),...names.map((n,i)=>[n,'Widget','result:'+i]),...rankings[6].map(([n,v],i)=>[n,'Component · '+v+' requests','rank:6:'+i]),...rankings[4].map(([n,v],i)=>[n,'Repository · '+v+' blocked','rank:4:'+i]),['CVE sample','Security overview · Critical','kpi:1']];
@@ -290,12 +331,12 @@ function jump(target,n=di){
  if(editing&&dirty)ask('Discard layout changes?','The saved layout will stay as it was.','Discard',go,true);else go()
 }
 function openWidget(c){
- if(c.id===2){severity=c.overview?[0,1]:[...c.levels];if(!c.use)filters={};if(c.fixed)period=c.period.split(' ')[1]+'d';jump('drill');return}
+ if(c.id===2){severity=[...c.levels];sort=severity.length===sev.length?6:MATCH;desc=true;if(!c.use)filters={};if(c.fixed)period=c.period.split(' ')[1]+'d';jump('drill');return}
  let list=rankings[c.id];
  showPanel('detail',c.title,`<div class="largeChart">${list?rank(list,scale(c),c.id,list.length):chart(c,true)}</div>`,spacer+b('cancel','Done','','primary'),(c.fixed?c.period:period==='Custom'?range:period)+' · '+board().title,'detail')
 }
 function sendCopy(){
- const u=new URL(location.href);u.hash=new URLSearchParams({view:'drill',period,levels:severity.join(','),...filters,from:saved[0],to:saved[1]});
+ const u=new URL(location.href);u.hash=new URLSearchParams({view:'drill',period,levels:severity.join(','),sort,desc:desc?1:0,cursor,...filters,from:saved[0],to:saved[1]});
  const fallback=()=>{showPanel('copy','Copy link',`<input readonly value="${esc(u.href)}" aria-label="Link">`);$('#panel input').select()};
  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(u.href).then(()=>notify('Link copied'),fallback);else fallback()
 }
@@ -360,10 +401,10 @@ function action(el){
  case 'set':filters[n]=opts[n][j-1]||'';cursor=1;return render();
  case 'addfilter':{let remaining=Object.keys(opts).filter(l=>!$(`[data-do="filter:${l}"]`));return popHere(remaining.map(l=>b('extra:'+l,l,'plus','quiet wide')).join('')||'<small>All filters added</small>')}
  case 'extra':filters[n]='';render();return action($(`[data-do="filter:${n}"]`));
- case 'clear':filters={};severity=[0,1,2,3,4];cursor=1;if(overlay)dismiss();return render();
- case 'severities':return popHere(sev.map((l,i)=>b('severity:'+i,dot(colors[i])+l+(severity.includes(i)?icon('check'):' '),'','wide quiet')).join('')+b('done','Done','','primary wide'));
- case 'done':return;
- case 'severity':if(severity.includes(i)){if(severity.length>1)severity=severity.filter(v=>v!==i)}else severity.push(i);severity.sort();cursor=1;render();return action($('[data-do=severities]'));
+ case 'clear':filters={};severity=[0,1,2,3,4];sort=6;desc=true;cursor=1;if(overlay)dismiss();return render();
+ case 'severities':return popHere(sev.map((l,i)=>b('severity:'+i,dot(colors[i])+l+(severity.includes(i)?icon('check'):' '),'','wide quiet', '', 'aria-pressed="'+severity.includes(i)+'"')).join('')+b('done','Done','','primary wide'));
+ case 'done':return $('[data-do=severities]')?.focus({preventScroll:true});
+ case 'severity':if(severity.includes(i)){if(severity.length>1)severity=severity.filter(v=>v!==i)}else severity.push(i);severity.sort();sort=severity.length===sev.length?6:MATCH;desc=true;cursor=1;render();action($('[data-do=severities]'));$('[data-do="severity:'+i+'"]')?.focus({preventScroll:true});return;
  case 'edit':editing=true;widgets=structuredClone(widgets);return render(true);
  case 'default':widgets=build(def);return change('Default layout restored in draft');
  case 'discard':return jump('dash');
@@ -393,7 +434,7 @@ function action(el){
  case 'explain':return showPanel('help',c.title,'<p>'+esc(el.dataset.tip)+'</p>',spacer+b('open:'+i,'Open full view','full','primary'));
  case 'kpiMenu':return popHere(b('kpi:'+i,'Open full view','full','quiet wide')+b('reload','Refresh data','refresh','quiet wide','',`data-metric="${i}"`)+b('metricCSV:'+i,'Export CSV','download','quiet wide'));
  case 'metricCSV':{const k=$('.kpiMain')[i];return saveCSV([['Indicator','Value'],[k.firstElementChild.textContent,k.querySelector('strong').textContent]],'indicator')}
- case 'kpi':if(i===0||i===1){severity=i?[0]:[0,1,2,3,4];return jump('drill')}return openWidget(build([i===2?4:8])[0]);
+ case 'kpi':if(i===0||i===1){severity=i?[0]:[0,1,2,3,4];sort=i?2:6;desc=true;return jump('drill')}return openWidget(build([i===2?4:8])[0]);
  case 'rank':{
    if(i===4){filters.Repository=rankings[4][j][0];dismiss();page='dash';return render(true)}
    if(!rankings[i])return openWidget(build([i])[0]);
@@ -401,15 +442,23 @@ function action(el){
  case 'reload':if(page==='states')restored[0]=true;render(false,el.dataset.metric!=null?'kpi-'+el.dataset.metric:'widget-'+c?.uid);return notify('Data refreshed');
  case 'app':return showApp(i);
  case 'drill':return jump('drill');
- case 'sort':desc=sort===i?!desc:![0,1,8,10].includes(i);sort=i;cursor=1;return render();
+ case 'sort':{
+   desc=sort===i?!desc:![0,1,8,10].includes(i);sort=i;cursor=1;render();
+   const target=el.matches('select')?'select[data-input="sortApp"]':el.closest('.sortApps')?'.sortApps button':'th [data-do="sort:'+i+'"]';
+   $(target)?.focus({preventScroll:true});return
+ }
  case 'page':cursor=i;return render();
  case 'csv':case 'export':{
    let data;
-   if(a==='csv'||c.id===2)data=[['Application','Ecosystem','Critical','High','Medium','Low','Total','KEV','Fix','Trend','Owner'],...rows(a==='csv'?{}:c).filter(r=>a!=='csv'||severity.some(j=>value(r,j)))];
+   if(a==='csv'||c.id===2){
+    const levels=a==='csv'?severity:c.levels,cols=order.flatMap(i=>i===6&&levels.length<sev.length?[MATCH,6]:[i]);
+    const src=a==='csv'?matches():sortedApps(rows(c),levels).map(row=>counts(row,levels));
+    data=[cols.map(i=>i===7?'KEV':fields[i]),...src.map(row=>cols.map(i=>row[i]))]
+   }
    else data=[['Widget','Value'],...(rankings[c.id]||[ [c.title.replace(/^[=+@-]/,"'$&"),''] ]).map(([l,v])=>[l,v?fmt(v*scale()):c.id===8?'4.2 d':c.id===3?fmt(1954*scale()):c.id===7?'48.2k':c.id===1?fmt(1842*scale()):fmt(25648*scale())])];
    saveCSV(data,a==='csv'?'applications':'widget');return notify('CSV prepared')}
  case 'link':return sendCopy();
- case 'plan':{let todo=rows().filter(a=>a[8]!=='No fix yet').sort((a,b)=>b[7]-a[7]||b[2]-a[2]).slice(0,5);return showPanel('plan','Remediation plan',`<div class="info">${todo.map(a=>`<div class="between"><div><b>${a[0]}</b><small>${a[10]} · ${a[8]}</small></div>${badge(a[2]+' critical','red')}</div>`).join('')||'<p>No available fixes for this selection.</p>'}</div>`,spacer+b('cancel','Done','','primary'),'Prioritized by known exploitation, then by critical findings.')}
+ case 'plan':{let todo=(page==='drill'?matches():rows()).filter(a=>a[8]!=='No fix yet').sort((a,b)=>b[7]-a[7]||b[2]-a[2]).slice(0,5);return showPanel('plan','Remediation plan',`<div class="info">${todo.map(a=>`<div class="between"><div><b>${a[0]}</b><small>${a[10]} · ${a[8]}</small></div>${badge(a[2]+' critical','red')}</div>`).join('')||'<p>No available fixes for this selection.</p>'}</div>`,spacer+b('cancel','Done','','primary'),'Prioritized by known exploitation, then by critical findings.')}
  case 'share':return showPanel('share','Share “'+board().title+'”',share(),spacer+b('cancel','Done','','primary'));
  case 'invite':{let name=$('[data-input=invite]').value.trim();if(!name)return $('[data-input=invite]').focus();return ask('Invite '+name+'?','This is a demo. No invitation will be sent.','Invite',()=>{members.push([name,'Can view']);refreshShare()})}
  case 'role':return popHere(options('accessRole:'+i,['Can view','Can edit','Remove access'],members[i][1]));
@@ -433,6 +482,7 @@ document.addEventListener('input',e=>{
  let t=e.target,v=t.value;
  switch(t.dataset.input){
  case 'title':cfg.title=v;$('#sample h3').textContent=cfg.title||names[cfg.id];$('[data-do=apply]').disabled=!cfg.title.trim();return;
+ case 'sortApp':t.dataset.do='sort:'+v;return action(t);
  case 'widgets':return updateLibrary();
  case 'search':$('#results').innerHTML=results(v);return;
  case 'boards':$$('.board').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(v.toLowerCase()))
@@ -483,11 +533,17 @@ document.addEventListener('wheel',e=>{
  
  e.preventDefault();tell({type:'wheel',delta:e.deltaY})
 },{passive:false});
+if(scene==='dashboard'&&hash.get('period')==='7d'){
+ period='7d';startBoard[2].levels=[0,1];
+}
 if(scene==='drill'){
  for(let k in opts)if(opts[k].includes(hash.get(k)))filters[k]=hash.get(k);
  if(hash.get('levels')){let s=hash.get('levels').split(',').map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=4);if(s.length)severity=[...new Set(s)]}
  if(['24h','7d','30d','90d'].includes(hash.get('period')))period=hash.get('period');
- if(hash.get('period')==='Custom'&&+hash.get('from')>0&&+hash.get('to')>=+hash.get('from')&&+hash.get('to')<1e13){saved=[+hash.get('from'),+hash.get('to')];period='Custom';range=saved.map(dateStr).join(' – ')}
+ if(hash.has('sort')&&fields[Number(hash.get('sort'))]){sort=Number(hash.get('sort'));desc=hash.get('desc')!=='0'}
+ else if(!severity.includes(0)||severity.length===sev.length)sort=severity.length===sev.length?6:MATCH;
+ if(Number.isInteger(+hash.get('cursor'))&&+hash.get('cursor')>0)cursor=+hash.get('cursor');
+ if(hash.get('period')==='Custom' &&+hash.get('from')>0&&+hash.get('to')>=+hash.get('from')&&+hash.get('to')<1e13){saved=[+hash.get('from'),+hash.get('to')];period='Custom';range=saved.map(dateStr).join(' – ')}
 }
 root.classList.toggle('night',hash.get('theme')==='dark'||(parent===window&&matchMedia('(prefers-color-scheme: dark)').matches));
 let booted=false;

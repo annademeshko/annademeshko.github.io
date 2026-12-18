@@ -3,21 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="How a seven-person team shipped the Track 2.0 dashboard redesign. Anna Demeshko audited the previous version and designed the new interface.">
+    <meta name="description" content="Anna Demeshko’s redesign of Track 2.0. Comparing risk and finding an application owner from the dashboard.">
     <title>Track 2.0 — from a risk chart to the application that needs a fix · Anna Demeshko</title>
   <link rel="canonical" href="https://annademeshko.com/track/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
     <link rel="stylesheet" href="/styles.css">
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
+
+
+
+
 
     <script>
       (function () {
@@ -27,7 +27,7 @@
         } catch (e) {}
       })();
     </script>
-  
+
     <style>
       .lang-switch--conditional { display: none; }
       html.lang-switch-enabled .lang-switch--conditional { display: inline-flex; }
@@ -137,15 +137,204 @@
 <link rel="stylesheet" href="/command-cursor.css?v=1">
 <script defer src="/command-cursor.js?v=1"></script>
 <link rel="stylesheet" href="/case-reader.css?v=rome13">
-<script defer src="/case-reader.js?v=rome13"></script>
+<script defer src="/case-reader.js?v=jobs34"></script>
 <link rel="stylesheet" href="/assets/track-air/case.css?v=3">
-<script defer src="/assets/track-air/case.js?v=3"></script>
+<script defer src="/assets/track-air/case.js?v=5"></script>
+<style id="case-inline-comparisons">.case-page .case-study {
+ --marker:var(--copilot-label,#bf256e);
+ --hair:color-mix(in srgb,var(--heading) 16%, transparent);
+ --subtle:color-mix(in srgb,var(--heading) 72%, transparent);
+ --case-media-extra:8px;
+}
+[data-theme=dark] .case-page .case-study{--marker:#ff68b1}
+.case-page .study-block h2[id]{scroll-margin-top:94px;text-wrap:balance}
+.case-page .case-hero h1{text-wrap:balance}
+.case-page .case-hero .case-hero-lead,.case-page .study-block p{text-wrap:pretty}
+.case-page .study-block>.eyebrow{color:var(--marker)}
+.case-page .case-study>.study-stack:has(.study-block)+:is(figure,.copilot-states-grid){margin-top:0}
+.case-page .case-study>.study-stack:has(.study-block){margin-bottom:0}
+.case-page .case-study>.study-stack:has(.study-block)+.study-stack{margin-top:8px}
+.case-page .case-study>figure+.study-stack:has(.study-block){margin-top:18px}
+.case-page .case-study .study-block h2{line-height:1.24;margin:7px 0 10px}
+.case-page .case-study .study-block .research-methods{display:block;width:100%;margin:19px 0 0;padding:0;color:inherit;text-align:left}
+.case-page .case-study .research-methods>div{display:grid;grid-template-columns:clamp(128px,24%,164px) minmax(0,1fr);column-gap:clamp(18px,3vw,34px);align-items:baseline;border-top:1px solid var(--hair);padding:16px 0}
+.case-page .case-study .research-methods :is(dt,dd){margin:0;padding:0;letter-spacing:-.012em;font-family:inherit;text-align:left;text-wrap:pretty;line-height:1.55}
+.case-page .case-study .research-methods dt{font-size:15px;line-height:1.4;font-weight:600;color:var(--heading);text-wrap:balance}
+.case-page .case-study .research-methods dd{font-size:clamp(16px,1.42vw,18px);font-weight:400;color:inherit}
+.case-page .case-study .study-block .research-example{font-size:clamp(19px,1.65vw,23px);line-height:1.3;font-weight:580;letter-spacing:-.025em;color:var(--heading);margin:18px 0 10px;padding:0;text-wrap:balance}
+@media(max-width:680px){
+.case-page .case-study .study-block .research-methods{margin-top:13px}
+.case-page .case-study .research-methods>div{grid-template-columns:minmax(0,1fr);row-gap:5px;padding:13px 0}
+.case-page .case-study .research-methods dd{font-size:15px;line-height:1.56}
+.case-page .case-study .study-block .research-example{margin-top:13px}
+}
+/* Same layout for both products. Node centres match the six ports below. */
+.case-page .case-study .study-stack:has(.job-section){margin-top:30px}
+.case-page .case-study .study-stack:has(.job-section)+.study-stack{margin-top:34px}
+.case-page .case-study .study-block .research-methods{margin-bottom:0}
+.case-page .case-study .study-block .research-methods>div:last-child{padding-bottom:0}
+.case-page .case-study .study-block .research-methods dd{font-size:16px;line-height:1.55}
+.case-page .job-map{
+ --accent:var(--marker);--ink:var(--heading);--canvas:#faf9fb;--paper:#fff;--line:#c3bec6;
+ --edge:#d8d5dc;--faint:#645e6b;--grid:#25173015;
+ --space:16px;--gutter:22px;--lift:0 2px 3px #24103107,0 1px 1px #24103109;
+ margin:18px 0 0;width:100%;isolation:isolate;color:var(--ink);font:inherit;letter-spacing:-.014em;
+}
+[data-theme=dark] .case-page .job-map{--canvas:#111114;--paper:#1f1f24;--line:#74747f;--faint:#b5b4be;--edge:#3e3d45;--grid:#ebebff1b;--lift:0 2px 5px #0001}
+.job-map *,.job-map *::before,.job-map *::after{box-sizing:border-box}
+.job-map button{appearance:none;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:none;background:none;min-width:0;margin:0;padding:0;text-align:center;letter-spacing:inherit;text-transform:none;color:inherit;font:inherit;outline-offset:3px}
+.job-map button:focus-visible{outline:2px solid var(--accent)}
+.job-map .jm-frame{border-radius:16px;border:1px solid var(--edge);background:var(--canvas)}
+.job-map .jm-canvas{position:relative;padding:22px var(--gutter) 23px;border-radius:inherit;background-image:radial-gradient(circle,var(--grid) .85px,transparent 1px);background-size:16px 16px;background-position:center}
+.job-map .jm-flow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:stretch;margin-inline:calc(-.5 * var(--space))}
+.job-map .jm-node{
+ position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ padding:11px 9px;min-height:73px;gap:4px;margin:0 calc(.5 * var(--space));
+ color:var(--ink);box-shadow:var(--lift);border-radius:10px;border:1px solid var(--edge);background:var(--paper);
+ transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.job-map .jm-tier-0 .jm-node{margin:auto;min-width:53%;max-width:90%;padding-inline:19px}
+.job-map .jm-node .jm-level{font-size:12px;line-height:16px;font-weight:510;color:var(--faint);letter-spacing:.006em}
+.job-map .jm-node .jm-task{display:block;font-size:15px;font-weight:565;line-height:1.28;text-wrap:balance;max-width:100%}
+.job-map .jm-tier-0 .jm-task{font-size:16px}
+.job-map .jm-node[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--accent) 10%,var(--paper));border-color:var(--accent);box-shadow:0 0 0 .4px var(--accent),0 2px 10px color-mix(in srgb,var(--accent) 9%,transparent)}
+.job-map .jm-node[aria-pressed=true] .jm-level{color:var(--accent)}
+.job-map .jm-node[aria-pressed=true] .jm-level:before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin:0 5px 2px 0}
+.job-map .jm-node:before,.job-map .jm-node:after{content:'';width:7px;height:7px;position:absolute;left:50%;border:1.5px solid var(--line);background:var(--paper);border-radius:50%;transform:translateX(-50%)}
+.job-map .jm-node:before{top:-4px}
+.job-map .jm-node:after{bottom:-4px}
+.job-map .jm-node[data-in]:before,.job-map .jm-node[data-out]:after{border-color:var(--accent);background:var(--accent)}
+.job-map .jm-tier-0 .jm-node:before,.job-map .jm-tier-2 .jm-node:after{display:none}
+.job-map .jm-lines{margin-inline:calc(-.5 * var(--space));height:48px;display:block;position:relative;z-index:0}
+.job-map .jm-lines svg{display:block;width:100%;height:100%;overflow:visible}
+.job-map .jm-lines path{fill:none;stroke:var(--line);stroke-width:1.35;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:stroke .14s linear}
+.job-map .jm-lines path[data-lit]{stroke:var(--accent);stroke-width:1.8}
+.job-map .jm-help{font-size:13px;font-weight:430;line-height:1.4;color:var(--faint);display:flex;gap:7px;align-items:center;justify-content:center;text-align:center;padding:0 var(--gutter) 18px}
+.job-map .jm-help svg{flex-shrink:0;width:15px;height:15px}
+.job-map .jm-readout{border-top:1px solid var(--edge);padding:19px var(--gutter) 20px;background:var(--paper);border-radius:0 0 15px 15px}
+.job-map .jm-detail{display:grid;gap:6px;align-content:start}
+.job-map .jm-detail[hidden]{display:none}
+.job-map .jm-detail>strong{font-size:17px;font-weight:615;line-height:1.35;color:var(--ink);text-wrap:balance}
+.job-map .jm-text{display:block;color:var(--text);font-size:15px;line-height:1.53;text-wrap:pretty}
+.case-page .study-block .jm-test{border-top:1px solid var(--hair);margin:22px 0 0;padding:18px 0 0}
+.case-page .study-block .jm-test summary{display:flex;align-items:baseline;justify-content:space-between;gap:14px;cursor:pointer;color:var(--heading);font-size:17px;line-height:1.38;font-weight:590;list-style:none;padding-bottom:10px}
+.jm-test summary::-webkit-details-marker{display:none}
+.jm-test summary:after{content:'+';font-size:22px;font-weight:400;line-height:1;color:var(--marker)}
+.jm-test[open] summary:after{content:'−'}
+@media(hover:hover){
+ .job-map .jm-node:hover{border-color:var(--accent)}
+}
+@media(max-width:680px){
+ .case-page .case-study .study-block .research-methods dd{font-size:15px}
+ .case-page .job-map{--space:9px;--gutter:13px;margin-top:14px}
+ .job-map .jm-node{padding:7px 5px;min-height:68px;gap:3px;border-radius:8px}
+ .job-map .jm-tier-1{padding:0}
+ .job-map .jm-tier-0 .jm-node{padding-inline:9px;max-width:94%;min-width:74%;min-height:56px}
+ .job-map .jm-lines{height:30px}
+ .job-map .jm-node .jm-task{font-size:14px}
+ .job-map .jm-tier-0 .jm-task{font-size:15px}
+ .job-map .jm-node .jm-level{font-size:11.5px}
+ .job-map .jm-canvas{padding:15px var(--gutter) 12px}
+ .job-map .jm-help{font-size:12px;gap:6px;padding:0 8px 12px}
+ .job-map .jm-readout{padding:14px 14px 16px}
+ .job-map .jm-detail>strong{font-size:16px}
+}
+@media(max-width:405px){
+ .case-page .job-map{--space:7px;--gutter:9px}
+ .job-map .jm-tier-2 .jm-task{font-size:13px}
+}
+@media(max-width:359px){
+ .case-page .job-map{--space:5px;--gutter:6px}
+ .job-map .jm-tier-2 .jm-task{font-size:12px;overflow-wrap:anywhere}
+ .job-map .jm-tier-1 .jm-task{font-size:13px}
+ .job-map .jm-node{padding-inline:3px}
+ .job-map .jm-help svg{display:none}
+}
+@media(max-width:680px) and (max-height:730px){
+ .job-map .jm-lines{height:24px}
+ .job-map .jm-canvas{padding-block:11px 9px}
+ .job-map .jm-help{padding-bottom:9px}
+ .job-map .jm-readout{padding-block:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){.job-map .jm-node,.job-map .jm-lines path{transition:none}}
+
+.case-page .study-block .read-compare{color:var(--heading);display:block;width:100%;margin:19px 0 16px;padding:0 0 15px;border-bottom:1px solid var(--hair);font-size:15px;line-height:1.4;letter-spacing:-.012em}
+.read-compare *{box-sizing:border-box}
+.read-compare button{font:inherit;text-align:inherit;background:none;cursor:pointer;color:inherit;margin:0;box-shadow:none;padding:0;border:0}
+.read-compare button:focus-visible{outline:2px solid var(--marker);outline-offset:3px}
+.read-compare .layout-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.read-compare .layout-choices button{display:grid;grid-template-columns:1fr;gap:10px;justify-items:stretch;align-content:start;color:var(--subtle);line-height:1.28;font-size:14px;font-weight:510;text-align:left}
+.read-compare .layout-choices button[aria-pressed=true]{color:var(--marker);font-weight:620}
+.read-compare .mini-layout{height:94px;display:grid;grid-template-columns:var(--left,1fr) 1fr;border:1px solid var(--hair);border-radius:8px;gap:6px;padding:9px;background:color-mix(in srgb,var(--heading) 3%,transparent);transition:border-color .15s,background .15s}
+.read-compare .layout-choices button:hover .mini-layout{border-color:currentColor}
+.read-compare .layout-choices button[aria-pressed=true] .mini-layout{border-color:var(--marker);background:color-mix(in srgb,var(--marker) 5%,transparent);box-shadow:0 0 0 .4px var(--marker)}
+.read-compare .mini-layout i{position:relative;display:block;min-width:0;height:100%}
+.read-compare .mini-layout i:first-child{background:repeating-linear-gradient(0deg,transparent 0 17%,var(--hair) 17% 19.5%,transparent 19.5% 20%)}
+.read-compare .mini-layout i:first-child:before{content:'';position:absolute;top:40%;left:0;right:0;height:19%;background:currentColor;opacity:.65;border-radius:2px}
+.read-compare .mini-layout i:last-child{border:1px solid var(--hair);border-radius:4px;background:color-mix(in srgb,var(--heading) 5%,transparent);overflow:hidden}
+.read-compare .mini-layout i:last-child:before{content:'';position:absolute;left:8%;top:12%;width:57%;height:8%;border-radius:2px;background:currentColor;opacity:.95}
+.read-compare .mini-layout i:last-child:after{content:'';position:absolute;inset:32% 8% 12%;background:linear-gradient(to bottom, var(--hair) 0 11%,transparent 11% 22%,var(--hair) 22% 33%,transparent 33% 52%,var(--hair) 52%);border-radius:1px}
+.read-compare .mini-layout.wide{grid-template-columns:1fr}
+.read-compare .mini-layout.wide i:first-child{display:none}
+.read-compare .mini-layout.narrow{--left:2.2fr}
+.read-compare .layout-note{margin-top:12px;min-height:1.4em;font-size:15px;line-height:1.45;color:var(--subtle)}
+.case-page .read-compare .risk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.read-compare .risk-head>span{font-size:13px;color:var(--subtle)}
+.read-compare .risk-head div{display:inline-flex;gap:15px}
+.read-compare .risk-head button{font-size:14px;min-height:37px;display:flex;align-items:center;font-weight:520;position:relative;letter-spacing:-.01em;border-radius:0;color:var(--subtle)}
+.read-compare .risk-head button[aria-pressed=true]{color:var(--marker);box-shadow:inset 0 -2px var(--marker)}
+.read-compare .risk-head button:hover{color:var(--marker)}
+.read-compare .risk-row{display:grid;align-items:center;grid-template-columns:111px minmax(0,1fr) 29px;gap:12px;margin:12px 0;font-size:15px}
+.read-compare .risk-row:last-child{margin-bottom:5px}
+.read-compare .risk-row .risk-bar{height:10px;background:color-mix(in srgb,var(--heading) 10%,transparent);border-radius:2px;overflow:hidden}
+.read-compare .risk-bar>i{background:var(--marker);height:100%;display:block;border-radius:2px;transition:width .24s ease}
+.read-compare .risk-row b{text-align:right;font-size:17px;font-variant-numeric:tabular-nums;font-weight:580}
+.read-compare .risk-row span{font-weight:500;letter-spacing:-.02em}
+.case-page .study-block .scene-dates{padding:0;margin:13px 0 14px;display:grid;font-size:15px;line-height:1.45;color:var(--heading)}
+.scene-dates>div{display:grid;grid-template-columns:105px 1fr;gap:14px;position:relative;padding:8px 0 8px 21px}
+.scene-dates>div:before{content:'';position:absolute;left:1px;top:15px;width:7px;height:7px;background:var(--marker);border-radius:50%}
+.scene-dates>div:first-child:before{opacity:.55}
+.scene-dates>div:first-child:after{content:'';position:absolute;top:24px;bottom:-13px;left:4px;width:1px;background:var(--hair)}
+.scene-dates dt,.scene-dates dd{font:inherit;margin:0;text-align:left;padding:0}
+.scene-dates dt{font-weight:590}.scene-dates dd{color:var(--subtle)}
+.case-page .study-block>p strong{font-weight:610;color:var(--heading)}
+.case-page .project-overview .project-team{margin-top:12px}
+.case-page .case-study .cp-tip span{overflow:visible;text-overflow:unset;white-space:normal}
+.case-page .copilot-states-grid{margin-top:0}
+.case-page .case-study>.copilot-impact{padding-bottom:0}
+.case-page .case-study .track-figure>figcaption,.case-page .case-study .ba-compare-caption{margin-top:0}
+.site-footer--case .case-mail{font:inherit;color:var(--heading);font-size:16px;background:none;border:0;padding:13px 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto}
+.site-footer--case .case-mail svg{width:17px;height:17px}
+.site-footer--case .case-mail:hover{color:var(--copilot-label,#cc2470)}
+@media(max-width:620px){
+ .case-page .study-block .read-compare{margin:12px 0 14px;padding-bottom:13px}
+ .read-compare .layout-choices{gap:9px}
+ .read-compare .layout-choices button{font-size:13px;gap:8px}
+ .read-compare .mini-layout{height:65px;padding:6px;gap:4px;border-radius:6px}
+ .read-compare .layout-note{font-size:14px;min-height:2.9em}
+ .read-compare .risk-row{font-size:14px;gap:9px;grid-template-columns:96px minmax(0,1fr) 23px;margin:10px 0}
+ .read-compare .risk-row b{font-size:16px}
+ .read-compare .risk-head>span{font-size:12px}
+ .read-compare .risk-head div{gap:11px}
+ .read-compare .risk-head button{font-size:13px;min-height:40px}
+ .case-page .read-compare .risk-head{gap:2px 9px;margin-bottom:8px}
+ .case-page .study-block .scene-dates{font-size:14px}
+ .scene-dates>div{grid-template-columns:79px 1fr;gap:7px;padding-left:17px}
+ .case-page .case-study>figure+.study-stack:has(.study-block){margin-top:10px}
+ .case-page .case-study .cp-demo:not(.cp-live) .cp-tip{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.read-compare *{transition:none!important}}
+.site-footer--case .case-mail span{display:none}
+.site-footer--case .case-mail.is-copied span{display:inline}
+.site-footer--case .case-mail.is-copied svg{display:none}
+@media(max-width:440px){.site-footer--case .case-mail{font-size:14px;flex-wrap:wrap}}
+</style>
 </head>
   <body>
     <div class="site-controls">
       <div class="theme-switch liquid-metal-border liquid-metal-border--hover" role="radiogroup" aria-label="Theme"><button class="theme-btn" type="button" role="radio" data-theme-set="light" aria-label="White theme" title="White"></button><button class="theme-btn" type="button" role="radio" data-theme-set="dark" aria-label="Black theme" title="Black"></button></div>
       <div class="lang-switch lang-switch--conditional" role="group" aria-label="Language">
-        <a class="lang-btn" href="https://annademeshko.com/ru/track/" data-lang-set="ru" aria-pressed="false">RU</a>
+        <a class="lang-btn" href="/ru/track/" data-lang-set="ru" aria-pressed="false">RU</a>
         <a class="lang-btn" href="/track/" data-lang-set="en" aria-pressed="true">EN</a>
       </div>
     </div>
@@ -153,11 +342,10 @@
     <main class="page case-page track-case" aria-label="Track 2.0 case study: security dashboards redesign">
       <article class="case-study">
 <header class="case-hero">
-  <h1>How we redesigned the Track dashboard to help engineers decide what to fix first</h1>
-  <p class="case-hero-lead">The previous Track dashboard showed 25,648 vulnerabilities. Clicking a chart opened a larger version of the same chart. Our team shipped a redesign of those dashboards in Track 2.0. I audited the previous version and designed the path from a risk indicator to affected applications, available fixes and owners.</p>
+  <h1>Which application should the team check first?</h1>
+  <p class="case-hero-lead">The original Track dashboard showed 25,648 vulnerabilities. Finding the owner of a single application meant leaving the dashboard. I redesigned the path from assessing risk to handing off a specific set of findings.</p>
   <p class="case-meta">Track 2.0 · 2026 · Enterprise AppSec platform</p>
 </header>
-
 <div class="study-stack"><section class="project-overview" aria-labelledby="project-overview">
   <h2 id="project-overview">Project overview</h2>
   <dl class="project-overview-grid">
@@ -169,145 +357,159 @@
   <div class="project-team">
     <h3>Project team</h3>
     <ul>
-      <li class="project-person project-person--me" title="Anna Demeshko, product designer"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 18.7 5.9 16.6 3 3l13.6 2.9 2.1 6.8"/><path d="m3.5 3.5 6.3 6.3"/><circle cx="11" cy="11" r="1.8"/><path d="m12.5 18.5 6-6L21 15l-6 6-2.5-2.5Z"/></svg></span><span>Designer</span><small>My role</small></li>
-      <li class="project-person" title="One analyst"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6m5 6V10m5 10v-8m5 8V5M4 10l5-5 5 3 6-5"/></svg></span><span>Analyst</span></li>
-      <li class="project-person" title="One backend developer"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span>Backend</span></li>
-      <li class="project-person" title="Two frontend developers"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8M8 9l-2 2 2 2m8-4 2 2-2 2"/></svg></span><span>Frontend ×2</span></li>
-      <li class="project-person" title="PM"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/></svg></span><span>PM</span></li>
-      <li class="project-person" title="Product Owner"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 1c3-3 8 2 14-1v10c-6 3-11-2-14 1"/></svg></span><span>Product Owner</span></li>
+      <li class="project-person project-person--me" title="Anna Demeshko, product designer"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 18.7 5.9 16.6 3 3l13.6 2.9 2.1 6.8"></path><path d="m3.5 3.5 6.3 6.3"></path><circle cx="11" cy="11" r="1.8"></circle><path d="m12.5 18.5 6-6L21 15l-6 6-2.5-2.5Z"></path></svg></span><span>Designer</span><small>My role</small></li>
+      <li class="project-person" title="One analyst"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6m5 6V10m5 10v-8m5 8V5M4 10l5-5 5 3 6-5"></path></svg></span><span>Analyst</span></li>
+      <li class="project-person" title="One backend developer"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg></span><span>Backend</span></li>
+      <li class="project-person" title="Two frontend developers"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M12 17v4m-4 0h8M8 9l-2 2 2 2m8-4 2 2-2 2"></path></svg></span><span>Frontend ×2</span></li>
+      <li class="project-person" title="PM"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"></rect><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="M9 11h6m-6 4h6"></path></svg></span><span>PM</span></li>
+      <li class="project-person" title="Product Owner"><span class="project-person-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 1c3-3 8 2 14-1v10c-6 3-11-2-14 1"></path></svg></span><span>Product Owner</span></li>
     </ul>
   </div>
 </section></div>
-
 <section class="track-scope" aria-labelledby="design-scope">
   <p id="design-scope">In Track 2.0</p>
   <dl>
-    <div><dt>3</dt><dd>starter templates for different jobs</dd></div>
-    <div><dt>1</dt><dd>click from a chart to affected applications, with filters preserved</dd></div>
+    <div><dt>3</dt><dd>starter dashboards</dd></div>
+    <div><dt>1</dt><dd>step from chart to owner</dd></div>
   </dl>
 </section>
+<figure class="track-figure"><div class="cp-demo" id="track-demo-1" data-scene="dashboard" data-height="1334" style="--height:1334"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Risk overview</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Risk overview" loading="eager" allow="clipboard-write" src="/assets/track-air/app.html?v=5#view=dashboard&amp;period=7d"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></div>
 
-<figure class="track-figure"><div class="cp-demo" id="track-demo-1" data-scene="dashboard" data-height="1334" style="--height:1334"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Sample data · Try a filter</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Try a filter or open an application" loading="eager" allow="clipboard-write" src="/assets/track-air/app.html?v=3#view=dashboard"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
-<figcaption><span class="track-caption-text">The redesigned overview brings priority findings, remediation times and policy actions together.</span></figcaption>
 </figure>
-
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
-  <p class="eyebrow">Context</p>
-  <h2 id="context">Three roles look at the same data</h2>
-  <p>Track helps teams understand risks in application libraries and dependencies. An AppSec engineer decides what to fix first. A DevSecOps engineer checks which repositories had a component blocked by policy. A security lead needs to know whether the team is meeting remediation deadlines.</p>
-  <p>The original product let each person assemble a dashboard from widgets. I kept that flexibility and reconsidered two parts of the experience: where each person starts and where each indicator takes them.</p>
-</section></div>
-
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="audit">
-  <p class="eyebrow">UX audit</p>
-  <h2 id="audit">Where the path from a number to a decision broke down</h2>
-  <p>I audited the previous experience, from the empty dashboard to the expanded widget. Each chart could have its own filters, so adjacent figures could cover different periods. A successful policy block looked like cause for alarm. To investigate an application, an engineer still had to move to another section and rebuild the filters.</p>
+<p class="eyebrow">Research</p>
+<h2 id="audit">What the chart left out</h2>
+<p>I walked through a weekly review in the original Track dashboard. A security engineer could spot the longest bar on a chart. Opening it revealed a larger chart, leaving the engineer to work out who should investigate.</p>
+<dl class="research-methods">
+<div><dt>Competitive analysis</dt><dd>I followed the path from a GitLab chart to its underlying vulnerabilities and looked at how Snyk filters issues with a known fix. In Track, I brought both tasks into the chart’s detail view.</dd></div>
+<div><dt>User research</dt><dd>In published interviews with security practitioners, I noticed an ownership problem. When several teams share a service, each may expect another to fix an issue. I included identifying the application owner in the handoff.</dd></div>
+<div><dt>Systems analysis</dt><dd>I used the systems analyst’s specifications to divide the information between two views. The overview shows the period and severity. The detail view adds the matching findings, fix availability and owner.</dd></div>
+</dl>
 </section></div>
-
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="priorities">
-  <p class="eyebrow">Prioritisation</p>
-  <h2 id="priorities">Which signals call for a response?</h2>
-  <p>I brought open findings, critical vulnerabilities, blocks and remediation time into the top row. A count of known exploited vulnerabilities calls attention to a more urgent subset of findings. I labelled each policy action Block, Quarantine or Warn so engineers can see whether a component was blocked or a warning was issued.</p>
-  <p>The period and scope apply across the dashboard by default. A widget with its own time window carries an explicit label, so readers can tell which figures are comparable.</p>
+<div class="study-stack"><section class="study-block story-chapter job-section" aria-labelledby="job-graph">
+<p class="eyebrow">Job Graph</p>
+<h2 id="job-graph">How to explain the priority</h2>
+<p>My hypothesis is that engineers and owners can agree on the scope of a review more easily when they see the same filtered results.</p>
+<div class="job-map" role="group" aria-label="Jobs an AppSec engineer needs to do to hand findings to a development team"><div class="jm-frame">
+<div class="jm-canvas">
+<div class="jm-flow jm-tier-0" style="--n:1"><button type="button" class="jm-node" id="job-0" aria-pressed="false" aria-controls="job-note" aria-description="Team objective"><span class="jm-level" lang="en">Big Job</span><span class="jm-task">Reduce risk across the team’s services</span></button></div>
+<div class="jm-lines" aria-hidden="true"><svg viewBox="0 0 600 48" preserveAspectRatio="none"><path data-source="0" data-target="1" d="M300 0 C300 29 150 19 150 48" data-lit/><path data-source="0" data-target="2" d="M300 0 C300 29 450 19 450 48" data-lit/></svg></div>
+<div class="jm-flow jm-tier-1" style="--n:2"><button type="button" class="jm-node" id="job-1" aria-pressed="false" aria-controls="job-note" aria-description="Purpose — Reduce risk across the team’s services"><span class="jm-level" lang="en">Core Job</span><span class="jm-task">Choose an application to investigate</span></button><button type="button" class="jm-node" id="job-2" aria-pressed="false" aria-controls="job-note" aria-description="Purpose — Reduce risk across the team’s services"><span class="jm-level" lang="en">Core Job</span><span class="jm-task">Prepare a handoff for the owner</span></button></div>
+<div class="jm-lines" aria-hidden="true"><svg viewBox="0 0 600 48" preserveAspectRatio="none"><path data-source="1" data-target="3" d="M150 0 C150 29 100 19 100 48"/><path data-source="1" data-target="4" d="M150 0 C150 29 300 19 300 48" data-lit/><path data-source="2" data-target="4" d="M450 0 C450 29 300 19 300 48" data-lit/><path data-source="2" data-target="5" d="M450 0 C450 29 500 19 500 48"/></svg></div>
+<div class="jm-flow jm-tier-2" style="--n:3"><button type="button" class="jm-node" id="job-3" aria-pressed="false" aria-controls="job-note" aria-description="Purpose — Choose an application to investigate"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Align dates</span></button><button type="button" class="jm-node" id="job-4" aria-pressed="true" aria-controls="job-note" aria-description="Purpose — Choose an application to investigate · Prepare a handoff for the owner"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Check the scope</span></button><button type="button" class="jm-node" id="job-5" aria-pressed="false" aria-controls="job-note" aria-description="Purpose — Prepare a handoff for the owner"><span class="jm-level" lang="en">Micro Job</span><span class="jm-task">Find the owner</span></button></div>
+</div><div class="jm-help"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 4-4.5 1.5L9 15zM4 1v1.5M1 4h1.5M1.8 1.8l1 1M9 2 7.7 3.3M2 9l1.3-1.3"/></svg><span>Select a job to see the design decision</span></div>
+<div class="jm-readout" id="job-note" aria-live="polite" aria-atomic="true">
+<div class="jm-detail" role="group" aria-labelledby="job-0" hidden><strong>Where Track’s role ends</strong><span class="jm-text">The engineer explains which application needs attention. The service owner still needs to check whether the fix applies and agree on a timeline with the team.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-1" hidden><strong>The longest bar can be misleading</strong><span class="jm-text">auth-service has more high and critical findings combined. Switch to critical findings alone and payments-api comes first. I put that choice on the chart.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-2" hidden><strong>Sharing the selection criteria</strong><span class="jm-text">A screenshot can quickly go stale. Copy link preserves the date range, filters and sort order. The engineer can explain the priority in the task itself.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-3" hidden><strong>Compare the same week</strong><span class="jm-text">Each widget used to have its own dates. I moved the shared date range above the dashboard. Any widget that overrides it displays its own dates beside the title.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-4"><strong>Why 32 out of 208?</strong><span class="jm-text">Of the 208 findings for payments-api that week, 32 are Critical or High. I put both numbers in the same row so the engineer and owner can agree on the scope of the review.</span></div>
+<div class="jm-detail" role="group" aria-labelledby="job-5" hidden><strong>Who can check the fix?</strong><span class="jm-text">The payments-api row shows Jan Novak next to Fix available. The engineer knows whom to ask whether that fix applies to the selected findings.</span></div>
+</div></div></div>
 </section></div>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="prototype">
+<p class="eyebrow">Prototyping</p>
+<h2 id="prototype">How the priority changes</h2>
+<p>I used the same week for two applications in the prototype. Switch the severity filter to see which one comes first.</p>
+<div class="read-compare" data-case-compare="risk" role="group" aria-label="Compare by severity">
+ <div class="risk-head"><span>7 days · Sample data</span><div>
+ <button type="button" aria-pressed="true" data-values="49,32">Critical + High</button><button type="button" aria-pressed="false" data-values="5,23">Critical only</button></div></div>
+ <div class="risk-list" aria-live="polite" aria-label="Critical + High">
+ <div class="risk-row"><span>auth-service</span><div class="risk-bar"><i style="width:98%"></i></div><b>49</b></div>
+ <div class="risk-row"><span>payments-api</span><div class="risk-bar"><i style="width:64%"></i></div><b>32</b></div></div></div>
+<p>With Critical and High combined, auth-service leads <strong>49 to 32</strong>. With Critical alone, payments-api leads <strong>23 to 5</strong>.</p>
+<p>I kept the date range fixed when the severity changes. Opening the detail view carries both filters over.</p>
+</section></div>
+<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-2" data-scene="dashboard" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Compare dashboards</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Compare dashboards" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=5#view=dashboard&amp;period=7d"></iframe></div><div class="ba-compare" data-ba-compare>
 
-<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-2" data-scene="dashboard" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Drag to compare</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Try a filter or open an application" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=3#view=dashboard"></iframe></div><div class="ba-compare" data-ba-compare>
-            
             <img class="compare-before" src="/assets/track/dashboard.webp" width="2400" height="1350" alt="Track v1 dashboard" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">Before</span>
             <span class="ba-compare-label ba-compare-label--after">After</span>
             <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the original and redesigned overview">
             <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
-<figcaption class="ba-compare-caption"><span class="track-caption-text">The original widgets keep their own filters. In 2.0, shared filters and priority indicators sit above the charts. Drag the divider to compare versions.</span></figcaption>
+          </div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></div>
+
 </figure>
-
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="drilldown">
-  <p class="eyebrow">Design decision</p>
-  <h2 id="drilldown">What an engineer gets after clicking a chart</h2>
-  <p>In the original design, expanding the widget showed a larger version of the same chart. In Track 2.0, we carried the selected filters into the detail view. I placed a table of affected applications below the chart. Each row brings together an application’s known exploited vulnerabilities, the availability of a fix and the person responsible for the application.</p>
-  <p>In the mockup, for example, <strong>payments-api</strong> has three known exploited vulnerabilities, an available fix and a named owner. The engineer can open the application or share the filtered view with a colleague.</p>
+<p class="eyebrow">Chart details</p>
+<h2 id="drilldown">What the owner needs to know</h2>
+<p>With a screenshot, the recipient would have to reconstruct the filters. I added a table beneath the chart and a link that preserves the selection criteria.</p>
+<p>Severity helps decide which application to look at first. Fix availability shapes the conversation with its owner. Even if a fix is unavailable, the owner stays visible.</p>
 </section></div>
+<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-3" data-scene="drill" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Compare chart details</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Compare chart details" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=5#view=drill&amp;period=7d&amp;levels=0%2C1"></iframe></div><div class="ba-compare" data-ba-compare style="--pos:28%">
 
-<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-3" data-scene="drill" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Drag to compare</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Filter or sort the applications" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=3#view=drill"></iframe></div><div class="ba-compare" data-ba-compare>
-            
             <img class="compare-before" src="/assets/track/expanded.webp" width="2400" height="1350" alt="Track v1 expanded widget" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">Before</span>
             <span class="ba-compare-label ba-compare-label--after">After</span>
-            <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the two widget detail views">
+            <input class="ba-compare-range" type="range" min="0" max="100" value="28" aria-label="Compare the two widget detail views">
             <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
-<figcaption class="ba-compare-caption"><span class="track-caption-text">The original widget enlarged the chart. The redesign shows affected applications, available fixes and owners below it.</span></figcaption>
+          </div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></div>
+
 </figure>
-
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="first-run">
-  <p class="eyebrow">First run</p>
-  <h2 id="first-run">Where to start with an empty dashboard</h2>
-  <p>Previously, a new user faced a plus button and had to choose the widgets one by one. I designed three starting points. <strong>Security overview</strong> gives an AppSec engineer a view of risk, <strong>Supply chain risk</strong> brings together indicators for DevSecOps, and <strong>Policy compliance</strong> helps track adherence to policy.</p>
-  <p>My design target was 10 seconds to reach a useful first overview, compared with a minute of manual setup. Post-release timing is not reported in this case study. Someone with a different question can still start with a blank dashboard and choose their widgets.</p>
+<p class="eyebrow">First use</p>
+<h2 id="first-run">Skipping the blank dashboard</h2>
+<p>An empty canvas with a plus button asked people to learn the widget library before they could see any risks. I moved the choice of task to the first screen.</p>
+<p>AppSec engineers can start with risk, DevSecOps engineers with blocked packages, and team leads with policy compliance. Teams can adapt any of the three templates or start from scratch.</p>
 </section></div>
+<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-4" data-scene="empty" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>First launch</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · First launch" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=5#view=empty"></iframe></div><div class="ba-compare" data-ba-compare>
 
-<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-4" data-scene="empty" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Drag to compare</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Pick a template or add widgets" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=3#view=empty"></iframe></div><div class="ba-compare" data-ba-compare>
-            
             <img class="compare-before" src="/assets/track/empty-state.webp" width="2400" height="1350" alt="Track v1 empty dashboard" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">Before</span>
             <span class="ba-compare-label ba-compare-label--after">After</span>
             <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the first-run experience">
             <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
-<figcaption class="ba-compare-caption"><span class="track-caption-text">The original empty dashboard and the three starting templates in 2.0, with manual setup still available.</span></figcaption>
+          </div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></div>
+
 </figure>
-
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="widget-library">
-  <p class="eyebrow">Widget library</p>
-  <h2 id="widget-library">Adapting a template to the job at hand</h2>
-  <p>I grouped the widgets by category and added search. Previews show what each widget will bring to the dashboard. An <strong>Already on dashboard</strong> label marks existing widgets, and the button counts the new selections. A widget keeps its name when it moves from the library to the dashboard.</p>
-</section></div>
+<p class="eyebrow">Widget library</p>
+<h2 id="widget-library">Finding the right widget</h2>
+<p>Search works well when engineers know the name of a metric. When they want to see where packages are blocked most often, they can start with the Repositories category.</p>
+<p>I added chart previews and marked widgets already on the dashboard. Engineers can select several widgets and add them together.</p>
 
-<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-5" data-scene="library" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Drag to compare</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Find and add widgets" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=3#view=library"></iframe></div><div class="ba-compare" data-ba-compare>
-            
+</section></div>
+<figure class="ba-compare-wrap"><div class="cp-demo" id="track-demo-5" data-scene="library" data-height="810" style="--height:810" data-compare><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Widget selection</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Widget selection" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=5#view=library"></iframe></div><div class="ba-compare" data-ba-compare>
+
             <img class="compare-before" src="/assets/track/widget-picker.webp" width="2400" height="1350" alt="Track v1 widget picker" decoding="async" loading="lazy">
             <span class="ba-compare-label ba-compare-label--before">Before</span>
             <span class="ba-compare-label ba-compare-label--after">After</span>
             <input class="ba-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the two widget libraries">
             <span class="ba-compare-handle" aria-hidden="true"></span>
-          </div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
-<figcaption class="ba-compare-caption"><span class="track-caption-text">Compare the original grid of widgets with the redesigned library’s search, categories and selection count.</span></figcaption>
-</figure>
+          </div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></div>
 
+</figure>
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="customisation">
-  <p class="eyebrow">Customisation</p>
-  <h2 id="customisation">Changing the shared layout or just one widget</h2>
-  <p>I gave moving and resizing widgets a dedicated edit mode. Users can see the changes before saving. On a shared dashboard, a message explains that the new layout will be visible to the team.</p>
-  <p>A single widget’s settings open in a side panel. A live preview shows the effect of changing the chart type, time period or row count while the dashboard stays in view.</p>
+<p class="eyebrow">Customisation</p>
+<h2 id="customisation">What changes for the team?</h2>
+<p>Rearranging a shared dashboard affects the whole team. I gave layout editing its own mode where people can try different arrangements, discard changes or confirm the new layout.</p>
+<p>For a single widget, I used a side panel. Engineers can preview changes to the period, chart type or number of rows before applying them.</p>
+
 </section></div>
+<figure class="track-figure"><div class="cp-demo" id="track-demo-6" data-scene="edit" data-height="1465" style="--height:1465"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Shared layout</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Shared layout" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=5#view=edit"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></div>
 
-<figure class="track-figure"><div class="cp-demo" id="track-demo-6" data-scene="edit" data-height="1465" style="--height:1465"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Move or resize a widget</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Move or resize a widget" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=3#view=edit"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
-<figcaption><span class="track-caption-text">Layout mode lets the user rearrange widgets, then save or cancel the changes.</span></figcaption>
 </figure>
+<figure class="track-figure"><div class="cp-demo" id="track-demo-7" data-scene="settings" data-height="940" style="--height:940"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Chart settings</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Chart settings" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=5#view=settings"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></div>
 
-<figure class="track-figure"><div class="cp-demo" id="track-demo-7" data-scene="settings" data-height="940" style="--height:940"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Change the chart and preview it</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Change the chart and preview it" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=3#view=settings"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
-<figcaption><span class="track-caption-text">The side panel shows the effect of a change before the user selects Apply.</span></figcaption>
 </figure>
-
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="widget-states">
-  <p class="eyebrow">Design system</p>
-  <h2 id="widget-states">Telling an empty result from an unavailable source</h2>
-  <p>I used the shared components, semantic tokens and interaction patterns from the AppSec Solutions design system. I specified four widget states: loading, no matching data, an unavailable source and insufficient permissions.</p>
-  <p>An empty result lets the user change the time period. A failed source offers a retry, and a restricted widget offers a way to request access. If one source fails, the rest of the dashboard still shows the data it has.</p>
+<p class="eyebrow">Data states</p>
+<h2 id="widget-states">When a chart is empty</h2>
+<p>An empty chart could mean no packages were blocked that week, a data source failed or the engineer lacked permission.</p>
+<p>I gave each state a specific action. Engineers can extend the date range, retry the request or ask for access while the other widgets keep working.</p>
+
 </section></div>
+<figure class="track-figure"><div class="cp-demo" id="track-demo-8" data-scene="states" data-height="840" style="--height:840"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Widget states</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"></path></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><span>Expand</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Back</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Widget states" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=5#view=states"></iframe></div><button class="cp-tap" type="button" aria-label="Expand view"></button></div></div></div>
 
-<figure class="track-figure"><div class="cp-demo" id="track-demo-8" data-scene="states" data-height="840" style="--height:840"><div class="cp-player"><div class="cp-bar"><span class="cp-tip"><i></i><span>Retry a widget or choose a date</span></span><div class="cp-zoom"><button type="button" class="cp-minus" aria-label="Zoom out">−</button><button type="button" class="cp-fit" aria-label="Fit"></button><button type="button" class="cp-plus" aria-label="Zoom in">+</button></div><button type="button" class="cp-reset" aria-label="Reset" title="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button type="button" class="cp-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Open prototype</span></button><button type="button" class="cp-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Back to case</span></button></div><div class="cp-view"><div class="cp-sheet"><iframe title="Track · Retry a widget or choose a date" loading="lazy" allow="clipboard-write" src="/assets/track-air/app.html?v=3#view=states"></iframe></div><button class="cp-tap" type="button" aria-label="Open prototype"></button></div></div></div>
-<figcaption><span class="track-caption-text">An empty result, a failed source and restricted access each offer a different next action.</span></figcaption>
 </figure>
-
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
-  <p class="eyebrow">Outcome</p>
-  <h2 id="outcome">What changed for engineers when Track 2.0 shipped</h2>
-  <p>We shipped the redesigned dashboards in Track 2.0. Engineers can now start with a role-based template and open the affected applications directly from a chart. The view keeps their filters and lists each application alongside its owner and the availability of a fix.</p>
-  <p>After launch, users thanked us for the redesign. Their feedback was encouraging, but it didn’t tell us how much faster they could find the right application or its owner.</p>
-<p>To evaluate the release, I would measure time to the first useful overview separately from whether engineers can identify an application with an available fix and name its owner. In production, I would track visits from widgets to detail views and the share of known exploited vulnerabilities remediated within SLA.</p>
-  <p><strong>My takeaway.</strong> A dashboard earns its place in an engineer’s day when a worrying signal leads to a clear next action. That’s why I designed the chart and the view it opens as one journey.</p>
+<p class="eyebrow">Outcome</p>
+<h2 id="outcome">From overview to owner in one step</h2>
+<p>We shipped the redesigned dashboard in Track 2.0. Engineers can open an application list with owners directly from a widget. Recipients of a shared link get current data with the same filters.</p>
+<details class="jm-test"><summary>How I’d test the handoff</summary>
+<p>I’d compare handing off the same task with a screenshot and a Track link. In both cases, the recipient would identify the application, its owner and the number of matching findings.</p>
+<p>I’d look for faster correct answers and fewer questions about filters with the link. I’d also check whether recipients confuse the 32 matching findings with all 208.</p>
+</details>
 </section></div>
 </article>
     </main>
@@ -328,14 +530,7 @@
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
         })();
       </script>
-      <nav class="contact-dock contact-dock--glass contact-dock--footer" aria-label="Контакты" data-aria-ru="Контакты" data-aria-en="Contacts">
-          <a class="dock-item" data-cv href="/assets/anna-demeshko-product-designer-en-20261215.pdf" target="_blank" rel="noreferrer"><svg class="dock-icon" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="dkNotes2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFEFEC"/></linearGradient><linearGradient id="dkNotes2t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE27A"/><stop offset="1" stop-color="#F6CB45"/></linearGradient><clipPath id="dkNotes2c"><rect width="56" height="56" rx="13"/></clipPath></defs><g clip-path="url(#dkNotes2c)"><rect width="56" height="56" fill="url(#dkNotes2b)"/><rect width="56" height="16.5" fill="url(#dkNotes2t)"/><line x1="4" y1="18.6" x2="54" y2="18.6" stroke="#BDBDB8" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 3"/><path d="M9 30h38M9 40.5h38" stroke="#CDCDC9" stroke-width="1.6" stroke-linecap="round"/></g><rect x=".5" y=".5" width="55" height="55" rx="12.5" fill="none" stroke="rgba(0,0,0,.06)"/></svg><span class="dock-label"><span data-lang="ru">Резюме</span><span data-lang="en">CV</span></span></a>
-          <span class="dock-divider" aria-hidden="true"></span>
-          <a class="dock-item" href="https://www.linkedin.com/in/anna-demeshko-534755238/" target="_blank" rel="noreferrer"><img class="dock-icon" src="/assets/contacts/linkedin.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">LinkedIn</span><span data-lang="en">LinkedIn</span></span></a>
-          <a class="dock-item" href="https://t.me/annademeshko" target="_blank" rel="noreferrer"><img class="dock-icon" src="/assets/contacts/telegram.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Telegram</span><span data-lang="en">Telegram</span></span></a>
-          <a class="dock-item" data-booking-link href="https://calendly.com/annademeshko-v/let-s-discuss-your-design-project" target="_blank" rel="noopener noreferrer" aria-label="Book a Meeting" data-aria-ru="Забронировать встречу" data-aria-en="Book a Meeting"><img class="dock-icon" src="/assets/contacts/booking-dark.svg" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Забронировать встречу</span><span data-lang="en">Book a Meeting</span></span></a>
-          <button class="dock-item" type="button" data-copy-email="annademeshko.v@gmail.com" aria-label="Email: annademeshko.v@gmail.com"><img class="dock-icon" src="/assets/contacts/mail.webp" width="56" height="56" alt="" decoding="async"><span class="dock-label"><span data-lang="ru">Почта</span><span data-lang="en">Email</span></span><span class="dock-label dock-label--done"><span data-lang="ru">Скопировано</span><span data-lang="en">Copied</span></span></button>
-        </nav>
+      <button class="case-mail" type="button" aria-label="Copy email annademeshko.v@gmail.com" data-copy-email="annademeshko.v@gmail.com">annademeshko.v@gmail.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1"/></svg><span role="status">Copied</span></button>
     </footer>
 
 
@@ -398,7 +593,7 @@
       })();
     </script>
     <!-- End Cloudflare Web Analytics -->
-  
+
     <script>
       (function () {
         if (!document.documentElement.classList.contains("lang-switch-enabled")) return;
@@ -420,5 +615,47 @@
       })();
     </script>
       <script src="/language-position.js?v=20261102-reading-position2"></script>
-  </body>
+  <script>(()=>{
+ const root=document.querySelector('[data-case-compare]');
+ if(!root)return;
+ const buttons=[...root.querySelectorAll('button')];
+ const stage=document.getElementById('demo-details');
+ const note=root.querySelector('.layout-note');
+ const language=document.documentElement.lang;
+ let mode='split',custom=false;
+ function select(item){
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b===item))
+ }
+ function applyLayout(){
+  const f=stage?.querySelector('iframe'),w=f?.contentWindow;
+  if(!w||typeof w.ratio!=='function'||typeof w.full!=='function')return;
+  const pan=w.document.querySelector('#panels');
+  if(!pan)return;
+  if(!w.document.querySelector('.detailHeading')){w.pick(107);w.inspect(2)}
+  w.ratio(mode==='narrow'?69:49);
+  if(pan.classList.contains('full')!==(mode==='wide'))w.full()
+ }
+ for (const b of buttons)b.addEventListener('click',()=>{
+   select(b);
+   if(stage){
+    custom=true;mode=b.dataset.variant;note.textContent=b.dataset.note;
+    applyLayout()
+   }else{
+    const rows=[...root.querySelectorAll('.risk-row')];
+    const numbers=b.dataset.values.split(',').map(Number);
+    rows.forEach((row,i)=>{
+      row.querySelector('b').textContent=numbers[i];
+      row.querySelector('i').style.width=100*numbers[i]/50+'%';
+    });
+    root.querySelector('.risk-list').setAttribute('aria-label',b.textContent)
+   }
+ });
+ if(!stage)return;
+ stage.addEventListener('load',e=>{if(custom&&e.target.matches('iframe'))applyLayout()},true);
+ stage.querySelector('.cp-reset')?.addEventListener('click',()=>{
+   custom=false;mode='split';select(buttons[2]);note.textContent=buttons[2].dataset.note
+ });
+})();
+</script>
+</body>
 </html>

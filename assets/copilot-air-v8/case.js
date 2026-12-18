@@ -13,7 +13,7 @@
    const old=inside(d),f=old.cloneNode(false);
    f.addEventListener('load',()=>tell(d));
    f.loading='lazy';
-   f.src='/assets/copilot-air-v8/app.html?v=9#view='+d.dataset.scene+'&restart='+Date.now();
+   f.src='/assets/copilot-air-v8/app.html?v=12#view='+d.dataset.scene+'&restart='+Date.now();
    old.replaceWith(f);
  }
  function size(d,align=false){
@@ -21,7 +21,7 @@
    let w=v.clientWidth,h=v.clientHeight;if(!w||!h)return;
    let W=1440,H=900,z=w/W;
    if(big){
-    W=Math.max(w<680?760:680,Math.ceil(w));H=Math.max(590,Math.ceil(h));
+    W=Math.max(320,Math.ceil(w));H=Math.max(420,Math.ceil(h));
     d.fit=Math.min(w/W,h/H);
     z=Math.max(d.fit,Math.min(1.6,d.zoom||1));
     d.scale=z;get(d,'fit').textContent=Math.round(100*z)+'%';
@@ -98,24 +98,4 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  window.addEventListener('resize',()=>{if(live)size(live,true)});
  new MutationObserver(()=>all.forEach(d=>tell(d))).observe(root,{attributes:true,attributeFilter:['data-theme']});
- document.querySelectorAll('.cp-cut[data-show], .cp-cut [data-show]').forEach(b=>b.onclick=()=>{
-   const scene=b.dataset.show,d=document.getElementById('demo-'+scene);
-   let action=b.dataset.jump;
-   d.jump={jump:action,index:Number(b.dataset.index)};
-   open(d,b);
-   if(scene==='ignore'){
-     const original=d.dataset.scene;d.dataset.scene='parameters';
-     mount(d);d.dataset.scene=original
-   }else mount(d)
- });
- const sample=document.querySelector('.cp-sample');
- const states=[['Waiting','–',0],['LLM in progress','–',2],['Completed','21',4],['Skipped','–',0],['Failed','–',5],['Broken','–',5]];
- document.querySelectorAll('.cp-system [data-state]').forEach(b=>{
-   b.onclick=()=>{
-     document.querySelectorAll('.cp-system [data-state]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
-     const [label,num,k]=states[Number(b.dataset.state)];
-     sample.innerHTML='<div><em>Progress</em><strong><i class="cp-track" data-n="'+k+'"><i></i><i></i><i></i></i>'+label+'</strong></div><div><em>Total issues</em><strong>'+num+'</strong></div><div><em>Critical · Positive · False</em><strong>'+(k===4?'<b style="color:var(--cp-hot)">6</b> <b style="color:var(--cp-dim)">5</b> <b>10</b>':'–')+'</strong></div>'
-   }
- });
- document.querySelector('.cp-system [data-state="2"]')?.click();
 })();
