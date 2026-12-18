@@ -8,18 +8,6 @@
 }
  .amaurel-case {--am-accent:#bb1267}
 [data-theme=dark]  .amaurel-case {--am-accent:#ff77bb}
- .amaurel-case :is(.study,.overview) {width:min(680px,100%);display:flex;flex-direction:column;align-items:stretch;gap:8px}
- .amaurel-case .case-hero {padding-block-end:0}
- .amaurel-case .overview {gap:20px}
- .amaurel-case .study h2 {padding:0;margin:0 0 6px}
- .amaurel-case .case-study .study p.eyebrow, .amaurel-case .overview h2 {
-  padding:0;margin:0;color:var(--am-accent);font-size:14px;line-height:20px;font-weight:550;letter-spacing:normal
-}
- .amaurel-case .overview dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:0}
- .amaurel-case .overview dt {color:var(--muted);font-size:14px;line-height:20px}
- .amaurel-case .overview dd {margin:3px 0 0;color:var(--heading);font-size:18px;line-height:24px;letter-spacing:-.02em;font-weight:500}
- .amaurel-case p, .amaurel-case li {text-wrap:pretty}
- .amaurel-case .study p + p {margin-top:4px}
 .device{position:relative;display:block;width:100%;isolation:isolate;aspect-ratio:422/894;container-type:inline-size;flex:none;user-select:none;--metal:linear-gradient(118deg,#484749,#e4e6e9 7%,#626366 17%,#343433 31%,#f8f6f5 42%,#9f9e9c 57%,#3f3d41 70%,#dbdada 87%,#68676a 100%)}
 .device:before,.device:after{content:"";position:absolute;inset:0;border-radius:16.15% / 7.62%;background:var(--metal);box-shadow:0 .36cqw .65cqw #0005,0 1.8cqw 2.8cqw -1.6cqw #19122856,0 5cqw 10cqw -4cqw #19122832,0 14cqw 17cqw -8cqw #19122832}
 .device:after{inset:.87%;border-radius:15.7% / 7.45%;bottom:auto;height:calc(100% - 1.74cqw);top:.87cqw;background:#080808;box-shadow:none}
@@ -140,9 +128,6 @@ figcaption{font-size:16px;margin-top:23px}
 .amaurel-case .zoom:focus-visible{outline-color:var(--am-accent)}
 @media(max-width:760px){
  .amaurel-case{--round:12px}
- .amaurel-case .overview dd{font-size:16px;line-height:21px}
- .amaurel-case .overview dl{gap:16px}
- .amaurel-case .overview{gap:17px}
  .amaurel-case .am-word span:first-child{font-size:5.25cqw}
  .amaurel-case .am-word img{width:6.5cqw;height:6.5cqw}
  .am-word{padding-top:5cqw}
@@ -153,6 +138,28 @@ figcaption{font-size:16px;margin-top:23px}
 }
 @media(max-width:365px){body:has(.amaurel-case) #reader button{font-size:12px;padding:0 9px;gap:5px}}
 @media(max-width:395px){
- .amaurel-case .overview .am-link{display:inline}
- .amaurel-case .overview .am-link svg{display:none}
+ .amaurel-case .project-overview .am-link{display:inline}
+ .amaurel-case .project-overview .am-link svg{display:none}
 }
+
+/* Compact editorial chapters use the same structure as the other portfolio cases. */
+.amaurel-case .case-hero h1{ text-wrap:balance }
+.amaurel-case .case-study .story-chapter h2{scroll-margin-top:94px}
+.amaurel-case .story-chapter p{ text-wrap:pretty }
+.amaurel-case .story-chapter .finding + .finding,
+.amaurel-case .story-chapter p + .finding{margin-top:16px}
+.amaurel-case .case-study .finding h3{
+  font:600 16px/24px "Golos Text",sans-serif;
+  color:var(--heading);letter-spacing:-.015em;margin:0 0 2px;padding:0;
+}
+.amaurel-case .source {color:inherit;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:var(--muted)}
+.amaurel-case .source:hover{color:var(--am-accent)}
+.amaurel-case .case-study .story-chapter p:has(.am-link){margin-top:18px}
+.amaurel-case .case-hero{padding-block-end:0}
+.amaurel-case .case-study .gallery{margin-block:8px 0}
+@media(max-width:600px){
+  .amaurel-case .case-study .finding h3{font-size:15px;line-height:23px}
+  .amaurel-case .project-overview .project-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+}
+/* Avoid covering the following chapter in the expanded contents. */
+body:has(.amaurel-case):has(#reader:hover) #command-cursor-label{display:none}

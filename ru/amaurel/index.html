@@ -11,10 +11,10 @@
     </script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Личный проект Анны Демешко. Как я перенесла дневник с бумаги в Telegram, дала каждому чувству свою шкалу и продумала, что показывать на встрече с психологом.">
-    <title>Amaurel — как я создала дневник чувств в Telegram · Anna Demeshko</title>
+    <meta name="description" content="Как я исследовала собственную привычку вести дневник, собрала прототип на React и выпустила Amaurel на русском и английском.">
+    <title>Amaurel — от бумажного дневника до Telegram Mini App · Анна Демешко</title>
     <link rel="canonical" href="https://annademeshko.com/ru/amaurel/"><link rel="alternate" hreflang="ru" href="https://annademeshko.com/ru/amaurel/"><link rel="alternate" hreflang="en" href="https://annademeshko.com/amaurel/">
-<meta property="og:type" content="article"><meta property="og:title" content="Amaurel — как я создала дневник чувств в Telegram · Anna Demeshko"><meta property="og:description" content="Личный проект Анны Демешко. Как я перенесла дневник с бумаги в Telegram, дала каждому чувству свою шкалу и продумала, что показывать на встрече с психологом."><meta property="og:image" content="https://annademeshko.com/assets/amaurel/ru-cover.webp"><meta property="og:url" content="https://annademeshko.com/ru/amaurel/">
+<meta property="og:type" content="article"><meta property="og:title" content="Amaurel — от бумажного дневника до Telegram Mini App · Анна Демешко"><meta property="og:description" content="Как я исследовала собственную привычку вести дневник, собрала прототип на React и выпустила Amaurel на русском и английском."><meta property="og:image" content="https://annademeshko.com/assets/amaurel/ru-cover.webp"><meta property="og:url" content="https://annademeshko.com/ru/amaurel/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
     <link rel="stylesheet" href="/styles.css">
     <script>
@@ -81,8 +81,9 @@
 <link rel="stylesheet" href="/command-cursor.css?v=1">
 <script defer src="/command-cursor.js?v=1"></script>
 <link rel="stylesheet" href="/case-reader.css?v=rome13">
-<script defer src="/case-reader.js?v=amaurel1"></script>
-<link rel="stylesheet" href="/assets/amaurel/study.css?v=1">
+<script defer src="/case-reader.js?v=amaurel2"></script>
+<link rel="stylesheet" href="/copilot/editorial.css?v=20261208-team">
+<link rel="stylesheet" href="/assets/amaurel/study.css?v=2">
 <script defer src="/assets/amaurel/study.js?v=1"></script>
 </head>
   <body>
@@ -95,16 +96,22 @@
     </div>
 
     <main class="page case-page amaurel-case" aria-label="Кейс Amaurel">
-<article class="case-study">
+<article class="case-study" data-chapters="compact">
 <header class="case-hero">
-  <h1>Как я сделала дневник чувств в Telegram</h1>
-  <p class="case-hero-lead">Я вела дневник на бумаге. Когда хотелось что-то записать, блокнот часто оставался дома, а телефон был под рукой. Так я придумала и запустила Amaurel. В нём можно отметить сразу несколько чувств, а подробности дописать позже.</p>
-  <p class="case-meta">Amaurel · Личный проект · Telegram Mini App · 2026</p>
+  <h1>Amaurel — дневник чувств в Telegram</h1>
+  <p class="case-hero-lead">Приглашение выступить на конференции может и обрадовать, и встревожить. Я сделала дневник, где можно сразу отметить оба чувства, а подробности добавить позже.</p>
+  <p class="case-meta">Личный проект · Telegram Mini App · 2026</p>
 </header>
-<section class="overview" aria-labelledby="project-overview">
-  <h2 id="project-overview">О проекте</h2>
-  <dl><div><dt>Моя роль</dt><dd>Продуктовый дизайн и разработка</dd></div><div><dt>Продукт</dt><dd>Дневник чувств</dd></div><div><dt>Языки</dt><dd>Русский и английский</dd></div><div><dt>Приложение</dt><dd><a href="https://t.me/amaurel_bot?startapp" class="am-link" target="_blank" rel="noopener noreferrer">Открыть в Telegram<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></dd></div></dl>
-</section>
+
+<div class="study-stack"><section class="project-overview" aria-labelledby="project-overview">
+  <h2 id="project-overview">О проекте</h2>
+  <dl class="project-overview-grid">
+    <div><dt>Моя роль</dt><dd>Продуктовый дизайн и разработка</dd></div>
+    <div><dt>Инструменты</dt><dd>React, WebGL, Playwright</dd></div>
+    <div><dt>Статус</dt><dd>Доступен на двух языках</dd></div>
+    <div><dt>Приложение</dt><dd><a href="https://t.me/amaurel_bot?startapp" class="am-link" target="_blank" rel="noopener noreferrer">Открыть в Telegram<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></dd></div>
+  </dl>
+</section></div>
 <div class="am-top">
   <figure class="am-cover">
     <div class="am-word"><span><img src="/assets/amaurel/joy.webp" width="58" height="58" alt="">Amaurel</span><span>Telegram Mini App / 2026</span></div>
@@ -130,18 +137,25 @@
     </div>
   </figure>
 </div>
-<section class="study study-block case-editorial-section" aria-labelledby="context">
-  <p class="eyebrow">Контекст</p>
-  <h2 id="context">Что я оставила на первом экране</h2>
-  <p>В дневнике мне важно было сохранить и само событие, и то, как я его восприняла. Но на ходу я могла назвать чувство гораздо быстрее, чем объяснить, что со мной произошло. Поэтому я разделила запись на два шага.</p>
-  <p>На первом экране я выбираю чувства, отмечаю силу каждого и сохраняю запись. Если есть время, могу сразу добавить подробности. Если нет, возвращаюсь к ним позже через дневник.</p>
-</section>
-<section class="study study-block case-editorial-section" aria-labelledby="feelings">
-  <p class="eyebrow">Логика продукта</p>
-  <h2 id="feelings">Как сохранить радость и тревогу в одной записи</h2>
-  <p>Допустим, меня пригласили выступить на конференции. Я очень рада и уже волнуюсь. В ранней версии, когда я добавляла второе чувство, оценка первого сбрасывалась. Я заметила это, когда сама пользовалась дневником.</p>
-  <p>Я привязала каждую оценку к конкретному чувству. Чтобы сэкономить место, на главном экране оставила один ползунок. Он меняет силу только выбранного чувства. Для сравнения можно развернуть все шкалы сразу.</p>
-</section>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
+  <h2 id="context">Контекст</h2>
+  <p>Я вела дневник на бумаге. Когда хотелось сделать запись, блокнота часто не было под рукой. Телефон был со мной, поэтому я перенесла дневник в Telegram.</p>
+  <p>Как сделать запись за несколько секунд и при этом сохранить детали, которые захочется обсудить с психологом?</p>
+</section></div>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="research">
+  <h2 id="research">Исследование</h2>
+  <div class="finding"><h3>Самонаблюдение</h3>
+    <p>На ходу я могла назвать чувство и оценить его силу. Чтобы разобраться, как связаны событие, мои мысли и реакция, требовалось больше времени.</p></div>
+  <div class="finding"><h3>Сравнение с другими дневниками</h3>
+    <p>В <a class="source" href="https://daylio.net/" target="_blank" rel="noopener noreferrer">Daylio</a> отмечаешь настроение и занятия. В <a class="source" href="https://support.apple.com/ru-ru/guide/iphone/iph6a6decb13/ios" target="_blank" rel="noopener noreferrer">Apple Health</a> оцениваешь общее состояние и подбираешь слова. Мне было важно сохранить ещё и то, насколько сильно я испытывала каждое чувство.</p></div>
+  <div class="finding"><h3>Гипотеза</h3>
+    <p>Если сохранить силу каждого чувства, на следующий день я смогу вспомнить своё состояние даже без заметки.</p></div>
+</section></div>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="prototype">
+  <h2 id="prototype">Прототипирование</h2>
+  <p>Я собрала прототип на React с помощью ChatGPT и стала вести в нём дневник. Так я заметила, что при выборе второго чувства сбрасывалась оценка первого.</p>
+  <p>Я привязала каждую оценку к своему чувству. Чтобы сэкономить место, оставила на экране одну шкалу. Для сравнения можно развернуть все сразу.</p>
+</section></div>
 <div class="demo"><div class="pair"><div class="feeling joy" data-glass="3">
     <div class="object"><img class="fallback" src="/assets/amaurel/joy.webp" width="760" height="760" loading="lazy" alt=""><canvas aria-hidden="true" width="440" height="440"></canvas></div>
     <div class="level"><label for="joy">Радость</label><span class="value" aria-hidden="true">82%</span></div>
@@ -151,25 +165,18 @@
     <div class="level"><label for="anxiety">Тревога</label><span class="value" aria-hidden="true">56%</span></div>
     <input id="anxiety" min="1" max="100" step="1" value="56" type="range" style="--pct:56%" aria-valuetext="56%">
    </div></div>
- <div class="tools"><span data-hint>Измени одну оценку. Вторая останется на месте.</span><button type="button" class="reset" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.2 8.1"/></svg>Сбросить</button></div></div>
-<section class="study study-block case-editorial-section" aria-labelledby="motion">
-  <p class="eyebrow">Визуальный язык</p>
-  <h2 id="motion">Как различить чувства на графике</h2>
-  <p>На графике за неделю мало места для подписей. Я дала каждому чувству свой силуэт и сохранила его на всех экранах. Например, у радости пять лучей, а у тревоги три округлых угла. Так я могу узнать чувство и в списке, и на графике.</p>
-  <p>Я собрала эти формы в WebGL. Сила чувства влияет на ритм движения, а рядом со шкалой всегда видно точное значение. В примере выше работает тот же шейдер, что и в приложении.</p>
-</section>
-<section class="study study-block case-editorial-section" aria-labelledby="note">
-  <p class="eyebrow">Заметка</p>
-  <h2 id="note">Сначала рассказать, потом разобрать</h2>
-  <p>У меня было пять вопросов о событии, мыслях, ощущениях в теле, реакции и том, что изменилось позже. В момент волнения заполнять пять полей было неудобно. Я добавила возможность написать или надиктовать всё одной заметкой.</p>
-  <p>Разбор предлагает, куда отнести каждую фразу. «Меня пригласили выступить» — это событие, а «Вдруг я забуду слова?» — мысль. Перед сохранением можно поправить текст, перенести фразу в другое поле или оставить заметку целиком.</p>
-</section>
+ <div class="tools"><span data-hint>Измени одну оценку. Вторая останется на месте.</span><button type="button" class="reset" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.2 8.1"/></svg>Сбросить</button></div></div>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="solution">
+  <h2 id="solution">Решение</h2>
+  <p>Я разделила запись на два этапа. Сначала можно сохранить чувства и их силу. Позже — дописать или надиктовать, что произошло.</p>
+  <p>В ранней версии приходилось переключаться между пятью полями. Мне было проще рассказать всё подряд, поэтому я перенесла вопросы на этап разбора. Amaurel предлагает, к какому вопросу отнести каждую фразу. Разбор можно исправить или сохранить заметку целиком.</p>
+</section></div>
 <div class="paper gallery"><figure><button class="zoom" type="button" aria-label="Увеличить экран · Свободная заметка"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-voice.webp" alt="В поле заметки три предложения, выбраны тревога и радость." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
 <text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
 <rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
 <g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
 <path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
-<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Свободная заметка</figcaption></figure><figure><button class="zoom" type="button" aria-label="Увеличить экран · Проверка разбора"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-review.webp" alt="Ситуация, мысль и ощущения в теле. Для каждой фразы можно изменить поле." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Заметка голосом</figcaption></figure><figure><button class="zoom" type="button" aria-label="Увеличить экран · Проверка разбора"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-review.webp" alt="Ситуация, мысль и ощущения в теле. Для каждой фразы можно изменить поле." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
 <text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
 <rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
 <g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
@@ -179,13 +186,18 @@
 <rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
 <g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
 <path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
-<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Запись в дневнике</figcaption></figure></div>
-<section class="study study-block case-editorial-section" aria-labelledby="session">
-  <p class="eyebrow">Режим встречи</p>
-  <h2 id="session">Как показать психологу только часть записи</h2>
-  <p>Если передать телефон с открытым дневником, собеседник увидит и соседние записи. Даже в одной заметке может быть что-то, что я хочу оставить при себе.</p>
-  <p>Поэтому я разделила подготовку и показ. Сначала выбираешь запись, затем отмечаешь отдельные поля и проверяешь подборку. Во время показа листать дневник нельзя. После завершения приложение снова просит пароль.</p>
-</section>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Сохранённая запись</figcaption></figure></div>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="testing">
+  <h2 id="testing">Тестирование</h2>
+  <p>Когда я заполняла дневник на телефоне, клавиатура закрывала часть формы. Я перенесла микрофон в поле ввода и проверила, что он остаётся видимым даже на экране шириной 320 пикселей.</p>
+  <p>Проверки повторяла в Playwright. В браузере имитировала работу Telegram, появление клавиатуры и ответы сервиса диктовки.</p>
+  <div class="finding"><h3>Смена языка</h3>
+    <p>Когда я переключила язык с английского на русский и обратно, обе оценки и текст записи сохранились.</p></div>
+  <div class="finding"><h3>Диктовка</h3>
+    <p>Я переключилась на следующий вопрос до конца диктовки. Последние слова не попали в новое поле.</p></div>
+  <div class="finding"><h3>Показ записи психологу</h3>
+    <p>Из всей записи на экране остались только три выбранных поля. После показа дневник снова запросил пароль.</p></div>
+</section></div>
 <div class="session"><div role="tablist" aria-label="Этапы встречи"><button role="tab" id="step0" aria-controls="panel0" aria-selected="true" tabindex="0" type="button"><small>01</small>Подготовка</button><button role="tab" id="step1" aria-controls="panel1" aria-selected="false" tabindex="-1" type="button"><small>02</small>Выбор полей</button><button role="tab" id="step2" aria-controls="panel2" aria-selected="false" tabindex="-1" type="button"><small>03</small>Показ</button><button role="tab" id="step3" aria-controls="panel3" aria-selected="false" tabindex="-1" type="button"><small>04</small>Завершение</button></div><div role="tabpanel" id="panel0" aria-labelledby="step0" ><div class="session-copy"><p>Выбираю запись и добавляю вопрос для встречи. Почему я боюсь выступать?</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Увеличить экран · Подготовка"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/ru-next-dark.webp" alt="Выбираю запись и добавляю вопрос для встречи. Почему я боюсь выступать?" loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
 <text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
 <rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
@@ -207,13 +219,12 @@
 <g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
 <path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
 <rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div></div>
-<section class="study study-block case-editorial-section" aria-labelledby="outcome">
-  <p class="eyebrow">Результат</p>
-  <h2 id="outcome">Что я выпустила и проверила</h2>
-  <p>Я спроектировала Amaurel, написала код с помощью ИИ и выпустила приложение в Telegram на русском и английском. В тестовой среде я проверила на обоих языках сценарий с выступлением. Когда я открыла запись заново, радость осталась на 82%, а тревога на 56%. В режиме встречи на экране были только три поля, которые я выбрала.</p>
-  <p>Первым пользователем была я. Теперь хочу выяснить, когда другие люди возвращаются к короткой отметке, чтобы дописать, что произошло. В профиле я оставила ссылку на чат со мной, чтобы об этом можно было рассказать прямо из приложения.</p>
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
+  <h2 id="outcome">Результат</h2>
+  <p>Я выпустила Amaurel на русском и английском. Теперь я могу пройти весь путь от короткой отметки до разговора с психологом, оставив остальные записи при себе.</p>
+  <p>Следующий шаг — проверить гипотезу с другими людьми. Хочу сравнить, что они вспомнят через день по одним оценкам и что изменится, если добавить одну фразу о событии.</p>
   <p><a href="https://t.me/amaurel_bot?startapp" class="am-link" target="_blank" rel="noopener noreferrer">Открыть в Telegram<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p>
-</section>
+</section></div>
 </article>
 </main>
 <dialog id="am-zoom" aria-label="Экран приложения"><form method="dialog"><button class="close" aria-label="Закрыть"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form><div class="detail"></div></dialog>
