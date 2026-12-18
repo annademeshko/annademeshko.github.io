@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="How I studied my own journaling habits, built a working prototype in React and launched Amaurel in English and Russian.">
+    <meta name="description" content="How I designed, built and launched a Telegram Mini App for capturing a feeling in the moment and deciding what to share with a therapist later.">
     <title>Amaurel — From a paper journal to a Telegram Mini App · Anna Demeshko</title>
   <link rel="canonical" href="https://annademeshko.com/amaurel/"><link rel="alternate" hreflang="ru" href="https://annademeshko.com/ru/amaurel/"><link rel="alternate" hreflang="en" href="https://annademeshko.com/amaurel/">
-<meta property="og:type" content="article"><meta property="og:title" content="Amaurel — From a paper journal to a Telegram Mini App · Anna Demeshko"><meta property="og:description" content="How I studied my own journaling habits, built a working prototype in React and launched Amaurel in English and Russian."><meta property="og:image" content="https://annademeshko.com/assets/amaurel/en-cover.webp"><meta property="og:url" content="https://annademeshko.com/amaurel/">
+<meta property="og:type" content="article"><meta property="og:title" content="Amaurel — From a paper journal to a Telegram Mini App · Anna Demeshko"><meta property="og:description" content="How I designed, built and launched a Telegram Mini App for capturing a feeling in the moment and deciding what to share with a therapist later."><meta property="og:image" content="https://annademeshko.com/assets/amaurel/en-cover.webp"><meta property="og:url" content="https://annademeshko.com/amaurel/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-ad.png">
     <link rel="stylesheet" href="/styles.css">
     <script>
@@ -127,7 +127,7 @@
 <link rel="stylesheet" href="/case-reader.css?v=rome13">
 <script defer src="/case-reader.js?v=amaurel2"></script>
 <link rel="stylesheet" href="/copilot/editorial.css?v=20261208-team">
-<link rel="stylesheet" href="/assets/amaurel/study.css?v=2">
+<link rel="stylesheet" href="/assets/amaurel/study.css?v=3">
 <script defer src="/assets/amaurel/study.js?v=1"></script>
 </head>
   <body>
@@ -143,7 +143,7 @@
 <article class="case-study" data-chapters="compact">
 <header class="case-hero">
   <h1>Amaurel — a feelings journal in Telegram</h1>
-  <p class="case-hero-lead">An invitation to speak can leave me excited and anxious at once. I built Amaurel to capture both feelings in the moment and fill in the details later.</p>
+  <p class="case-hero-lead">My therapist suggested keeping a journal. On paper, I rarely made it past day two. I built Amaurel so I could log what I felt in the moment and make sense of it later.</p>
   <p class="case-meta">Personal project · Telegram Mini App · 2026</p>
 </header>
 
@@ -151,8 +151,8 @@
   <h2 id="project-overview">Project overview</h2>
   <dl class="project-overview-grid">
     <div><dt>My role</dt><dd>Product design and development</dd></div>
-    <div><dt>Tools</dt><dd>React, WebGL, Playwright</dd></div>
-    <div><dt>Status</dt><dd>Live in two languages</dd></div>
+    <div><dt>Tools</dt><dd>ChatGPT, React, WebGL, Playwright</dd></div>
+    <div><dt>Status</dt><dd>Live in English and Russian</dd></div>
     <div><dt>Try it</dt><dd><a href="https://t.me/amaurel_bot?startapp" class="am-link" target="_blank" rel="noopener noreferrer">Open in Telegram<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></dd></div>
   </dl>
 </section></div>
@@ -181,25 +181,38 @@
     </div>
   </figure>
 </div>
+
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="context">
   <h2 id="context">Context</h2>
-  <p>My notebook was usually at home when I wanted to write. My phone was in my pocket, so I moved my journal into Telegram, an app I already used every day.</p>
-  <p>How could I make an entry in a few seconds and still have something useful to discuss with a therapist?</p>
+  <p>My mood could change several times in a day. I rarely had my notebook with me, and by the evening I was rating the whole day. What I wanted to bring to a therapy session was much more specific. How did I feel in that moment, and what went through my mind?</p>
+  <p>I started by putting five questions on my phone. What happened? What went through my mind? What did I feel in my body? How did I react? What changed afterwards? When I tried filling it in right away, it was too early to answer the last question.</p>
+  <p>I chose Telegram because I already opened it every day. The harder decision was what the first entry needed to capture and what could wait.</p>
 </section></div>
+
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="research">
   <h2 id="research">Discovery</h2>
-  <div class="finding"><h3>My own journaling habits</h3>
-    <p>I could name and rate a feeling on the go. Working out how an event, my thoughts and my reaction fit together took longer.</p></div>
-  <div class="finding"><h3>How other apps handle a quick entry</h3>
-    <p><a class="source" href="https://daylio.net/" target="_blank" rel="noopener noreferrer">Daylio</a> pairs a mood with activities. <a class="source" href="https://support.apple.com/en-gb/guide/iphone/iph6a6decb13/ios" target="_blank" rel="noopener noreferrer">Apple Health</a> starts with an overall rating and lets you add words to describe it. I also wanted to remember the intensity of each feeling.</p></div>
-  <div class="finding"><h3>Hypothesis</h3>
-    <p>Rating each feeling separately might be enough to recall the experience the next day, even without a written note.</p></div>
+  <p>I started with my own journaling habits. After launch I compared the same situation across two other apps and read how people using Daylio handled it.</p>
+  <div class="finding"><h3>What gets lost by the evening</h3>
+    <p>In <a href="https://www.reddit.com/r/Daylio/comments/1jbunfp/" class="source" target="_blank" rel="noopener noreferrer">one discussion</a>, someone keeping a weekly record for therapy described how hard it was at night to rate the anger they’d felt at noon. That sharpened the question for me. Could I keep the time and intensity of a feeling before I knew how to explain it?</p>
+  </div>
+  <div class="finding"><h3>Two feelings about one event</h3>
+    <p>I used an invitation to speak at a conference as an example. I’m excited and nervous at the same time. <a href="https://daylio.net/" class="source" target="_blank" rel="noopener noreferrer">Daylio</a> pairs a mood with activities. <a href="https://support.apple.com/en-gb/guide/iphone/iph6a6decb13/ios" class="source" target="_blank" rel="noopener noreferrer">Apple Health</a> lets me rate my state of mind and choose several words. I still wanted a way to show that my excitement was stronger than my anxiety.</p>
+    <p>In <a href="https://www.reddit.com/r/Daylio/comments/1dpjtw9/" class="source" target="_blank" rel="noopener noreferrer">another</a> discussion, someone created a group of activities for emotions so they could select several at once. That captured the mix of feelings, but I also wanted to preserve how strong each one was.</p>
+  </div>
+  <div class="finding"><h3>Working hypothesis</h3>
+    <p>Separating capture from reflection might make it easier to keep a journal during the day. The risk was that a few days later, the ratings alone might mean very little.</p>
+  </div>
 </section></div>
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="prototype">
-  <h2 id="prototype">Prototyping</h2>
-  <p>I built a React prototype with ChatGPT and started using it as my journal. I soon noticed that adding a second feeling reset the first rating.</p>
-  <p>I gave each feeling its own rating. To save space, I showed one slider at a time and let people expand all the sliders to compare them.</p>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="solution">
+  <h2 id="solution">Solution</h2>
+  <p>I designed one entry that could grow over time. An evening note would stay attached to the original moment. I built the flow directly in React with ChatGPT and used it for my own journal.</p>
+  <div class="finding"><h3>The smallest useful entry</h3>
+    <p>Requiring a rating would mean stopping to pick a number even when I was in a hurry. I made it possible to save a feeling on its own and rate each one separately when the difference mattered.</p>
+    <p>An early version reset the first rating when I added a second feeling. I tied each value to its feeling and kept one slider visible, with the option to expand them all. Joy at 82% and anxiety at 56% could now belong to the same invitation.</p>
+  </div>
 </section></div>
+
 <div class="demo"><div class="pair"><div class="feeling joy" data-glass="3">
     <div class="object"><img class="fallback" src="/assets/amaurel/joy.webp" width="760" height="760" loading="lazy" alt=""><canvas aria-hidden="true" width="440" height="440"></canvas></div>
     <div class="level"><label for="joy">Joy</label><span class="value" aria-hidden="true">82%</span></div>
@@ -210,65 +223,98 @@
     <input id="anxiety" min="1" max="100" step="1" value="56" type="range" style="--pct:56%" aria-valuetext="56%">
    </div></div>
  <div class="tools"><span data-hint>Move either slider. The other rating stays put.</span><button type="button" class="reset" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.2 8.1"/></svg>Reset</button></div></div>
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="solution">
-  <h2 id="solution">Solution</h2>
-  <p>You can save the ratings immediately and type or dictate a note later.</p>
-  <p>In an early version I kept jumping between five fields. It felt easier to tell the story in one go, so I moved the prompts to the review step. Amaurel suggests which sentences describe events, thoughts or reactions. You can move a sentence or keep the note as you wrote it.</p>
-</section></div>
+
+<div class="study-stack"><div class="study-block story-chapter am-continuation">
+  <h3>Why I kept the five prompts</h3>
+  <p>Dictating a note was easy on the go, but I’d have to read through the whole thing before a session. Five fields made it easier to find a thought later, at the cost of switching fields while I was still trying to express it.</p>
+  <p>I kept both options. You can type or dictate a single note and save it as written. If you ask Amaurel to organise it, “I was invited to speak” becomes the event and “What if I forget my lines?” becomes a thought. The questions about my response and what changed can stay open.</p>
+</div></div>
+
 <div class="paper gallery"><figure><button class="zoom" type="button" aria-label="Enlarge screen · Free-form note"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-voice.webp" alt="Three sentences dictated with anxiety and joy selected." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
 <text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
 <rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
 <g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
 <path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
-<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Dictate one note</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge screen · Reviewing the suggestions"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-review.webp" alt="The situation, thought and physical sensation are each editable." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>A single note</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge screen · Reviewing the suggestions"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-review.webp" alt="The situation, thought and physical sensation are each editable." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
 <text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
 <rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
 <g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
 <path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
-<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Review the suggestions</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge screen · The saved entry"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-detail.webp" alt="Both ratings and all three sentences in one entry." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Suggested fields</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge screen · The saved entry"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-detail.webp" alt="Both ratings and all three sentences in one entry." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
 <text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
 <rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
 <g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
 <path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
-<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>Revisit the entry</figcaption></figure></div>
-<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="testing">
-  <h2 id="testing">Testing</h2>
-  <p>When I used the journal on my phone, the keyboard covered part of the form. I moved the microphone into the text field and checked that it stayed visible even on a 320-pixel-wide screen.</p>
-  <p>I used Playwright to repeat these checks in a browser, simulating Telegram, the keyboard and speech recognition results.</p>
-  <div class="finding"><h3>Switching languages</h3>
-    <p>Switching from English to Russian and back preserved both ratings and the original text.</p></div>
-  <div class="finding"><h3>Dictation</h3>
-    <p>I moved to the next question before dictation finished. The last few words didn’t appear in the new field.</p></div>
-  <div class="finding"><h3>Sharing an entry with a therapist</h3>
-    <p>Only the three fields I selected were visible. Ending the session locked the journal again.</p></div>
-</section></div>
-<div class="session"><div role="tablist" aria-label="Session steps"><button role="tab" id="step0" aria-controls="panel0" aria-selected="true" tabindex="0" type="button"><small>01</small>Prepare</button><button role="tab" id="step1" aria-controls="panel1" aria-selected="false" tabindex="-1" type="button"><small>02</small>Select fields</button><button role="tab" id="step2" aria-controls="panel2" aria-selected="false" tabindex="-1" type="button"><small>03</small>Show</button><button role="tab" id="step3" aria-controls="panel3" aria-selected="false" tabindex="-1" type="button"><small>04</small>Finish</button></div><div role="tabpanel" id="panel0" aria-labelledby="step0" ><div class="session-copy"><p>I choose an entry and add a question for the session. Why am I afraid of public speaking?</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Enlarge screen · Prepare"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-next-dark.webp" alt="I choose an entry and add a question for the session. Why am I afraid of public speaking?" loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button><figcaption>The reviewed entry</figcaption></figure></div>
+
+<div class="study-stack"><div class="study-block story-chapter am-continuation">
+  <h3>Deciding what someone else can see</h3>
+  <p>The separate fields solved a second problem. I might want to talk about forgetting my lines and keep my physical reaction private. With a single block of text, I’d have to make a copy and edit it first.</p>
+  <p>Bookmarking saves an entry for the session. The sharing view starts with nothing selected. I choose individual fields and preview exactly what the other person will see. Ending the session locks the journal even on a device set up for quick access.</p>
+  <p>The trade-off is that each selected field appears in full. If it contains a private detail, I need to edit it or leave that field out.</p>
+</div></div>
+
+<div class="session"><div role="tablist" aria-label="Session steps"><button role="tab" id="step0" aria-controls="panel0" aria-selected="true" tabindex="0" type="button"><small>01</small>Prepare</button><button role="tab" id="step1" aria-controls="panel1" aria-selected="false" tabindex="-1" type="button"><small>02</small>Select fields</button><button role="tab" id="step2" aria-controls="panel2" aria-selected="false" tabindex="-1" type="button"><small>03</small>Show</button><button role="tab" id="step3" aria-controls="panel3" aria-selected="false" tabindex="-1" type="button"><small>04</small>Finish</button></div><div role="tabpanel" id="panel0" aria-labelledby="step0" ><div class="session-copy"><p>I bookmarked the entry about my talk.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Enlarge screen · Prepare"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-next-dark.webp" alt="I choose an entry and add a question for the session. Why am I afraid of public speaking?" loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
 <text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
 <rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
 <g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
 <path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
-<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div><div role="tabpanel" id="panel1" aria-labelledby="step1" hidden><div class="session-copy"><p>I select three fields and leave out the date and physical sensations.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Enlarge screen · Select fields"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-choose-dark.webp" alt="I select three fields and leave out the date and physical sensations." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div><div role="tabpanel" id="panel1" aria-labelledby="step1" hidden><div class="session-copy"><p>I chose the ratings, the event and the thought. I left out the date and physical sensations.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Enlarge screen · Select fields"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-choose-dark.webp" alt="I select three fields and leave out the date and physical sensations." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
 <text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
 <rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
 <g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
 <path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
-<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div><div role="tabpanel" id="panel2" aria-labelledby="step2" hidden><div class="session-copy"><p>Only the selected details are visible. There’s no way to browse the rest of the diary from this view.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Enlarge screen · Show"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-show-dark.webp" alt="Only the selected details are visible. There’s no way to browse the rest of the diary from this view." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div><div role="tabpanel" id="panel2" aria-labelledby="step2" hidden><div class="session-copy"><p>Only the fields I picked are visible.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Enlarge screen · Show"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-show-dark.webp" alt="Only the selected details are visible. There’s no way to browse the rest of the diary from this view." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
 <text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
 <rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
 <g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
 <path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
-<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div><div role="tabpanel" id="panel3" aria-labelledby="step3" hidden><div class="session-copy"><p>Once I end the session view, I need my password to reopen the diary.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Enlarge screen · Finish"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-locked-dark.webp" alt="Once I end the session view, I need my password to reopen the diary." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div><div role="tabpanel" id="panel3" aria-labelledby="step3" hidden><div class="session-copy"><p>Reopening the journal requires a password.</p></div><div class="session-phone"><button type="button" class="zoom" aria-label="Enlarge screen · Finish"><span class="device night"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-locked-dark.webp" alt="Once I end the session view, I need my password to reopen the diary." loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
 <text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
 <rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
 <g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
 <path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
 <rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></div></div>
+
+<div class="study-stack"><section class="study-block story-chapter" aria-labelledby="testing">
+  <h2 id="testing">Testing</h2>
+  <p>I took one fictional entry about the conference through the full flow in English and Russian. Playwright simulated Telegram and its storage. The Amaurel build handled parsing and saving.</p>
+  <div class="finding"><h3>Counting the steps</h3>
+    <p>From the open Now screen, saving Joy without a rating took two taps. Saving two visible feelings with ratings took five. I selected each feeling, tapped its slider once and saved. This count excludes sign-in and finding a feeling outside the visible set.</p>
+    <p>I added the note later and reloaded the app. The diary still had one entry with its original time and both ratings.</p>
+  </div>
+  <div class="finding"><h3>Where the rules fall short</h3>
+    <p>I changed one sentence. Amaurel marked “What if I forget my lines?” as a thought. “I’m sure I’ll forget my lines” stayed in the original text only. Both expressed the same worry, but the rules treated them differently.</p>
+  </div>
+</section></div>
+
+<div class="am-check">
+<figure><figcaption>Initial suggestion</figcaption><div class="am-focus"><button class="zoom" type="button" aria-label="Enlarge · The sentence is marked Original only"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-uncertain.webp" alt="The sentence is marked Original only" loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></figure>
+<figure><figcaption>After correction</figcaption><div class="am-focus"><button class="zoom" type="button" aria-label="Enlarge · The same sentence is now marked Thought"><span class="device"><i></i><i></i><i></i><i></i><span class="display"><img class="ui" width="804" height="1748" src="/assets/amaurel/en-assigned.webp" alt="The same sentence is now marked Thought" loading="lazy" decoding="async"><svg class="status" aria-hidden="true" viewBox="0 0 402 54" fill="currentColor">
+<text x="76" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="-.5">9:41</text>
+<rect x="139" y="11" width="124" height="36" rx="18" fill="#030305"/><circle cx="244" cy="29" r="5.6" fill="#101016"/><circle cx="245" cy="28" r="2" fill="#171c2c"/>
+<g transform="translate(286 21)"><rect y="8" width="3.3" height="4" rx=".8"/><rect x="4.6" y="5.5" width="3.3" height="6.5" rx=".8"/><rect x="9.2" y="3" width="3.3" height="9" rx=".8"/><rect x="13.8" width="3.3" height="12" rx=".8"/>
+<path transform="translate(22 .1)" d="M0 3.2A12 12 0 0 1 16.8 3.2L15.1 5A9.8 9.8 0 0 0 1.7 5ZM3 6.2A7.8 7.8 0 0 1 13.8 6.2L12 8.1A5.2 5.2 0 0 0 4.8 8.1ZM5.9 9.4A3.5 3.5 0 0 1 10.9 9.4L8.4 12.2Z"/>
+<rect x="44" y=".7" width="23.8" height="11" rx="3.15" stroke="currentColor" fill="none" opacity=".48"/><rect x="45.55" y="2.2" width="20.7" height="8" rx="1.7"/><path d="M69 4q3 2 0 4" opacity=".5"/></g></svg></span></span></button></div></figure>
+</div>
+<div class="study-stack"><div class="study-block story-chapter"><p>This is where being able to override a suggestion mattered. I moved the sentence to Thought and reopened the entry. My correction, the original text and both ratings were intact. The original stayed out of the session view.</p></div></div>
+
 <div class="study-stack"><section class="study-block story-chapter" aria-labelledby="outcome">
   <h2 id="outcome">Outcome</h2>
-  <p>I launched Amaurel in English and Russian. I can now use a quick entry to start a conversation with a therapist while keeping the rest of my journal private.</p>
-  <p>Next, I want to find out what other people can recall a day later. I’ll compare entries that contain just the ratings with entries that include one sentence about the event.</p>
+  <p>I shipped Amaurel in Telegram in English and Russian. The same entry can hold an initial reaction, a later reflection and a selection of details to discuss with a therapist.</p>
+  <p>I chose to count daily opens without sending notes or ratings to analytics. That tells me how often the app opens, but it can’t tell me whether people revisit their entries.</p>
+  <div class="finding"><h3>What I’d test next</h3>
+    <p>I’d ask participants to alternate between ratings alone and ratings with a one-sentence reminder for a week. The next day I’d ask whether they could recall the event, without asking them to share the entry.</p>
+    <p>If the extra sentence helps people remember events and they log just as often, I’d add an optional “What happened?” prompt just after saving.</p>
+  </div>
   <p><a href="https://t.me/amaurel_bot?startapp" class="am-link" target="_blank" rel="noopener noreferrer">Open in Telegram<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p>
 </section></div>
+
 </article>
 </main>
 <dialog id="am-zoom" aria-label="App screen"><form method="dialog"><button class="close" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form><div class="detail"></div></dialog>

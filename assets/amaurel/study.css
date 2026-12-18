@@ -163,3 +163,38 @@ figcaption{font-size:16px;margin-top:23px}
 }
 /* Avoid covering the following chapter in the expanded contents. */
 body:has(.amaurel-case):has(#reader:hover) #command-cursor-label{display:none}
+
+/* One recorded example, shown before and after the writer's correction. */
+.amaurel-case .case-study .am-continuation h3 {
+  color:var(--heading);font:580 19px/1.3 "Golos Text",sans-serif;
+  letter-spacing:-.02em;margin:0 0 8px;padding:0;text-wrap:balance
+}
+.amaurel-case .case-study .finding p + p {margin-top:8px}
+.amaurel-case .case-study .finding + .finding {margin-top:22px}
+.amaurel-case .case-study .am-check {
+  container-type:inline-size;display:flex;align-items:flex-start;justify-content:space-evenly;
+  width:min(996px,100%);margin:0 auto;border-radius:var(--round);overflow:hidden;
+  color:#1e1e32;background:linear-gradient(116deg,#e1f1ef 0%,#efedf8 51%,#e0dcf6 100%)
+}
+.amaurel-case .am-check figure{width:39%;margin:0;min-width:0}
+.amaurel-case .case-study .am-check figcaption {
+  font:500 clamp(16px,2.1cqw,21px)/1.2 "Golos Text",sans-serif;
+  margin:0;padding:4cqw 0 3cqw;color:inherit;letter-spacing:-.025em;text-align:center
+}
+.amaurel-case .am-check .am-focus{height:42.8cqw}
+:lang(ru) .amaurel-case .am-check .am-focus{height:44.6cqw}
+.amaurel-case .am-check .zoom:focus-visible {outline-offset:2px;box-shadow:0 0 0 3px #a32663}
+.amaurel-case .am-check .zoom{display:flex;align-items:flex-start;height:100%;border-radius:0;transform:none}
+.amaurel-case .am-check .device:before{box-shadow:0 1px 5px #1e1b302e,1cqw 2cqw 4cqw -1cqw #2420393a}
+@media(max-width:710px) {
+  .amaurel-case .case-study .am-check{display:block;padding:0 0 5%}
+  .amaurel-case .am-check figure{width:92%;margin-inline:auto}
+  .amaurel-case .case-study .am-check figcaption{padding:5.25cqw 0 3cqw;font-size:clamp(15px,4.2cqw,18px)}
+  .amaurel-case .am-check .am-focus,:lang(ru) .amaurel-case .am-check .am-focus{height:19.8cqw}
+  .amaurel-case .am-check .zoom{overflow:hidden;border-radius:4cqw;position:relative;clip-path:inset(0 round 4cqw)}
+  .amaurel-case .am-check .device{position:absolute;left:-3.5%;top:-67.9cqw;width:107%}
+  :lang(ru) .amaurel-case .am-check .device{top:-72.5cqw}
+  .amaurel-case .am-check .device:before,.amaurel-case .am-check .device:after{display:none}
+  .amaurel-case .am-check .am-focus:focus-within{outline:2px solid #a32663;outline-offset:2px}
+  .amaurel-case .case-study .am-continuation h3{font-size:18px}
+}
