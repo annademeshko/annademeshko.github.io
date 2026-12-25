@@ -918,8 +918,8 @@ float onStone(vec3 q,float tooth){
   if(mid<3.52||mid>20.75)return 0.;
   float edge=.13+.016*(5.32-q.x);
   float r=u+.044*tooth;
-  float lit=1.-smoothstep(.72-edge,.72+edge,abs(r));
-  float split=1.-.44*bell((r+.32)*10.);
+  float lit=1.-smoothstep(.34-edge*.65,.34+edge*.65,abs(r));
+  float split=1.-.17*bell((r+.13)*15.);
   return lit*split*apertureLight(mid)*sunBand(s.y+.035*tooth,mid);
 }
 float goldDust(vec3 hit){
@@ -932,7 +932,7 @@ float goldDust(vec3 hit){
   for(int j=0;j<6;j++){
     float mid=3.66+float(j)*3.4;
     float t=(mid-base.x)/rate;
-    float radius=.76/rate;
+    float radius=.37/rate;
     float begin=max(0.,t-radius);
     float end=min(deep,t+radius);
     if(end<=begin)continue;
@@ -940,7 +940,7 @@ float goldDust(vec3 hit){
     vec3 q=eye+ray*y;
     float reach=5.31-q.x;
     float z=q.z+.839*reach;
-    if(z<1.6||z>9.6||reach<-.52)continue;
+    if(z<1.9||z>9.45||reach<-.52)continue;
     float band=sunBand(z,mid);
     float slice=1.-smoothstep(.01,.65,-reach);
     float density=(end-begin)*.54*slice*apertureLight(mid);
@@ -1074,10 +1074,10 @@ void main(){
      c*=1.-.59*sink;
    }
  }else if(kind<2.5){
-   // Look through narrow original clerestory openings into a misty landscape.
-   float u=(tile.x-.5)*1.54;
+   // Narrow 0.73 m clerestory slits, deep stone reveals, distant landscape.
+   float u=(tile.x-.5)*.76;
    float z=tile.y;
-   float gap=min(.744-abs(u),min(z-1.13,10.72-z));
+   float gap=min(.365-abs(u),min(z-1.67,10.05-z));
    float aa=clamp(.65*fwidth(u),.004,.069);
    float clear=smoothstep(.017-aa,.03+aa,gap);
    vec2 ray=(P.yz-eye.yz)/max(.4,P.x-eye.x);
@@ -1703,7 +1703,7 @@ async function install(){
    // East clerestory. Recess each pane behind the inside arris of its rib.
    // Return the jambs into the opening; all faces work in the floor pass too.
    for(let i=0;i<10;i++){
-     const y=-8+3.4*i, sill=1.13, crown=10.72
+     const y=-8+3.4*i, sill=1.67, crown=10.05
      function reveal(u,z,setback=0){
        const q=z/13.49
        return [6.012*(1-.83*q*q-.17*q**5)+setback,y+u,z]
@@ -1719,7 +1719,7 @@ async function install(){
      }
      // Splayed stone cheeks, a fine double rebate and a bevelled sill.
      for(const side of [-1,1]){
-       const jamb=[[1.07,.027],[.943,.054],[.823,.18],[.782,.18],[.763,.208],[.744,.207]]
+       const jamb=[[1.07,.027],[.943,.054],[.53,.071],[.424,.17],[.394,.25],[.365,.31]]
        const edge=jamb.map(([w,x])=>[1.46+side*w,x])
        for(let j=1;j<edge.length;j++)mould(edge[j-1],edge[j],sill-.11,crown+.04,1,32)
      }
@@ -1734,7 +1734,7 @@ async function install(){
        const u=k/cols
        for(let j=0;j<=rows;j++){
          const z=mix(sill,crown,j/rows)
-         const v=reveal(.69+1.54*u,z,.214+.028*Math.sin(Math.PI*u)+.003*Math.cos(Math.PI*k))
+         const v=reveal(1.08+.76*u,z,.323+.012*Math.sin(Math.PI*u)+.002*Math.cos(Math.PI*k))
          vert(v,u,z,2)
          const a=p.length/3-1
          if(j&&k)faces.push(a-rows-2,a-1,a,a-rows-2,a,a-rows-1)
@@ -2597,6 +2597,46 @@ async function start(){
  continueView()
 }
 start().catch(e=>{console.error(e);showProblem()})
+</script>
+<style>
+#scoreControl{position:absolute;z-index:5;right:3.4%;top:max(4.6%,env(safe-area-inset-top));min-width:44px;min-height:44px;display:flex;align-items:center;gap:8px;padding:8px;color:#f1eee5;opacity:.75;font:400 clamp(10px,.8vw,13px)/1.2 var(--sans);letter-spacing:.035em;text-shadow:0 1px 9px #08080b;transition:opacity .25s}
+#scoreControl:hover,#scoreControl:focus-visible{opacity:1}#scoreControl svg{width:20px;height:20px;flex-shrink:0}#scoreControl[aria-pressed="true"] .soundSlash{display:none}#scoreControl[aria-pressed="false"] .soundWave{display:none}
+@media(max-width:600px){#scoreControl{right:2%;top:max(4px,env(safe-area-inset-top));font-size:11px}}
+</style>
+<script>
+(()=>{
+ const stage=document.getElementById('stage');
+ const score=new Audio('Unspoken.mp3');score.loop=true;score.preload='none';score.volume=.78;
+ const control=document.createElement('button');control.type='button';control.id='scoreControl';
+ control.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5h4L12 5.5v13l-4.5-4h-4z"/><path class="soundWave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="soundSlash" d="m16 9 5 6m0-6-5 6"/></svg><span></span>';
+ stage.appendChild(control);
+ let wanted=false,chosen=false,serial=0;
+ function reflect(){
+   control.setAttribute('aria-pressed',String(wanted));
+   control.setAttribute('aria-label',wanted?'Turn ambient music off':'Turn ambient music on');
+   control.querySelector('span').textContent=wanted?'Sound on':'Sound off';
+ }
+ function enable(){
+   chosen=true;wanted=true;reflect();const till=++serial;
+   score.play().catch(()=>{if(till===serial){wanted=false;reflect()}});
+ }
+ function disable(){chosen=true;wanted=false;serial++;score.pause();reflect()}
+ reflect();
+ // The browser permits audio only after an intentional gesture. Never
+ // restart it when a visitor has explicitly silenced the installation.
+ control.addEventListener('pointerdown',e=>{if(document.activeElement===document.getElementById('words'))e.preventDefault()});
+ control.addEventListener('click',()=>wanted?disable():enable());
+ for(const key of ['title','words','again','sculpture']){
+   const element=document.getElementById(key);
+   element.addEventListener('click',()=>{if(!chosen)enable()},{capture:true});
+ }
+ document.addEventListener('visibilitychange',()=>{
+   if(document.hidden){score.pause()}
+   else if(wanted){const till=++serial;score.play().catch(()=>{if(till===serial){wanted=false;reflect()}})}
+ });
+ window.addEventListener('pagehide',()=>score.pause());
+ window.addEventListener('pageshow',e=>{if(e.persisted&&wanted){score.play().catch(()=>{wanted=false;reflect()})}});
+})();
 </script></body><!--
 The MIT License
 
