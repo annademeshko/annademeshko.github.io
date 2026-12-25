@@ -918,7 +918,7 @@ float onStone(vec3 q,float tooth){
   if(mid<3.52||mid>20.75)return 0.;
   float edge=.13+.016*(5.32-q.x);
   float r=u+.044*tooth;
-  float lit=1.-smoothstep(.86-edge,.86+edge,abs(r));
+  float lit=1.-smoothstep(.72-edge,.72+edge,abs(r));
   float split=1.-.44*bell((r+.32)*10.);
   return lit*split*apertureLight(mid)*sunBand(s.y+.035*tooth,mid);
 }
@@ -932,7 +932,7 @@ float goldDust(vec3 hit){
   for(int j=0;j<6;j++){
     float mid=3.66+float(j)*3.4;
     float t=(mid-base.x)/rate;
-    float radius=.91/rate;
+    float radius=.76/rate;
     float begin=max(0.,t-radius);
     float end=min(deep,t+radius);
     if(end<=begin)continue;
@@ -1066,27 +1066,24 @@ void main(){
      float sill=bell((h-1.11)*17.);
      float keyLight=.06+.78*bell((P.y-13.2)*.154)+.18*late;
      float height=bell((h-5.7)*.268)+.16*high;
-     float arris=bell((dist-1.189)*32.)+.73*bell((dist-1.28)*58.);
-     float sink=bell((dist-1.14)*64.);
+     float arris=bell((dist-.823)*32.)+.73*bell((dist-.943)*58.);
+     float sink=bell((dist-.763)*64.);
      vec3 bounce=mix(silver,warm,.76);
      c+=bounce*keyLight*weather*(.043+.33*height)*(.24+.54*abs(N.y)+.67*arris)*pores;
      c+=bounce*keyLight*weather*.28*sill*(.55+.45*pores);
      c*=1.-.59*sink;
    }
  }else if(kind<2.5){
-   // View out into a second, open cloister. All bays look into the
-   // same courtyard. Separate eye-ray intersections give real parallax.
-   float u=(tile.x-.5)*2.29;
+   // Look through narrow original clerestory openings into a misty landscape.
+   float u=(tile.x-.5)*1.54;
    float z=tile.y;
-   float gap=min(1.114-abs(u),min(z-1.13,10.72-z));
+   float gap=min(.744-abs(u),min(z-1.13,10.72-z));
    float aa=clamp(.65*fwidth(u),.004,.069);
    float clear=smoothstep(.017-aa,.03+aa,gap);
    vec2 ray=(P.yz-eye.yz)/max(.4,P.x-eye.x);
    vec3 beads=mineralNoise(P.yz*vec2(4.5,2.1));
    vec3 swell=mineralNoise(P.yz*vec2(1.58,.82));
    ray+=.004*swell.xy+.0013*beads.yz;
-   vec2 col=P.yz+ray*(8.4-P.x);
-   vec2 farCol=P.yz+ray*(13.3-P.x);
    vec2 hills=P.yz+ray*(28.-P.x);
    vec3 skyNoise=mineralNoise(hills*vec2(.058,.093)+vec2(.025*clock,.0));
    float highCloud=skyNoise.r+.64*mineralNoise(.145*hills+.71*skyNoise.xy).g;
@@ -1103,31 +1100,8 @@ void main(){
    sky=mix(farRock,sky,smoothstep(-.16,.22,hills.y-backRidge));
    vec3 foothills=vec3(.269,.318,.347)+.126*skyNoise.g+mist*.13+.034*ridge.r;
    sky=mix(foothills,sky,smoothstep(-.09,.12,hills.y-nearRidge));
-   // Back arcade in cool mist. Recessed reveals along the curved soffits.
-   float xx=abs(mod(farCol.x+2.25,5.25)-2.625);
-   float arch=length(vec2(xx,max(0.,farCol.y-7.35)))-2.28;
-   float crown=1.-smoothstep(10.03,10.15,farCol.y);
-   float fogged=smoothstep(-.14,.11,arch)*crown;
-   vec3 arc=mix(vec3(.33,.384,.395),vec3(.663,.656,.603),smoothstep(.0,.28,arch));
-   sky=mix(sky,arc+.067*skyNoise.x,.63*fogged);
-   sky+=.094*bell((farCol.y-10.12)*8.);
-   // The near gallery catches the morning light on one side only.
-   float ax=mod(col.x+.8,6.1)-3.05;
-   float throat=length(vec2(ax,max(.0,col.y-6.57)))-2.73;
-   float pier=smoothstep(-.056,.036,throat);
-   float lit=1.-smoothstep(-.08,.29,ax);
-   float rim=bell((throat-.118)*16.);
-   vec3 facade=mix(vec3(.135,.16,.176),vec3(.486,.48,.448),.27+.54*lit);
-   float wallStone=mineralNoise(col*vec2(1.58,2.1)).r;
-   facade+=.057*wallStone+.044*swell.g+.055*beads.b+.12*rim;
-   facade*=.77+.23*smoothstep(1.8,6.6,col.y);
-   facade*=.59+.41*smoothstep(.0,.17,throat);
-   float slab=1.-smoothstep(9.92,10.,col.y);
-   sky=mix(sky,facade,slab*pier);
-   sky+=vec3(.19,.168,.132)*bell((col.y-9.92)*16.);
-   vec2 sill=P.yz+ray*(7.18-P.x);
-   sky=mix(vec3(.157,.173,.181)+.083*swell.g,sky,smoothstep(1.75,1.81,sill.y));
-   sky+=vec3(.26,.24,.21)*bell((sill.y-1.795)*18.);
+   // A muted, distant source of natural light, visible through real recesses.
+   sky=mix(sky,vec3(.562,.584,.586),.12+.09*mist);
    float strength=.382+.557*bell((P.y-13.57)*.128)+.09*late;
    float sunGap=bell((z-5.73+.16*u+.09*sin(.32*clock))*.56);
    vec3 glint=vec3(1.,.909,.765);
@@ -1701,9 +1675,7 @@ async function install(){
        for(let i=0;i<=steps;i++){
          const q=i/steps
          for(let j=0;j<=last;j++){
-           const [w,h,d]=path[j],eastBay=side>0&&kind===0&&seed<=10
-           const depth=eastBay?mix(-.24,d,.62+.38*smooth((q-.73)*4)):d
-           const v=curve(side,q,w,h,y+depth),n=p.length/3
+           const [w,h,d]=path[j],v=curve(side,q,w,h,y+d),n=p.length/3
            if(!j){if(i)length+=distance(v,prev);prev=v}
            vert(v,span[j]/3.37+.376*seed,length/3.37+.637*seed+.49*side,kind)
            if(j&&i){
@@ -1747,14 +1719,14 @@ async function install(){
      }
      // Splayed stone cheeks, a fine double rebate and a bevelled sill.
      for(const side of [-1,1]){
-       const jamb=[[1.37,.024],[1.281,.049],[1.19,.108],[1.151,.11],[1.131,.137],[1.112,.14]]
+       const jamb=[[1.07,.027],[.943,.054],[.823,.18],[.782,.18],[.763,.208],[.744,.207]]
        const edge=jamb.map(([w,x])=>[1.46+side*w,x])
        for(let j=1;j<edge.length;j++)mould(edge[j-1],edge[j],sill-.11,crown+.04,1,32)
      }
-     mould([.09,.076],[2.83,.076],0,sill-.11,1,5)
-     mould([.09,.076],[2.83,.076],crown,12.5,1,6)
+     mould([.44,.076],[2.5,.076],0,sill-.11,1,5)
+     mould([.44,.076],[2.5,.076],crown,12.5,1,6)
      for(const [a,b,z,w] of [[.06,.201,sill-.11,sill],[.201,.06,crown,crown+.08]]){
-       quad(reveal(.09,z,a),reveal(2.83,z,a),reveal(2.83,w,b),reveal(.09,w,b),1)
+       quad(reveal(.45,z,a),reveal(2.48,z,a),reveal(2.48,w,b),reveal(.45,w,b),1)
      }
      // A shallow convex, mouth-blown sheet. The surface carries fine reeds.
      const rows=compact?30:42,cols=6
@@ -1762,7 +1734,7 @@ async function install(){
        const u=k/cols
        for(let j=0;j<=rows;j++){
          const z=mix(sill,crown,j/rows)
-         const v=reveal(.315+2.29*u,z,.15+.009*Math.sin(Math.PI*u))
+         const v=reveal(.69+1.54*u,z,.214+.028*Math.sin(Math.PI*u)+.003*Math.cos(Math.PI*k))
          vert(v,u,z,2)
          const a=p.length/3-1
          if(j&&k)faces.push(a-rows-2,a-1,a,a-rows-2,a,a-rows-1)
