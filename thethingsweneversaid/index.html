@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <meta name="referrer" content="no-referrer">
 <title>The Things We Never Said</title><link rel="icon" href="data:,">
 <style>
@@ -79,6 +79,22 @@ h1 span{display:block;white-space:nowrap}
 @media(max-aspect-ratio:4/5){h1{font-size:14.4vw;line-height:.97}.action{bottom:max(9%,env(safe-area-inset-bottom))}#exit{left:2%}#privacy{top:max(11%,env(safe-area-inset-top))}#limit{bottom:18%}}
 @media(max-width:600px){#fold small{display:none}#exit{left:2%}#privacy{font-size:15px}.action{gap:11px}}
 @media(max-height:500px){.action{bottom:max(1%,env(safe-area-inset-bottom));font-size:11px}#exit,#privacy{top:max(1.5%,env(safe-area-inset-top));font-size:11px}#exit{left:1.1%}#limit{bottom:14%;font-size:11px}}
+
+/* The room retains its full layout. The text and the projected glass
+   share the same centre as the visible space changes. */
+#words,#pen{top:calc(50% - var(--lift,0px))}
+#writing.docked #exit{top:calc(var(--top,0px) + max(4px,env(safe-area-inset-top)))}
+#writing.docked #privacy{top:calc(var(--top,0px) + max(5px,env(safe-area-inset-top)));font-size:13px}
+#writing.docked #fold{bottom:calc(var(--bottom,0px) + 6px)}
+#writing.docked #limit{bottom:calc(var(--bottom,0px) + 53px)}
+#writing.tight #privacy{visibility:hidden}
+#writing.tight #fold{right:max(6px,env(safe-area-inset-right));bottom:calc(var(--bottom,0px) + 2px)}
+#writing.tight #fold small{display:none}
+#writing.tight #exit{left:max(5px,env(safe-area-inset-left))}
+#writing.docked #exit,#writing.docked #fold{text-shadow:0 1px 5px #0a1018,0 1px 12px #080f1c}
+#writing.closing #privacy,#writing.closing #exit,#writing.closing #fold{opacity:0;transition:opacity .15s}
+#writing.closing,#writing.closing>*{pointer-events:none!important}
+#words[readonly]{caret-color:transparent}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
@@ -188,6 +204,78 @@ let quickEntry=false,composing=false,busy=false,pointSize=32,lineSize=40,inkRead
 const stamp=document.createElement('canvas'),dc=stamp.getContext('2d')
 const dye=stamp,bathW=814,bathH=814*.422
 stamp.width=1600;stamp.height=676
+const compact=matchMedia('(any-pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<=600
+const writing=$('writing')
+let dockHeight=Infinity,squeeze=1,sendScale=1
+let lift=0,liftTarget=0,editHeight=Infinity,closeAt=0,closeFrom=0,closeMs=0
+let resizeTimer=0,resizeFrame=0,holdUntil=0,sendScroll=0,prepareInk
+function placeNote(px){
+ lift=px
+ writing.style.setProperty('--lift',px.toFixed(2)+'px')
+}
+function keyboardLayout(){
+ const v=window.visualViewport
+ if(!viewHeight||v&&Math.abs(v.scale-1)>.035)return
+ const top=Math.max(0,Math.round(v?.offsetTop||0))
+ const height=Math.round(v?.height||innerHeight)
+ if(height<1)return
+ const bottom=Math.max(0,viewHeight-top-height)
+ const docked=mode==='writing'&&(document.activeElement===words||writing.classList.contains('docked'))
+    && viewHeight-height>Math.min(86,viewHeight*.18)
+ if(docked){
+   writing.style.setProperty('--top',top+'px')
+   writing.style.setProperty('--bottom',bottom+'px')
+ }
+ writing.classList.toggle('docked',docked)
+ writing.classList.toggle('tight',docked&&(height<315||viewWidth<348))
+ liftTarget=docked?(viewHeight-height)*.5-top:0
+ // Keep both borders of the moving sheet clear of the touch targets.
+ dockHeight=docked?Math.max(58,(height-(height<315?100:121))*.865):Infinity
+ const room=docked?Math.max(lineSize,Math.floor(dockHeight*.675/lineSize)*lineSize):Infinity
+ if(editHeight!==room){editHeight=room;if(mode==='writing')fitHeight()}
+ if(reduced){placeNote(liftTarget);squeeze=Math.min(1,dockHeight/paperHeight);changed=true}
+}
+function resetDock(){
+ writing.classList.remove('closing','docked','tight')
+ words.readOnly=false
+ liftTarget=0;editHeight=dockHeight=Infinity;squeeze=1;placeNote(0)
+}
+function moveNote(dt){
+ const diff=liftTarget-lift
+ const ease=reduced?1:1-Math.exp(-dt*20)
+ const goal=Math.min(1,dockHeight/paperHeight)
+ squeeze=Math.abs(goal-squeeze)<.0008?goal:squeeze+(goal-squeeze)*ease
+ if(diff)placeNote(Math.abs(diff)<.35?liftTarget:lift+diff*ease)
+}
+// A keyboard is not a new camera aspect. Coalesce real changes of size,
+// including rotation and Safari's toolbar, after the viewport stops moving.
+function scheduleResize(){
+ if(!ready||resizeFrame)return
+ resizeFrame=requestAnimationFrame(()=>{
+   resizeFrame=0
+   if(!ready)return
+   if(mode!=='settling')keyboardLayout()
+   clearTimeout(resizeTimer)
+   const delay=compact?155:65
+   resizeTimer=setTimeout(commitSize,delay)
+ })
+}
+function commitSize(){
+ if(!ready||document.hidden)return
+ const v=window.visualViewport
+ if(v&&Math.abs(v.scale-1)>.035)return
+ const w=Math.round(innerWidth),h=Math.round(innerHeight)
+ const sameWidth=Math.abs(w-viewWidth)<3
+ if(sameWidth&&(mode==='settling'||performance.now()<holdUntil)){
+   resizeTimer=setTimeout(commitSize,Math.max(120,holdUntil-performance.now()+20))
+   return
+ }
+ if(sameWidth&&mode==='writing'&&writing.classList.contains('docked'))return
+ if(w!==viewWidth||h!==viewHeight)sizing()
+ if(mode==='writing')keyboardLayout()
+}
+words.addEventListener('focus',scheduleResize)
+words.addEventListener('blur',scheduleResize)
 const splitLetters=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null
 function graphemes(str){
  if(splitLetters)return [...splitLetters.segment(str)]
@@ -220,7 +308,7 @@ function fitHeight(){
  const maxY=viewHeight<505?1.32:1.43
  const finalY=baseY+(Math.min(maxY,baseY*1.57)-baseY)*wanted
  const capacity=Math.floor(finalY*viewHeight*.4236*.682/lineSize)*lineSize
- const room=Math.min(limit,capacity)
+ const room=Math.min(limit,capacity,editHeight)
  const height=Math.min(textHeight,Math.round(Math.max(lineSize,room)))
  if(words.style.height!==height+'px'){
    words.style.height=height+'px'
@@ -494,7 +582,7 @@ void main(){
  vec3 tint=vec3(.99,.928,.819);
  vec3 c=texture2D(naveImage,uv).rgb;
  // Slowly moving penumbra cast by the eastern windows.
- float shutter=1.-.145*shadow*(1.-breaks)-.059*ribs*(1.-sun);
+ float shutter=1.-.035*shadow*(1.-breaks)-.031*ribs*(1.-sun);
  c*=shutter;
  float radiance=(.077*beam+.109*beam*breaks+.113*thin*cut*lumen
               +.071*broad*wisps+.033*broad*sun);
@@ -502,7 +590,7 @@ void main(){
  radiance+=.059*bell((shaft-.029)*49.)*cut*(.42+.58*breaks);
  float air=bell((uv.x-.827)*5.83)*bell((uv.y-.674)*4.8);
  float occlusion=clamp(.818+.47*c.g+.19*wisps,.62,1.04)*(1.-.58*wallLight*smoothstep(.22,.74,c.g));
- c+=tint*(radiance*occlusion+.094*air*(.56+.51*sun))*(1.-.65*c)*(1.-.59*wallLight);
+ c+=tint*(.14*radiance*occlusion+.055*air*(.56+.51*sun))*(1.-.65*c)*(1.-.59*wallLight);
  float sideGlow=bell((uv.x-.807)*7.5)*(.17+.83*upper);
  c+=vec3(.99,.88,.71)*sideGlow*(.72*cloud+.28*sun-.51)*.096;
  // The floor is polished stone. Change the pools of light, never the material UVs.
@@ -516,7 +604,7 @@ void main(){
  float stoneMask=vapor(vec2(u*19.-.51*t,4.7*dist+.16*t));
  float catchLight=smoothstep(.21,.79,.63*cloud+.37*stoneMask);
  float floorSun=reflection*(track*(.018+.056*catchLight)+sheen*(.011+.036*lumen));
- c+=tint*floorSun*(1.-c*.63);
+ c+=tint*.25*floorSun*(1.-c*.63);
  c+=vec3(1.,.927,.823)*floorMask*spots*(.33*(stoneMask-.5)+.22*(cloud-.5));
  c+=tint*wallLight*floorMask*(.024*(sun-.5)+.016*(stoneMask-.5))*bell((uv.x-.5)*3.81);
  // Rare dust points at three depths. Suppress them in the shadows.
@@ -746,10 +834,10 @@ vec3 lightVolume(vec3 hit,float strength,float flare,float airTime){
  vec3 ray=(hit-eye)/max(travel,.01);
  vec3 mouth=vec3(.06,34.7,5.88);
  float nearY=max(eye.y,6.);
- float stepY=(hit.y-nearY)/16.;
+ float stepY=(hit.y-nearY)/${compact?"8.":"16."};
  float start=nearY-eye.y+.5*stepY;
  float sum=0.,shaft=0.;
- for(int i=0;i<16;i++){
+ for(int i=0;i<${compact?8:16};i++){
    vec3 q=eye+ray*(start+float(i)*stepY)-mouth;
    float z=max(.0,-q.y);
    float depth=exp(-z*.104);
@@ -774,6 +862,60 @@ vec3 lightVolume(vec3 hit,float strength,float flare,float airTime){
  vec3 haze=vec3(.80,.86,.96)*sum*.0084;
  vec3 light=vec3(1.,.872,.674)*(sum*.0115+shaft*.0125);
  return stepY*(strength*(haze+light)+flare*light*.49);
+}
+// Coordinates on the east wall for any point along a sun ray.
+// The illuminated stone and the airborne scatter share the same apertures.
+vec2 east(vec3 q){
+  return q.yz+(5.31-q.x)*vec2(.565,.839);
+}
+float sunBand(float z,float phase){
+  float v=z-5.71+.133*sin(.39*clock+.35*phase);
+  float veil=bell(v*.76);
+  float line=bell((v+.48)*4.65)+.63*bell((v-.52)*7.2);
+  float spill=.27*bell((v+1.49)*2.65)+.12*bell((v+1.72)*9.4);
+  return .73*veil+.52*line+.173*bell((v-1.26)*7.8)+.041*bell(v*.385)+spill;
+}
+float apertureLight(float centre){
+  return (.14+.8*bell((centre-13.86)*.18)+.365*bell((centre-5.62)*.315))*(.843+.136*sin(.59*clock+.56*centre)+.087*cos(.29*clock-.76*centre));
+}
+float onStone(vec3 q,float tooth){
+  vec2 s=east(q);
+  float u=mod(s.x-13.86+1.7,3.4)-1.7;
+  float mid=s.x-u;
+  if(mid<3.52||mid>20.75)return 0.;
+  float edge=.13+.016*(5.32-q.x);
+  float r=u+.044*tooth;
+  float lit=1.-smoothstep(.86-edge,.86+edge,abs(r));
+  float split=1.-.44*bell((r+.32)*10.);
+  return lit*split*apertureLight(mid)*sunBand(s.y+.035*tooth,mid);
+}
+float goldDust(vec3 hit){
+  if(mirror>.5||survey>.5||eye.y>21.85||hit.y<.3)return 0.;
+  float deep=max(.001,hit.y-eye.y);
+  vec3 ray=(hit-eye)/deep;
+  float rate=max(.17,1.-.565*ray.x);
+  vec2 base=east(eye);
+  float sum=0.;
+  for(int j=0;j<6;j++){
+    float mid=3.66+float(j)*3.4;
+    float t=(mid-base.x)/rate;
+    float radius=.91/rate;
+    float begin=max(0.,t-radius);
+    float end=min(deep,t+radius);
+    if(end<=begin)continue;
+    float y=(begin+end)*.5;
+    vec3 q=eye+ray*y;
+    float reach=5.31-q.x;
+    float z=q.z+.839*reach;
+    if(z<1.6||z>9.6||reach<-.52)continue;
+    float band=sunBand(z,mid);
+    float slice=1.-smoothstep(.01,.65,-reach);
+    float density=(end-begin)*.54*slice*apertureLight(mid);
+    float fade=.65+.35*smoothstep(.0,1.28,q.z);
+    float motes=mineralNoise(vec2(.26*reach+.21*mid-.082*clock,1.14*z+.037*clock)).r;
+    sum+=density*band*fade*(.88+.23*motes);
+  }
+  return 1.-exp(-.385*sum);
 }
 vec3 reflectedHall(vec2 v,vec2 p,float width){
  vec2 a=vec2(.72,1.)*width,b=vec2(a.x,-a.y);
@@ -891,49 +1033,79 @@ void main(){
      float sill=bell((h-1.11)*17.);
      float keyLight=.06+.78*bell((P.y-13.2)*.154)+.18*late;
      float height=bell((h-5.7)*.268)+.16*high;
-     float arris=bell((dist-.827)*32.)+.73*bell((dist-.95)*58.);
-     float sink=bell((dist-.778)*64.);
+     float arris=bell((dist-1.189)*32.)+.73*bell((dist-1.28)*58.);
+     float sink=bell((dist-1.14)*64.);
      vec3 bounce=mix(silver,warm,.76);
      c+=bounce*keyLight*weather*(.043+.33*height)*(.24+.54*abs(N.y)+.67*arris)*pores;
      c+=bounce*keyLight*weather*.28*sill*(.55+.45*pores);
      c*=1.-.59*sink;
    }
  }else if(kind<2.5){
-   // Fluted cast glass with a warm sky behind it. Keep the four edges
-   // cooler where the jamb occludes the sky. All texture is fixed in metres.
-   float u=tile.x, z=tile.y;
-   float local=(u-.5)*1.54;
-   float edge=min(u,1.-u)*1.54;
-   float inset=min(edge,min(z-1.13,10.72-z));
-   float aa=clamp(fwidth(local)*.64,.002,.071);
-   float outer=smoothstep(.018-aa,.032+aa,inset);
-   float rebate=bell((inset-.046)/(.009+aa))*(.012/(.012+aa));
-   vec3 fold=mineralNoise(vec2(P.y*2.7,z*.63));
-   vec3 bloom=mineralNoise(vec2(P.y*8.9,z*2.33)+.48*fold.xy);
-   float ripple=local+.014*fold.x+.004*bloom.y;
-   float reeds=ripple*67.32;
-   float detail=1.-smoothstep(.013,.072,fwidth(local));
-   float reed=detail*(.058*cos(reeds)+.032*sin(2.*reeds+.14*z));
-   float ridge=detail*pow(.5+.5*cos(reeds+.5),9.);
-   float sky=bell((z-5.83+.58*local+.13*fold.x+.17*sin(.37*clock))*.32);
-   float keyLight=bell((P.y-13.45)*.155)+.22*bell((P.y-19.8)*.21);
-   float field=.115+.082*late+.718*keyLight;
-   float falloff=smoothstep(1.13,2.38,z)*(1.-smoothstep(8.65,10.72,z));
-   float gauze=.45*fold.y+.232*bloom.z+.145*chip+.064*fleck;
-   float rim=smoothstep(.0,.29,edge);
-   float light=(.22+.56*sky+.14*falloff+.18*sky*sky)*(.54+.46*rim)*(.87+.13*falloff);
-   light*=field*(.42+.58*weather)*(1.+reed+gauze+.125*ridge);
-   // Light scatters around the thicker, wavy lower lip of the cast panel.
-   light+=.067*field*bell((z-2.27+.66*local+.16*fold.x)*3.1)*(.78+.46*bloom.y);
-   // A narrow inner fin divides thick slabs of glass. Fade before subpixel width.
-   float fin=joint(local+.115,2.1,.014);
-   float gleam=joint(local+.139,2.1,.007);
-   vec3 daylight=mix(vec3(.71,.804,.92),vec3(1.,.945,.838),.21+.68*sky);
-   c=mix(twilight*.66,daylight*light+vec3(.045,.054,.064),outer);
-   c*=1.-.63*fin;
-   c+=daylight*field*(.27*rebate+.22*gleam+.021*ridge);
-   c+=warm*sunlight*aft*.24;
-   if(survey>.5)c+=vec3(.995,.966,.87)*(.1+.19*high+.18*sky)*outer;
+   // View out into a second, open cloister. All bays look into the
+   // same courtyard. Separate eye-ray intersections give real parallax.
+   float u=(tile.x-.5)*2.29;
+   float z=tile.y;
+   float gap=min(1.114-abs(u),min(z-1.13,10.72-z));
+   float aa=clamp(.65*fwidth(u),.004,.069);
+   float clear=smoothstep(.017-aa,.03+aa,gap);
+   vec2 ray=(P.yz-eye.yz)/max(.4,P.x-eye.x);
+   vec3 beads=mineralNoise(P.yz*vec2(4.5,2.1));
+   vec3 swell=mineralNoise(P.yz*vec2(1.58,.82));
+   ray+=.004*swell.xy+.0013*beads.yz;
+   vec2 col=P.yz+ray*(8.4-P.x);
+   vec2 farCol=P.yz+ray*(13.3-P.x);
+   vec2 hills=P.yz+ray*(28.-P.x);
+   vec3 skyNoise=mineralNoise(hills*vec2(.058,.093)+vec2(.025*clock,.0));
+   float highCloud=skyNoise.r+.64*mineralNoise(.145*hills+.71*skyNoise.xy).g;
+   float horizon=bell((hills.y-14.)*.064);
+   vec3 sky=mix(vec3(.474,.567,.642),vec3(.957,.914,.811),horizon);
+   sky+=highCloud*vec3(.23,.214,.186);
+   // Broken ridgelines and pockets of low cloud behind the colonnade.
+   vec3 ridge=mineralNoise(vec2(hills.x*.65,7.3));
+   vec3 brush=mineralNoise(vec2(hills.x*2.15,2.4));
+   float backRidge=9.5+1.41*sin(.14*hills.x)+1.55*sin(.067*hills.x+1.8)+1.56*skyNoise.x+.51*ridge.r+.24*brush.g;
+   float nearRidge=6.9+1.82*sin(.108*hills.x-.62)+.77*sin(.31*hills.x+.82)+1.08*skyNoise.z+.59*ridge.b+.27*brush.r;
+   float mist=bell((hills.y-7.5+1.12*skyNoise.z)*.46);
+   vec3 farRock=vec3(.511,.548,.563)+.14*skyNoise.b+.03*ridge.g+mist*.125;
+   sky=mix(farRock,sky,smoothstep(-.16,.22,hills.y-backRidge));
+   vec3 foothills=vec3(.269,.318,.347)+.126*skyNoise.g+mist*.13+.034*ridge.r;
+   sky=mix(foothills,sky,smoothstep(-.09,.12,hills.y-nearRidge));
+   // Back arcade in cool mist. Recessed reveals along the curved soffits.
+   float xx=abs(mod(farCol.x+2.25,5.25)-2.625);
+   float arch=length(vec2(xx,max(0.,farCol.y-7.35)))-2.28;
+   float crown=1.-smoothstep(10.03,10.15,farCol.y);
+   float fogged=smoothstep(-.14,.11,arch)*crown;
+   vec3 arc=mix(vec3(.33,.384,.395),vec3(.663,.656,.603),smoothstep(.0,.28,arch));
+   sky=mix(sky,arc+.067*skyNoise.x,.63*fogged);
+   sky+=.094*bell((farCol.y-10.12)*8.);
+   // The near gallery catches the morning light on one side only.
+   float ax=mod(col.x+.8,6.1)-3.05;
+   float throat=length(vec2(ax,max(.0,col.y-6.57)))-2.73;
+   float pier=smoothstep(-.056,.036,throat);
+   float lit=1.-smoothstep(-.08,.29,ax);
+   float rim=bell((throat-.118)*16.);
+   vec3 facade=mix(vec3(.135,.16,.176),vec3(.486,.48,.448),.27+.54*lit);
+   float wallStone=mineralNoise(col*vec2(1.58,2.1)).r;
+   facade+=.057*wallStone+.044*swell.g+.055*beads.b+.12*rim;
+   facade*=.77+.23*smoothstep(1.8,6.6,col.y);
+   facade*=.59+.41*smoothstep(.0,.17,throat);
+   float slab=1.-smoothstep(9.92,10.,col.y);
+   sky=mix(sky,facade,slab*pier);
+   sky+=vec3(.19,.168,.132)*bell((col.y-9.92)*16.);
+   vec2 sill=P.yz+ray*(7.18-P.x);
+   sky=mix(vec3(.157,.173,.181)+.083*swell.g,sky,smoothstep(1.75,1.81,sill.y));
+   sky+=vec3(.26,.24,.21)*bell((sill.y-1.795)*18.);
+   float strength=.382+.557*bell((P.y-13.57)*.128)+.09*late;
+   float sunGap=bell((z-5.73+.16*u+.09*sin(.32*clock))*.56);
+   vec3 glint=vec3(1.,.909,.765);
+   vec3 outside=sky*strength*(.77+.23*weather);
+   outside+=glint*sunGap*strength*(.132+.15*sky.r+.051*beads.g);
+   // Thin, imperfect sheet, a dark rebate and a bevel picking up the sky.
+   outside*=.61+.39*smoothstep(.0,.18,gap);
+   outside+=vec3(.036,.054,.067)*(.81+.37*swell.b+.84*pow(1.-abs(N.x),2.));
+   c=mix(twilight*.48,outside,clear);
+   c+=glint*strength*.39*bell((gap-.041)/(.008+aa))*(.012/(.012+aa));
+   c+=warm*sunlight*aft*.18;
  }else if(kind<3.5){
    c=twilight*(.40+.48*bell((P.x-.25)*.158)*bell((h-5.48)*.142))*pores;
    if(sunlight>.0001){
@@ -952,8 +1124,6 @@ void main(){
    turn+=.0038*vec2(sin(1.83*P.y-1.6*P.x),sin(.61*P.y+.7*P.x));
    vec3 floorLight=survey>.5?vec3(.121,.148,.165):reflectedHall(screen,turn,.00125+.0075*pert);
    float spec=clamp((.45+.73*fres)*(.34+.68*polish-.64*fleck-.16*rough),.11,.88);
-   float caustic=bell((P.x+1.1-.1*(P.y-14.))*.61)*depth;
-   float glancing=bell((sunY-12.64)*1.5)+.46*bell((sunY-16.04)*2.2);
    c=vec3(.059,.069,.081)*(.91+.42*fleck)+floorLight*spec;
    // Grazing clerestory light across honed slabs. The image of each slit
    // breaks on facets of the stone and softens towards the vanishing point.
@@ -961,11 +1131,10 @@ void main(){
    vec2 grout=texture2D(reliefMap,sc,-.52).xy-.5;
    float tooth=texture2D(stone,sc,-.34).r-.48;
    float slopeY=grout.y*.87+slope.y*.43+.29*tooth;
-   float strip=mod(sunY+8.-1.59+1.7,3.4)-1.7+1.12*slopeY;
-   float fall=bell((P.y-11.9)*.209)*bell((P.x+1.29-.21*slopeY+.09*P.y-.9)*.44);
-   float thread=bell((strip+.18)*6.8)+.53*bell((strip-.42)*12.7)+.4*bell((strip+.83)*10.7);
-   float glimmer=(.26*thread+.23*bell(strip*1.78)+.12)*fall;
-   c+=warm*weather*(caustic*(.042+.084*glancing)+glimmer)*clamp(.65+.9*slopeY+1.46*fleck+.96*tooth,.15,1.22);
+   float sunPrint=onStone(P,slopeY);
+   vec3 dawn=vec3(1.,.876,.704);
+   c+=dawn*sunPrint*(.725-.438*sunlight)*clamp(.97+.67*slopeY+1.31*fleck+.94*tooth,.34,1.31);
+   c+=dawn*.061*sunPrint*sunPrint;
    c+=vec3(.043,.046,.048)*(.78+1.28*tooth+1.23*fleck+.44*slopeY)*(.67+.33*fres);
    c+=warm*(.088*sunlight+.081*spread)*aft;
    c+=vec3(.99,.89,.73)*(.147*sunlight+.094*spread)*bell((P.x+grout.g*.6)*.58)*bell((P.y-23.)*.083)*(.78+.18*slopeY);
@@ -997,6 +1166,8 @@ void main(){
    c*=1.-sunlight*(.28-.18*aft);
    c+=warm*.103*sunlight*exp(-.142*front)*(.34+.66*abs(N.y));
  }
+ float shafts=goldDust(P);
+ c+=vec3(1.,.91,.754)*shafts*(1.-.77*c)*(1.-.82*sunlight);
  vec3 scatter=lightVolume(P,sunlight,pulse,clock)*mix(.391,.116,isEnd);
  c+=scatter*(1.-c*.83);
  gl_FragColor=vec4(c,1.);
@@ -1363,7 +1534,7 @@ void main(){
  gl_FragColor=vec4(col,clamp(alpha+weight+.043*gathered,0.,1.)*opac*smoothstep(0.,.39,gap));
 }`;
 async function install(){
- const T=await import(threeURI),renderer=new T.WebGLRenderer({canvas:$('glass'),alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'})
+ const T=await import(threeURI),renderer=new T.WebGLRenderer({canvas:$('glass'),alpha:true,antialias:false,preserveDrawingBuffer:!compact,powerPreference:'high-performance'})
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.05,110)
  const [cols,rows,veins]=paths,data=new Int16Array(Uint8Array.from(atob(bin),c=>c.charCodeAt(0)).buffer),count=(cols+1)*(rows+1)*3
  let sr=1812818954
@@ -1382,7 +1553,7 @@ async function install(){
  const fogMaterial=new T.ShaderMaterial({uniforms:wet,vertexShader:plumeVertex,fragmentShader:plumeFragment,transparent:true,blending:T.AdditiveBlending,depthTest:false,depthWrite:false})
  const motes=new T.Points(fogGeometry,fogMaterial)
  motes.frustumCulled=false;fog.add(motes)
- const cap=74000
+ const cap=compact?34000:74000
  const attr=(name,dim)=>{
    const a=new T.BufferAttribute(new Float32Array(cap*dim),dim)
    a.setUsage(T.DynamicDrawUsage);fogGeometry.setAttribute(name,a);return a
@@ -1428,6 +1599,11 @@ async function install(){
  const pass=new T.ShaderMaterial({uniforms:wet,vertexShader:'varying vec2 tile; void main(){tile=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:suspensionShader,depthTest:false,depthWrite:false})
  const film=new T.Mesh(new T.PlaneGeometry(2,2),pass);film.frustumCulled=false;bath.add(film)
 
+ prepareInk=()=>{
+   if(!renderer.compileAsync||!ready||document.hidden)return
+   // First-time shader compilation happens before any private text is entered.
+   Promise.all([renderer.compileAsync(fog,unit),renderer.compileAsync(bath,unit)]).catch(()=>{})
+ }
  let bathTime=-1
  function suspend(t){
    if(!inkReady)return
@@ -1488,11 +1664,13 @@ async function install(){
      for(let j=1;j<=last;j++)span.push(span[j-1]+distance(path[j],path[j-1]))
      for(const side of [-1,1]){
        let length=0,prev
-       const steps=80
+       const steps=compact?54:80
        for(let i=0;i<=steps;i++){
          const q=i/steps
          for(let j=0;j<=last;j++){
-           const [w,h,d]=path[j],v=curve(side,q,w,h,y+d),n=p.length/3
+           const [w,h,d]=path[j],eastBay=side>0&&kind===0&&seed<=10
+           const depth=eastBay?mix(-.24,d,.62+.38*smooth((q-.73)*4)):d
+           const v=curve(side,q,w,h,y+depth),n=p.length/3
            if(!j){if(i)length+=distance(v,prev);prev=v}
            vert(v,span[j]/3.37+.376*seed,length/3.37+.637*seed+.49*side,kind)
            if(j&&i){
@@ -1536,22 +1714,22 @@ async function install(){
      }
      // Splayed stone cheeks, a fine double rebate and a bevelled sill.
      for(const side of [-1,1]){
-       const jamb=[[1.07,.027],[.943,.054],[.823,.18],[.782,.18],[.763,.208],[.744,.207]]
+       const jamb=[[1.37,.024],[1.281,.049],[1.19,.108],[1.151,.11],[1.131,.137],[1.112,.14]]
        const edge=jamb.map(([w,x])=>[1.46+side*w,x])
        for(let j=1;j<edge.length;j++)mould(edge[j-1],edge[j],sill-.11,crown+.04,1,32)
      }
-     mould([.44,.076],[2.5,.076],0,sill-.11,1,5)
-     mould([.44,.076],[2.5,.076],crown,12.5,1,6)
+     mould([.09,.076],[2.83,.076],0,sill-.11,1,5)
+     mould([.09,.076],[2.83,.076],crown,12.5,1,6)
      for(const [a,b,z,w] of [[.06,.201,sill-.11,sill],[.201,.06,crown,crown+.08]]){
-       quad(reveal(.45,z,a),reveal(2.48,z,a),reveal(2.48,w,b),reveal(.45,w,b),1)
+       quad(reveal(.09,z,a),reveal(2.83,z,a),reveal(2.83,w,b),reveal(.09,w,b),1)
      }
      // A shallow convex, mouth-blown sheet. The surface carries fine reeds.
-     const rows=42,cols=24
+     const rows=compact?30:42,cols=6
      for(let k=0;k<=cols;k++){
        const u=k/cols
        for(let j=0;j<=rows;j++){
          const z=mix(sill,crown,j/rows)
-         const v=reveal(.69+1.54*u,z,.214+.028*Math.sin(Math.PI*u)+.003*Math.cos(Math.PI*k))
+         const v=reveal(.315+2.29*u,z,.15+.009*Math.sin(Math.PI*u))
          vert(v,u,z,2)
          const a=p.length/3-1
          if(j&&k)faces.push(a-rows-2,a-1,a,a-rows-2,a,a-rows-1)
@@ -1575,11 +1753,13 @@ async function install(){
  const vault={quarry:{value:field},survey:{value:0},spark:{value:0},landing:{value:new T.Vector2()},caustics:{value:cast},station:{value:new T.Vector3()},lens:{value:new T.Vector4()},skyline:{value:.262},echoTime:{value:-1},invite:{value:0},irradiance:{value:0},follow:{value:0},stone:{value:cast},reliefMap:{value:relief},roughMap:{value:rough},reflectionMap:{value:cast},mirror:{value:0},aspect:{value:1},run:{value:0},clock:{value:0},glance:{value:new T.Vector2()}}
  const vaultMat=new T.ShaderMaterial({uniforms:vault,vertexShader:archVertex,fragmentShader:naveShader,side:T.DoubleSide})
  const nave=new T.Mesh(buildNave(),vaultMat);nave.frustumCulled=false
- const page=build(1,0),positions=page.attributes.position
+ const stepSize=compact?2:1,gridX=cols/stepSize,gridY=rows/stepSize
+ const page=build(stepSize,0),positions=page.attributes.position
  // Extrude both sides of the simulated mid-surface. Eight sections sweep
  // each edge round to the back as the leading corner stretches away.
  function makeSolid(){
-   const front=positions.count, perimeter=[],steps=8, m=cols+1
+   const cols=gridX,rows=gridY
+   const front=positions.count, perimeter=[],steps=compact?5:8, m=cols+1
    for(let j=0;j<cols;j++)perimeter.push(j)
    for(let j=0;j<rows;j++)perimeter.push(j*m+cols)
    for(let j=cols;j>0;j--)perimeter.push(rows*m+j)
@@ -1652,7 +1832,7 @@ async function install(){
  const sculpture=$('sculpture'),touchScreen=matchMedia('(any-pointer: coarse)')
  const projection=new T.Matrix4(),point=new T.Vector3(),samples=[]
  for(let j=0;j<=22;j++)for(let i=0;i<=36;i++){
-   samples.push(Math.round(rows*j/22)*(cols+1)+Math.round(cols*i/36))
+   samples.push(Math.round(gridY*j/22)*(gridX+1)+Math.round(gridX*i/36))
  }
  function placeSculptureButton(){
    projection.multiplyMatrices(camera.projectionMatrix,obj.modelViewMatrix)
@@ -1683,7 +1863,7 @@ async function install(){
 
  // A single, local six-face capture of the actual vault. Reflected ribs
  // remain visible on the glass even when they are outside the camera crop.
- const capture=new T.WebGLCubeRenderTarget(384,{minFilter:T.LinearMipmapLinearFilter,generateMipmaps:true})
+ const capture=new T.WebGLCubeRenderTarget(compact?192:384,{minFilter:T.LinearMipmapLinearFilter,generateMipmaps:true})
  const probe=new T.CubeCamera(.045,70,capture)
  let photographed=false
  const floorView=new T.Vector4()
@@ -1737,7 +1917,7 @@ async function install(){
        vec2 land=vec2(q.x,-q.z)+vec2(path.x,-path.z)*height/max(.38,-path.y);
        gl_Position=vec4(land*.25,0.,1.);
        gl_PointSize=8.;
-       energy=.093*(.25+.75*abs(dot(n,incident)))*smoothstep(.0,.25,height);
+       energy=${compact?".372":".093"}*(.25+.75*abs(dot(n,incident)))*smoothstep(.0,.25,height);
      }`,
     fragmentShader:`
      varying float energy;
@@ -1918,7 +2098,7 @@ async function install(){
    const figure=new T.WebGLRenderTarget(w,h,{depthBuffer:true,samples:aa?Math.min(2,renderer.capabilities.maxSamples):0})
    return {room,bounce,exitMap,figure,w,h}
  }
- const screenLayers=surfaces(W,H,true)
+ const screenLayers=surfaces(W,H,!compact)
  const litScene=new T.Scene(),lighting={}
  for(const [key,value] of Object.entries({naveImage:cast,glassImage:cast,backFaces:cast,wallZ:200,soften:0,washout:0,veil:0,field,wind:0,run:0,follow:0,writeLock:0,wallLight:0,drift:0,px:1/H}))lighting[key]={value}
  const atmosphere=new T.ShaderMaterial({uniforms:lighting,vertexShader:'varying vec2 tile;void main(){tile=uv; gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:daylight,depthTest:false,depthWrite:false})
@@ -1945,16 +2125,14 @@ async function install(){
  }
  // A square browser window and a portrait phone keep the nave visible around the sheet.
  sizing=()=>{
-   const v=window.visualViewport
-   viewWidth=Math.round(v?.width||innerWidth)
-   viewHeight=Math.round(v?.height||innerHeight)
-   if(viewWidth<2||viewHeight<2)return
-   stage.style.width=viewWidth+'px';stage.style.height=viewHeight+'px'
-   stage.style.left=(v?.offsetLeft||0)+'px';stage.style.top=(v?.offsetTop||0)+'px'
-   ar=viewWidth/viewHeight
-   const density=Math.min(Math.max(1.38,devicePixelRatio||1),2.35,
-     Math.sqrt(3020000/(viewWidth*viewHeight)),2890/Math.max(viewWidth,viewHeight))
-   W=Math.round(viewWidth*density);H=Math.round(viewHeight*density)
+   const w=Math.round(innerWidth),h=Math.round(innerHeight)
+   if(w<2||h<2||w===viewWidth&&h===viewHeight)return
+   viewWidth=w;viewHeight=h
+   stage.style.width=w+'px';stage.style.height=h+'px'
+   ar=w/h
+   const density=Math.min(Math.max(1.38,devicePixelRatio||1),compact?1.72:2.35,
+     Math.sqrt((compact?890000:3020000)/(w*h)),(compact?1860:2890)/Math.max(w,h))
+   W=Math.round(w*density);H=Math.round(h*density)
    const portrait=1-band(.54,1.26,ar)
    baseX=Math.min(1,ar*(.713+.122*portrait))
    baseY=Math.min(1,baseX*(1+.54*portrait+.17*(1-band(365,575,viewWidth))))
@@ -2025,7 +2203,7 @@ async function install(){
   // both glass passes from the same camera station. The letter lives at the
   // writing mark, 5.80 m in front of the final camera, even on frame zero.
   const rest=5.74,travel=11.47,slide=travel*fly+11.7*approach+onward
-  const roomRatio=Math.min(1.778,Math.max(1.13,ar+.30))
+  const roomRatio=Math.min(1.778,Math.max(1.295,ar+.30))
   const focal=mix(.75,.875,fly)+.07*approach
   const fx=focal/Math.min(1,roomRatio/1.777778),fy=focal/.5625
   const horizon=.329-.067*fly+.018*approach
@@ -2133,7 +2311,10 @@ async function install(){
  }
  playGlass=()=>{
   const shot=screenLayers,u=obj.material.uniforms
-  if(mode==='writing')obj.scale.set(scaleX,scaleY,baseX)
+  if(mode==='writing'||mode==='settling'){
+    obj.scale.set(scaleX,scaleY*squeeze,baseX)
+    camera.projectionMatrix.elements[9]=-2*lift/viewHeight
+  }
   u.time.value=wind
   u.source.value.set(5.87-vault.landing.value.y+.19*Math.sin(.53*wind),4.182+.23*Math.cos(.42*wind))
   if(obj.visible&&u.opac.value>.0001){
@@ -2182,19 +2363,38 @@ function arrive(repeat=false){
 }
 function release(){
  if(mode!=='writing'||busy||composing||!words.value.trim())return
- fitWords()
  if(foldButton.disabled)return
- busy=true;foldButton.disabled=true
+ busy=true
+ const docked=writing.classList.contains('docked')||Math.abs(lift)>1
+ closeFrom=lift;sendScale=squeeze;closeAt=performance.now()
+ closeMs=docked&&!reduced?410:0
+ holdUntil=closeAt+(docked?860:0)
+ sendScroll=words.scrollTop
+ mode='settling'
+ // Dismiss native input synchronously inside the original gesture. The
+ // keyboard may never emit a final resize (floating keyboard, hardware).
+ words.blur()
+ words.readOnly=true
+ writing.classList.add('closing')
+ foldButton.disabled=true
+ clearTimeout(resizeTimer)
+ if(!closeMs)startFlight()
+}
+function startFlight(){
+ if(mode!=='settling')return
+ placeNote(0)
+ words.scrollTop=sendScroll
  if(!imprint()){
-   busy=false;$('limit').textContent='Write a few words first.';return
+   busy=false;mode='writing';resetDock();fitWords();$('limit').textContent='Write a few words first.';return
  }
  mode='leaving';time=9.5
+ display(null);resetDock()
  draw3(time)
- display(null)
- words.blur();words.value='';mirror.textContent=''
+ words.value='';mirror.textContent=''
  $('limit').textContent=''
  $('status').textContent='Your letter is moving into the light.'
  last=performance.now()
+ scheduleResize()
 }
 function again(){
  if(mode!=='archive')return
@@ -2203,7 +2403,7 @@ function again(){
 }
 function back(){
  if(mode!=='writing')return
- words.blur();opening=wanted=velocity=0;sheetSize();mode='title';inscribe(1);display('title');time=0;changed=true
+ words.blur();resetDock();opening=wanted=velocity=0;sheetSize();mode='title';inscribe(1);display('title');time=0;changed=true
  $('enter').focus({preventScroll:true})
 }
 $('exit').onclick=back
@@ -2217,8 +2417,12 @@ function enterPiece(){
 $('title').onclick=enterPiece
 $('again').onclick=again
 $('sculpture').onclick=again
+// Keep the tap directed at the same control until its click is delivered.
+for(const button of [foldButton,$('exit')])button.addEventListener('pointerdown',e=>{
+ if(e.isPrimary&&e.button===0&&document.activeElement===words)e.preventDefault()
+})
 foldButton.onclick=release
-words.oninput=()=>fitWords()
+words.oninput=()=>{if(mode==='writing')fitWords()}
 words.addEventListener('pointerdown',()=>{keepEnd=false})
 words.addEventListener('wheel',()=>{keepEnd=false},{passive:true})
 words.addEventListener('keydown',e=>{if(/^(Arrow|Page|Home|End)/.test(e.key))keepEnd=false})
@@ -2256,11 +2460,6 @@ window.addEventListener('keydown',e=>{
    words.setRangeText(e.key,words.selectionStart,words.selectionEnd,'end');fitWords()
  }
 })
-let resizeFrame=0
-function scheduleResize(){
- if(!ready||resizeFrame)return
- resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;sizing()})
-}
 window.addEventListener('resize',scheduleResize)
 window.visualViewport?.addEventListener('resize',scheduleResize)
 window.visualViewport?.addEventListener('scroll',scheduleResize)
@@ -2292,6 +2491,15 @@ function animate(now){
      if(time>1.17&&$('title').classList.contains('active'))display(null)
      if(time>=7)beginWriting()
      else draw3(time)
+   }else if(mode==='settling'){
+     const p=clamp((now-closeAt)/Math.max(1,closeMs))
+     if(p>=1)startFlight()
+     else{
+       squeeze=mix(sendScale,1,smooth(p))
+       placeNote(closeFrom*(1-smooth(p)))
+       if(changed)draw3(time)
+       else playGlass()
+     }
    }else if(mode==='leaving'){
      time=Math.min(sceneEnd,time+dt*(reduced?2.45:1))
      if(time>=glassEnd&&inkReady){
@@ -2307,7 +2515,8 @@ function animate(now){
    }
    else if(mode==='writing'){
      const grow=expand(dt)
-     if(changed||moveGaze()||grow||wind-roomTime>.137)draw3(time)
+     moveNote(dt)
+     if(changed||moveGaze()||wind-roomTime>(compact?.215:.137)||grow&&reduced)draw3(time)
      else if(!reduced){
        playGlass()
      }
@@ -2324,7 +2533,8 @@ function continueView(){
 }
 document.addEventListener('visibilitychange',continueView)
 window.addEventListener('pagehide',()=>{
- cancelAnimationFrame(raf)
+ cancelAnimationFrame(raf);cancelAnimationFrame(resizeFrame);resizeFrame=0;clearTimeout(resizeTimer)
+ resetDock();holdUntil=0
  words.value='';mirror.textContent='';composing=busy=false
  if(ready){eraseDye();mode='title';time=0;inscribe(1);display('title');draw3(time)}
 })
@@ -2342,6 +2552,7 @@ async function start(){
  await document.fonts.ready
  await install()
  sizing();draw3(0);ready=true
+ if(compact)requestAnimationFrame(prepareInk)
  $('loading').className='ready'
  arrive()
  continueView()
