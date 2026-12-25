@@ -1344,6 +1344,14 @@ void main(){
  float wave=sin(p.x*11.+p.y*4.+.3*sin(time*.61))+.56*cos(p.x*6.-p.y*13.+.4*sin(time*.43));
  vec2 dir=normalize(sign(p)*vec2(exp(-nearest.x*64.),exp(-nearest.y*32.))+vec2(.0001));
  n=normalize(n+vec3(dir*.32*lip+vec2(.008*wave,.012*sin(p.y*9.+p.x*3.)),0.));
+ // Long mouth-blown flutes follow the moving sheet's material coordinates,
+ // not camera-space stripes. The normal follows the true folded surface.
+ float reedPhase=6.2831853*(9.6*coord.x+.50*coord.y+.17*sin(5.1*coord.y+1.6*coord.x)+.055*sin(17.*coord.x-4.*coord.y));
+ float reedAA=1.-smoothstep(.42,1.58,fwidth(reedPhase));
+ vec3 dx=dFdx(-V),dy=dFdy(-V);
+ vec3 gradient=cross(dy,n)*dFdx(reedPhase)+cross(n,dx)*dFdy(reedPhase);
+ float reedAmplitude=(.034+.225*gathered)*reedAA*(.45+.55*(1.-rim));
+ n=normalize(n-reedAmplitude*sin(reedPhase)*gradient*inversesqrt(max(1.e-12,dot(gradient,gradient))));
  float nd=clamp(dot(n,v),0.,1.);
  vec3 r=reflect(-v,n);
  vec3 reflectedDir=normalize(vec3(r.x,-r.z,r.y));
@@ -1389,15 +1397,15 @@ void main(){
  float shine=pow(max(0.,dot(r,sunward)),52.);
  vec3 reflectedSun=sun*((key*.49+slit*.8)*shade+.36*shine)+vec3(.73,.84,.91)*glow*.23;
  float trapped=max(tir,smoothstep(.05,.178,thickness)*.65);
- vec3 absorb=exp(-thickness*vec3(2.73,1.41,1.18)*(.68+rim+.73*grazing));
- vec3 body=through*absorb;
+ vec3 absorb=exp(-thickness*vec3(2.43,1.29,1.08)*(.68+rim+.73*grazing));
+ vec3 body=through*absorb*(1.025+.028*gathered);
  vec3 second=textureCube(hall,normalize(vec3(T.x,-T.z,T.y)+.8*reflectedDir),.86).rgb;
  float returnLight=clamp(Fr+.44*tir+.22*trapped+.10*grazing,.0,.98);
  body=mix(body,reflection*1.44+second*.19,returnLight);
  // Low white scatter in the core, deeper green-grey absorption at overlaps.
- float scatter=(.038+.091*pristine+.051*amount+.109*trapped+.044*sinTheta)*(1.-.78*rim);
+ float scatter=(.039+.099*pristine+.051*amount+.109*trapped+.044*sinTheta)*(1.-.78*rim);
  body+=mix(vec3(.64,.77,.81),sun,.36+.28*n.x+.20*n.y)*scatter;
- body+=reflectedSun*(.396+.401*gathered+.31*rim);
+ body+=reflectedSun*(.421+.437*gathered+.31*rim);
  float windows=clamp(.17+.86*reflection.g+.56*key+.25*glow+.23*shade,.06,1.);
  body+=mix(vec3(.74,.838,.88),sun,.37)*(.087*Fr+.235*grazing*grazing)*(.42+.64*windows);
  body+=.145*max(vec3(0.),reflection-.13)*(.86+.5*rim);
@@ -1409,13 +1417,16 @@ void main(){
  float bloom=bell((p.y-p.x*.32-.116)*1.48);
  vec3 trans=frost(q,.76+core*2.1)*absorb;
  float breath=.5+.5*sin(p.x*3.4+.84*time+1.6*p.y+.16*wave);
- float frosted=clamp(.021+.531*core+.053*bloom+.071*(1.-shape)+.014*wave,.012,.718);
+ float frosted=clamp(.021+.505*core+.053*bloom+.071*(1.-shape)+.014*wave,.012,.698);
  vec3 tint=mix(vec3(.766,.808,.827),vec3(.989,.959,.892),smoothstep(-1.,1.,.56*p.y+p.x*.72+.24));
  vec3 satin=mix(.45*through+.55*trans,tint,frosted);
  satin+=.052*reflection+.009*grain+.016*wave*pow(shape,2.);
  satin+=reflectedSun*(.48-.454*core);
  satin=mix(satin,body,min(.97,.83*rim+.58*Fr));
  vec3 col=mix(body,satin,plane);
+ // The ridge catches a soft grazing highlight; never emit from the glass.
+ col+=sun*(.012+.036*gathered)*reedAA*pow(.5+.5*cos(reedPhase+.37),3.)*(.25+.75*windows)*(1.-.68*plane*core);
+ col*=1.-.028*gathered*reedAA*pow(.5+.5*cos(reedPhase+2.7),2.);
  float locks=mix(.92*(1.-core),1.,smoothstep(.02,.61,form));
  col*=1.-.42*bell((m-.0065)*268.)*(1.-.71*windows);
  col+=mix(vec3(.739,.863,.92),sun,windows)*(.081+.359*windows*windows)*rim;
@@ -1736,7 +1747,9 @@ async function install(){
    const radius=new Float32Array(front)
    for(let i=0;i<front;i++){
      let u=coord.getX(i),v=coord.getY(i)
-     radius[i]=.013+.0033*Math.cos(8*u-7*v)+.0022*Math.sin(16*u+9*v)+.0015*Math.sin(11*u-2*v)+.011*Math.exp(-37*Math.min(u,1-u,v,1-v))
+     const flute=2*Math.PI*(9.6*u+.50*v+.17*Math.sin(5.1*v+1.6*u)+.055*Math.sin(17*u-4*v))
+     const taper=Math.min(1,Math.min(u,1-u,v,1-v)*10)
+     radius[i]=.013+.0033*Math.cos(8*u-7*v)+.0022*Math.sin(16*u+9*v)+.0015*Math.sin(11*u-2*v)+.011*Math.exp(-37*Math.min(u,1-u,v,1-v))+.0024*taper*(.5+.5*Math.cos(flute))
    }
    const along=new T.Vector3(),out=new T.Vector3(),n=new T.Vector3()
    function update(){
@@ -2308,6 +2321,7 @@ function release(){
  if(mode!=='writing'||busy||composing||!words.value.trim())return
  if(foldButton.disabled)return
  busy=true
+ window.chapelSound?.release()
  const r=visibleRect()
  const docked=writing.classList.contains('docked')||Math.abs(lift)>1
  closeFrom=lift;sendScale=squeeze;closeAt=performance.now()
@@ -2354,7 +2368,7 @@ function startFlight(){
  squeeze=1;placeNote(0)
  words.scrollTop=sendScroll
  if(!imprint()){
-   busy=false;mode='writing';resetDock();fitWords();$('limit').textContent='Write a few words first.';return
+   busy=false;mode='writing';window.chapelSound?.settle();resetDock();fitWords();$('limit').textContent='Write a few words first.';return
  }
  mode='leaving';time=9.5
  display(null);resetDock()
@@ -2474,6 +2488,7 @@ function animate(now){
      }
    }else if(mode==='leaving'){
      time=Math.min(sceneEnd,time+dt*(reduced?2.45:1))
+     window.chapelSound?.flight(time)
      if(time>=glassEnd&&inkReady){
        eraseDye()
        opening=wanted=velocity=0;sheetSize()
@@ -2481,7 +2496,7 @@ function animate(now){
      }
      draw3(time)
      if(time>=sceneEnd){
-       mode='archive';time=0;busy=false;display('archive');$('status').textContent='Your letter has passed into the light.'
+       mode='archive';time=0;busy=false;window.chapelSound?.settle();display('archive');$('status').textContent='Your letter has passed into the light.'
        $('again').focus({preventScroll:true,focusVisible:false})
        if(phone)scheduleResize()
      }
@@ -2540,36 +2555,91 @@ start().catch(e=>{console.error(e);showProblem()})
 <script>
 (()=>{
  const stage=document.getElementById('stage');
- const score=new Audio('What-Remains.mp3');score.loop=true;score.preload='none';score.volume=.78;
+ const score=new Audio('Into-the-Light.mp3');
+ score.loop=true;score.preload='auto';score.volume=0;
  const control=document.createElement('button');control.type='button';control.id='scoreControl';
  control.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5h4L12 5.5v13l-4.5-4h-4z"/><path class="soundWave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="soundSlash" d="m16 9 5 6m0-6-5 6"/></svg><span></span>';
  stage.appendChild(control);
- let wanted=false,chosen=false,serial=0;
+ let mutedByVisitor=false,pending=false,serial=0,context=null,gain=null,level=0,target=.56;
+ const active=()=>!score.paused&&!mutedByVisitor&&(!context||context.state==='running');
+ const curve=n=>{const x=Math.max(0,Math.min(1,n));return x*x*(3-2*x)};
  function reflect(){
-   control.setAttribute('aria-pressed',String(wanted));
-   control.setAttribute('aria-label',wanted?'Turn ambient music off':'Turn ambient music on');
-   control.querySelector('span').textContent=wanted?'Sound on':'Sound off';
+   const playing=active();
+   control.setAttribute('aria-pressed',String(playing));
+   control.setAttribute('aria-label',playing?'Turn ambient music off':'Turn ambient music on');
+   control.querySelector('span').textContent=playing?'Sound on':'Sound off';
  }
- function enable(){
-   chosen=true;wanted=true;reflect();const till=++serial;
-   score.play().catch(()=>{if(till===serial){wanted=false;reflect()}});
+ function output(){
+   if(gain&&context){const at=context.currentTime;gain.gain.setTargetAtTime(level,at,.035)}
+   else score.volume=Math.max(0,Math.min(1,level));
  }
- function disable(){chosen=true;wanted=false;serial++;score.pause();reflect()}
- reflect();
- // The browser permits audio only after an intentional gesture. Never
- // restart it when a visitor has explicitly silenced the installation.
+ // Media volume is fixed on some mobile browsers. A real Web Audio gain
+ // stage follows the same envelope once a user gesture has unlocked it.
+ function connect(){
+   if(context)return;
+   const AudioGraph=window.AudioContext||window.webkitAudioContext;
+   if(!AudioGraph)return;
+   try{
+     const c=new AudioGraph();const g=c.createGain();g.gain.value=level;
+     const track=c.createMediaElementSource(score);
+     track.connect(g);g.connect(c.destination);
+     context=c;gain=g;score.volume=1;
+     c.addEventListener('statechange',reflect);
+   }catch(_){}
+ }
+ function tryStart(gesture=false){
+   if(mutedByVisitor||document.hidden)return;
+   if(gesture){connect();if(context&&context.state!=='running')context.resume().catch(()=>{})}
+   if(!score.paused){reflect();return}
+   if(pending&&!gesture)return;
+   const current=++serial;pending=true;
+   // Attempt immediately on arrival; blocked autoplays resume on the
+   // first actual interaction rather than requiring an extra dialogue.
+   score.play().then(()=>{
+     if(current===serial){pending=false;if(mutedByVisitor||document.hidden)score.pause();reflect()}
+   }).catch(()=>{if(current===serial){pending=false;reflect()}});
+ }
+ function stopByVisitor(){
+   mutedByVisitor=true;serial++;pending=false;score.pause();level=0;output();reflect();
+ }
  control.addEventListener('pointerdown',e=>{if(document.activeElement===document.getElementById('words'))e.preventDefault()});
- control.addEventListener('click',()=>wanted?disable():enable());
- for(const key of ['title','words','again','sculpture']){
-   const element=document.getElementById(key);
-   element.addEventListener('click',()=>{if(!chosen)enable()},{capture:true});
- }
- document.addEventListener('visibilitychange',()=>{
-   if(document.hidden){score.pause()}
-   else if(wanted){const till=++serial;score.play().catch(()=>{if(till===serial){wanted=false;reflect()}})}
+ control.addEventListener('click',()=>{
+   if(active())stopByVisitor();
+   else{mutedByVisitor=false;tryStart(true)}
  });
- window.addEventListener('pagehide',()=>score.pause());
- window.addEventListener('pageshow',e=>{if(e.persisted&&wanted){score.play().catch(()=>{wanted=false;reflect()})}});
+ function unlock(e){
+   if(e.target instanceof Element&&e.target.closest('#scoreControl'))return;
+   if(!mutedByVisitor&&(!active()||!context))tryStart(true);
+ }
+ document.addEventListener('pointerup',unlock,{capture:true,passive:true});
+ document.addEventListener('click',unlock,{capture:true});
+ document.addEventListener('keydown',unlock,{capture:true});
+ score.addEventListener('playing',reflect);score.addEventListener('pause',reflect);score.addEventListener('error',reflect);
+ // The actual scene timeline drives the mix, so a mobile keyboard delay
+ // or reduced-motion playback cannot desynchronise the musical swell.
+ window.chapelSound={
+   release(){target=.61;if(!mutedByVisitor)tryStart(true)},
+   flight(t){target=.61+.37*curve((t-9.5)/11.12)-.22*curve((t-21.16)/1.36)},
+   settle(){target=.56}
+ };
+ let timer=0,previous=performance.now();
+ function startPump(){
+   if(timer)return;previous=performance.now();
+   timer=setInterval(()=>{
+     const now=performance.now(),dt=Math.min(.25,(now-previous)/1000);previous=now;
+     if(!score.paused&&!mutedByVisitor&&!document.hidden){
+       level+=(target-level)*(1-Math.exp(-dt/(target>level?.62:.87)));output();
+     }
+   },55);
+ }
+ function stopPump(){clearInterval(timer);timer=0}
+ document.addEventListener('visibilitychange',()=>{
+   if(document.hidden){serial++;pending=false;score.pause();stopPump()}
+   else{startPump();if(!mutedByVisitor)tryStart(context!==null)}
+ });
+ window.addEventListener('pagehide',()=>{serial++;pending=false;score.pause();stopPump();target=.56;level=0;output()});
+ window.addEventListener('pageshow',e=>{if(e.persisted&&!document.hidden){startPump();tryStart(context!==null)}});
+ reflect();if(!document.hidden){startPump();tryStart()}
 })();
 </script></body><!--
 The MIT License
