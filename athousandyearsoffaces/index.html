@@ -918,7 +918,7 @@ body[data-mode="3"] header::after{content:'';position:absolute;inset:100% 0 auto
 #paintedPanel{position:absolute;z-index:2;inset:0 auto auto 0;width:100%;aspect-ratio:2366/3092;opacity:0;pointer-events:none}
 #paintedPanel img,#paintedPanel canvas{display:block;position:absolute;pointer-events:none}
 #paintedPanel img{inset:0;width:100%;height:100%}
-body.inCoda[data-mode="0"] :is(header,.railgroup,.info){opacity:0!important;pointer-events:none;transition:opacity 1.18s}
+body.inCoda[data-mode="0"] :is(header,.railgroup,.info){opacity:0!important;pointer-events:none;transition:opacity .66s}
 body.inCoda #time.hung #plate #specks{opacity:0;transition:opacity 1.6s}
 body.inCoda #time.hung #plate #timber{cursor:default}
 body.inCoda #time.hung #well{overflow:hidden}
@@ -936,7 +936,6 @@ body.inCoda #time.hung #plate:after{opacity:.42}
 @media (pointer:coarse){#lastLinks button{font-size:14px}}
 @media (prefers-reduced-motion:reduce){body.inCoda[data-mode="0"] :is(header,.railgroup,.info){transition:none}}
 
-body.faceOnly #time.hung #plate :is(#plaster,#cast,#periodLight,#daylight,#glimmer,#corners,#moulding,.frame){visibility:hidden}
 body.inCoda #night,body.inCoda #farewellText{will-change:opacity}
 
 /* The frame stays in place. The light recedes across the varnish before
@@ -947,8 +946,8 @@ body.inCoda #night,body.inCoda #farewellText{will-change:opacity}
 #changeOfLight .edges{background:radial-gradient(ellipse 47% 39% at 41% 41%,transparent 9%,#110f0b20 31%,#100e0bae 68%,#0d0b09ed 100%)}
 #changeOfLight .oblique{background:linear-gradient(123deg,transparent 28%,#130e086b 57%,#0a0907c7 85%)}
 #changeOfLight>i{opacity:0}
-body.inCoda #time.hung #plaster,body.inCoda #time.hung :is(#moulding,#corners){transition:filter 3.5s cubic-bezier(.36,.02,.28,1)!important}
-body.inCoda #time.hung #periodLight>i{transition:opacity 3.4s ease}
+body.inCoda #time.hung #plaster,body.inCoda #time.hung :is(#moulding,#corners){transition:filter 2.45s cubic-bezier(.36,.02,.28,1)!important}
+body.inCoda #time.hung #periodLight>i{transition:opacity 2.4s ease}
 body.inCoda #time.hung #plate #glimmer:before{animation:none;transform:translateX(var(--passing,-44%));opacity:var(--gilt,0)}
 body.inCoda #time.hung #plate #glimmer:after{transition:opacity 1.1s}
 body.inCoda #time.hung #plate #daylight{opacity:.04;transition:opacity 2s}
@@ -1550,18 +1549,18 @@ function refreshPair(){
 window.addEventListener('resize',()=>{if(flow)requestAnimationFrame(refreshPair)});
 passage.addEventListener('webglcontextrestored',()=>requestAnimationFrame(refreshPair));
 async function warmFlow(){
- if(flow||timed||loading||reduce.matches||mode!==0||document.hidden||active!==visibleIndex||visibleIndex<0)return;
+ if(inEnding||flow||timed||loading||reduce.matches||mode!==0||document.hidden||active!==visibleIndex||visibleIndex<0)return;
  const i=active,next=prepare(i===end?i-1:i+1);initPaint();
  if(!engine)return;
  try{
   await decoded(next);
-  if(!flow&&!timed&&!loading&&active===i&&visibleIndex===i&&mode===0&&!document.hidden&&!reduce.matches){
+  if(!inEnding&&!flow&&!timed&&!loading&&active===i&&visibleIndex===i&&mode===0&&!document.hidden&&!reduce.matches){
    const cold=engine(planes[front].firstElementChild,next);
    if(cold)cold(0)
   }
  }catch(e){if(e.name==='SecurityError'){engine=null;off=true}}
 }
-$('#prev').onclick=()=>choose(stepIndex(-1));$('#next').onclick=()=>onLast()?meet():choose(stepIndex(1));$('#whole').onclick=()=>reveal(visibleIndex>=0?visibleIndex:active);
+$('#prev').onclick=()=>choose(stepIndex(-1));$('#next').onclick=()=>forwardAtEnd()||choose(stepIndex(1));$('#whole').onclick=()=>reveal(visibleIndex>=0?visibleIndex:active);
 
 // Place each date on a linear calendar, including sparsely represented centuries.
 // Portrait navigation still uses the fractional gallery index.
@@ -1656,7 +1655,7 @@ rail.addEventListener('keydown',e=>{
 function toggleForm(on){
  const btn=$('#jumpOpen'),form=$('#yearform');
  btn.hidden=on;form.hidden=!on;$('#context').textContent='';
- if(!on)armEnd();if(on){clearLastTimer();settle();$('#yr').value=works[active].y;$('#yr').focus({preventScroll:true});$('#yr').select()}
+ if(!on)armEnd();if(on){pendingFinal=false;settle();$('#yr').value=works[active].y;$('#yr').focus({preventScroll:true});$('#yr').select()}
 }
 $('#jumpOpen').onclick=()=>toggleForm(true);
 $('#yearform').onsubmit=async e=>{
@@ -1975,13 +1974,20 @@ function prepareEyelids(panel,im){
   const ctx=c.getContext('2d',{willReadFrequently:true});
   ctx.drawImage(im,part.x,part.y,W,H,0,0,W,H);
   const src=ctx.getImageData(0,0,W,H).data,dst=ctx.createImageData(W,H),pix=dst.data;
+  // Sample the warm flesh just above and below each eye at its own position in the light.
+  const tone=(x,y,k)=>{
+   let sum=0;
+   for(let dx=-9;dx<=9;dx+=3)for(let dy=-6;dy<=6;dy+=3)sum+=src[4*((Math.round(y)+dy)*W+x+dx)+k];
+   return sum/35
+  };
   const scan=[],edge=part.x0+10*(part.lid.length-1);
   // A soft matte protects the canthi and the craquelure surrounding each eye.
   for(let x=part.x0;x<edge;x++){
    const t=(x-part.x0)/10,top=50+curve(part.lid,0,t),low=50+curve(part.lid,1,t);
    const taper=easeInk(part.x0,part.x0+19,x)*easeInk(edge,edge-19,x);
    const h=Math.max(0,low-top);
-   scan.push({x,top,low,taper,h,arc:(.81+.04*taper)*h,
+   const palette=[0,1,2].map(k=>mix(tone(x,top-23,k),tone(x,low+19,k),.31));
+   scan.push({x,top,low,taper,h,palette,arc:(.76+.045*taper)*h,
     iris:easeInk(73,24,Math.abs(x-part.iris)),ridge:Math.max(1,top-60)})
   }
   function sample(x,y,k){
@@ -1993,35 +1999,41 @@ function prepareEyelids(panel,im){
    if(amount===last&&prev===look)return;
    last=amount;prev=look;
    const shift=mix(part.dx,-4.8,look),dip=mix(3.1,-.8,look);
-   for(const {x,top,low,taper,h,arc,iris,ridge} of scan){
-    const seam=top+arc,upper=top+amount*arc,lower=low-amount*(h-arc);
+   for(const {x,top,low,taper,h,palette,arc,iris,ridge} of scan){
+    const upper=top+amount*arc,lower=low-amount*(h-arc);
     const along=shift*iris*taper;
     for(let y=ridge|0;y<Math.min(H-1,low+25);y++){
      const idx=(y*W+x)*4;
      const inner=easeInk(top-1,top+7,y)*easeInk(low+1,low-6,y);
-     const lash=easeInk(4.5,0,Math.abs(y-upper+1.5));
-     const close=easeInk(0,9,h*amount);
+     const lash=easeInk(4.8,0,Math.abs(y-upper+1.1));
+     const close=easeInk(0,6,h*amount);
      // Keep the eye spherical behind the lid. Translate the iris only inside the aperture.
      const sx=x-along*inner,sy=y-dip*iris*inner;
-     const skin=easeInk(ridge,top+1,y),fold=easeInk(upper+1.7,upper-2.8,y);
+     const skin=easeInk(top-28,top-4,y),fold=easeInk(upper+1.45,upper-1.6,y);
      const under=easeInk(low+24,lower+1,y),lift=easeInk(lower-3,lower+2,y);
      const feather=close*Math.max(fold*skin,lift*under);
      pix[idx+3]=255*taper*Math.max(inner*iris,feather,lash*close);
      if(!pix[idx+3])continue;
-     // Transport paint from the upper fold and lower lid on separate curves.
-     const fromTop=clamp(ridge+(y-ridge)*(top-ridge-14)/(upper-ridge),1,top-12);
+     // The original pigment moves only within the lids. Preserve the scale of the fine cracks.
+     const u=clamp((y-top+9)/Math.max(1,upper-top+9),0,1);
+     const fromTop=clamp(y-14-(upper-top)*.90,2,top-9);
      const fromBase=Math.min(H-2,Math.max(low+4,y+(low-lower+4)*under));
-     const shadow=close*.13*easeInk(upper+13,upper+1,y)*easeInk(upper-9,upper,y);
-     const line=close*lash*(.78+.12*taper);
+     const crease=easeInk(5,0,Math.abs(y-top-2+2*taper))*amount;
+     const rounded=Math.sin(u*Math.PI)*taper;
+     const root=easeInk(upper-10,upper,y)*easeInk(upper+8,upper+1,y);
+     const shade=close*(.096*root+.075*crease);
+     const line=close*lash*(.73+.14*taper);
      for(let k=0;k<3;k++){
       let color=sample(sx,sy,k);
       if(close){
-       const lid=sample(x,fromTop,k)*(1-.16*skin+.12*easeInk(top-1,upper+1,y));
-       const base=sample(x,fromBase,k)*.94;
+       const grain=sample(x,fromTop,k)-.5*(sample(x-3,fromTop+3,k)+sample(x+3,fromTop-1,k));
+       const diffuse=palette[k]*(k===0?.997:k===1?.94:.911);
+       const lid=diffuse*(.948+.066*rounded)+.48*grain;
+       const base=sample(x,fromBase,k)*(k===0?.99:.958);
        color=mix(color,base,lift*close*under);
        color=mix(color,lid,fold*close*skin);
-       const pigment=.35*sample(x,Math.max(1,top-5),k)+[37,21,16][k];
-       color=mix(color*(1-shadow),pigment,line)
+       const pigment=.28*sample(x,Math.max(1,top-5),k)+[46,23,16][k];
+       color=mix(color*(1-shade),pigment,line)
       }
       pix[idx+k]=color
      }
@@ -2050,7 +2062,7 @@ function prepareEyelids(panel,im){
 function prepareTurn(panel,im){
  const x0=402,y0=396,w=1576,h=1780;
  const surface=document.createElement('canvas');
- const gl=surface.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
+ const gl=surface.getContext('webgl',{alpha:true,preserveDrawingBuffer:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
  if(!gl)return null;
  let prog,verts,texture,mesh,disposed=false;
  function release(){
@@ -2067,7 +2079,7 @@ function prepareTurn(panel,im){
   panel.querySelectorAll('canvas').forEach((a,i)=>src.drawImage(a,(i?982:662)-x0,1228-y0));
   const map=(n,N)=>(100*n/N)+'%';
   surface.style.cssText='left:'+map(x0,2366)+';top:'+map(y0,3092)+';width:'+map(w,2366)+';height:'+map(h,3092)+';pointer-events:none';
-  const scale=Math.min(1,Math.max(.61,1.08*devicePixelRatio*Math.min(innerWidth*1.86,innerHeight*1.95)/2366));
+  const scale=Math.min(1,Math.max(.5,1.18*devicePixelRatio*Math.min(innerWidth*.925,innerHeight*.854)/2366));
   surface.width=Math.round(w*scale);surface.height=Math.round(h*scale);
   gl.viewport(0,0,surface.width,surface.height);
   prog=gl.createProgram();
@@ -2126,7 +2138,7 @@ function prepareTurn(panel,im){
   let pose=-1;
   return {release,render(t){
    if(disposed)return;
-   if(t>=-90||gl.isContextLost()){release();return}
+   if(t>=-90||gl.isContextLost()){if(!surface.hidden){surface.style.display='none';surface.hidden=true}return}
    const yaw=1-easeInk(-1270,-290,t);
    surface.style.opacity=1-easeInk(-290,-110,t);
    if(pose===yaw)return;
@@ -2138,20 +2150,26 @@ function prepareTurn(panel,im){
 
 // The last work on the timeline keeps its own date and attribution.
 // In the coda, the opening portrait returns without a year or a caption.
-let inEnding=false,lastWait=0,stayed=false,finishedAt=0,returnSpot=null;
+let inEnding=false,pendingFinal=false,finishedAt=0,returnSpot=null;
+let panelImage=null;
+function prepareLastPortrait(){
+ if(!panelImage){
+  const image=pic(getID('orig3'));
+  panelImage=decoded(image).catch(err=>{panelImage=null;throw err})
+ }
+ return panelImage
+}
 let soundUpdate=null,quietHall=false,ending=null,endingFrame=0;
 function silenceHall(on){if(on!==quietHall){quietHall=on;soundUpdate?.()}}
 const farewell=$('#farewell'),night=$('#night'),words=$('#farewellText'),lastLinks=$('#lastLinks');
 function positionPanel(e){
- const w=well.clientWidth,h=well.clientHeight,vw=box.vw,vh=box.vh;
- const width=Math.max(.838*vh,Math.min(1.79*vw,Math.max(1.675*vh,Math.min(1.016*vw,1.825*vh))));
- const target=width/w;
- // The painted eyes are 40.3% across the panel, 56.35% down in width units.
- const side=Math.max(0,(width-vw)*.5-2),head=width*.058;
- const x=Math.min(side,head),y=.454*vh-originY()+(.5*h-.5635*w)*target;
- e.lens={target,x,y,fills:width>vw+4&&width*.5635>vh*.458};e.placed=-1;
- // Resolve the texture at the close-up size, even before the camera moves.
- e.panel.style.width=(target*parseFloat(getComputedStyle(well).width))+'px';
+ const w=parseFloat(getComputedStyle(well).width),{vw,vh}=box;
+ // Keep both gilded sides visible. At rest the headdress and neckline stay in the shot.
+ const width=Math.max(w,Math.min(vh*.738,vw*.925));
+ const target=e.reduced?1:width/w;
+ const y=e.reduced?0:vh*.50-originY();
+ e.lens={target,y};e.placed=-1;
+ e.panel.style.width=(target*w)+'px';
  e.panel.style.transform='scale('+(1/target)+')';
  e.panel.style.transformOrigin='0 0';
 }
@@ -2163,29 +2181,26 @@ function shapeLight(){
 function drawCoda(e){
  const u=e.elapsed,still=e.reduced;
  const t=u-e.gesture;
- if(u<4900||!e.lit){
+ if(!e.lit){
   const [ground,edges,oblique]=e.veil.children;
-  const left=easeInk(320,2100,u),right=easeInk(2110,3660,u);
-  const dim=easeInk(40,1810,u)*(1-easeInk(2590,4750,u));
+  const left=easeInk(0,930,u),right=easeInk(932,2150,u);
+  const dim=easeInk(0,810,u)*(1-easeInk(1220,2930,u));
   ground.style.opacity=left*(1-right);
   edges.style.opacity=dim*.87;
-  oblique.style.opacity=.8*easeInk(240,1490,u)*(1-easeInk(2400,4160,u));
+  oblique.style.opacity=.8*easeInk(0,750,u)*(1-easeInk(1200,2590,u));
   // Switch paintings once under complete cover, never double-expose the faces.
-  e.panel.style.opacity=u>=2100?1:0;
-  e.rim.style.setProperty('--passing',mix(-32,33,easeInk(170,4530,u))+'%');
-  e.rim.style.setProperty('--gilt',still?0:easeInk(170,1330,u)*(1-easeInk(3050,4290,u)));
-  if(u>=4750)e.lit=true
+  e.panel.style.opacity=u>=930&&e.loaded?1:0;
+  e.rim.style.setProperty('--passing',mix(-32,33,easeInk(0,2770,u))+'%');
+  e.rim.style.setProperty('--gilt',still?0:easeInk(0,750,u)*(1-easeInk(1540,2750,u)));
+  if(u>=2940)e.lit=true
  }
- const {target,x,y}=e.lens;
- // One continuous move. The camera is almost still at the change of light.
- const phase=still?Number(u>=2100):.10*easeInk(80,4080,u)+.90*easeInk(2370,6490,u);
- const z=Math.exp(Math.log(target)*phase);
- const k=Math.abs(target-1)>.0001?(z-1)/(target-1):phase;
+ const {target,y}=e.lens;
+ const phase=still?0:easeInk(170,4470,u);
  if(e.placed!==phase){
-  placeCamera(z,k*x,k*y);e.placed=phase;
-  body.classList.toggle('faceOnly',phase===1&&e.lens.fills)
+  placeCamera(Math.pow(target,phase),0,phase*y);
+  e.placed=phase
  }
- e.turn?.render(t);e.paint(t);
+ if(e.loaded){e.turn?.render(t);e.paint(t)}
  night.style.opacity=easeInk(4070,6450,t);
  if(t>=6710&&!words.textContent)words.textContent='They were here, too.';
  words.style.opacity=easeInk(6710,8190,t);
@@ -2200,7 +2215,9 @@ function runCoda(now){
  const e=ending;
  if(!e||!e.ready||document.hidden||e.done)return;
  if(e.tick!==null){
-  let next=e.elapsed+clamp(now-e.tick,0,290);
+  const dt=clamp(now-e.tick,0,Math.abs(e.elapsed-e.gesture-600)<2120?56:90);
+  let next=e.elapsed+dt;
+  if(!e.loaded)next=Math.min(next,930);
   for(const ms of [0,137,351,525,753,1750,1930,2080,2350]){
    const beat=e.gesture+ms;
    if(e.elapsed<beat&&next>beat+17){next=beat;break}
@@ -2212,7 +2229,7 @@ function runCoda(now){
  else e.done=true
 }
 function startCoda(e){
- e.gesture=e.reduced?5580:8610;
+ e.gesture=e.reduced?4070:6050;
  e.elapsed=0;e.tick=null;e.done=false;e.ready=true;
  words.style.opacity=0;words.textContent='';lastLinks.style.opacity=0;lastLinks.inert=true;
  farewell.classList.remove('ended');farewell.hidden=false;farewell.focus({preventScroll:true});
@@ -2221,19 +2238,22 @@ function startCoda(e){
 }
 async function meet(){
  if(!onLast()||inEnding||near||opening||mode||dialog.open||document.hidden||!$('#yearform').hidden)return;
- clearLastTimer();point=null;returnSpot=document.activeElement;inEnding=true;finishedAt=performance.now();
- const e=ending={reduced:reduce.matches,ready:false,panel:document.createElement('div'),rim:$('#glimmer'),veil:shapeLight()};
+ pendingFinal=false;point=null;returnSpot=document.activeElement;inEnding=true;finishedAt=performance.now();reverseDistance=0;
+ const e=ending={reduced:reduce.matches,ready:false,loaded:false,panel:document.createElement('div'),rim:$('#glimmer'),veil:shapeLight()};
  track.classList.remove('previewing');$('#context').textContent='';
+ // Start the change of light on the input frame, even on a cold connection.
+ controls(true);timber.inert=true;well.append(e.panel,e.veil);
+ e.panel.id='paintedPanel';
+ body.classList.add('inCoda');recenter();refreshLight();silenceHall(true);centuryLight(1470);
+ startCoda(e);
  try{
-  const im=await decoded(pic(getID('orig3')));
+  const im=await prepareLastPortrait();
   if(e!==ending)return;
   if(im.naturalWidth!==2366||im.naturalHeight!==3092)throw Error('The original panel is unavailable.');
-  e.panel.id='paintedPanel';e.panel.append(im);e.paint=prepareEyelids(e.panel,im);
+  e.panel.append(im);e.paint=prepareEyelids(e.panel,im);
   e.paint(-1);
   if(!e.reduced)e.turn=prepareTurn(e.panel,im);
-  controls(true);timber.inert=true;well.append(e.panel,e.veil);
-  body.classList.add('inCoda');recenter();refreshLight();silenceHall(true);centuryLight(1470);
-  startCoda(e)
+  e.loaded=true;
  }catch(err){
   if(e!==ending)return;
   closeEnding();$('#context').textContent='The last painting could not load. Select Next to try again.';
@@ -2245,9 +2265,9 @@ function closeEnding(){
  cancelAnimationFrame(endingFrame);endingFrame=0;
  ending?.turn?.release();ending?.panel.remove();ending?.veil.remove();
  ending?.rim.style.removeProperty('--passing');ending?.rim.style.removeProperty('--gilt');ending=null;
- inEnding=false;stayed=true;placeCamera();centuryLight(works[end].y);
+ inEnding=false;pendingFinal=false;lastWheel=-Infinity;placeCamera();centuryLight(works[end].y);
  farewell.hidden=true;night.style.opacity=0;lastLinks.inert=true;
- body.classList.remove('inCoda','faceOnly');controls(false);timber.inert=false;silenceHall(false);
+ body.classList.remove('inCoda');controls(false);timber.inert=false;silenceHall(false);
  if(returnSpot&&returnSpot!==body&&returnSpot.isConnected)returnSpot.focus({preventScroll:true});
  returnSpot=null;refreshLight();requestDraw()
 }
@@ -2261,30 +2281,30 @@ $('#leaveEnding').onclick=async()=>{
  if(ending!==e)return;
  closeEnding();$('#app').animate([{opacity:0},{opacity:1}],{duration:980,easing:'ease-in-out'})
 };
-farewell.addEventListener('wheel',e=>{
- if(e.cancelable)e.preventDefault();
- if(e.deltaY<-3&&performance.now()-finishedAt>800)closeEnding()
-},{passive:false});
+
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){clearLastTimer();cancelAnimationFrame(endingFrame);endingFrame=0;if(ending)ending.tick=null}
+ if(document.hidden){pendingFinal=false;cancelAnimationFrame(endingFrame);endingFrame=0;if(ending)ending.tick=null}
  else if(ending?.ready&&!ending.done&&!endingFrame)endingFrame=requestAnimationFrame(runCoda);
  else armEnd()
 });
 window.addEventListener('pagehide',()=>{if(inEnding)closeEnding()});
-function clearLastTimer(){clearTimeout(lastWait);lastWait=0}
 function onLast(){return visibleIndex===end&&position===end&&!flow&&goal===end&&!loading&&!timed}
 function armEnd(){
  const full=onLast();
  $('#next').disabled=false;
  $('#next').setAttribute('aria-label',full?'See the last portrait':'Next');
- if(!full){clearLastTimer();stayed=false;return}
-
- if(inEnding||stayed||lastWait||opening||near||mode!==0||dialog.open||document.hidden||!$('#yearform').hidden)return;
- lastWait=setTimeout(()=>{
-  lastWait=0;
-  if(railHold||point){armEnd();return}
-  if(!stayed)meet()
- },3100)
+ if(goal!==end)pendingFinal=false;
+ if(visibleIndex>=end-2&&!panelImage&&!document.hidden)prepareLastPortrait().catch(()=>{});
+ if(full&&pendingFinal){
+  pendingFinal=false;
+  queueMicrotask(()=>{if(onLast()&&!railHold&&!point)meet()})
+ }
+}
+function forwardAtEnd(){
+ if(goal!==end)return false;
+ if(onLast())meet();
+ else pendingFinal=true;
+ return true
 }
 dialog.addEventListener('close',armEnd);
 document.addEventListener('keydown',e=>{
@@ -2296,25 +2316,49 @@ document.addEventListener('keydown',e=>{
   }else if(!['Enter',' '].includes(e.key)){e.preventDefault();e.stopImmediatePropagation()}
   return
  }
- if(onLast()&&!e.repeat&&$('#yearform').hidden&&['ArrowDown','ArrowRight','End'].includes(e.key)){
-  e.preventDefault();e.stopImmediatePropagation();meet()
+ if(goal===end&&$('#yearform').hidden&&['ArrowDown','ArrowRight','End','PageDown'].includes(e.key)){
+  e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)forwardAtEnd()
  }
 },true);
 const wheelTravel=600;
-$('#time').addEventListener('wheel',e=>{
- if(inEnding){if(e.cancelable)e.preventDefault();if(e.deltaY<-3&&performance.now()-finishedAt>780)closeEnding();return}if(opening){if(e.cancelable)e.preventDefault();skipOpening();return}if(near){lookWheel(e);return}
- if(mode!==0||dialog.open||e.ctrlKey||e.metaKey||!$('#yearform').hidden||visibleIndex<0)return;
+let lastWheel=-Infinity,previousDelta=0,tailDistance=0,reverseDistance=0;
+document.addEventListener('wheel',e=>{
+ if(e.ctrlKey||e.metaKey||mode!==0||dialog.open||!$('#yearform').hidden)return;
  const raw=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
  if(!Number.isFinite(raw)||raw===0)return;
- if(e.cancelable)e.preventDefault();
  const amount=raw*(e.deltaMode===1?32:e.deltaMode===2?wheelTravel:1);
- if(amount>0&&onLast()){clearLastTimer();stayed=false;armEnd();return}
+ const now=performance.now();
+ if(inEnding){
+  if(e.cancelable)e.preventDefault();
+  // Ignore the tiny reverse bounce at the tail of a trackpad gesture.
+  if(now-finishedAt>850&&!ending?.leaving){
+   reverseDistance=amount<0?reverseDistance-amount:0;
+   if(reverseDistance>=48)closeEnding()
+  }
+  return
+ }
+ if(opening){if(e.cancelable)e.preventDefault();skipOpening();return}
+ if(near){lookWheel(e);return}
+ if(visibleIndex<0||railHold)return;
+ if(e.cancelable)e.preventDefault();
+ const gap=now-lastWheel,prior=previousDelta;
+ lastWheel=now;previousDelta=amount;
+ if(amount>0&&goal===end){
+  // A new stroke or a wheel notch acts immediately. Ignore a decaying tail
+  // from the last portrait while still accepting continuous forward motion.
+  const fresh=gap>105||prior<=0||e.deltaMode!==0||amount>=Math.max(3,prior*1.22);
+  const steady=amount>=prior*.97&&amount>=2;
+  tailDistance=steady?tailDistance+amount:0;
+  if(fresh||tailDistance>=24)forwardAtEnd();
+  return
+ }
+ tailDistance=0;pendingFinal=false;
  nudge(amount/wheelTravel)
 },{passive:false});
 plate.style.touchAction='none';
 plate.onpointerdown=e=>{if(inEnding)return;if(near){grab(e);return}if(opening)return;
- if(!e.isPrimary||e.button!==0||dialog.open)return;
- point={x:e.clientX,y:e.clientY,id:e.pointerId,axis:null,start:null};
+ if(!e.isPrimary||e.button!==0||dialog.open||!$('#yearform').hidden)return;
+ point={x:e.clientX,y:e.clientY,id:e.pointerId,axis:null,start:null,atEnd:goal===end};
  plate.setPointerCapture(e.pointerId)
 };
 function dragFrame(e){
@@ -2322,19 +2366,25 @@ function dragFrame(e){
  const dx=point.x-e.clientX,dy=point.y-e.clientY;
  if(!point.axis){
   if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;
-  if(timed)settle();
-  point.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';point.start=goal;
+  point.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+  point.start=goal;
   point.length=point.axis==='x'?clamp(plate.clientWidth*.68,185,540):clamp(plate.clientHeight*.42,184,440)
  }
- seek(point.start+(point.axis==='x'?dx:dy)/point.length)
+ const travel=point.axis==='x'?dx:dy;
+ if(point.atEnd&&travel>0&&goal===end){
+  if(travel>=24){point=null;forwardAtEnd()}
+  return
+ }
+ if(timed){settle();point.start=goal}
+ if(travel<0){pendingFinal=false;point.atEnd=false}
+ seek(point.start+travel/point.length)
 }
 plate.onpointermove=e=>near?hand(e):dragFrame(e);
 plate.onpointercancel=plate.onlostpointercapture=e=>{drop(e);point=null};
 plate.onpointerup=e=>{if(near){drop(e);return}
  if(!point||e.pointerId!==point.id)return;
  dragFrame(e);
- if(point.axis&&point.start===end&&onLast()&&Math.max(point.x-e.clientX,point.y-e.clientY)>55)meet();
- else if(!point.axis&&timber.contains(document.elementFromPoint(e.clientX,e.clientY)))openLook();
+ if(point&&!point.axis&&timber.contains(document.elementFromPoint(e.clientX,e.clientY)))openLook();
  point=null
 };
 const ext=' target="_blank" rel="noopener noreferrer" ';
@@ -2405,7 +2455,7 @@ function show(m){
  mode=m;toggleForm(false);
  document.body.dataset.mode=m;gallery.hidden=m!==0;$('#research').hidden=m!==3;
  const control=$('#aboutProject');control.textContent=m?'Back to gallery':'About';control.setAttribute('aria-expanded',String(!!m));
- if(m){ptr.x=ptr.y=ptr.tx=ptr.ty=0;openCatalogue();clearLastTimer()}
+ if(m){ptr.x=ptr.y=ptr.tx=ptr.ty=0;openCatalogue();pendingFinal=false}
  else{if(flow)requestAnimationFrame(refreshPair);armEnd()}
  layout();refreshLight()
 }
