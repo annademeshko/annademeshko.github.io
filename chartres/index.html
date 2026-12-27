@@ -4431,9 +4431,9 @@ let cathedralGL=null;
 async function cathedralRenderer(facade){
  const view=layer(),g=view.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,depth:true});
  if(!('DecompressionStream'in window))return null;
- const bytes=await unpackAsset(architecture);
- const n=new Uint32Array(bytes,0,1)[0],p=new Uint16Array(bytes,4,n),at=(4+2*n+3)&~3,ids=new Uint32Array(bytes,at,(bytes.byteLength-at-n/3)/4);
- rig.unpack(p,ids,new Uint8Array(bytes,bytes.byteLength-n/3));
+ await modelAssets.start();
+ if(modelAssets.error)throw modelAssets.error;
+ const {p,ids}=meshData;
  if(!g)return null;
  await facade;
  try{
@@ -4640,7 +4640,7 @@ function city(g,t,mag,center){
   onExterior=true;$('#capno').textContent='Fig. 2';$('#caption em').textContent='Notre-Dame de Chartres';$('#place').textContent='Vue du nord-ouest'
  }
  cap.style.top=(targetY+side*.474+Math.min(21,h*.023))+'px';cap.style.opacity=blend(49.65,52.42,t)*(1-settle);
- if(sec>0){
+ if(sec>0&&t<74){
   g.save();g.translate(x,y);g.scale(scale,scale);
   let under=1-blend(.014,.86,solid);
   if(under>0){g.save();g.globalAlpha*=under;measureLines(g,sec);g.restore()}
@@ -10282,11 +10282,18 @@ const roseAssets=sceneBatch(async()=>{
  const [engine]=await Promise.all([reliefRenderer(ivory).catch(e=>{console.warn('2D relief',e);return null}),ivory,picture('glass'),picture('hall')]);
  carve=engine
 });
+// The orbit, history and interior share geometry. Only the film needs the flat façade.
+let meshData;
+const modelAssets=sceneBatch(async()=>{
+ const bytes=await unpackAsset(architecture);
+ const n=new Uint32Array(bytes,0,1)[0],p=new Uint16Array(bytes,4,n),at=(4+2*n+3)&~3,ids=new Uint32Array(bytes,at,(bytes.byteLength-at-n/3)/4);
+ rig.unpack(p,ids,new Uint8Array(bytes,bytes.byteLength-n/3));
+ meshData={p,ids};window.chartresUI?.ready()
+});
 const outsideAssets=sceneBatch(async()=>{
  const facade=picture('facade');
  const [drawing,engine]=await Promise.all([webResource('assets/tracery-37.bin').then(r=>r.arrayBuffer()),cathedralRenderer(facade),facade]);
- coords=new Uint16Array(drawing);cathedralGL=engine;
- window.chartresUI?.ready()
+ coords=new Uint16Array(drawing);cathedralGL=engine
 });
 const roomAssets=sceneBatch(async()=>{
  const [archive,stories]=await Promise.all([unpackAsset(workshop17),webResource('assets/stories37.json').then(r=>r.json()),picture('lancets'),picture('roses')]);
@@ -10294,19 +10301,20 @@ const roomAssets=sceneBatch(async()=>{
 });
 function frameAvailable(time){
  const rose=time>=16.5&&time<43.58&&!roseAssets.ready;
- const outside=time>40.65&&!outsideAssets.ready;
+ const stage=time===74?modelAssets:outsideAssets;
+ const outside=time>40.65&&!stage.ready;
  if(rose||playing&&time>=.12&&time<16.5&&!roseAssets.ready&&!firstPaintPending&&!waitingTour)roseAssets.start();
- if(outside||playing&&time>=20&&!outsideAssets.ready)outsideAssets.start();
+ if(outside||playing&&time>=20&&!stage.ready)stage.start();
  if(rose||outside){
   waitingFrame=true;webStatus();
-  if(rose&&roseAssets.error||outside&&outsideAssets.error)webNotice(true);
+  if(rose&&roseAssets.error||outside&&stage.error)webNotice(true);
   return false
  }
  if(waitingFrame){waitingFrame=false;webStatus()}
  return true
 }
 function warmRoom(){
- outsideAssets.start();roomAssets.start()
+ modelAssets.start();roomAssets.start()
 }
 function cancelTourRequest(){
  tourTicket++;waitingTour=false;webStatus()
@@ -10314,9 +10322,9 @@ function cancelTourRequest(){
 async function requestRoom(enter){
  const ticket=++tourTicket;
  waitingTour=true;webStatus();
- await Promise.all([outsideAssets.start(),roomAssets.start()]);
+ await Promise.all([modelAssets.start(),roomAssets.start()]);
  if(ticket!==tourTicket)return;
- if(outsideAssets.error||roomAssets.error){webNotice(true);return}
+ if(modelAssets.error||roomAssets.error){webNotice(true);return}
  waitingTour=false;webStatus();enter()
 }
 let firstPaintPending=true;
@@ -10331,7 +10339,7 @@ const detail=$('#folioDetail'),look=$('#zoomPaper');
 let zoom=1,aim=[.5,.5],pan=null,asDrawing=false;
 function sizeOfView(){return Math.min(look.clientWidth,look.clientHeight)*zoom}
 function rerender(){
- if(!detail.open)return;
+ if(!detail.open||!outsideAssets.ready)return;
  let ww=look.clientWidth,hh=look.clientHeight,side=sizeOfView();
  let power=Math.min(2,window.devicePixelRatio||1);
  if(look.width!==Math.round(ww*power)||look.height!==Math.round(hh*power)){look.width=Math.round(ww*power);look.height=Math.round(hh*power)}
@@ -10344,7 +10352,21 @@ function rerender(){
  a.restore();
  $('#ratio').textContent=Math.round(100*zoom)+'%';$('#mode').textContent=asDrawing?'Камень':'Чертёж';$('#mode').setAttribute('aria-label',asDrawing?'Показать камень':'Показать чертёж')
 }
-$('#openDetail').onclick=()=>{asDrawing=t<66||t===74;zoom=t===74?1:2.28;aim=t===74?[.5,.5]:[.394,.564];openNotes(detail);rerender()};
+const paperNotice=document.createElement('span');
+paperNotice.setAttribute('role','status');
+paperNotice.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center';
+paperNotice.hidden=true;detail.append(paperNotice);
+$('#openDetail').onclick=async()=>{
+ asDrawing=t<66||t===74;zoom=t===74?1:2.28;aim=t===74?[.5,.5]:[.394,.564];
+ openNotes(detail);
+ if(!outsideAssets.ready){
+  paperNotice.textContent=phrase('Loading the drawing…','Chargement du dessin…','Загружаем чертёж…');
+  paperNotice.hidden=false;await outsideAssets.start();
+  if(outsideAssets.error){paperNotice.textContent=phrase('Could not load the drawing. Reload the page.','Dessin indisponible. Rechargez la page.','Чертёж не загрузился. Обновите страницу.');return}
+  paperNotice.hidden=true
+ }
+ rerender()
+};
 function zoomBy(k,x=0,y=0){
  let d=sizeOfView();zoom=Math.max(1,Math.min(5.5,k*zoom));
  let dd=sizeOfView();aim[0]+=x/d-x/dd;aim[1]+=y/d-y/dd;rerender()
@@ -10947,7 +10969,7 @@ function previewSection(p,v){
    }else if(t!==74)seek(74);
   }else if(tour.active)tour.navigate(id);
   else{
-   if(!outsideAssets.ready||!roomAssets.ready){requestRoom(()=>visit(id,at));return}
+   if(!modelAssets.ready||!roomAssets.ready){requestRoom(()=>visit(id,at));return}
    passage22.switchTo(id,()=>{
    if(t!==74)seek(74);
    if(!rig.active){seek(74);if(!rig.active){const notice=node('div','modelIssue','Не удалось открыть 3D. Включи аппаратное ускорение в браузере и обнови страницу.',document.body);notice.setAttribute('role','alert');setTimeout(()=>notice.remove(),6500);return}}
