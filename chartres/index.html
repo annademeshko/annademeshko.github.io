@@ -3525,6 +3525,141 @@ html body #sanctuary #passageBar #cast div{letter-spacing:-.025em}
 }
 #chartresLoading:not([hidden]){position:fixed;z-index:21000;left:50%;top:48%;transform:translate(-50%,-50%);color:#fffaf7;max-width:90vw;background:rgb(24 22 22/.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:12px 19px;font:450 14px/1.35 var(--sans);text-align:center;white-space:nowrap;border-radius:26px}
 #chartresLoading button{color:inherit;font:inherit;white-space:normal;cursor:pointer}
+
+/* The frontispiece uses the film's paper, vector plate and stained glass. */
+#frontispiece {
+  --sepia:#813e28; --ink:#27231f; --pad:clamp(28px,5.25vw,100px);
+  position:fixed;inset:0;z-index:30000;isolation:isolate;overflow:auto;overscroll-behavior:contain;
+  color:var(--ink);background:#eff1f7;font:400 16px/1.48 var(--sans);text-align:left;
+  -webkit-tap-highlight-color:transparent;touch-action:pan-y;
+}
+#frontispiece *{box-sizing:border-box}
+#frontispiece .sheet{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#frontispiece .page{
+  margin:auto;max-width:2100px;display:grid;align-items:center;
+  grid-template-columns:42% 58%;grid-template-rows:auto 1fr;
+  padding:max(20px,3.8dvh,env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) max(24px,6dvh,env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));
+  min-height:100%;row-gap:clamp(14px,2.4dvh,40px)
+}
+#frontispiece .topline{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+#frontispiece .imprint{display:flex;align-items:center;gap:12px;font:400 clamp(22px,2vw,34px)/1 Plate,var(--book);letter-spacing:-.02em}
+#frontispiece .imprint svg{width:1.45em;height:1.45em;stroke-width:1.1}
+#frontispiece .imprint i{font-weight:400}
+#frontispiece .langs{display:flex;gap:2px;align-items:center;margin-right:-10px}
+#frontispiece button{color:inherit;position:relative;cursor:pointer;margin:0;padding:0;gap:9px;border:0;box-shadow:none;background:none;min-height:44px;
+ font:450 15px/1.28 var(--sans);text-transform:none;letter-spacing:-.015em;white-space:normal;
+ transition:color .18s,background-color .2s,box-shadow .25s,opacity .2s}
+#frontispiece .langs button{font:500 13px/1 var(--sans);letter-spacing:.035em;width:44px;border-radius:50%}
+#frontispiece .langs button[aria-pressed=true]{color:var(--sepia);background:#fffcfa99;box-shadow:inset 0 0 0 1px #fff9}
+#frontispiece .copy{padding:0 12px 0 min(1.6vw,32px);align-self:center;max-width:620px}
+#frontispiece .name{display:block;color:var(--ink);font:400 min(12.8vw,22dvh,258px)/.93 Plate,var(--book);letter-spacing:-.043em;
+ margin:0 0 clamp(20px,3.5dvh,48px) -.03em}
+#frontispiece:lang(ru) .name{font:500 min(12.25vw,21dvh,216px)/.95 var(--book);letter-spacing:-.054em}
+#frontispiece:lang(ru) .imprint{font:500 clamp(20px,2vw,31px)/1 var(--book);letter-spacing:-.035em}
+#frontispiece .summary{font:400 clamp(16px,1.35vw,23px)/1.52 var(--sans);letter-spacing:-.016em;
+ color:#383431;margin:0;text-wrap:pretty;max-width:23.6em}
+#frontispiece .enter{border-radius:100px;padding:0 23px 0 25px;min-height:54px;background:#773b28;color:#fffaf6;gap:19px;
+ font-size:clamp(15px,1.14vw,19px);margin-top:clamp(24px,4.7dvh,54px);box-shadow:inset 0 1px 0 #ffffff36,0 6px 21px #46250e15}
+#frontispiece button svg{flex:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+#frontispiece .direct{display:flex;align-items:center;gap:clamp(16px,2vw,40px);margin-top:12px;flex-wrap:wrap;row-gap:0}
+#frontispiece .direct button{gap:7px;min-height:44px;font-size:clamp(14px,1.09vw,18px)}
+#frontispiece .direct button svg{color:var(--sepia)}
+#frontispiece .plate{margin:0;display:grid;justify-items:center;align-content:center;min-width:0}
+#frontispiece .study{position:relative;width:min(51vw,75dvh,1080px);aspect-ratio:1/1;isolation:isolate;--pos:48%;touch-action:pan-y}
+#frontispiece .study canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#frontispiece .study .drawing{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#frontispiece .study .glazing{clip-path:inset(0 0 0 var(--pos))}
+#frontispiece .handle{position:absolute;top:2%;bottom:2%;left:var(--pos);width:1px;
+ background:rgba(95,55,33,.73);box-shadow:1px 0 #fff8;pointer-events:none}
+#frontispiece .grasp{position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;
+ background:#fffcf4ed;color:#66321d;box-shadow:inset 0 0 0 1px #fffc,0 1px 3px #24130f1a,0 4px 20px #2c180e29;
+ display:grid;place-items:center;transition:box-shadow .2s,background .2s}
+#frontispiece .grasp svg{stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#frontispiece input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;display:block;margin:0;padding:0;width:100%;height:100%;
+ opacity:0;cursor:ew-resize;touch-action:pan-y}
+#frontispiece input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:44px}
+#frontispiece input::-moz-range-thumb{width:1px;height:44px;border:0}
+#frontispiece .legend{display:flex;align-items:baseline;justify-content:center;gap:12px;line-height:1.15;text-align:center;color:#51453e}
+#frontispiece .legend i{font:italic 400 clamp(18px,1.52vw,28px)/1.18 Plate,var(--book)}
+#frontispiece:lang(ru) .legend i{font:italic 500 clamp(17px,1.53vw,26px)/1.18 var(--book)}
+#frontispiece .legend span{font:450 clamp(12px,.97vw,16px)/1.18 var(--sans);color:var(--sepia);letter-spacing:.025em}
+#frontispiece button:focus-visible,#frontispiece input:focus-visible+.handle .grasp{outline:2px solid #80422a;outline-offset:3px}
+#frontispiece input:active+.handle .grasp{background:white;box-shadow:0 0 0 5px #fff5,0 2px 6px #0001}
+#frontispiece button:active{opacity:.72}
+#frontispiece .study.waiting .drawing{clip-path:none}
+#frontispiece .waiting :is(.handle,input,.glazing){visibility:hidden}
+@media (hover:hover) and (pointer:fine){
+ #frontispiece .enter:hover{background:#622d1c;box-shadow:inset 0 1px 0 #ffffff36,0 6px 21px #46250e26}
+ #frontispiece .enter:hover svg{transform:translateX(3px)}
+ #frontispiece .direct button:hover,#frontispiece .langs button:hover{color:var(--sepia)}
+ #frontispiece .direct button:hover svg{transform:translate(1.5px,-1.5px)}
+ #frontispiece .langs button:hover{background-color:#ffffff69}
+ #frontispiece input:hover+.handle .grasp{background:#fffaf4;box-shadow:0 0 0 4px #ffffff57,0 5px 16px #30170f28}
+}
+@media(max-width:980px){
+ #frontispiece{--pad:4vw}
+ #frontispiece .copy{padding-left:0;padding-right:0}
+ #frontispiece .page{grid-template-columns:46% 54%}
+ #frontispiece .study{width:min(50vw,74dvh)}
+ #frontispiece .direct{gap:0 18px}
+}
+@media(max-width:740px) and (orientation:portrait),(max-aspect-ratio:4/5),(max-width:569px){
+ #frontispiece{--pad:clamp(18px,5.45vw,50px)}
+ #frontispiece .page{grid-template-columns:100%;grid-template-rows:auto 1fr auto;row-gap:clamp(10px,1.6dvh,25px);
+  padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}
+ #frontispiece .plate{grid-row:2;transform:none}
+ #frontispiece .study{width:min(88vw,43dvh);min-width:min(60vw,222px)}
+ #frontispiece .copy{text-align:center;max-width:none;grid-row:3;padding:0}
+ #frontispiece .summary{font-size:clamp(15px,1.96dvh,19px);line-height:1.42;max-width:26em;margin:auto;text-wrap:balance}
+ #frontispiece .name,#frontispiece:lang(ru) .name{font-size:clamp(60px,min(22vw,10.4dvh),120px);margin:0 0 14px;letter-spacing:-.047em}
+ #frontispiece .enter{margin:clamp(16px,2.85dvh,29px) 0 0;min-height:50px}
+ #frontispiece .direct{margin-top:6px;gap:0 24px;justify-content:center}
+ #frontispiece .langs{margin-right:-6px;gap:0}
+ #frontispiece .langs button{font-size:12px;width:40px;min-height:40px}
+ #frontispiece .legend{gap:9px}
+ #frontispiece .imprint,#frontispiece:lang(ru) .imprint{gap:7px;font-size:clamp(18px,5.1vw,28px)}
+ #frontispiece .grasp{height:38px;width:38px}
+}
+@media(max-width:400px) and (max-height:740px){
+ #frontispiece .page{row-gap:8px;padding-block:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom))}
+ #frontispiece .study{width:min(75vw,37dvh);min-width:172px}
+ #frontispiece .summary{font-size:14px}
+ #frontispiece .name,#frontispiece:lang(ru) .name{font-size:60px;margin-bottom:9px}
+ #frontispiece .direct{gap:0 16px;margin-top:3px}
+ #frontispiece .enter{margin-top:12px;min-height:46px}
+ #frontispiece .langs button{min-height:38px;width:38px}
+}
+@media(orientation:landscape) and (max-height:599px) and (min-width:570px){
+ #frontispiece .page{padding-block:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom));row-gap:8px;grid-template-columns:50% 50%}
+ #frontispiece .study{width:min(45vw,73dvh)}
+ #frontispiece .plate{transform:none}
+ #frontispiece .name,#frontispiece:lang(ru) .name{font-size:clamp(50px,16.3dvh,96px);margin:0 0 12px}
+ #frontispiece .summary{font-size:14px;line-height:1.35}
+ #frontispiece .enter{min-height:44px;margin-top:14px;font-size:14px}
+ #frontispiece .direct{margin-top:2px;gap:0 14px}
+ #frontispiece .direct button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#frontispiece *{transition:none!important;animation:none!important}}
+
+#frontispiece:focus{outline:none}
+#frontispiece:lang(ru) .name{padding-bottom:.075em}
+#frontispiece .langs button[aria-pressed=true]:hover{background-color:#fffcfa99}
+#frontispiece .imprint{white-space:nowrap}
+#frontispiece .plate .study{--pos:50%}
+#frontispiece input:focus-visible+.handle .grasp{outline-color:#72361e}
+#frontispiece .legend{margin-top:3px}
+#frontispiece .study input{touch-action:pan-y}
+@media(min-width:981px) and (min-aspect-ratio:5/4){
+ #frontispiece .copy{transform:translateY(-.8dvh)}
+}
+@media(max-width:359px){
+ #frontispiece .imprint,#frontispiece:lang(ru) .imprint{font-size:16px;gap:6px}
+ #frontispiece .direct{gap:0 12px}
+ #frontispiece .direct button{font-size:13px}
+}
+@media(min-width:741px) and (max-width:905px) and (min-height:600px){
+ #frontispiece .direct{gap:0 14px}
+}
 </style></head>
 <body>
 <main id="folio">
@@ -3841,7 +3976,9 @@ function localCaption(v){
  if(!ruPattern.test(v))return v;
  return v.replace(/ с$/,' s').replace(ruParts,k=>captions[k]).replace(/ роза/g,locale==='en'?' Rose':'')
 }
+let switchFrontLanguage;
 function installLanguages(){
+ switchFrontLanguage=code=>{locale=code;change(true);window.chartresUI.redrawLabels()};
  const store=new WeakMap(),attrs=['aria-label','aria-valuetext','alt','title','data-no','placeholder'];
  function sync(n,k){
   const v=k?n.getAttribute(k):n.nodeValue;if(v==null||!v.trim())return;
@@ -3855,7 +3992,7 @@ function installLanguages(){
  }
  function localize(n){
   if(n.nodeType===3){if(!/SCRIPT|STYLE|NOSCRIPT/.test(n.parentElement?.tagName))sync(n,'');return}
-  if(n.nodeType!==1||n.matches('.localeLink,.langChoices,.whisper21')||/^(SCRIPT|STYLE|NOSCRIPT|PATH|CIRCLE|G|LINE|META|LINK)$/i.test(n.nodeName)&&!['g'].includes(n.localName))return;
+  if(n.nodeType!==1||n.matches('#frontispiece,.localeLink,.langChoices,.whisper21')||/^(SCRIPT|STYLE|NOSCRIPT|PATH|CIRCLE|G|LINE|META|LINK)$/i.test(n.nodeName)&&!['g'].includes(n.localName))return;
   for(let k of attrs)if(n.hasAttribute(k))sync(n,k);
   for(let child of n.childNodes)localize(child)
  }
@@ -3920,6 +4057,7 @@ function installLanguages(){
  change(false);
  const observer=new MutationObserver(records=>{
   for(let m of records){
+   if(m.target.closest?.('#frontispiece')||m.target.parentElement?.closest('#frontispiece'))continue;
    if(m.type==='attributes'){if(!m.target.classList.contains('localeLink'))sync(m.target,m.attributeName)}
    else if(m.type==='childList'){for(let n of m.addedNodes)if(n.isConnected)localize(n)}
    else if(m.target.isConnected)localize(m.target)
@@ -9616,6 +9754,17 @@ const slider=$('#time'),state=$('#stage'),playButton=$('#play'),icon=$('#icon'),
 const cuts=[0,4.3,16.5,26,34,41.25,52.5,60.5,74],names=['Разметка','Переплёт','Камень','Витраж','Трансепт','Фасады','Колокольни','Весь собор','Осмотр 360°'];
 $('#points').innerHTML=cuts.slice(1,-1).map(t=>'<i class="'+(t===41.25?'major':'')+'" style="left:'+t*100/74+'%"></i>').join('');
 const newChapter=location.hash==='#cathedrale';const directScene=new URLSearchParams(location.search).get('view'),openInside=location.hash==='#inside'||['centuries','interior','passage','masons'].includes(directScene),liveModel=location.hash==='#orbit'||directScene==='360'||openInside;let t=liveModel?74:newChapter?(reduce?59.75:41.3):reduce?15.6:1.75,ready=false,playing=!reduce&&!liveModel,last=0,frame=0,segment=-1,drag,autoResume=false;
+
+// A direct section link always wins over a first visit.
+const frontKey='chartres.welcome.1';
+const firstLook=(()=>{
+ if(location.hash||new URLSearchParams(location.search).has('scene'))return false;
+ if(directScene==='welcome')return true;
+ if(directScene)return false;
+ try{return !localStorage.getItem(frontKey)}catch{return true}
+})();
+if(firstLook)playing=false;
+
 const pause='M6 3.5V16.5 M13 3.5V16.5',play='M6 3.6L16 10L6 16.4Z';
 function controls(){
  let i=cuts.reduce((p,k,n)=>k<=t?n:p,0);
@@ -10208,10 +10357,11 @@ function previewSection(p,v){
  const roman=['I','II','III','IV','V','VI','VII','VIII','IX'];
  $('#contents').onclick=()=>{
   heading('Chartres','Оглавление','sections');
+  let continueAfterIntro;row('·',phrase('Introduction','Introduction','Вступление'),'',()=>requestAnimationFrame(()=>openFrontispiece(continueAfterIntro)));
   chapters.forEach(([id,n,d],i)=>row(roman[i],n,d,()=>visit(id),mode===id||mode==='360'&&id==='film'));
 
 
-  show(book)
+  show(book);continueAfterIntro=resume
  };
  $('#helpBook').onclick=()=>{
   guide.innerHTML='<strong>Как осмотреть собор</strong>';
@@ -10739,4 +10889,131 @@ function layoutOffset23(width,height){
  },true);
 })();
 installLanguages();
-const localTitle=()=>{document.title=phrase('Chartres · The Geometry of Faith','Chartres · La géométrie de la foi','Шартр · Геометрия веры')};new MutationObserver(localTitle).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});localTitle();</script></body></html>
+const localTitle=()=>{document.title=phrase('Chartres · The Geometry of Faith','Chartres · La géométrie de la foi','Шартр · Геометрия веры')};new MutationObserver(localTitle).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});localTitle();
+
+function openFrontispiece(resumePrevious){
+ if(document.getElementById('frontispiece'))return;
+ const pausedAtOpen=playing;
+ if(playing)seek(t);
+ const root=document.createElement('div'),remember=document.activeElement;
+ root.id='frontispiece';root.tabIndex=-1;
+ root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
+ root.setAttribute('aria-labelledby','museumTitle');root.setAttribute('aria-describedby','museumText');
+ const arrow='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
+ const turn='<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.6 15.4 15 5M5 5h10v10"/></svg>';
+ root.innerHTML='<canvas aria-hidden="true" class="sheet"></canvas><div class="page">'+
+ '<div class="topline"><div class="imprint"><span></span></div><div class="langs" role="group">'+
+ '<button lang="en" aria-label="English">EN</button><button lang="fr" aria-label="Français">FR</button><button lang="ru" aria-label="Русский">RU</button></div></div>'+
+ '<div class="copy"><div role="heading" aria-level="1" id="museumTitle" class="name"></div>'+
+ '<p id="museumText" class="summary"></p>'+
+ '<button class="enter" data-door="film"><span></span>'+arrow+'</button>'+
+ '<div class="direct"><button data-door="centuries"><span></span>'+turn+'</button><button data-door="interior"><span></span>'+turn+'</button></div></div>'+
+ '<div class="plate"><div class="study waiting"><canvas class="drawing" aria-hidden="true"></canvas><canvas class="glazing" aria-hidden="true"></canvas>'+
+ '<input type="range" min="0" max="100" step="1" value="50" aria-describedby="roseTitle"><div class="handle" aria-hidden="true"><div class="grasp">'+
+ '<svg width="26" height="26" viewBox="0 0 26 26"><path d="m9 8-5 5 5 5m8-10 5 5-5 5"/></svg></div></div></div>'+
+ '<div id="roseTitle" class="legend"><span></span><i></i></div></div></div>';
+ const find=s=>root.querySelector(s),range=find('input'),study=find('.study'),langs=[...root.querySelectorAll('.langs button')];
+ const stamp=document.querySelector('#contents svg').cloneNode(true);stamp.setAttribute('aria-hidden','true');find('.imprint').prepend(stamp);
+ let dead=false,artWidth=0,artHeight=0,resizeTask=0;
+ function setLabels(){
+  root.lang=locale;
+  find('.imprint span').innerHTML=phrase('The Geometry <i>of Faith</i>','La géométrie <i>de la foi</i>','Геометрия <i>веры</i>');
+  find('.langs').setAttribute('aria-label',phrase('Language','Langue','Язык'));
+  for(const btn of langs)btn.setAttribute('aria-pressed',String(btn.lang===locale));
+  find('.name').textContent=phrase('Chartres','Chartres','Шартр');
+  find('.summary').textContent=phrase(
+   'Watch a drawing of Chartres Cathedral take shape in 3D. Turn the model, visit the building site in 1217 or step inside and pick a stained-glass window to read its story.',
+   'Le tracé de la cathédrale prend forme en 3D. Faites pivoter la maquette, visitez le chantier en 1217 ou entrez dans la nef et choisissez un vitrail pour découvrir son histoire.',
+   'Из линий чертежа вырастает 3D-модель Шартрского собора. Поверните её, загляните на стройку 1217 года или войдите внутрь и выберите витраж, чтобы узнать его историю.');
+  find('.enter span').textContent=phrase('Start with the drawing','Commencer par le tracé','Начать с чертежа');
+  find('[data-door=centuries] span').textContent=phrase('Visit the building site','Voir le chantier','Как строили собор');
+  find('[data-door=interior] span').textContent=phrase('Step inside','Entrer dans la nef','Войти внутрь');
+  find('.legend span').textContent=phrase('No. 121','Nº 121','№ 121');
+  find('.legend i').textContent=phrase('North rose window','Rose du transept nord','Роза северного трансепта');
+  range.setAttribute('aria-label',phrase('Slide to compare the drawing and stained glass','Faites glisser pour comparer le tracé et le vitrail','Сдвиньте линию, чтобы сравнить чертёж и витраж'));
+  reveal()
+ }
+ function reveal(){
+  study.style.setProperty('--pos',range.value+'%');
+  const percent=100-Number(range.value);
+  range.setAttribute('aria-valuetext',phrase('Stained glass '+percent+' %','Vitrail à '+percent+' %','Витраж на '+percent+' %'))
+ }
+ range.oninput=reveal;
+ for(const btn of langs)btn.onclick=()=>{if(btn.lang!==locale){switchFrontLanguage(btn.lang);setLabels()}};
+ setLabels();
+ const inert=[];
+ for(const node of document.body.children){
+  if(!node.inert&&node instanceof HTMLElement&&!['STYLE','LINK','SCRIPT'].includes(node.tagName)){
+   inert.push(node);node.inert=true
+  }
+ }
+ document.body.append(root);root.focus({preventScroll:true});
+ const img=photos.glass;
+ function renderSheet(){
+  if(dead)return;
+  const sheet=find('.sheet'),size=Math.min(1450,Math.max(480,study.offsetWidth*2));
+  if(artWidth!==paper.width||artHeight!==paper.height){
+   sheet.width=artWidth=paper.width;sheet.height=artHeight=paper.height;
+   sheet.getContext('2d').drawImage(paper,0,0)
+  }
+  const line=find('.drawing'),glass=find('.glazing');
+  if(line.width!==size||!line.dataset.ready){line.dataset.ready='true';
+   line.width=line.height=size;
+   const g=line.getContext('2d');g.translate(size/2,size/2);g.scale(size/590,size/590);
+   g.imageSmoothingQuality='high';g.drawImage(draft(16.45,0),-334,-334,668,668);
+  }
+  if(img.complete&&img.naturalWidth&&(glass.width!==size||study.classList.contains('waiting'))){
+   glass.width=glass.height=size;
+   const g=glass.getContext('2d');g.translate(size/2,size/2);g.scale(size/590,size/590);
+   g.imageSmoothingQuality='high';g.beginPath();g.arc(0,0,256,0,Math.PI*2);g.clip();g.drawImage(img,-282,-282,564,564);
+   study.classList.remove('waiting')
+  }
+ }
+ const schedule=()=>{cancelAnimationFrame(resizeTask);resizeTask=requestAnimationFrame(renderSheet)};
+ img.addEventListener('load',schedule);window.addEventListener('resize',schedule);
+ const watch=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;watch?.observe(study);renderSheet();
+ function enter(place){
+  if(dead)return;
+  dead=true;
+  const initial=firstLook&&!frontVisited;
+  frontVisited=true;
+  try{localStorage.setItem(frontKey,'1')}catch{}
+  cancelAnimationFrame(resizeTask);watch?.disconnect();img.removeEventListener('load',schedule);window.removeEventListener('resize',schedule);
+  const from=study.getBoundingClientRect();
+  for(const old of inert)old.inert=false;
+  root.inert=true;root.style.pointerEvents='none';
+  if(place==='film'){
+   window.chartresUI.visit('film',reduce?15.6:1.75);
+  }else if(place)window.chartresUI.visit(place);
+  else if(initial){window.chartresUI.visit('film',reduce?15.6:1.75)}
+  else if(resumePrevious)resumePrevious();else if(pausedAtOpen)seek(t,true);
+  (place?document.querySelector('#routes [data-visit="'+place+'"]'):null)?.focus({preventScroll:true});
+  if(!place){const target=remember?.isConnected&&remember!==document.body?remember:document.getElementById('contents');target?.focus({preventScroll:true})}
+  if(!reduce&&root.animate){
+   const drawing=place==='film'||(!place&&initial);
+   if(drawing){
+    const shift='translate('+(cx-from.x-from.width/2)+'px,'+(cy-from.y-from.height/2)+'px) scale('+(590*u/from.width)+')';
+    study.animate([{transform:'none'},{transform:shift}],{duration:760,easing:'cubic-bezier(.44,.03,.19,1)',fill:'forwards'});
+    for(let el of root.querySelectorAll('.copy,.topline,.handle,.legend,.glazing'))el.animate([{opacity:1},{opacity:0}],{duration:230,fill:'forwards'});
+    find('.drawing').animate([{clipPath:'inset(0 '+(100-Number(range.value))+'% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],{duration:380,fill:'forwards'})
+   }
+   const exit=root.animate([{opacity:1},{opacity:1,offset:drawing?.32:.08},{opacity:0}],{duration:drawing?750:390,fill:'forwards'});
+   exit.finished.then(()=>root.remove(),()=>root.remove());
+  }else root.remove()
+ }
+ root.querySelectorAll('[data-door]').forEach(btn=>btn.onclick=()=>enter(btn.dataset.door));
+ root.onkeydown=e=>{
+  e.stopPropagation();
+  if(e.key==='Escape'){e.preventDefault();enter(null);return}
+  if((e.key==='Enter'||e.code==='Space')&&e.target===root){e.preventDefault();enter('film')}
+  if(e.key==='Tab'){
+   const first=langs[0],last=range.closest('.waiting')?find('[data-door=interior]'):range;
+   if(e.shiftKey&&(e.target===first||e.target===root)){last.focus();e.preventDefault()}
+   else if(!e.shiftKey&&e.target===last){first.focus();e.preventDefault()}
+  }
+ };
+}
+let frontVisited=false;
+if(firstLook)openFrontispiece();
+
+</script></body></html>
