@@ -3572,6 +3572,35 @@ html body #sanctuary #passageBar #cast div{letter-spacing:-.025em}
  #frontispiece .edition{font-size:min(5.5vw,4.9vh);top:calc(var(--register) - 3.65em)}
  #frontispiece .lead{bottom:max(3vh,env(safe-area-inset-bottom));font-size:clamp(12px,3.4vh,15px)}
 }
+
+/* The short gesture cue occupies the caption line, above the transport. */
+#frontispiece.liveTitle{background:transparent;pointer-events:none;touch-action:none}
+body.inkingTitle #mast,body.inkingTitle #folio>footer{opacity:var(--inkTools,0);visibility:hidden}
+body.inkingTitle.controlsIn #mast,body.inkingTitle.controlsIn #folio>footer{visibility:visible}
+body.inkingTitle #folio #caption,body.showingCue #folio #caption{visibility:hidden}
+#filmCue{
+ position:absolute;z-index:3;pointer-events:none;user-select:none;left:50%;
+ transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:9px;
+ margin:0;white-space:nowrap;letter-spacing:-.012em;
+ font:440 clamp(13px,1.04vw,16px)/20px var(--sans);color:#403631;
+}
+#filmCue svg{width:24px;height:22px;stroke:var(--sienna,#803d29);stroke-width:1.38;
+ stroke-linecap:round;stroke-linejoin:round;fill:none;overflow:visible}
+#filmCue .hand,#filmCue.touch .wheel{display:none}
+#filmCue.touch .hand{display:block}
+#filmCue.touch svg{width:18px}
+@keyframes filmCueMove{0%,100%{transform:translateY(0)}45%{transform:translateY(var(--dir,3px))}}
+@keyframes filmCueAppear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ #filmCue{animation:filmCueAppear .34s ease-out both}
+ #filmCue .step{animation:filmCueMove 1.53s .32s ease-in-out 3}
+ #filmCue.touch .step{--dir:-3px}
+}
+@media(max-width:550px),(max-height:520px){#filmCue{font-size:13px;gap:6px}}
+#filmCue.side{white-space:normal;text-align:left;line-height:1.25;gap:6px;text-wrap:balance}
+#filmCue svg{flex:none}
+#folio:not(.explore) #window{touch-action:pinch-zoom}
+
 </style></head>
 <body>
 <main id="folio">
@@ -3719,7 +3748,7 @@ function drawing(){
  cross(0,0,6,-.72);line(arc(1.6),-.5,.2,.9,1,red);
  line(arc(227,0,0,pi*.82),-.65,4.05,.72,.95,pen,true);
  line(arc(227.75,0,0,pi*.803,4.45),-.38,3.55,.29,.45);
- line(arc(256,0,0,pi*.85),.6,4.35,.43,.85,pen,true);
+ line(arc(256,0,0,pi*.85),.12,3.54,.56,.9,pen,true);
  for(let [i,r] of [41,94,145.8,171,191,212,239.95].entries())line(arc(r,0,0,-1.72+i*.06,(i%2?-1:1)*tau),i*.45-.15,1.9+r*.008,.43,i%2?.54:.63,silver,i==2);
  for(let j=0;j<12;j++){
   angle=(j-4)*D;let t=.37+j*.148;
@@ -3756,16 +3785,19 @@ function drawing(){
   line(arc(19.2,0,-171),t,.95,.43,.63);
   for(let [k,r] of [0,.94,1.66,3.1].entries())line(clover(r).map(([x,y])=>[x,y-171]),t+.37+k*.25,1.13,k==0?.86:k==1?.25:.43,.92);
   for(let v of [130,146,202])flower(0,-v,v==202?7.6:5.3,t+1.35+(v-130)*.011);
+  // Lay out the first two mouldings in opposing arcs while the title is on the sheet.
+  // The other profiles and the hatching wait for the detailed tracery pass.
   angle-=D/2;t=7.71+j*.333;
+  const outline=.12+(j%6)*.37+(j>=6?.095:0);
   line(arc(48.89,0,-239.95,-.15,pi+.3),t,1.1,.4,.52);
-  for(let [k,r] of [0,1.85,3.26,5.35,6.99].entries())line(leaf(r),t+.31+.224*k,1.65,[.92,.47,.68,.36,.78][k],.98,pen,k==0&&j%3==0);
+  for(let [k,r] of [0,1.85,3.26,5.35,6.99].entries())line(leaf(r),k<2?outline+.28*k:t+.31+.224*k,k<2?1.26:1.65,[.92,.47,.68,.36,.78][k],.98,pen,k==0&&j%3==0);
   for(let n=0;n<21;n++){let u=pi*(1.145+n*.017);line([[49.3*cos(u),-239.95-49.3*sin(u)],[54.1*cos(u+.053),-239.95-54.1*sin(u+.053)]],t+1.7+.028*n,.29,.38,.8)}
  }
  angle=0;
  for(let [k,r] of [229.1,231.7,233.5,237.4,239.9,242.8,244.5,247.5,250.1,253.4,256.75].entries())
- line(arc(r,0,0,pi*(-.58+k*.022)),9.31+k*.261,3.54,k%3?.48:.93,k%3?.8:.96,pen,k%4==0);
+ line(arc(r,0,0,pi*(-.58+k*.022)),k===0?.12:k===3?.62:k===9?1.05:9.31+k*.261,3.54,k%3?.48:.93,k%3?.8:.96,pen,k%4==0);
  for(let i=0;i<120;i++){
-  angle=tau*i/120;line(arc(1.36,0,-235.4),10.18+i*.033,.44,.52,.94);
+  angle=tau*i/120;line(arc(1.36,0,-235.4),i%5===0?.75+(i%60)*.046:10.18+i*.033,.44,.52,.94);
   line([[0,-250.5],[1.51,-253.3]],11.54+.03*i,.2,.44,.86);
   if(i%5==0)line([[0,-248],[0,-257.2]],11.26+i*.026,.26,.56,.89)
  }
@@ -4186,7 +4218,7 @@ function paint(t){
  bg.resetTransform();if(twilight<1)bg.drawImage(paper,0,0);
  bg.setTransform(dpr,0,0,dpr,0,0);
  if(twilight>0){bg.fillStyle='#07070a';bg.globalAlpha=twilight;bg.fillRect(0,0,w,h);bg.globalAlpha=1}
- if(t<23)notes(bg,t,lift);
+ if(t<23)notes(bg,t-2.7*(1-blend(4,11,t)),lift);
  bg.save();bg.translate(cx,center);bg.scale(magnify,magnify);
  bg.imageSmoothingQuality='medium';
  if(t<25&&lift<.99){
@@ -9665,10 +9697,12 @@ const cuts=[0,4.3,16.5,26,34,41.25,52.5,60.5,74],names=['Разметка','Пе
 $('#points').innerHTML=cuts.slice(1,-1).map(t=>'<i class="'+(t===41.25?'major':'')+'" style="left:'+t*100/74+'%"></i>').join('');
 const newChapter=location.hash==='#cathedrale';const directScene=new URLSearchParams(location.search).get('view'),openInside=location.hash==='#inside'||['centuries','interior','passage','masons'].includes(directScene),liveModel=location.hash==='#orbit'||directScene==='360'||openInside;let t=liveModel?74:newChapter?(reduce?59.75:41.3):reduce?15.6:1.75,ready=false,playing=!reduce&&!liveModel,last=0,frame=0,segment=-1,drag,autoResume=false;
 
-// The title runs on the cover only. A link to a scene opens it immediately.
+// Direct scene links bypass the opening titles.
 const firstLook=(!location.hash||location.hash==='#top'&&directScene==='welcome')&&
  !new URLSearchParams(location.search).has('scene')&&(!directScene||directScene==='welcome');
-if(firstLook){playing=false;if(!reduce)t=0}
+if(firstLook&&!reduce)t=0;
+let cover=null;
+const filmCue=makeFilmCue();
 
 const pause='M6 3.5V16.5 M13 3.5V16.5',play='M6 3.6L16 10L6 16.4Z';
 function controls(){
@@ -9678,7 +9712,7 @@ function controls(){
  $('#fill').style.width=t*100/74+'%';clock.textContent=(t>=60?'01:':'00:')+String(Math.floor(t%60)).padStart(2,'0');
  icon.setAttribute('d',playing?pause:play);icon.setAttribute('stroke-width',playing?2.05:.75);icon.setAttribute('fill',playing?'none':'currentColor');playButton.setAttribute('aria-label',playing?'Пауза':t>=74?'Сначала':'Продолжить');
 }
-function redraw(){if(!webReady&&t>=16.5){webWait();return}paint(t);controls();rig.sync(t);window.chartresUI?.film()}
+function redraw(){if(!webReady&&t>=16.5){webWait();return}paint(t);controls();rig.sync(t);window.chartresUI?.film();if(cover&&!reduce)cover.draw(t)}
 function start(){
  cancelAnimationFrame(frame);last=0;
  if(ready&&playing&&!document.hidden)frame=requestAnimationFrame(loop)
@@ -9695,7 +9729,7 @@ function seek(num,run=false){
 function toggle(){seek(t>=74?0:t,!playing)}
 $('#jump').onclick=()=>seek(t>=41.25?(reduce?15.6:0):(reduce?59.75:41.3),!reduce);
 playButton.onclick=toggle;$('#restart').onclick=()=>seek(0,true);
-slider.addEventListener('input',()=>seek(+slider.value));
+slider.addEventListener('input',()=>{manualFilm();seek(+slider.value)});
 slider.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();seek(t+(['ArrowRight','ArrowUp'].includes(e.key)?.35:-.35))}});
 function openNotes(el){autoResume=playing;seek(t);el.showModal()}
 $('#about').onclick=()=>openNotes($('#notes'));
@@ -9710,6 +9744,7 @@ document.querySelectorAll('[data-time]').forEach(x=>x.onclick=()=>{autoResume=fa
 document.addEventListener('keydown',e=>{
  if(tour.active||document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return;
  if(e.code==='Space'&&e.target.closest('button'))return;if(rig.key(e))return;
+ if(/^(Arrow(Up|Down|Left|Right)|Home|End)$/.test(e.key))manualFilm();
  if(e.code==='Space'){e.preventDefault();toggle()}
  if(e.target===slider)return;
  if(e.key==='Home')seek(0);if(e.key==='End')seek(74);
@@ -9717,11 +9752,50 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowDown')seek(cuts.find(x=>x>t+.1)??74);
  if(e.key==='ArrowUp')seek(cuts.slice().reverse().find(x=>x<t-.3)??0);
 });
-folio.addEventListener('wheel',e=>{if(rig.wheel(e)||e.ctrlKey||e.metaKey)return;e.preventDefault();if(Math.abs(e.deltaY)>0)seek(t+Math.max(-2,Math.min(2,e.deltaY*(e.deltaMode?.31:.011))))},{passive:false});
-canvas.onpointerdown=e=>{if(rig.down(e))return;drag={x:e.clientX,y:e.clientY,at:t,was:playing};canvas.setPointerCapture(e.pointerId);seek(t)};
-canvas.onpointermove=e=>{if(rig.drag(e)||!drag)return;let dx=e.clientX-drag.x,dy=drag.y-e.clientY;if(Math.abs(dx)+Math.abs(dy)>4){drag.move=true;seek(drag.at+(Math.abs(dy)>Math.abs(dx)?dy/h*29:dx/w*24))}};
-canvas.onpointerup=e=>{if(rig.up(e)||!drag){drag=null;return;}if(!drag.move)seek(t>=74?0:t,!drag.was);drag=null};
-canvas.onpointercancel=e=>{rig.up(e);drag=null};
+function manualFilm(){
+ cover?.finish(true);
+ filmCue.hide()
+}
+folio.addEventListener('wheel',e=>{
+ if(e.ctrlKey||e.metaKey||e.defaultPrevented||e.target.closest('dialog')||document.querySelector('dialog[open]'))return;
+ if(rig.wheel(e))return;
+ if(!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ e.preventDefault();
+ const step=Math.max(-2,Math.min(2,e.deltaY*(e.deltaMode?.31:.011)));
+ if(Math.abs(step)<.009||t+step<=0&&t===0)return;
+ manualFilm();seek(t+step)
+},{passive:false});
+canvas.onpointerdown=e=>{
+ if(rig.down(e)||!e.isPrimary||e.button!==0)return;
+ drag={x:e.clientX,y:e.clientY,at:t,was:playing,opening:!!cover,id:e.pointerId};
+ canvas.setPointerCapture(e.pointerId);
+ if(!cover)seek(t)
+};
+canvas.onpointermove=e=>{
+ if(rig.drag(e)||!drag||e.pointerId!==drag.id)return;
+ const dx=e.clientX-drag.x,dy=drag.y-e.clientY;
+ if(drag.move||Math.max(Math.abs(dx),Math.abs(dy))>5){
+  const pos=drag.at+(Math.abs(dy)>Math.abs(dx)?dy/h*29:dx/w*24);
+  if(!drag.move){
+   if(pos<=0&&drag.at===0)return;
+   drag.move=true;manualFilm()
+  }
+  seek(pos)
+ }
+};
+canvas.onpointerup=e=>{
+ if(rig.up(e)){drag=null;return}
+ if(!drag||e.pointerId!==drag.id)return;
+ if(!drag.move){
+  if(drag.opening)cover?.finish();
+  else seek(t>=74?0:t,!drag.was)
+ }
+ drag=null
+};
+canvas.onpointercancel=e=>{
+ rig.up(e);
+ if(drag?.id===e.pointerId){if(!drag.move&&drag.was&&!drag.opening)seek(t,true);drag=null}
+};
 window.addEventListener('resize',()=>{if(ready){layout();redraw()}});
 document.addEventListener('visibilitychange',start);
 const statusWeb=document.createElement('div');
@@ -10343,7 +10417,7 @@ function previewSection(p,v){
  const rail=node('div','orbitZoom','',$('#folio'));
  rail.append($('#nearer'),$('#homeView'),$('#further'));
  function visit(id,at){
-  light(false);pending=null;if(!loaded){webQueued=true;if(id!=='film')webWait()}
+  manualFilm();light(false);pending=null;if(!loaded){webQueued=true;if(id!=='film')webWait()}
   if(mode===id&&at===undefined)return;
   if(tour.active&&((mode==='centuries'&&id==='interior')||(mode==='interior'&&id==='centuries'))&&!reduce){
     passage22.switchTo(id,()=>{tour.navigate(id);tour.refreshFrame();sync()});return
@@ -10491,7 +10565,7 @@ function previewSection(p,v){
    };
    show(book)
  }
- window.chartresUI={film,visit,pass,ready,url,project,glassList,redrawLabels(){caption();lastShot='';lastLens=-1;updatePlace();tour.refreshLanguage();if(!tour.active)redraw()}};sync();caption();updatePlace()
+ window.chartresUI={film,visit,pass,ready,url,project,glassList,redrawLabels(){filmCue.refresh();caption();lastShot='';lastLens=-1;updatePlace();tour.refreshLanguage();if(!tour.active)redraw()}};sync();caption();updatePlace()
 })();
 
 // Keep the section viewer alongside the other inspection tools.
@@ -10796,15 +10870,81 @@ function layoutOffset23(width,height){
 installLanguages();
 const localTitle=()=>{document.title=phrase('Chartres · The Geometry of Faith','Chartres · La géométrie de la foi','Шартр · Геометрия веры')};new MutationObserver(localTitle).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});localTitle();
 
-// Title sequence on the same piece of paper as the first frame.
-// A replay from the contents leaves the current view and camera alone.
+
+// The film is playable without a gesture. Explain manual seeking while the first
+// strokes are still on screen. Use the actual track position on two-row layouts.
+function makeFilmCue(){
+ const coarse=matchMedia('(pointer:coarse)');
+ const hint=document.createElement('p'),bar=folio.querySelector('footer');
+ hint.id='filmCue';hint.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+
+ '<g class="wheel"><rect x="2.5" y="2.25" width="12.25" height="19.5" rx="6.1"/><path class="step" d="M8.6 6.4v3.2"/><path d="M20 6.5v11m-2.8-2.8L20 17.5l2.8-2.8"/></g>'+
+ '<g class="hand step"><path d="M12 20V4m-5 5 5-5 5 5"/></g></svg><span></span>';
+ const label=hint.querySelector('span');
+ let timer=0,stopped=false,observer,remaining=6100,startedAt=0;
+ function visibleTime(){
+  if(timer){clearTimeout(timer);remaining-=performance.now()-startedAt;timer=0}
+  if(!document.hidden){startedAt=performance.now();timer=setTimeout(hide,Math.max(0,remaining))}
+ }
+ const sync=()=>{
+  const touch=coarse.matches||(!matchMedia('(any-pointer:fine)').matches&&navigator.maxTouchPoints>0);
+  hint.classList.toggle('touch',touch);
+  // Reserve the bottom of the glass controls and the baseline of the compass.
+  const rect=bar.getBoundingClientRect();
+  const top=Math.min(rect.top+(parseFloat(getComputedStyle(bar,'::before').top)||0),$('#timeline').getBoundingClientRect().top);
+  const clear=cy+278*u;
+  const side=top-clear<36;
+  const short=side||w<355;
+  const message=touch?
+   short?phrase('Swipe up','Glissez vers le haut','Проведите вверх'):
+         phrase('Swipe up to move forward','Glissez vers le haut pour avancer','Проведите вверх для перемотки'):
+   short?phrase('Scroll down','Faites défiler','Листайте вниз'):
+         phrase('Scroll to move through the film','Faites défiler pour avancer','Прокрутите вниз для перемотки');
+  if(label.textContent!==message)label.textContent=message;
+  hint.classList.toggle('side',side);
+  const margin=Math.max(12,Math.min(w*.042,48));
+  hint.style.maxWidth=side?Math.max(94,Math.min(w*.34,cx-radius*.74-margin))+'px':'';
+  const half=hint.offsetHeight*.5;
+  const aimed=cy+radius+Math.min(h*.055,w*.086)+half;
+  const y=side?top-16-half:Math.min(top-9-half,Math.max(aimed,top-h*.15,(clear+top)/2));
+  hint.style.left=(side?margin+hint.offsetWidth*.5:cx)+'px';
+  hint.style.top=Math.round(y-half)+'px';
+ };
+ function hide(){
+  stopped=true;
+  if(!hint.isConnected)return;
+  clearTimeout(timer);
+  document.removeEventListener('visibilitychange',visibleTime);
+  observer?.disconnect();
+  window.removeEventListener('resize',sync);
+  coarse.removeEventListener?.('change',sync);
+  if(slider.getAttribute('aria-describedby')===hint.id)slider.removeAttribute('aria-describedby');
+  document.body.classList.remove('showingCue');
+  hint.remove();
+  if(!reduce&&cap.animate)cap.animate([{opacity:0},{opacity:1}],{duration:280,easing:'ease-out'})
+ }
+ function show(){
+  if(stopped||hint.isConnected||tour.active||rig.active||t>=16.5)return;
+  document.body.classList.add('showingCue');
+  folio.append(hint);
+  slider.setAttribute('aria-describedby',hint.id);
+  sync();
+  if(typeof ResizeObserver==='function'){observer=new ResizeObserver(sync);observer.observe(bar)}
+  window.addEventListener('resize',sync);
+  coarse.addEventListener?.('change',sync);
+  if(!reduce){document.addEventListener('visibilitychange',visibleTime);visibleTime()}
+ }
+ return {show,hide,refresh(){if(hint.isConnected)sync()}}
+}
+
+// The opening is a veil over the running film. The only ink underneath it
+// is the drawing in #window. Replaying titles in the menu preserves the camera.
 function openFrontispiece(resumePrevious,opening=false){
  if(document.getElementById('frontispiece'))return;
  const root=document.createElement('div');
  root.id='frontispiece';root.lang=locale;
- root.innerHTML='<canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>'+
+ root.innerHTML='<canvas aria-hidden="true"></canvas>'+
  '<div class="letterpress"><div class="edition"></div><div class="titleName" role="heading" aria-level="1"></div></div><p class="lead"></p>';
- const [sheet,plateArt]=root.querySelectorAll('canvas');
+ const sheet=root.querySelector('canvas');
  const title=root.querySelector('.letterpress'),lead=root.querySelector('.lead');
  title.querySelector('.titleName').textContent=phrase('Chartres','Chartres','Шартр');
  title.querySelector('.edition').textContent=phrase('The Geometry of Faith','La géométrie de la foi','Геометрия веры');
@@ -10812,87 +10952,111 @@ function openFrontispiece(resumePrevious,opening=false){
   'Explorez la cathédrale en 3D',
   'Исследуйте собор в 3D');
  const behind=[];
- for(const node of document.body.children){
-  if(node instanceof HTMLElement&&!node.inert&&!['SCRIPT','STYLE','LINK'].includes(node.tagName)){
-   behind.push(node);node.inert=true
-  }
+ const inert=node=>{if(node&&!node.inert){behind.push(node);node.inert=true}};
+ if(opening){
+  root.classList.add('liveTitle');
+  document.body.classList.add('inkingTitle');
+  inert($('#mast'));inert(folio.querySelector('footer'))
+ }else{
+  filmCue.hide();
+  for(const node of document.body.children)
+   if(node instanceof HTMLElement&&!['STYLE','SCRIPT','LINK'].includes(node.tagName))inert(node)
  }
  document.body.append(root);
- let done=false,running=false,images=[],deadline=0;
- function print(){
+ let done=false,elapsed=0,stamp=0,frameId=0;
+ const mask=opening?sheet:document.createElement('canvas');
+ const duration=reduce?1.65:3.62;
+ function veil(){
   root.style.setProperty('--register',cy+'px');
-  sheet.width=plateArt.width=paper.width;sheet.height=plateArt.height=paper.height;
-  sheet.getContext('2d').drawImage(paper,0,0);
-  const g=plateArt.getContext('2d');g.setTransform(dpr,0,0,dpr,cx*dpr,cy*dpr);g.scale(u,u);
-  g.lineCap='round';g.lineJoin='round';
-  for(const s of strokes)graphite(g,s,1);
-  // Open the field for lettering, retaining the ring, the axes and registration marks.
-  g.globalAlpha=1;g.globalCompositeOperation='destination-in';
+  sheet.width=paper.width;sheet.height=paper.height;
+  if(!opening){mask.width=paper.width;mask.height=paper.height}
+  const g=mask.getContext('2d');g.drawImage(paper,0,0);
+  g.setTransform(dpr,0,0,dpr,cx*dpr,cy*dpr);g.scale(u,u);
+  // Attenuate only the pen marks beneath the lettering, keeping the outer
+  // arcs visible. The paper texture sits at the same pixel coordinates.
+  g.globalCompositeOperation='destination-out';
   const wash=g.createLinearGradient(0,-248,0,248);
-  for(const [p,a] of [[0,.85],[.12,.57],[.24,.085],[.35,.02],[.64,.02],[.74,.14],[.88,.56],[1,.85]])wash.addColorStop(p,'rgba(0,0,0,'+a+')');
-  g.fillStyle=wash;g.fillRect(-350,-350,700,700);
-  g.globalCompositeOperation='source-over';g.lineWidth=.55;g.strokeStyle='#7e3e28';g.globalAlpha=.74;
-  for(let i=0;i<12;i++){
-   g.rotate(Math.PI/6);if(i===2||i===8)continue;g.beginPath();g.moveTo(0,253);g.lineTo(0,i%3?266:283);g.stroke();
-   if(i%3===0){g.beginPath();g.moveTo(-4,274);g.lineTo(4,274);g.stroke()}
+  for(const [p,a] of [[0,1],[.12,.96],[.24,.15],[.35,.04],[.64,.04],[.74,.34],[.88,.97],[1,1]])
+   wash.addColorStop(p,'rgba(0,0,0,'+a+')');
+  g.beginPath();g.arc(0,0,291,0,tau);g.fillStyle=wash;g.fill()
+ }
+ function paintReplay(time){
+  const g=sheet.getContext('2d');g.resetTransform();g.drawImage(paper,0,0);
+  g.setTransform(dpr,0,0,dpr,cx*dpr,cy*dpr);g.scale(u,u);g.lineCap=g.lineJoin='round';
+  const pos=reduce?15.6:time;
+  for(const s of strokes){
+   if(pos<=s.birth)continue;
+   const q=clip((pos-s.birth)/s.dur);
+   graphite(g,s,q,q<1)
   }
+  g.resetTransform();g.globalAlpha=1;
+  g.drawImage(mask,0,0);
  }
- function restore(){
-  if(running)return;
-  running=true;
-  if(opening){if(!reduce)seek(0,true)}
-  else resumePrevious?.();
- }
- function finish(){
+ function finish(skipHint=false){
   if(done)return;
-  done=true;clearTimeout(deadline);
-  window.removeEventListener('keydown',onKey,true);
-  window.removeEventListener('resize',print);
+  done=true;
+  cancelAnimationFrame(frameId);
+  window.removeEventListener('keydown',key,true);
+  window.removeEventListener('resize',resize);
   document.removeEventListener('visibilitychange',visibility);
-  for(const a of images)a.cancel();
+  for(const old of behind)old.inert=false;
   root.remove();
-  for(const node of behind)node.inert=false;
-  restore()
+  if(opening){
+   cover=null;
+   document.body.classList.remove('inkingTitle','controlsIn');
+   document.body.style.removeProperty('--inkTools');
+   if(!skipHint)filmCue.show();
+  }else resumePrevious?.()
  }
- function onKey(e){
+ function key(e){
   if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(opening&&/^(Arrow(Up|Down|Left|Right)|Home|End)$/.test(e.key)){finish(true);return}
   if(!['Escape','Enter',' ','Tab'].includes(e.key)){e.stopPropagation();return}
   if(e.key!=='Tab')e.preventDefault();
   e.stopPropagation();finish()
  }
- root.addEventListener('click',finish);
- window.addEventListener('keydown',onKey,true);
- window.addEventListener('resize',print);
- const duration=reduce?1650:3620;
- function visibility(){
+ function draw(time){
   if(done)return;
-  if(document.hidden){clearTimeout(deadline);for(const a of images)if(a.playState==='running')a.pause()}
-  else{
-   for(const a of images)if(a.playState==='paused')a.play();
-   deadline=setTimeout(finish,duration+400)
-  }
- }
- function run(){
-  if(done)return;
-  if(!root.animate){deadline=setTimeout(finish,1800);return}
-  const fade=(el,keys)=>{const a=el.animate(keys,{duration,fill:'both'});images.push(a);return a};
-  const ink=reduce?[]:[{opacity:0,offset:0,easing:'ease-out'},{opacity:1,offset:.21},{opacity:1,offset:.66,easing:'ease-in-out'},{opacity:0,offset:.89},{opacity:0}];
+  if(time>=duration){finish();return}
+  if(!opening)paintReplay(time);
+  const p=time/duration,fade=reduce?blend(.92,1,p):blend(.665,.99,p);
   if(!reduce){
-   fade(title,ink);
-   fade(lead,[{opacity:0},{opacity:0,offset:.055,easing:'ease-out'},{opacity:1,offset:.26},{opacity:1,offset:.66,easing:'ease-in-out'},{opacity:0,offset:.86},{opacity:0}]);
-   fade(plateArt,[{opacity:.08,easing:'ease-out'},{opacity:1,offset:.38},{opacity:1,offset:.66,easing:'ease-in-out'},{opacity:0,offset:1}]);
-   if(opening){
-    const cue=sheet.animate([{opacity:1},{opacity:1}],{duration:duration*.73});images.push(cue);
-    cue.onfinish=()=>{if(!done)restore()}
-   }
+   title.style.opacity=blend(0,.21,p)*(1-blend(.64,.9,p));
+   lead.style.opacity=blend(.055,.26,p)*(1-blend(.64,.86,p))
   }
-  const exit=fade(root,[{opacity:1},{opacity:1,offset:reduce?.93:.69,easing:'ease-in-out'},{opacity:0}]);
-  exit.onfinish=finish;
-  document.addEventListener('visibilitychange',visibility);
-  visibility()
+  if(opening){
+   sheet.style.opacity=1-fade;
+   if(fade>0){
+    document.body.classList.add('controlsIn');
+    document.body.style.setProperty('--inkTools',String(fade))
+   }
+   if(reduce)title.style.opacity=lead.style.opacity=1-fade
+  }else root.style.opacity=1-fade
  }
- try{print();run()}catch(error){finish()}
+ function tick(ms){
+  if(done||document.hidden)return;
+  if(stamp)elapsed+=Math.min(.195,Math.max(0,ms-stamp)/1000);
+  stamp=ms;draw(elapsed);
+  if(!done)frameId=requestAnimationFrame(tick)
+ }
+ function visibility(){
+  cancelAnimationFrame(frameId);stamp=0;
+  if(!done&&!document.hidden)frameId=requestAnimationFrame(tick)
+ }
+ function resize(){veil();draw(opening&&!reduce?t:elapsed)}
+ window.addEventListener('keydown',key,true);
+ window.addEventListener('resize',resize);
+ if(opening)cover={finish,draw};
+ else root.addEventListener('click',()=>finish());
+ try{
+  resize();
+  if(!opening||reduce){
+   document.addEventListener('visibilitychange',visibility);visibility()
+  }
+ }catch(error){finish()}
 }
 if(firstLook)openFrontispiece(null,true);
+else if(!liveModel&&!newChapter)filmCue.show();
+
 
 </script></body></html>
