@@ -2,6 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chartres · The Geometry of Faith</title>
+<meta name="author" content="Anna Demeshko">
 <meta name="description" content="Trace a Gothic rose window, watch Chartres Cathedral rise through the centuries and explore its vaults and stained glass in 3D.">
 <link rel="canonical" href="https://annademeshko.com/chartres/">
 <meta property="og:url" content="https://annademeshko.com/chartres/">
@@ -3736,6 +3737,30 @@ html body #sanctuary .edgeWash{display:none}
 }
 @media (prefers-reduced-motion:reduce){html body #sanctuary #walkPad i,html body #sanctuary .glassLeaf article p .glassDetail{transition:none}}
 
+/* The artist’s note shares the catalogue typography and the reading pane. */
+html body dialog#notes #infoPages button{flex:1 1 auto;padding-inline:clamp(2px,1.3vw,9px);white-space:nowrap}
+html body dialog#notes #artistPane{--portrait:clamp(82px,24vw,110px);padding:3px 0 0}
+#artistPane .artistByline{display:flex;align-items:center;gap:clamp(15px,4.6vw,23px);margin:0 0 21px}
+#artistPane .artistByline img{display:block;flex:none;width:var(--portrait);height:calc(var(--portrait) * 1.18);object-fit:cover;object-position:center 42%;border-radius:50% 50% 2px 2px / 42.37% 42.37% 2px 2px}
+html body #notes #artistPane h3{margin:0 0 6px;font:500 clamp(26px,7vw,34px)/1.07 var(--book);letter-spacing:-.03em;color:var(--snow)}
+#artistPane .artistRole{display:block;font:400 14px/1.35 var(--sans);letter-spacing:-.008em;color:var(--silver);text-wrap:balance}
+html body dialog#notes #artistPane p{margin:0 0 15px;text-wrap:pretty}
+html body dialog#notes #artistPane p.artistInvitation{margin:21px 0 1px;font:italic 500 21px/1.22 var(--book);letter-spacing:-.018em;color:var(--snow)}
+#artistPane .artistLinks{display:flex;align-items:center;flex-wrap:wrap;column-gap:22px;row-gap:0;font:450 14px/1.35 var(--sans)}
+html body #notes #artistPane a{display:inline-flex;align-items:center;min-height:44px;color:var(--copper);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--line-copper);text-underline-offset:4px}
+html body #notes #artistPane a:hover{color:var(--snow);text-decoration-color:currentColor}
+#artistPane .artistLinks svg{width:13px;height:13px;margin-left:4px;stroke:currentColor;fill:none;stroke-width:1.75}
+@media(max-width:395px){
+ html body dialog#notes #infoPages button{padding-inline:2px}
+ #artistPane .artistLinks{column-gap:14px;font-size:13px}
+ #artistPane .artistRole{font-size:13px}
+}
+@media(max-width:350px){
+ html body dialog#notes{--pad:18px}
+ html body dialog#notes #infoPages{padding-inline:2px}
+ html body dialog#notes #infoPages button{font-size:11.5px}
+ #artistPane .artistLinks{column-gap:10px}
+}
 </style></head>
 <body>
 <main id="folio">
@@ -11143,7 +11168,7 @@ function previewSection(p,v){
  if(work&&detail){
   detail.insertAdjacentHTML('afterbegin',pen(vault,18).replace('etch20','etch20 rib25'));work.dataset.glyph=pen(hoist,18);
  }
- // The three panes retain the original sources, links and mode-specific instructions.
+ // Keep the overview, controls, sources and artist in a single tab order.
  const notes=el('#notes'),reader=notes.querySelector('.readingMatter'),how=el('#manual'),sources=el('#sources');
  const intro=document.createElement('section'),tabs=document.createElement('nav');
  intro.id='cathedralIntro';
@@ -11152,7 +11177,33 @@ function previewSection(p,v){
  const citations=document.createElement('section');
  citations.className='citations';citations.id='referencePane';
  sources.before(citations);citations.append(sources);
- const pages={overview:intro,controls:how,sources:citations},names=['Обзор','Управление','Источники'];
+ const artist=document.createElement('section');
+ artist.id='artistPane';
+ const copy=[
+  ["Автор","Artist","Artiste"],
+  ["Анна Демешко","Anna Demeshko","Anna Demeshko"],
+  ["Дизайнер и цифровая художница","Designer and digital artist","Designer et artiste numérique"],
+  ["Сначала я просто хотела понять, как начертить циркулем северную розу Шартра. За витражом появился фасад, потом башни. Так я собрала в 3D весь собор.","At first, I just wanted to work out how to draw the north rose of Chartres with a compass. The window led me to the façade, then to the towers. Before long, I’d built the whole cathedral in 3D.","Au départ, je voulais simplement comprendre comment tracer au compas la rose nord de Chartres. Du vitrail, je suis passée à la façade, puis aux tours. De fil en aiguille, j’ai reconstitué toute la cathédrale en 3D."],
+  ["А потом мне захотелось войти внутрь и проследить путь одного солнечного луча от витража до латунного гвоздя в полу.","Then I wanted to step inside and follow a single ray of sunlight from the stained glass to a brass nail in the floor.","Puis j’ai eu envie d’entrer et de suivre un rayon de soleil depuis le vitrail jusqu’au clou de laiton dans le dallage."],
+  ["Если хотите что-то создать вместе, напишите мне.","Have a project in mind? I’d love to hear from you.","Envie de créer quelque chose ensemble ? Écrivez-moi."]
+ ];
+ artist.innerHTML=`<div class="artistByline">
+   <img alt="" loading="lazy" decoding="async" width="110" height="130" src="/assets/profile/anna-demeshko-600.webp?v=bw2">
+   <div><h3>${copy[1][0]}</h3><span class="artistRole">${copy[2][0]}</span></div>
+  </div>
+  <p>${copy[3][0]}</p>
+  <p>${copy[4][0]}</p>
+  <p class="artistInvitation">${copy[5][0]}</p>
+  <div class="artistLinks">
+   <a href="mailto:annademeshko.v@gmail.com">annademeshko.v@gmail.com</a>
+   <a href="https://www.linkedin.com/in/anna-demeshko-534755238/" target="_blank" rel="noopener noreferrer">LinkedIn<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>`;
+ const portrait=artist.querySelector('img');
+ portrait.addEventListener('error',()=>portrait.remove(),{once:true});
+ reader.append(artist);
+ // Register these strings before the existing language pass caches the Russian originals.
+ for(const [ru,en,fr] of copy){english[ru]=en;french[ru]=fr}
+ const pages={overview:intro,controls:how,sources:citations,author:artist},names=['Обзор','Управление','Источники','Автор'];
  notes.querySelector('small').textContent='The Geometry of Faith';
  const ids=Object.keys(pages);
  ids.forEach((id,i)=>{
@@ -11161,7 +11212,7 @@ function previewSection(p,v){
   pane.setAttribute('aria-labelledby',b.id);pane.setAttribute('role','tabpanel');pane.tabIndex=0;
   b.onclick=()=>notes.showPage(id);
   b.onkeydown=e=>{
-   const index=({ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2})[e.key];if(index==null)return;
+   const index=({ArrowRight:(i+1)%ids.length,ArrowLeft:(i+ids.length-1)%ids.length,Home:0,End:ids.length-1})[e.key];if(index==null)return;
    e.preventDefault();tabs.children[index].focus();notes.showPage(ids[index]);
   };
   tabs.append(b)
@@ -11578,7 +11629,16 @@ function openFrontispiece(resumePrevious,opening=false){
   }
  }catch(error){finish()}
 }
-if(firstLook)openFrontispiece(null,true);
+if(location.hash==='#author'&&!directScene){
+ // Show the drawing behind the note, keeping the normal play/pause and close behavior.
+ seek(15.6,!reduce);
+ const notes=$('#notes'),trigger=$('#helpBook');
+ trigger.click();notes.showPage('author');
+ notes.addEventListener('close',()=>{
+  if(location.hash==='#author')history.replaceState(history.state,'',location.pathname+location.search);
+  trigger.focus({preventScroll:true})
+ },{once:true});
+}else if(firstLook)openFrontispiece(null,true);
 else if(!liveModel&&!newChapter)filmCue.show();
 
 
