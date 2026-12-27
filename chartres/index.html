@@ -14,7 +14,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2372341e'/%3E%3Cg fill='none' stroke='%23ffe1c1' stroke-width='1.3'%3E%3Ccircle cx='16' cy='16' r='11'/%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Cpath d='M16 5v7m0 8v7M5 16h7m8 0h7M8 8l5 5m6 6 5 5M8 24l5-5m6-6 5-5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="assets/type-5eb09b5ac0e2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/type-5a51946dfffa.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#f2ede1">
+<meta name="theme-color" content="#eef0f4">
+<script type="text/javascript">
+(()=>{
+ const q=new URLSearchParams(location.search);
+ if(q.get('view')==='interior'||location.hash==='#inside'&&!q.has('view')){
+  const shade=q.has('glass')?'#19171d':'#241d1c';
+  document.documentElement.style.setProperty('--scene-edge',shade);
+  document.querySelector('meta[name=theme-color]').content=shade
+ }
+})();
+</script>
 <style>/*Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -3631,10 +3641,98 @@ html body #sanctuary .glassLeaf .bayLocator{width:min(176px,70%);margin-top:18px
 html body #sanctuary .glassLeaf article footer a svg{width:14px;height:14px}
 @media (pointer:coarse){html body #sanctuary .glassLeaf article footer a{min-height:44px}}
 html body #sanctuary .glassLeaf article.hasScrolled{--edge-mask:linear-gradient(transparent,#000 15px,#000 calc(100% - 13px),transparent);-webkit-mask-image:var(--edge-mask);mask-image:var(--edge-mask)}
+/* Story links remain part of the text flow, including at a line break. */
+html body #sanctuary .glassLeaf article p .glassDetail{
+ display:inline;color:#f8d7a8;cursor:zoom-in;text-decoration:underline dotted #efc68ad9;
+ text-decoration-thickness:1.4px;text-underline-offset:.22em;text-decoration-skip-ink:auto;
+ touch-action:pan-y;-webkit-tap-highlight-color:transparent;transition:color .18s,background-color .18s;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:3px;scroll-margin-block:22px
+}
+html body #sanctuary .glassLeaf article p .glassDetail[aria-pressed=true]{
+ color:#fff1d7;text-decoration:underline solid #ffca7c;text-decoration-thickness:1.6px;
+ cursor:zoom-out;background:#eeac4c30
+}
+html body #sanctuary .glassDetail:focus-visible{outline:2px solid #ffdfa9;outline-offset:3px}
+@media(hover:hover){html body #sanctuary .glassLeaf article p .glassDetail:hover{color:#fff2d6;text-decoration-style:solid}}
+html body #sanctuary #walkPad{display:none}
+html[lang=fr] body #sanctuary.reading .glassLeaf:not(.stacked)>header #readingLang{left:calc(var(--mil) + 93px)}
+html[lang=fr]{--return-w:93px}
+html[lang=en]{--return-w:76px}
+html:root,html body{background-color:var(--scene-edge,#eef0f4)}
+html body #sanctuary .edgeWash{display:none}
+@media(any-pointer:coarse) and (max-width:1024px) and (orientation:landscape){
+ html body #sanctuary:not(.chronicle,.inAir,.unsupported) :is(#churchPath,#rosePath){display:none}
+ html body #sanctuary:not(.chronicle,.inAir,.unsupported) :is(#placeList,.glassCompact){display:inline-flex;font-size:14px;min-height:44px;gap:8px;padding-inline:14px}
+ html body #sanctuary:not(.chronicle,.inAir,.unsupported) .aisleBottom{gap:7px}
+ html[data-scene=interior] body #mast{left:max(19px,calc(env(safe-area-inset-left) + 10px));right:max(19px,calc(env(safe-area-inset-right) + 10px))}
+ html body #sanctuary.reading .glassLeaf:not(.stacked)>header{height:44px;margin-inline:min(var(--pad),17px)}
+}
+@media(any-pointer:coarse) and (max-width:750px) and (min-height:530px){
+ html[data-scene=interior] body #mast #tools button:is(#sectionOpen,#light,#inkMode,#helpBook,#listen,#language){min-width:clamp(35px,10.75vw,44px);min-height:44px}
+ html[data-scene=interior] body #mast #routes{top:calc(var(--head) + 56px)}
+ html[data-scene=interior] body #mast #routes button[data-visit]{min-height:42px}
+ html[data-scene=interior] body #mast #lightPanel{top:calc(100% + 60px)}
+}
+@media(any-pointer:coarse){
+ html body dialog:is(#notes,#directory,#macro,#folioDetail) button.close,html body #mast #lightPanel header button,html body #transeptCut #leaveSection{width:44px;min-width:44px;height:44px;min-height:44px}
+ html body .langChoices button{height:44px}
+}
+@media (any-pointer:coarse),(max-width:740px){
+ html body #sanctuary:not(.reading,.inAir,.flying,.chronicle,.descending,.unsupported):not([hidden]) #walkPad{
+  display:grid;place-items:center;position:absolute;z-index:2;
+  left:calc(17px + env(safe-area-inset-left));bottom:calc(84px + env(safe-area-inset-bottom));width:94px;height:94px;
+  padding:0;min-height:0;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  color:#faf8f3;background:rgba(25,23,27,.56);border:1px solid #fff3;box-shadow:0 3px 16px #0e0b101f;
+  -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);-webkit-tap-highlight-color:transparent
+ }
+ html body #sanctuary #walkPad svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+ html body #sanctuary #walkPad i{position:absolute;width:36%;height:36%;border:1px solid #ffffff70;background:#ffffff30;box-shadow:inset 0 1px 3px #ffffff18,0 1px 4px #0a07142e;
+ border-radius:50%;pointer-events:none;transition:transform .19s,background .19s}
+ html body #sanctuary #walkPad.walking i{background:#ffffff6b;transition:none}
+ html body:has(#mast.light23,#lightPanel:not([hidden]),dialog[open]) #sanctuary #walkPad{visibility:hidden}
+ html body #sanctuary:not(.chronicle,.inAir,.descending) .flightControls{
+  right:calc(14px + env(safe-area-inset-right));top:auto;bottom:calc(84px + env(safe-area-inset-bottom));transform:none
+ }
+ html body #sanctuary:not(.chronicle) .flightControls button,
+ html body #sanctuary .glassLeaf .glassTurn button,html body #sanctuary .glassLeaf #readingLang{width:44px;min-width:44px;height:44px;min-height:44px}
+ html body #sanctuary .glassLeaf #glassZoom,html body #sanctuary .glassLeaf.stacked #glassZoom,
+ html body #sanctuary #placeList,html body #sanctuary .glassCompact,html body #sanctuary .glassLeaf #glassIndex{min-height:44px;touch-action:manipulation}
+ html body #sanctuary .glassLeaf.stacked{padding-bottom:0;bottom:max(9px,calc(env(safe-area-inset-bottom) + 4px));height:calc(var(--extent) - max(9px,calc(env(safe-area-inset-bottom) + 4px)))}
+ html body #sanctuary .glassLeaf.stacked p{font-size:clamp(15px,4vw,17px)}
+ html body #sanctuary .glassLeaf.stacked article{padding-top:clamp(13px,2.1vh,20px)}
+ html body #sanctuary .glassLeaf.stacked>header{--edgeY:max(12px,calc(4px + env(safe-area-inset-top)))}
+ html body #sanctuary.reading .glassLeaf:not(.stacked)>header #leaveGlass{left:max(var(--mil),calc(14px + env(safe-area-inset-left)))}
+ html[lang] body #sanctuary.reading .glassLeaf:not(.stacked)>header #readingLang{left:calc(max(var(--mil),calc(14px + env(safe-area-inset-left))) + var(--return-w,116px))}
+ html body #sanctuary.reading .glassLeaf:not(.stacked)>header #leaveGlass:before{right:-67px}
+ html body #sanctuary .glassLeaf.stacked #leaveGlass:before{right:-61px}
+ html body #sanctuary .glassLeaf.stacked #readingLang{margin:0}
+ html body #sanctuary #walkPad.walking{border-color:#ffffff69}
+ html body #sanctuary .glassLeaf #leaveGlass{touch-action:manipulation}
+ html body #sanctuary .glassLeaf #glassZoom i{pointer-events:none}
+ html body #sanctuary .glassLeaf #glassZoom{touch-action:manipulation}
+ html body #sanctuary .glassLeaf:not(.stacked){right:max(var(--glass-gap),env(safe-area-inset-right));width:calc(var(--extent) - max(var(--glass-gap),env(safe-area-inset-right)))}
+ html body #sanctuary:not(.chronicle):not(.inAir) #insideTip{
+  position:fixed;left:50%;transform:translateX(-50%);top:auto;bottom:calc(194px + env(safe-area-inset-bottom));
+  width:min(62vw,320px);background:#19171dc9;color:#fff;line-height:1.36;letter-spacing:0;font:400 13px/1.4 var(--sans);padding:10px 13px;border-radius:16px;text-shadow:none
+ }
+ html body #sanctuary:not(.chronicle):not(.inAir) .aisleBottom{bottom:calc(12px + env(safe-area-inset-bottom))}
+ html body #sanctuary:not([hidden]) .edgeWash,html body #folio .edgeWash{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:linear-gradient(to bottom,var(--scene-edge) 0%,transparent max(54px,calc(env(safe-area-inset-top) + 46px))),
+   linear-gradient(to top,var(--scene-edge) 0%,transparent max(57px,calc(env(safe-area-inset-bottom) + 42px)))}
+}
+@media (max-height:520px) and (orientation:landscape){
+ html body #sanctuary:not(.reading,.inAir,.flying,.chronicle,.descending,.unsupported):not([hidden]) #walkPad{bottom:max(16px,env(safe-area-inset-bottom));height:84px;width:84px}
+ html body #sanctuary:not(.chronicle,.inAir,.descending) .flightControls{bottom:50%;transform:translateY(50%)}
+ html body #sanctuary:not(.chronicle):not(.inAir) #insideTip{bottom:calc(86px + env(safe-area-inset-bottom));width:min(50vw,340px)}
+}
+@media (prefers-reduced-motion:reduce){html body #sanctuary #walkPad i,html body #sanctuary .glassLeaf article p .glassDetail{transition:none}}
+
 </style></head>
 <body>
 <main id="folio">
 <canvas id="window" role="img" aria-label="Шартрский собор от розы до двух шпилей. В финале доступны круговой осмотр и полёт внутри собора. Построение циркулем, каменный рельеф, витраж, вид из трансепта и общий вид собора с северо-запада."></canvas><canvas id="model" aria-hidden="true"></canvas>
+<div class="edgeWash" aria-hidden="true"></div>
 <header><h1 lang="en">The Geometry <i>of Faith</i></h1>
 <button id="jump">К собору</button><button id="about">О работе<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H15 M8 1V15"/></svg></button></header>
 <div id="caption" lang="fr"><span id="capno">Fig. 1</span><em>Rose du transept nord</em><span id="place">Chartres</span></div>
@@ -3658,6 +3756,8 @@ html body #sanctuary .glassLeaf article.hasScrolled{--edge-mask:linear-gradient(
 <button id="restart" aria-label="Повторить сначала"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 .8 6"/></svg></button>
 </footer></main><section id="sanctuary" aria-label="Внутри Шартрского собора" hidden>
 <canvas id="church" tabindex="0" aria-label="Осмотреться мышью. Колесо и стрелки для полёта. E поднимает, Q опускает. Плюс и минус меняют масштаб."></canvas><canvas id="sections" hidden aria-hidden="true"></canvas>
+<button id="walkPad" type="button" aria-label="Идти вперёд" aria-describedby="walkGuide"><svg aria-hidden="true" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M43 14l5-5 5 5M43 82l5 5 5-5M14 43l-5 5 5 5M82 43l5 5-5 5"/></svg><i aria-hidden="true"></i></button><span hidden id="walkGuide">Тяни в сторону движения. Другим пальцем можно осматриваться.</span>
+<div class="edgeWash" aria-hidden="true"></div>
 <div class="aisleTop">
 <button id="outside"><svg width="26" height="18" viewBox="0 0 26 18"><path d="M25 9H2M9 2L2 9L9 16"/></svg>К фасаду</button>
 <button id="ages" aria-label="Строительство сквозь века" title="Строительство сквозь века"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M2 21H22M4 20V14H7V10H10V6H13V3H20V20M4 14H20M7 10H20M10 6H20M4 17.5H20M9 14V17.5M14 10V14M15 17.5V20"/></svg><span>Века</span></button>
@@ -3963,6 +4063,7 @@ function installLanguages(){
   if(v!==wanted)k?n.setAttribute(k,wanted):n.nodeValue=wanted
  }
  function localize(n){
+  if((n.nodeType===1?n:n.parentElement)?.closest?.('.storyText'))return;
   if(n.nodeType===3){if(!/SCRIPT|STYLE|NOSCRIPT/.test(n.parentElement?.tagName))sync(n,'');return}
   if(n.nodeType!==1||n.matches('#frontispiece,.localeLink,.langChoices,.whisper21')||/^(SCRIPT|STYLE|NOSCRIPT|PATH|CIRCLE|G|LINE|META|LINK)$/i.test(n.nodeName)&&!['g'].includes(n.localName))return;
   for(let k of attrs)if(n.hasAttribute(k))sync(n,k);
@@ -4025,7 +4126,11 @@ function installLanguages(){
    try{let u=new URL(location.href);u.searchParams.set('lang',locale);history.replaceState(null,'',u.href)}catch{}
   }
   localize(document.head);localize(document.body)
+  document.dispatchEvent(new Event('chartresLanguage'))
  }
+ english['Идти вперёд']='Walk forward';french['Идти вперёд']='Avancer';
+ english['Тяни в сторону движения. Другим пальцем можно осматриваться.']='Drag to walk. Look around with another finger.';
+ french['Тяни в сторону движения. Другим пальцем можно осматриваться.']='Faites glisser pour avancer et regardez autour de vous avec un autre doigt.';
  change(false);
  const observer=new MutationObserver(records=>{
   for(let m of records){
@@ -5220,7 +5325,7 @@ function buildNave(){
   block(P,-a,a,22.39,38,.22,.52,0,.85);
   if(n!==132)for(let j=0;j<2;j++){
     const u=(j*2-1)*a*.361*dir;
-    lancet(P,u,22.81,a*.304,8.68,.112,pair[j],.144);
+    lancet(P,u,22.81,a*.304,8.68,.112,pair[j],n===123?.084:.144);
     // The organ case conceals part of the neighbouring lights, including in the photographs.
     if(n===130&&j===1||n===134&&j===0){
      const s=n===134?-1:1;
@@ -5236,8 +5341,9 @@ function buildNave(){
    block(P,-a,a,0,18,depth+.19,depth+.72,0,.84);
    if(isNave){
     block(P,-a,a,0,2.38,8,depth+.44,0);
-    face(P(-a,2.38,8),P(a,2.38,8),P(a,5.26,depth),P(-a,5.26,depth),1);
-    for(let k of [-1,1])block(P,k*2.15,k*a,2.38,17.4,8,depth+.2,0)
+    const sill=low===40?2.68:low===36?3.04:5.26,jamb=low===40?2.84:2.15;
+    face(P(-a,2.38,8),P(a,2.38,8),P(a,sill,depth),P(-a,sill,depth),1);
+    for(let k of [-1,1])block(P,k*jamb,k*a,2.38,17.4,8,depth+.2,0)
    }
    cornice(P,-a,a,2.38,depth+.18);
    if(southOrNorth){
@@ -5746,6 +5852,7 @@ const organEnd=nv;
   const k=g.first*10,A=data[k+2],B=data[k+22];
   g.p[2]=localEyeZ(g.p[0],(A+B)*.5);g.h=B-A;
   g.r=Math.hypot(data[k]-data[k+10],data[k+1]-data[k+11])/2;
+  g.corners=[0,10,20,30].map(j=>[data[k+j],data[k+j+1],data[k+j+2]]);
   if(g.mat>=20&&g.mat<50||g.mat>=60&&g.mat<200){
    const startZ=data[k+9];if(startZ>0&&startZ<1&&!fixed(g.first)){
     const z0=heightKeys18.find(q=>q[1]>=B);
@@ -8038,7 +8145,7 @@ function churchGL(el){
   const epoch=++request;
   let keys;
   const bay=GLASS.atlas[kind]?.[0],parts=GLASS.table[bay]||[];
-  if(parts.length===3&&bay!==30)keys=parts.slice(0,2);
+  if(parts.length===3&&bay!==30)keys=kind===parts[2]?[kind]:parts.slice(0,2);
   else if(kind>=29&&kind<=38){let i=kind<34?29:34;keys=[i,i+1,i+2,i+3,i+4]}
   else keys=[kind];
   if(keys[0]===detailId)return;
@@ -8483,7 +8590,7 @@ const glassStories=(()=>{
   ["b139",180,"139","Лаврентий и Стефан","Неф · верхний ярус с севера",["1205–1215","1205–1215","1205–1215"],["The stones on the right and the iron grating on the left tell the two deacons apart. Stephen was stoned outside Jerusalem. According to tradition, Lawrence died on a gridiron in Rome. Both stand at full height above the scenes of their deaths.","The weavers of Chartres have a place just below Stephen. High above them, the rose honours Lubin, the sixth-century bishop whose name the oldest part of the crypt still bears.","Lubin has company too. The cathedral guide puts a question mark after the trade of the two figures at his sides. They may have been pewterers, makers of metal jugs and bowls."],["Les pierres à droite et le gril à gauche permettent de distinguer les deux diacres. Étienne fut lapidé aux portes de Jérusalem. Selon la tradition, Laurent mourut sur un gril à Rome. Tous deux figurent en pied au-dessus de leur martyre.","Les tisserands de Chartres ont leur place juste sous Étienne. Très haut dans la rose, on retrouve saint Lubin, cet évêque du VIᵉ siècle dont la partie la plus ancienne de la crypte porte encore le nom.","Lubin a lui aussi de la compagnie. Le guide de la cathédrale met un point d’interrogation après le métier des deux personnages qui l’entourent. Il pourrait s’agir de potiers d’étain, fabricants de pichets et d’écuelles."],["Камни справа и железная решётка слева помогают различить двух диаконов. Стефана побили камнями за стенами Иерусалима. Лаврентий, по преданию, погиб в Риме на раскалённой решётке. Над сценами гибели оба святых изображены в полный рост.","Под Стефаном нашлось место шартрским ткачам. А в розе высоко над ними изображён Лубин, епископ VI века, чьё имя до сих пор носит древнейшая часть крипты.","У Лубина тоже есть спутники. В описи собора рядом с их ремеслом стоит знак вопроса. Возможно, так увековечили себя мастера, которые отливали из олова кувшины и миски."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=1",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=1"]],
   ["b137",176,"137","Николай и четыре апостола","Неф · верхний ярус с севера",["1205–1215","1205–1215","1205–1215"],["Some of the first people to see this glass could have remembered the news from Canterbury. In 1170 knights killed Archbishop Thomas Becket in his cathedral. Three years later he was canonised. Here he appears between two donors in the rose.","Two related trades share the lower panels. Beneath the four apostles, furriers show their wares to customers. Beneath Saint Nicholas are the tawers, who dressed fine skins such as lamb and goat.","Window 18 tells you what happened between Becket’s departure from England and his death. Down there, closer to the viewer, the glaziers gave the archbishop an entire narrative window. Here, high under the vaults, a single figure recalls his story."],["Certains des premiers à voir cette verrière se souvenaient peut-être encore de la nouvelle venue de Cantorbéry. En 1170, des chevaliers tuèrent l’archevêque Thomas Becket dans sa cathédrale. Canonisé trois ans plus tard, il figure ici entre deux donateurs dans la rose.","Deux métiers voisins se partagent le bas de la verrière. Sous les quatre apôtres, des pelletiers présentent leurs fourrures aux clients. Sous saint Nicolas figurent les mégissiers, qui apprêtaient les peaux fines d’agneau ou de chèvre.","La baie 18 raconte ce qui est arrivé à Becket entre son départ d’Angleterre et sa mort. En bas, près du visiteur, les verriers ont consacré tout un récit à l’archevêque. Ici, sous les voûtes, un seul personnage évoque son histoire."],["Кто-то из первых зрителей витража ещё мог помнить весть из Кентербери. В 1170 году рыцари убили архиепископа Томаса Бекета в его собственном соборе. Через три года его причислили к лику святых. Здесь он изображён в розе между двумя дарителями.","Внизу встретились два близких ремесла. Под четырьмя апостолами скорняки показывают покупателям меха. Под святым Николаем видны кожевники, выделывавшие тонкие шкуры ягнят и коз.","Увидеть, что случилось с Бекетом между отъездом из Англии и гибелью, можно в окне № 18. Внизу, ближе к зрителю, мастера отвели архиепископу целый рассказ. Здесь, под сводами, его представляет одна фигура."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=1",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=1","https://pop.culture.gouv.fr/notice/palissy/IM28000393"]],
   ["b135",174,"135","Семь даров Святого Духа","Неф · верхний ярус с севера",["1205–1215","1205–1215","1205–1215"],["Six apostles share the left lancet in three pairs. A seventh has the right one to himself. At his feet the money changers who gave the glass offer a clue to his identity.","Some scholars see Matthew here. In his Gospel, Matthew is sitting at the tax collector’s desk when Jesus calls him. The likeness between his old occupation and the donors’ trade makes the identification tempting, though it remains uncertain.","The seven apostles below echo the name given to the rose in the cathedral guide, the Virgin of the Seven Gifts. At its centre Christ sits on Mary’s lap, with doves radiating out like spokes of a wheel."],["Six apôtres se partagent la lancette de gauche, deux par deux. Un septième occupe à lui seul celle de droite. À ses pieds, les changeurs qui ont offert le vitrail livrent peut-être un indice sur son identité.","On a proposé d’y reconnaître Matthieu. Dans son évangile, il est assis au bureau des impôts quand Jésus l’appelle. La parenté entre son ancien métier et celui des donateurs rend l’hypothèse séduisante, sans suffire à la confirmer.","Les sept apôtres font écho au nom que le guide de la cathédrale donne à la rose, la Vierge aux sept dons. Au centre, le Christ est assis sur les genoux de Marie. Autour de lui rayonnent les colombes."],["Слева шесть апостолов расположились попарно в три яруса. Седьмому отвели всё правое окно. У его ног изображены менялы, подарившие собору витраж. Их занятие, возможно, подсказывает имя апостола.","В нём иногда узнают Матфея. В его Евангелии сказано, что Иисус призвал Матфея, когда тот сидел за столом сборщика податей. Сходство с ремеслом дарителей делает эту версию заманчивой, но остаётся лишь косвенной уликой.","Семёрка внизу рифмуется с названием розы над апостолами. В соборной описи её называют «Богоматерь семи даров». В центре у Марии на коленях Христос, а вокруг него, словно лучи, расходятся голуби."],"https://www.therosewindow.com/pilot/Chartres/w135.htm",["https://www.therosewindow.com/pilot/Chartres/w135.htm","https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=1"]],
-  ["b131",170,"131","Жертвоприношение Авраама","Неф · верхний ярус с севера",["1205–1215","1205–1215","1205–1215"],["At the last moment an angel stops Abraham from sacrificing his son Isaac. Look for the ram on the left. It will take the boy’s place. The figures of Christ above reveal how medieval Christians understood the story, as a foreshadowing of the sacrifice on the cross.","The donors have the highest place of all. In the rose, a plough identifies the farmers of Nogent at work.","An almost invisible seam in time runs across both halves of this window. Count the third, fourth and fifth rows from the bottom. In 1873 glaziers reconstructed all three at precisely the same height in both lancets."],["Au dernier instant, un ange retient Abraham qui s’apprête à sacrifier son fils Isaac. Cherchez à gauche le bélier qui prendra la place de l’enfant. Les figures du Christ, plus haut, donnent la clef de la lecture chrétienne du récit, qui préfigure le sacrifice de la Croix.","Tout en haut, la rose est réservée aux donateurs. On y reconnaît les laboureurs de Nogent à la charrue qu’ils conduisent.","Une reprise presque invisible traverse les deux moitiés de la verrière. Comptez les troisième, quatrième et cinquième registres depuis le bas. En 1873, on les a reconstitués à la même hauteur dans les deux lancettes."],["В последний миг ангел останавливает Авраама, готового принести в жертву сына Исаака. Отыщи слева барана, который займёт место мальчика. Образы Христа над этой сценой подсказывают, как читали историю в Средние века. В ней видели прообраз крестной жертвы.","А самое высокое место в окне досталось дарителям. По плугу в круглой розе можно узнать пахарей из Ножана.","Через обе половины окна проходит почти невидимый шов во времени. Отсчитай снизу третий, четвёртый и пятый ряды. В 1873 году мастера воссоздали их на одной и той же высоте сразу в двух проёмах."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=2",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=2"]],
+  ["b131",170,"131","Жертвоприношение Авраама","Неф · верхний ярус с севера",["1205–1215","1205–1215","1205–1215"],["At the last moment an angel stops Abraham from sacrificing his son Isaac. Look for the ram near the bottom. It will take the boy’s place. The figures of Christ above reveal how medieval Christians understood the story, as a foreshadowing of the sacrifice on the cross.","The donors have the highest place of all. In the rose, a plough identifies the farmers of Nogent at work.","An almost invisible seam in time runs across both halves of this window. Count the third, fourth and fifth rows from the bottom. In 1873 glaziers reconstructed all three at precisely the same height in both lancets."],["Au dernier instant, un ange retient Abraham qui s’apprête à sacrifier son fils Isaac. Cherchez en bas le bélier qui prendra la place de l’enfant. Les figures du Christ, plus haut, donnent la clef de la lecture chrétienne du récit, qui préfigure le sacrifice de la Croix.","Tout en haut, la rose est réservée aux donateurs. On y reconnaît les laboureurs de Nogent à la charrue qu’ils conduisent.","Une reprise presque invisible traverse les deux moitiés de la verrière. Comptez les troisième, quatrième et cinquième registres depuis le bas. En 1873, on les a reconstitués à la même hauteur dans les deux lancettes."],["В последний миг ангел останавливает Авраама, готового принести в жертву сына Исаака. Отыщи внизу барана, который займёт место мальчика. Образы Христа над этой сценой подсказывают, как читали историю в Средние века. В ней видели прообраз крестной жертвы.","А самое высокое место в окне досталось дарителям. По плугу в круглой розе можно узнать пахарей из Ножана.","Через обе половины окна проходит почти невидимый шов во времени. Отсчитай снизу третий, четвёртый и пятый ряды. В 1873 году мастера воссоздали их на одной и той же высоте сразу в двух проёмах."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=2",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=2"]],
   ["b129",166,"129","Мартин и жертвователи из Тура","Неф · верхний ярус с севера",["1205–1215","1205–1215","1205–1215"],["A soldier cuts his cloak in two and gives half to a man shivering in the cold. The next scene up the right lancet explains why the cloth matters. In the legend of Martin of Tours, Christ appears to him that night wearing the very piece he gave away.","The glass itself took a curious journey. One strip of this story was found two windows away, among the scenes of Saint Giles in window 133.","Two donors from Tours flank the Virgin in the rose. Martin would become bishop of their city. Here, above a scene from the young soldier’s life, are people who still honoured him as their own saint eight centuries later."],["Un soldat coupe son manteau en deux et en donne la moitié à un homme qui grelotte. La scène suivante, à droite, révèle ce que devient l’étoffe. Selon la légende de Martin de Tours, le Christ lui apparaît la nuit même, vêtu du pan qu’il vient de donner.","Le verre aussi a voyagé. On a retrouvé une rangée de cette lancette deux baies plus loin, parmi les scènes de la vie de saint Gilles, dans la baie 133.","Deux donateurs de Tours entourent la Vierge dans la rose. C’est dans leur ville que Martin devint évêque. Au-dessus d’un épisode de la jeunesse du soldat figurent ceux qui, huit siècles plus tard, honoraient encore leur saint."],["Воин разрезает плащ надвое и отдаёт половину замерзающему бедняку. Что сталось с этим куском ткани, рассказывает следующая сцена справа. По преданию, в ту же ночь Мартину Турскому во сне явился Христос, укутанный в подаренную половину плаща.","У стекла свой путь по собору. Один из рядов правого витража обнаружили среди сцен из жизни святого Эгидия, двумя окнами дальше, под номером 133.","В розе по сторонам от Богоматери стоят два дарителя из Тура. Именно в этом городе Мартин стал епископом. Так над сценой из юности солдата оказались жители Тура, которые восемь веков спустя всё ещё чтили своего епископа."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=2",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=2"]],
   ["b127",162,"127","Коронование Марии","Северный трансепт",["1225–1235","1225–1235","1225–1235"],["To follow Mary’s life, start on the right. Angels bring the news of Jesus’ birth to the shepherds. Further up, Mary brings her child to the Temple in Jerusalem.","A lifetime passes as the eye crosses the stone mullion. Above Mary’s death come her Assumption and her coronation in heaven. A knight in armour looks down from the rose. He is Philippe Hurepel, Count of Boulogne, who gave the window.","The shields bearing the arms of Boulogne have a date of their own. They were restored in 1876 along with the borders of both lancets. The donor’s name outlasted the glass that carried his arms."],["Pour suivre la vie de Marie, commencez à droite. Des anges annoncent aux bergers la naissance de Jésus. Un peu plus haut, Marie présente son enfant au Temple de Jérusalem.","De l’autre côté du meneau de pierre, le récit passe aux derniers épisodes de la vie de Marie. Au-dessus de sa mort se succèdent l’Assomption et le couronnement céleste. Le chevalier en armes qui occupe la rose est le donateur, Philippe Hurepel, comte de Boulogne.","Les écus aux armes de Boulogne ont leur propre date. On les a restaurés en 1876, en même temps que les bordures des deux lancettes. Le souvenir du donateur a survécu au verre qui portait ses armes."],["Историю Марии здесь читают справа налево. Ангелы возвещают пастухам о рождении Иисуса. Чуть выше Мария приносит младенца в Иерусалимский храм.","Стоит перевести взгляд через каменную стойку, и вот уже прошла целая жизнь. Слева над сценой Успения Марии показано, как её возносят на небо, а ещё выше коронуют. В розе над этими сценами виден рыцарь в доспехах. Это даритель витража Филипп Юрпель, граф Булонский.","У щитов с гербом Булони своя дата. Их восстановили в 1876 году вместе с каймой обеих створок. Имя дарителя сохранилось в истории окна дольше, чем стёкла с его гербом."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=3",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=3"]],
   ["b125",158,"125","Анна и Иоаким у Золотых ворот","Северный трансепт",["1225–1235","1225–1235","1225–1235"],["Two women, a generation apart, receive news of a child. On the right, according to legend, Anne and Joachim learn that they will have a daughter, Mary. They embrace at the Golden Gate in Jerusalem.","On the left, Mary herself hears the angel’s news and goes to visit Elizabeth. The two stories look much the same age. In fact, the glaziers who set Anne’s story into a medieval border did so in 1880.","The family behind these windows appears in the glass too. Mahaut of Boulogne is at the foot of the left lancet. Her husband Philip has the whole rose in neighbouring window 127, a stone pier and several metres above her."],["Deux femmes apprennent à une génération d’intervalle qu’elles vont avoir un enfant. À droite, selon la légende, Anne et Joachim reçoivent l’annonce de la naissance de Marie. Ils s’embrassent à la Porte dorée de Jérusalem.","À gauche, Marie reçoit à son tour la visite de l’ange, puis se rend chez Élisabeth. Les deux récits semblent du même âge. C’est pourtant en 1880 que les verriers ont inscrit l’histoire d’Anne dans une bordure médiévale.","La famille des donateurs figure elle aussi dans le verre. Mahaut de Boulogne se trouve au bas de la lancette gauche. Son époux Philippe occupe toute la rose de la baie voisine, la 127, de l’autre côté du pilier et plusieurs mètres plus haut."],["Две женщины с разницей в одно поколение узнают, что у них родится ребёнок. Справа, по преданию, Анна и Иоаким получают весть о рождении дочери Марии. Супруги обнимаются у Золотых ворот Иерусалима.","Слева уже сама Мария слушает ангела, а затем навещает Елизавету. Кажется, что обе истории выполнены в одной мастерской. Но сцены из жизни Анны вставили в средневековую кайму в 1880 году.","Семья, оплатившая витражи, тоже попала на стекло. Внизу слева изображена Маго Булонская. В соседнем окне № 127 её муж Филипп занял целую розу, так что супругов разделяют каменная стена и несколько метров высоты."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=3",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=3"]],
@@ -8509,7 +8616,7 @@ const glassStories=(()=>{
   ["b116",136,"116","Святой Дионисий и Жан Клеман","Южный трансепт",["1225–1235","1225–1235","1225–1235"],["Two men separated by nearly a thousand years meet in the right lancet. Saint Denis, the early bishop of Paris, hands the oriflamme, the royal battle standard of France, to Jean Clément du Mez, a thirteenth-century knight who helped pay for this glass.","Where a donor might usually kneel beneath a saint, Jean stands beside him to receive the banner. His family arms occupy the space below and appear again in the rose with John the Baptist.","On the left, a priest stands at the altar. The cathedral inventory gives his name as Geoffroy. The two saints above him are harder to place. The same inventory suggests Christopher and Nicasius, with a question mark after each name."],["Près de mille ans séparent les deux hommes réunis dans la lancette droite. Saint Denis, premier évêque de Paris, remet l’oriflamme, l’étendard des rois de France, à Jean Clément du Mez, chevalier du XIIIᵉ siècle qui a contribué à cette verrière.","Les donateurs s’agenouillent souvent aux pieds des saints. Jean, lui, se tient debout aux côtés de Denis pour recevoir l’étendard. Ses armoiries occupent le panneau inférieur et reparaissent dans la rose avec Jean-Baptiste.","À gauche, un prêtre se tient devant l’autel. L’inventaire de la cathédrale le nomme Geoffroy. Pour les deux saints qui le dominent, il propose Christophe et Nicaise, en faisant suivre chaque nom d’un point d’interrogation."],["Двух людей в правом окне разделяет почти тысяча лет. Святой Дионисий, первый епископ Парижа, вручает орифламму, боевое знамя французских королей, рыцарю XIII века Жану Клеману дю Ме, который помог оплатить витраж.","Обычно даритель стоит на коленях у ног святого. Жан принимает знамя стоя, наравне с Дионисием. Внизу вместо его фигуры помещён родовой герб. Он появится ещё раз в розе рядом с Иоанном Крестителем.","Слева перед алтарём стоит священник. В описи собора он назван Жоффруа. О двух святых над ним известно куда меньше. Возможно, это Христофор и Никасий, но оба имени в описи даны с оговоркой."],"https://www.therosewindow.com/pilot/Chartres/w116.htm",["https://www.therosewindow.com/pilot/Chartres/w116.htm","https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=8"]],
   ["b118",140,"118","Две пары мучеников","Южный трансепт",["1225–1235","1225–1235","1225–1235"],["Two pairs of brothers share this window. On the left are Protase and Gervase, martyrs revered in Milan. On the right stand Cosmas and Damian. Tradition remembers them as physicians who would take no payment from the sick.","Look beneath each pair for a priest at an altar. The one below the physicians is known by name, Geoffroy. To find the woman who also helped pay for this glass, look up to the Virgin and Child in the rose.","In 2013 a new group of patrons joined the medieval donors. The Friends of Chartres Cathedral and their supporters helped pay for the restoration of two neighbouring windows, the brothers here and the prophets in bay 120."],["Deux fratries se partagent la verrière. À gauche, Protais et Gervais sont les martyrs vénérés à Milan. À droite se tiennent Côme et Damien. Selon la tradition, ces deux médecins refusaient tout paiement des malades qu’ils soignaient.","Au pied de chaque lancette, un prêtre officie devant un autel. On connaît le nom de celui qui figure sous les médecins, Geoffroy. Pour trouver la donatrice qui a aussi contribué à la verrière, il faut lever les yeux vers la Vierge à l’Enfant dans la rose.","En 2013, de nouveaux mécènes ont pris le relais. Les Amis de la cathédrale de Chartres et leurs donateurs ont contribué à restaurer deux verrières voisines, celle des frères martyrs et celle des prophètes, dans la baie 120."],["В двух окнах рядом стоят две пары братьев. Слева Протасий и Гервасий, мученики, которых почитали в Милане. Справа Косма и Дамиан. По преданию, эти двое врачей отказывались брать с больных плату за лечение.","Под каждой парой у алтаря стоит священник. Священника под фигурами врачей звали Жоффруа. А женщину, которая тоже помогла оплатить витраж, ищи вверху, рядом с Богоматерью и Младенцем в розе.","В 2013 году у витража появились новые дарители. Общество друзей Шартрского собора и его меценаты помогли оплатить реставрацию сразу двух окон. Вместе с братьями-мучениками в список работ попали пророки из соседнего окна № 120."],"https://www.therosewindow.com/pilot/Chartres/w118.htm",["https://www.therosewindow.com/pilot/Chartres/w118.htm","https://www.cathedrale-chartres.org/wp-content/uploads/2024/11/ACC-2024-bulletin-restaurations-majeures.pdf"]],
   ["b120",144,"120","Осия и второй пророк","Южный трансепт",["1225–1235","1225–1235","1225–1235"],["Pierre de Dreux, known as Mauclerc, appears on his knees in prayer on the left. His coat of arms stands in for him twice more, below the prophet Hosea on the right and beside the Virgin and Child in the rose.","We know more about this patron than about the prophet towering above him, whose name is still uncertain. For another portrait of Pierre, look across the south transept to bay 124. There he is on horseback in armour.","In bay 124, the woman at the feet of the prophet Micah is Pierre’s wife, Alix of Thouars. Almost the full height of the window separates them. She is at the base, he rides above the prophets."],["À gauche, Pierre de Dreux, dit Mauclerc, est agenouillé en prière. Ses armes le représentent deux fois encore, sous le prophète Osée à droite et auprès de la Vierge à l’Enfant dans la rose.","On en sait davantage sur le donateur que sur le grand prophète qui le domine et dont le nom reste incertain. Pour voir un autre portrait de Pierre, traversez le bras sud du transept jusqu’à la baie 124. Le voici en armure, à cheval.","Dans la baie 124, la femme aux pieds du prophète Michée est Alix de Thouars, l’épouse de Pierre. Presque toute la hauteur du vitrail sépare les époux. Elle figure à la base, lui dans la rose au-dessus des prophètes."],["Слева на коленях молится Пьер де Дрё по прозвищу Моклерк. Ещё дважды его заменяет родовой герб. Один раз под пророком Осией справа, другой раз рядом с Богоматерью и Младенцем в розе.","О дарителе известно больше, чем о пророке над его головой. Имя пророка до сих пор под вопросом. А Пьера можно отыскать и на другой стороне южного трансепта, в окне № 124. Там он верхом и в доспехах.","У ног Михея в том же окне № 124 изображена Алиса де Туар, жена Пьера. Супругов разделяет почти вся высота витража. Она у самого основания, а он в розе над пророками."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=8",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=8","https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=9"]],
-  ["b124",156,"124","Малахия и Михей","Южный трансепт",["1225–1235","1225–1235","1225–1235"],["A horseman has the place of honour in the rose above two biblical prophets. He is Pierre Mauclerc, whose arms reappear at the foot of the left lancet, beneath Malachi.","Across from him, at the feet of Micah, is his wife Alix de Thouars, with the arms of Dreux and Brittany. It was Micah who foretold that a ruler of Israel would come from little Bethlehem. Christians read his words as a promise of the birth of Jesus.","In window 120 across the south transept, Pierre has dismounted. He kneels below a prophet, while the Virgin takes his place in the rose above. The same man appears here as a knight and there at prayer."],["Un cavalier occupe la place d’honneur dans la rose, au-dessus de deux prophètes de la Bible. C’est Pierre Mauclerc. On retrouve ses armes tout en bas de la lancette gauche, sous les pieds de Malachie.","En face, sous Michée, figure son épouse Alix de Thouars, avec les armes de Dreux et de Bretagne. Ce prophète annonçait que de la petite ville de Bethléem sortirait celui qui gouvernerait Israël. Les chrétiens ont lu dans ces mots l’annonce de la naissance de Jésus.","Sur l’autre mur du bras sud, à la baie 120, Pierre est descendu de cheval. Il prie à genoux sous un prophète, tandis que la Vierge occupe sa place dans la rose. Le même homme se présente en chevalier et en fidèle."],["Почётное место в розе над двумя библейскими пророками досталось всаднику. Это Пьер Моклер. Его герб можно отыскать в самом низу левого окна, у ног пророка Малахии.","Справа, у ног Михея, изображена супруга Пьера Алиса де Туар. Рядом с ней видны гербы дома Дрё и Бретани. Именно Михей предсказал, что из маленького Вифлеема выйдет правитель Израиля. Христиане увидели в его словах предвестие рождения Иисуса.","В окне № 120 на другой стене трансепта Пьер спешился. Там он стоит на коленях под пророком, а наверху в розе его место заняла Богоматерь. Один и тот же человек предстаёт перед нами как рыцарь и за молитвой."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=9",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=9","https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=8"]],
+  ["b124",156,"124","Малахия и Михей","Южный трансепт",["1225–1235","1225–1235","1225–1235"],["A horseman has the place of honour in the rose above two biblical prophets. He is Pierre Mauclerc, whose arms reappear at the foot of the left lancet, beneath Malachi.","Across from him, at the feet of Micah, is his wife Alix de Thouars, with the arms of Dreux and Brittany. It was Micah who foretold that a ruler of Israel would come from little Bethlehem. Christians read his words as a promise of the birth of Jesus.","In window 120 across the south transept, Pierre has dismounted. He kneels below a prophet, while the Virgin takes his place in the rose above. The same man appears here as a knight and there at prayer."],["Un cavalier occupe la place d’honneur dans la rose, au-dessus de deux prophètes de la Bible. C’est Pierre Mauclerc. On retrouve ses armes tout en bas de la lancette gauche, sous les pieds de Malachie.","En face, sous Michée, figure son épouse Alix de Thouars, avec les armes de Dreux et de Bretagne. Ce prophète annonçait que de la petite ville de Bethléem sortirait celui qui gouvernerait Israël. Les chrétiens ont lu dans ces mots l’annonce de la naissance de Jésus.","Sur l’autre mur du bras sud, à la baie 120, Pierre est descendu de cheval. Il prie à genoux sous un prophète, tandis que la Vierge occupe sa place dans la rose. Le même homme se présente en chevalier et en fidèle."],["Почётное место в розе над двумя библейскими пророками досталось всаднику. Это Пьер Моклерк. Его герб можно отыскать в самом низу левого окна, у ног пророка Малахии.","Справа, у ног Михея, изображена супруга Пьера Алиса де Туар. Рядом с ней видны гербы дома Дрё и Бретани. Именно Михей предсказал, что из маленького Вифлеема выйдет правитель Израиля. Христиане увидели в его словах предвестие рождения Иисуса.","В окне № 120 на другой стене трансепта Пьер спешился. Там он стоит на коленях под пророком, а наверху в розе его место заняла Богоматерь. Один и тот же человек предстаёт перед нами как рыцарь и за молитвой."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=9",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=9","https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=8"]],
   ["b126",160,"126","Павла и Моника","Южный трансепт",["1225–1235","1225–1235","1225–1235"],["Only the border of the left lancet gives a sense of the glass that once filled it. The two original saints disappeared. Paula and Monica, the women who took their place, date from 1928.","The older glass on the right poses a puzzle of its own. Above the cleric who gave the glass, one saint has a smooth chin. The other may be Anthony. Higher still, two candlesticks flank a bishop, possibly the donor.","Nearly two centuries separate the loss from the replacement. The old figures disappeared in the eighteenth century. When the glaziers set to work in 1928, the medieval border still determined how wide the new scene could be."],["De l’ancienne lancette de gauche subsiste la bordure. Les deux saints qui en occupaient le centre ont disparu. Les figures de sainte Paule et de sainte Monique qui les remplacent datent de 1928.","À droite, les verres plus anciens gardent leur mystère. Au-dessus du clerc donateur, un saint se reconnaît à son visage imberbe. Son voisin pourrait être saint Antoine. Plus haut, entre deux chandeliers, l’évêque est peut-être le donateur.","Près de deux siècles séparent la perte des figures de leur remplacement. Elles ont disparu au XVIIIᵉ siècle. En 1928, la bordure médiévale donnait encore aux verriers la largeur exacte de la nouvelle scène."],["От прежнего витража слева сохранилась узорная кайма. Две фигуры святых внутри неё утрачены. Нынешние образы святой Павлы и святой Моники появились здесь в 1928 году.","Справа стекло старше, а имена установить труднее. Над фигурой дарителя в облачении клирика виден святой без бороды. Во второй фигуре предполагают святого Антония. Ещё выше, между двумя подсвечниками, изображён епископ. Возможно, именно он оплатил витраж.","Между утратой и заменой прошли почти два столетия. Старые фигуры исчезли в XVIII веке. Когда мастерская взялась за работу в 1928 году, ширину новой сцены всё ещё задавала средневековая кайма."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=9",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=9","https://www.therosewindow.com/pilot/Chartres/w126.htm"]],
   ["b128",164,"128","Апостолы Пётр и Павел","Южный трансепт",["1225–1235","1225–1235","1225–1235"],["From the floor of the transept it is easier to make out a sword and two keys than either apostle’s face. The sword on the left recalls the tradition that Paul was beheaded in Rome. Peter holds the keys to the kingdom of heaven, as Christ promised him.","High above the apostles, the rose frames the deacon Jean de Courville. He gave the window. The borders framing the apostles date from 1883.","Compare two donors of very different rank. Two windows away, in number 124, Pierre de Dreux sits on horseback in a matching circle. The deacon and the knight each have a whole rose to themselves."],["Du sol du transept, on distingue mieux une épée et deux clefs que les visages des apôtres. À gauche, l’épée rappelle que, selon la tradition, Paul fut décapité à Rome. Pierre tient les clefs du royaume des Cieux que le Christ lui a promises.","Dans la rose, le diacre Jean de Courville domine les deux apôtres. C’est lui qui a offert la verrière. Les bordures qui encadrent les grandes figures datent de 1883.","Comparez deux donateurs de rang bien différent. Deux baies plus loin, au numéro 124, Pierre de Dreux monte à cheval dans un cercle semblable. Le diacre et le chevalier ont chacun une rose pour eux seuls."],["С пола трансепта меч и два ключа различить проще, чем лица апостолов. По мечу слева легко узнать Павла. Согласно преданию, в Риме ему отсекли голову. В руках Петра ключи от Царства Небесного, которые обещал ему Христос.","Над апостолами в круглой розе изображён диакон Жан де Курвиль. Он подарил собору этот витраж. Узорные полосы по краям обеих фигур относятся к 1883 году.","Отсюда можно сравнить, как показывали дарителей разного сана. Через два окна от Жана, в № 124, в таком же круге сидит на коне Пьер де Дрё. Диакону и рыцарю выделили по целой розе."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=9",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=9","https://www.therosewindow.com/pilot/Chartres/w124.htm"]],
   ["b130",168,"130","Симфориан Отёнский","Неф · верхний ярус с юга",["1205–1215","1205–1215","1205–1215"],["The figure of Symphorian of Autun rises above the scene of his martyrdom on the left. To put the story back together, restorers used glass recovered from the Vendôme Chapel elsewhere in the cathedral. In 1878 they recreated four missing rows within the original border.","The organ hides part of the neighbouring lancet. Two women saints share it. The names Justina and Columba have been suggested, though neither identification is certain.","One name does survive close by. Saint Hilary stands between two donors in the rose. Picture the wall without the organ and the three figures above sit exactly midway between the two stories below."],["À gauche, la figure de saint Symphorien d’Autun se dresse au-dessus de son martyre. Pour recomposer le récit, les restaurateurs ont utilisé des panneaux retrouvés dans la chapelle de Vendôme, ailleurs dans la cathédrale. En 1878, ils ont reconstitué quatre rangées dans la bordure d’origine.","L’orgue masque en partie la lancette voisine. Deux saintes s’y côtoient. On a proposé d’y reconnaître Justine et Colombe, sans pouvoir l’établir avec certitude.","Un nom nous est pourtant parvenu, tout près de là. Dans la rose, saint Hilaire se tient entre deux donateurs. Imaginez le mur sans l’orgue. Les trois personnages retrouvent leur place à mi-chemin entre les deux récits."],["Слева над сценой мученичества возвышается фигура святого Симфориана Отёнского. Собрать эту историю заново помогли стёкла, найденные ниже, в Вандомской капелле собора. В 1878 году реставраторы воссоздали четыре недостающих ряда внутри старинной каймы.","Соседнее окно частично скрыто органом. Здесь изображены две святые. В них пытались узнать Иустину и Колумбу, но подтвердить эти догадки пока не удалось.","Одно имя всё же сохранилось совсем рядом. В розе между двумя дарителями изображён святой Иларий. Попробуй мысленно убрать орган. Три фигуры наверху снова оказываются точно посередине между двумя историями внизу."],"https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=10",["https://www.cathedrale-chartres.org/wp-content/uploads/2020/11/vitraux-de-l-etage-superieur-Cathe%CC%81drale-de-Chartres.pdf#page=10"]],
@@ -9189,7 +9296,10 @@ const tour=(()=>{
   if(bay===132){z=30.43;wide=high=7.56}
   let axis=side(),space=axis?clamp(w*.389,320,603):clamp(h*.455,218,460);
   if(w<790&&axis)space=Math.min(space,.465*w);
-  let frameW=axis?w-space:w,frameH=axis?h-122:Math.max(85,h-space-110);
+  const edges=getComputedStyle(layer.querySelector('.edgeWash'));
+  const safeTop=Math.max(0,parseFloat(edges.paddingTop)-8)||0,safeBottom=Math.max(0,parseFloat(edges.paddingBottom)-10)||0;
+  if(axis)space=Math.min(w*.51,space+(parseFloat(edges.paddingRight)||0));
+  let frameW=axis?w-space:w,frameH=Math.max(85,axis?h-122-safeTop-safeBottom:h-space-110-safeTop);
   const pctW=rose?.90:.85,pctH=rose?.912:.91;
   const span=Math.max(high*h/(frameH*pctH),wide*h/(frameW*pctW));
   const dis=clamp(span*.625,6.14,16.9);
@@ -9210,7 +9320,7 @@ const tour=(()=>{
    near=[[8*Math.floor(x/8)+4,0,8.25],[8*Math.floor(x/8)+4,Math.sign(y)*13,8.25]];
   }else if(ring){
    yaw=Math.atan2(y,x-104);let R=z>18?7.8:15.45;
-   const eyeR=z>18?Math.min(-.4,R-dis):7.07;
+   const eyeR=z>18?clamp(R-dis,-4.2,-.4):7.07;
    u=104+eyeR*C(yaw);v=eyeR*S(yaw);near=z>18?[[92,0,z]]:[[97,0,9],[104,0,9]];
    let tx=nefX(x)-nefX(u),ty=nefY(y)-nefY(v);
    yaw=Math.atan2(ty,tx);range=Math.hypot(tx,ty)
@@ -9232,8 +9342,8 @@ const tour=(()=>{
   }
   const fov=2*Math.atan(span/(2*range)/(w/h<.82?1.14:1));
   const dest=[u,v,z,yaw,0,Math.min(fov,2.38)];
-  const shifts=axis?[-space/w,-.005]:[0,(space-13)/h];
-  return {dest,shifts,near,tx:x,ty:y,z,frameW,frameH,height:high*h/span,width:wide*h/span,viewport:w+'x'+h}
+  const shifts=axis?[-space/w,-.005+(safeBottom-safeTop)/h]:[0,(space-13-safeTop)/h];
+  return {dest,shifts,near,tx:x,ty:y,z,extent:space,frameW,frameH,height:high*h/span,width:wide*h/span,viewport:w+'x'+h}
  }
  function waypoints(from){
   const [x,y,z]=from,abs=Math.abs(y),sy=Math.sign(y);
@@ -9275,8 +9385,17 @@ const tour=(()=>{
   let d=k*len,j=1;while(j<dist.length-1&&dist[j]<d)j++;
   cam=from.map((v,i)=>i<3?mix(arc[j-1][i],arc[j][i],(d-dist[j-1])/Math.max(.00001,dist[j]-dist[j-1])):mix(v,to[i],i===5?k:smooth(t*1.08)));
   const changing=!closing&&!leaf.classList.contains('landed');
-  const off=closing?smooth(t*2.7):changing?smooth((t-.54)/.46):k;
-  const old=changing?1-smooth(t*3.4):1-off;
+  let off=closing?smooth(t*2.7):changing?smooth((t-.54)/.46):k;
+  if(!closing&&!changing&&len<.0001){
+   const z0=1/Math.tan(from[5]*.5),z1=1/Math.tan(to[5]*.5);
+   const z=z0*Math.pow(z1/z0,k);
+   cam[5]=2*Math.atan(1/z);
+   if(Math.abs(z1-z0)>.00001)off=(z-z0)/(z1-z0)
+  }
+  let old=changing?1-smooth(t*3.4):1-off;
+  if((changing||closing)&&Math.max(Math.abs(shift[0]),Math.abs(shift[1]))>1){
+   old*=Math.min(1,Math.tan(from[5]*.5)/Math.tan(cam[5]*.5))
+  }
   ox=shift[0]*old+shifts[0]*off;oy=shift[1]*old+shifts[1]*off;
   if(t===1){
    motion=null;cam=to.slice();goals=cam.slice();
@@ -9302,7 +9421,7 @@ const tour=(()=>{
   if(!read||closing)return;
   view=camera(focus);miniZoom=false;zoomLabel();
   leaf.classList.toggle('stacked',!side());
-  leaf.style.setProperty('--extent',Math.round(side()?Math.abs(view.shifts[0])*w:view.shifts[1]*h+13)+'px')
+  leaf.style.setProperty('--extent',Math.round(view.extent)+'px')
  }
  function open(pane,origin){
   if(!live||!draw||!pane||route||crossing||closing)return;
@@ -9314,11 +9433,11 @@ const tour=(()=>{
    autoSun=null;layer.classList.add('reading');$('#mast').inert=true;layer.querySelector('.aisleBottom').inert=true;
    hide();leaf.hidden=false;screen.setAttribute('aria-label','Витраж. Нажми, чтобы рассмотреть ближе. Esc возвращает к исходному ракурсу.');
   }
-  const last=entry;entry=item;focus=pane;drag=null;orient();draw.detail(pane.mat,update);
+  const last=entry;entry=item;focus=pane;clearTouch();chosen=null;gaze=[0,0];mag=1;orient();draw.detail(pane.mat,update);
   leaf.classList.remove('landed');article.scrollTop=0;article.classList.remove('hasScrolled');
   $('.glassType').textContent=item.when;$('.glassType').dataset.no='Окно № '+item.no;
   title.textContent=item.title;
-  const pp=article.querySelectorAll('p');pp[0].textContent=item.first;pp[1].textContent=item.last;pp[2].textContent=item.note;
+  passages(item);
   setWindowAddress(item.slug);
   const source=$('#glassSource');source.href=item.source;
   article.querySelector('small').textContent=item.where;
@@ -9364,6 +9483,7 @@ const tour=(()=>{
  function finish(restore){
   if(!read)return;
   setWindowAddress(null);
+  clearTouch();chosen=null;mag=1;
   const saved=read;draw.detail(0,update);motion=read=entry=focus=drag=view=depart=null;closing=false;ox=oy=0;miniZoom=false;
   leaf.hidden=true;leaf.classList.remove('landed');layer.classList.remove('reading');$('#mast').inert=false;layer.querySelector('.aisleBottom').inert=false;
   screen.setAttribute('aria-label',flightLabel);
@@ -9372,7 +9492,7 @@ const tour=(()=>{
   screen.focus({preventScroll:true});restKey='';changed=true
  }
  function flip(i){
-  if(!read||closing||motion)return;
+  if(!read||closing||motion&&!leaf.classList.contains('landed'))return;
   let a=list[(entry.i+i+list.length)%list.length];open(draw.panes.find(p=>p.mat===a.mat))
  }
  function zoomLabel(){
@@ -9381,40 +9501,128 @@ const tour=(()=>{
   examine.setAttribute('aria-pressed',String(miniZoom));examine.title=miniZoom?'Нажми, чтобы отдалить':'Увеличить витраж';
   layer.classList.toggle('examining',miniZoom)
  }
- // Off-axis framing keeps the verticals straight while moving across the glass.
- let gaze=[0,0];
+ // Map the original photograph to its four surveyed vertices.
+ const details={"b114":[[133,0.506,0.905,0.192,"доской из 64 синих и белых клеток","board of 64 blue and white squares","plateau de 64 cases bleues et blanches"],[133,0.485,0.56,0.365,"Рождества","the Nativity","la Nativité"],[133,0.505,0.188,0.35,"бегства в Египет","the Flight into Egypt","la Fuite en Égypte"],[132,0.5,0.882,0.26,"Бушар де Марли","Bouchard de Marly","Bouchard de Marly"],[133,0.504,0.855,0.235,"По надписи","An inscription","Une inscription"]],"north":[[51,0.4,0.124,0.234,"Золотые лилии на синем фоне","Gold fleurs-de-lis on blue","Les fleurs de lys d’or sur fond bleu"],[51,0.5,0.497,0.26,"Марию с Иисусом","Mary and Jesus","Marie et Jésus"],[51,0.5,0.188,0.29,"цари Иудеи","Kings of Judah","Les rois de Juda"],[51,0.273,0.099,0.206,"пророки","prophets","Les prophètes"]],"south":[[52,0.36,0.755,0.265,"музыкальный инструмент","a musical instrument","un instrument"],[52,0.504,0.493,0.54,"четыре крылатых существа","the winged creatures","les quatre êtres ailés"],[52,0.411,0.12,0.197,"синие и золотые клетки","gold and blue checks","Le damier d’or et d’azur"]],"west":[[50,0.5,0.5,0.295,"Христа в центре","Christ in the centre","Christ au centre"],[50,0.5,0.733,0.258,"архангел Михаил взвешивает души","Michael weighing souls","Michel qui pèse les âmes"]],"anne":[[31,0.516,0.314,0.44,"Анна держит на руках дочь Марию","Anne holds her daughter Mary","Anne porte sa fille Marie"],[29,0.5,0.385,0.572,"Мелхиседека","Melchizedek","Melchisédech"],[33,0.5,0.385,0.572,"Аарона","Aaron","Aaron"],[30,0.5,0.39,0.56,"Давида","David","David"],[32,0.5,0.39,0.56,"Соломона","Solomon","Salomon"]],"giants":[[34,0.5,0.29,0.444,"Лука на плечах Иеремии","Luke rides on Jeremiah","Luc est porté par Jérémie"],[35,0.5,0.29,0.444,"Матфей на Исайе","Matthew on Isaiah","Matthieu par Isaïe"],[37,0.5,0.29,0.444,"Иоанн на Иезекииле","John on Ezekiel","Jean par Ézéchiel"],[38,0.5,0.29,0.444,"Марк на Данииле","Mark on Daniel","Marc par Daniel"],[37,0.5,0.877,0.274,"Пьер де Дрё","Pierre de Dreux","Pierre de Dreux"],[36,0.5,0.287,0.46,"Мария с Младенцем","Mary and her child","la Vierge à l’Enfant"]],"b0":[[60,0.5,0.931,0.23,"пекари Шартра","bakers of Chartres","boulangers de Chartres"],[60,0.635,0.605,0.245,"сети с чудесным уловом","miraculous catch","pêche miraculeuse"],[60,0.5,0.278,0.19,"Тайной вечере","Last Supper","la Cène"]],"b1":[[61,0.5,0.922,0.28,"каноник Анри Нобле","Canon Henri Noblet","chanoine Henri Noblet"],[61,0.493,0.146,0.29,"солнцем и луной","sun and moon","soleil et de la lune"],[61,0.5,0.075,0.23,"два ангела","two angels","deux anges"]],"b2":[[62,0.487,0.212,0.2,"крестом","the cross","la croix"],[62,0.49,0.122,0.18,"душа Андрея","Andrew’s soul","l’âme d’André"],[62,0.487,0.046,0.205,"Христа на престоле","Christ in Majesty","Christ en majesté"]],"b3":[[63,0.507,0.762,0.22,"полоски свинца","Thick lead strips","Les plombs"],[63,0.214,0.871,0.19,"Тонкие штрихи","fine strokes","lignes fines"]],"b4":[[64,0.247,0.137,0.2,"Плавтилла","Plautilla","Plautille"],[64,0.539,0.136,0.2,"Павла казнят","The execution","l’exécution"],[64,0.701,0.139,0.181,"Павел возвращает покрывало","Paul is giving the veil back","Paul rend le voile"]],"b5":[[65,0.49,0.944,0.315,"меховщики и торговцы сукном","furriers and cloth merchants","fourreurs et les drapiers"],[65,0.31,0.858,0.19,"посох паломника","pilgrim’s staff","bâton de pèlerin"]],"b6":[[66,0.487,0.505,0.42,"святой Пиат с книгой","Piat stands on a pedestal, book in hand","Piat se tient sur un socle, un livre à la main"],[66,0.487,0.254,0.35,"резной балдахин","A canopy","Un dais"]],"b7":[[67,0.78,0.652,0.225,"во сне императору явился апостол Иаков","St James appears to the emperor","saint Jacques apparaît à l’empereur"],[67,0.49,0.222,0.23,"Роланд ударяет мечом о скалу","Roland strikes the rock with his sword","Roland frappe le rocher de son épée"]],"b8":[[68,0.18,0.96,0.16,"рабочие несут каменную глыбу","men carrying a stone","des hommes transportent une pierre"],[68,0.802,0.958,0.155,"их инструменты","their tools","leurs outils"],[68,0.497,0.335,0.21,"сцену крещения","the baptism","la scène du baptême"]],"b9":[[69,0.617,0.952,0.18,"Феодором вниз, к огню","Theodore down towards the flames","Théodore jusqu’aux flammes"],[69,0.531,0.149,0.22,"ангелы","angels","anges"]],"b10":[[70,0.513,0.777,0.24,"светлый узор","pale pattern","décor clair"],[70,0.516,0.622,0.3,"панель с изображением святого","panel with the saint","panneau du saint"],[70,0.23,0.662,0.2,"троих детей","three children","trois enfants"]],"b11":[[71,0.273,0.904,0.24,"урока медицины","a medical lesson","une leçon de médecine"],[71,0.559,0.825,0.22,"Ермолай крестит юного врача","Hermolaus baptises him","Hermolaüs le baptise"]],"b12":[[72,0.316,0.248,0.21,"крещения Хлодвига","baptism of Clovis","baptême de Clovis"],[72,0.5,0.324,0.27,"Королева Клотильда и Ремигий молятся","Queen Clotilde and Remigius are praying","La reine Clotilde et Rémi sont en prière"],[72,0.322,0.414,0.21,"Ремигий сидит за столом","Remigius shares a meal","Remi partage un repas"]],"b13":[[73,0.487,0.444,0.22,"два гроба","Two coffins","Deux cercueils"],[73,0.201,0.185,0.21,"путь корабля","the ship","le navire"]],"b14":[[74,0.493,0.866,0.36,"Пять нижних панелей","five panels at the foot of the window","cinq panneaux du bas"],[74,0.487,0.542,0.35,"ромба в центре","central diamond","losange central"],[74,0.289,0.1,0.2,"ребёнка, упавшего в море","a child falls into the sea","un enfant tombe à la mer"]],"b15":[[75,0.717,0.902,0.26,"статуи двух королей","statues of two kings","statues des deux rois"],[75,0.503,0.557,0.33,"маленькие арки","Small arches","des arcatures"],[75,0.72,0.767,0.24,"школьного урока чтения","first reading lesson","leçon de lecture"]],"b16":[[76,0.306,0.935,0.23,"Маргарита де Лев","Marguerite de Lèves","Marguerite de Lèves"],[76,0.492,0.84,0.22,"дракону","a dragon","un dragon"],[76,0.705,0.578,0.22,"к ней склоняется ангел","An angel leans towards her","Un ange se penche vers elle"]],"b17":[[77,0.242,0.663,0.208,"маленький крест","a small cross","une petite croix"],[77,0.636,0.3,0.21,"Ткачей","the weavers","les tisserands"],[77,0.326,0.22,0.23,"Модеста несёт еду троим узникам","Modesta takes food to three prisoners","Modeste apporte à manger à trois prisonniers"]],"b18":[[78,0.493,0.773,0.235,"кожевники Шартра","tanners of Chartres","tanneurs de Chartres"],[78,0.484,0.072,0.28,"вокруг тела Томаса уже собираются больные","the sick already gather around Thomas’s body","des malades se pressent déjà autour du corps de Thomas"],[78,0.303,0.687,0.24,"посвящают Томаса в епископы","Thomas is consecrated bishop","Thomas reçoit la consécration épiscopale"]],"b19":[[79,0.513,0.735,0.245,"центр розетки","little centres","petits motifs centraux"],[79,0.727,0.849,0.205,"веерообразные листья","fan-shaped leaves","les palmettes"]],"b20":[[80,0.224,0.946,0.195,"разрезает свой плащ надвое","cuts his cloak in two","partage son manteau"],[80,0.776,0.947,0.195,"он спит","he is asleep","il dort"],[80,0.503,0.878,0.2,"крещение Мартина","Martin baptised","baptême de Martin"]],"b21":[[81,0.291,0.122,0.215,"женщина держит светильник","a woman holds a lamp","une femme tient une lampe"],[81,0.688,0.118,0.22,"Юлиан перевозит путника","Julian ferries a traveller","Julien conduit un voyageur"],[81,0.599,0.918,0.28,"плотники и колёсники","carpenters and wheelwrights","charpentiers et des charrons"]],"b22":[[82,0.516,0.438,0.265,"Свинец точно очерчивает границы каждого кусочка","The lead outlines each piece of glass","Le plomb dessine le contour de chaque verre"]],"b23":[[83,0.743,0.847,0.22,"апостол плывёт в Индию","the apostle sails to India","l’apôtre embarque pour l’Inde"],[83,0.517,0.467,0.218,"ангел показывает ему дворец","an angel shows him the palace","un ange lui montre au ciel le palais"]],"b24":[[84,0.549,0.41,0.25,"более поздний узор","later design","composition plus tardive"],[84,0.079,0.638,0.27,"кайму по краям","narrow borders","les bordures"]],"b25":[[86,0.52,0.961,0.205,"цветной медальон","painted roundel","médaillon de Laurent"],[86,0.507,0.568,0.28,"светлых стёкол","field of pale glass","verres clairs"]],"b26":[[88,0.133,0.615,0.17,"кудрям Гавриила","Gabriel’s curls","les boucles de Gabriel"],[88,0.775,0.622,0.17,"волосам Марии","Mary’s hair","la chevelure de Marie"],[88,0.142,0.72,0.15,"ноги ангела","the angel’s feet","les pieds de Gabriel"]],"b27":[[89,0.506,0.569,0.28,"светлым узором","pale ornament","ornements clairs"],[202,0.509,0.509,0.61,"Христос на престоле","Christ sits on a throne","Le Christ en majesté"]],"b28":[[91,0.778,0.775,0.18,"знаками зодиака","the signs of the zodiac","les signes du zodiaque"],[91,0.228,0.763,0.19,"сельские работы","the work of the year","les travaux des mois"],[203,0.497,0.544,0.7,"маленькое Распятие","small Crucifixion","petite Crucifixion"]],"b29":[[93,0.675,0.932,0.18,"каноник Жоффруа Шардонель","Canon Geoffroy Chardonel","le chanoine Geoffroy Chardonel"],[94,0.5,0.456,0.34,"четырёхлистники","Four-lobed frames","Des quadrilobes"],[204,0.519,0.497,0.65,"изображением Христа","with Christ","avec le Christ"]],"blue":[[26,0.492,0.374,0.39,"Синие складки одеяния Марии","The blue folds of Mary’s robe","Les plis bleus du manteau de Marie"],[26,0.497,0.828,0.23,"пир в Кане","the wedding in Cana","aux noces de Cana"],[26,0.497,0.936,0.19,"дьявол искушает Христа","the devil tempts Christ","le diable tente le Christ"]],"desert":[[27,0.195,0.315,0.16,"два отшельника делят трапезу","two hermits share a meal","deux ermites partagent un repas"],[27,0.515,0.178,0.16,"два льва","two lions","Deux lions"],[27,0.362,0.137,0.149,"Антоний отдаёт плащ ученику","Anthony gives his cloak to a disciple","Antoine donne son manteau à un disciple"]],"b31":[[95,0.786,0.442,0.165,"виноградными гроздьями","bunches of grapes","grappes de raisin"],[95,0.192,0.436,0.17,"колосьями пшеницы","ears of wheat","épis de blé"]],"b32":[[96,0.272,0.242,0.17,"надпись FULBERTUS","the name FULBERTUS","le nom FULBERTUS"],[96,0.739,0.585,0.22,"сцен стройки","the building scenes","les scènes de chantier"]],"b33":[[97,0.596,0.219,0.198,"От листка к листку","The leaves","Les feuilles"],[97,0.364,0.902,0.18,"первой панели слева","The first panel on the left","Le premier panneau à gauche"]],"b34":[[98,0.506,0.861,0.21,"сцена воскрешения Лазаря","the raising of Lazarus","la résurrection de Lazare"],[98,0.083,0.689,0.18,"короны и геральдические лилии","Crowns and fleurs-de-lis","couronnes et des fleurs de lys"]],"b35":[[99,0.508,0.925,0.175,"сосуд с золотом","a vessel of gold","un vase rempli d’or"],[99,0.503,0.206,0.225,"за праздничным столом","a table","la table"]],"sun":[[43,0.508,0.875,0.225,"Христом и ангельскими чинами","Christ and the orders of angels","le Christ et les ordres des anges"],[43,0.919,0.515,0.115,"в правую кайму","the right border","la bordure droite"]],"b37":[[100,0.489,0.862,0.22,"погребением Христа","the burial of Christ","la mise au tombeau"]],"b38":[[101,0.497,0.925,0.18,"мясники","butchers","bouchers"],[101,0.5,0.841,0.21,"изображению Богоматери","an image of the Virgin","une image de la Vierge"],[101,0.864,0.252,0.136,"рогатым дьяволом","the horned devil","le diable cornu"]],"b39":[[102,0.497,0.915,0.21,"торговцы и аптекари","merchants and apothecaries","merciers et des apothicaires"],[102,0.494,0.698,0.175,"сидит в школе","shown at school","sur les bancs de l’école"],[102,0.753,0.862,0.18,"новорождённого купают","first bath","son premier bain"]],"b40":[[103,0.375,0.739,0.26,"членов графской семьи","members of the family","les membres de la famille"],[103,0.503,0.238,0.198,"Распятие","the Crucifixion","la Crucifixion"]],"b41":[[104,0.5,0.919,0.2,"первым сном Иосифа","Joseph’s first dream","le premier rêve de Joseph"],[104,0.492,0.794,0.2,"бросают Иосифа в яму","Joseph is thrown into a pit","Jeté dans une fosse"],[104,0.508,0.325,0.165,"общей трапезы","their shared meal","du repas"]],"shoes":[[28,0.497,0.949,0.18,"сапожную лавку","a shoemaker’s shop","une échoppe de cordonnier"],[28,0.5,0.75,0.19,"Христос принимает её душу","Christ receives her soul","le Christ recueille son âme"],[28,0.489,0.074,0.16,"корона","a crown","la couronne"]],"b43":[[105,0.503,0.877,0.21,"охоты","A hunt","Une chasse"],[105,0.686,0.572,0.178,"лодку","the boat","le bateau"]],"b44":[[106,0.489,0.802,0.21,"Разбойники","Robbers","Des brigands"],[106,0.231,0.648,0.172,"Самарянин перевязывает ему раны","A Samaritan dresses his wounds","Un Samaritain panse ses plaies"],[106,0.742,0.152,0.19,"Каин убивает Авеля","Cain kills Abel","Caïn tue Abel"]],"b45":[[107,0.503,0.738,0.215,"везут вино","A load of wine","on transporte du vin"],[107,0.489,0.532,0.19,"хранят в погребе","to the cellar","au cellier"],[107,0.492,0.308,0.21,"к алтарю для мессы","the altar for Mass","l’autel pour la messe"]],"b46":[[108,0.189,0.342,0.158,"берег Прованса","lands in Provence","débarque en Provence"],[108,0.5,0.072,0.15,"ангел раскачивает кадило","an angel swings a censer","un ange balance un encensoir"]],"b47":[[109,0.5,0.724,0.15,"ковчег обретает форму","the ark takes shape","l’arche prend forme"],[109,0.492,0.388,0.155,"Ной выпускает голубя","Noah releases a dove","Noé lâche une colombe"]],"b48":[[110,0.656,0.738,0.19,"Иоанн сидит за письмом","John sits writing","Jean écrit"],[110,0.483,0.497,0.18,"Иоанн поднимает чашу","John lifts a cup","Jean lève une coupe"],[110,0.319,0.416,0.18,"разбивают драгоценные камни","smash precious stones","brisent des pierres précieuses"]],"tree":[[41,0.494,0.898,0.23,"спящего человека","a sleeping man","un homme endormi"],[41,0.489,0.532,0.245,"сидящих царей","the seated kings","des rois assis"],[41,0.506,0.158,0.3,"Семь голубей","The seven doves","Les sept colombes"]],"life":[[40,0.222,0.918,0.18,"Ангел приходит к Марии","The angel comes to Mary","L’ange vient trouver Marie"],[40,0.508,0.232,0.217,"Въезд Христа в Иерусалим","Christ rides into Jerusalem","l’entrée du Christ à Jérusalem"],[40,0.492,0.112,0.235,"Богоматери с Младенцем","the Virgin and Child","la Vierge à l’Enfant"]],"emmaus":[[39,0.256,0.381,0.21,"тело Христа кладут в гробницу","the body of Christ is placed in the tomb","on dépose le corps du Christ au tombeau"],[39,0.756,0.106,0.205,"преломляет хлеб","breaks the bread","rompt le pain"],[39,0.25,0.648,0.2,"Иуда целует Христа","Judas kisses him","Judas embrasse Jésus"]],"b100":[[111,0.5,0.922,0.19,"корзину с хлебом","a basket of loaves","une corbeille de pains"],[111,0.51,0.493,0.215,"закрытая книга","a closed book","un livre fermé"]],"b101":[[112,0.49,0.79,0.18,"Надпись GAUFRIDVS","The letters GAUFRIDVS","L’inscription GAUFRIDVS"],[112,0.51,0.243,0.29,"ангел раскачивает точно такое же кадило","an angel swings a much larger censer","un ange balance un immense encensoir"]],"b102":[[113,0.398,0.737,0.245,"горящим кустом","the burning bush","le Buisson ardent"],[113,0.49,0.957,0.165,"благословлённый хлеб","blessed bread","le pain bénit"]],"b103":[[114,0.494,0.944,0.175,"Телёнку завязали глаза","a blindfolded calf","un veau aux yeux bandés"],[114,0.492,0.446,0.238,"царь Давид с цветущим скипетром","King David carries a sceptre in bloom","le roi David tient un sceptre fleuri"]],"b104":[[115,0.63,0.94,0.158,"скорняк","A furrier","un fourreur"],[115,0.5,0.668,0.194,"остроконечная шапочка","a pointed cap","un bonnet pointu"]],"b105":[[116,0.409,0.674,0.218,"ключи от Царства Небесного","the keys of heaven","les clés du ciel"],[116,0.495,0.14,0.269,"Камо грядеши?","Quo vadis","Quo vadis"]],"b106":[[117,0.5,0.437,0.21,"Иоанн показывает агнца","John holds a lamb","Jean présente l’agneau"],[117,0.496,0.143,0.24,"крестит Иисуса в Иордане","baptises Jesus in the Jordan","baptise Jésus dans le Jourdain"]],"b107":[[206,0.496,0.48,0.81,"будущего Людовика VIII","the future Louis VIII","le futur Louis VIII"]],"b108":[[207,0.51,0.556,0.71,"конь белый","a white horse","un cheval blanc"]],"b109":[[123,0.466,0.519,0.314,"Мартин разрезает плащ надвое","Martin cuts his cloak in two","Martin coupe son manteau en deux"],[208,0.54,0.498,0.84,"граф Шартрский Тибо VI","Count Thibault VI of Chartres","Thibault VI, comte de Chartres"]],"b110":[[124,0.55,0.853,0.25,"каноник Пьер Байяр","Canon Pierre Baillart","le chanoine Pierre Baillart"],[125,0.513,0.334,0.328,"апостола Павла","Saint Paul","saint Paul"]],"b111":[[210,0.531,0.48,0.85,"Всадника с гербом Кастилии","The knight in the rose","Le cavalier de la rose"]],"b112":[[211,0.54,0.49,0.84,"рыцарь из рода Куртене","A knight of the Courtenay family","Un chevalier de la maison de Courtenay"]],"b113":[[131,0.498,0.136,0.274,"два паломника","Two pilgrims","Deux pèlerins"],[212,0.5,0.454,0.79,"Христос поднимает руку для благословения","Christ raises his hand in blessing","le Christ lève la main pour bénir"]],"b115":[[134,0.494,0.344,0.244,"крещение Евстафия","his baptism","son baptême"],[135,0.49,0.136,0.248,"Волхвы преклоняют колени","The Magi kneel","Les mages plient le genou"]],"b116":[[137,0.563,0.128,0.249,"орифламму","the oriflamme","l’oriflamme"],[137,0.49,0.888,0.205,"родовой герб","His family arms","Ses armoiries"]],"b117":[[216,0.501,0.491,0.69,"священнику","a priest","un prêtre"],[138,0.712,0.804,0.19,"золотой чашей","a golden chalice","un calice doré"]],"b118":[[140,0.499,0.303,0.374,"Протасий и Гервасий","Protase and Gervase","Protais et Gervais"],[141,0.505,0.343,0.377,"Косма и Дамиан","Cosmas and Damian","Côme et Damien"]],"b119":[[142,0.284,0.875,0.225,"клирики","clerics","clercs"],[218,0.499,0.498,1.03,"восемь лепестков","Eight lobes","Huit lobes"]],"b120":[[144,0.508,0.907,0.205,"Пьер де Дрё","Pierre de Dreux","Pierre de Dreux"],[145,0.495,0.891,0.188,"родовой герб","His coat of arms","Ses armes"]],"b123":[[154,0.069,0.461,0.224,"На кайме","in the borders","Les bordures des deux lancettes"],[220,0.499,0.49,1.04,"маленькой розе","the little rose","la petite rose"]],"b124":[[221,0.486,0.498,0.708,"Пьер Моклерк","Pierre Mauclerc","Pierre Mauclerc"],[157,0.491,0.895,0.204,"Алиса де Туар","Alix de Thouars","Alix de Thouars"]],"b125":[[159,0.499,0.217,0.284,"Супруги обнимаются","They embrace","Ils s’embrassent"],[158,0.481,0.21,0.293,"навещает Елизавету","goes to visit Elizabeth","se rend chez Élisabeth"]],"b126":[[160,0.499,0.298,0.368,"святой Павлы и святой Моники","Paula and Monica","sainte Paule et de sainte Monique"],[223,0.507,0.488,0.72,"епископ","a bishop","l’évêque"]],"b127":[[163,0.499,0.349,0.251,"в Иерусалимский храм","the Temple in Jerusalem","au Temple de Jérusalem"],[162,0.518,0.885,0.224,"щитов с гербом Булони","The shields bearing the arms of Boulogne","Les écus aux armes de Boulogne"]],"b128":[[164,0.494,0.466,0.39,"Павла","Paul","Paul"],[165,0.49,0.439,0.392,"В руках Петра","Peter holds","Pierre tient"]],"b129":[[167,0.474,0.788,0.328,"Воин разрезает плащ надвое","A soldier cuts his cloak in two","Un soldat coupe son manteau en deux"],[226,0.499,0.503,0.77,"два дарителя из Тура","Two donors from Tours","Deux donateurs de Tours"]],"b130":[[168,0.518,0.859,0.232,"сценой мученичества","the scene of his martyrdom","son martyre"],[227,0.519,0.537,0.65,"святой Иларий","Saint Hilary","saint Hilaire"]],"b131":[[171,0.533,0.616,0.415,"Авраама","Abraham","Abraham"],[228,0.51,0.5,0.715,"пахарей из Ножана","the farmers of Nogent","les laboureurs de Nogent"]],"b132":[[229,0.496,0.478,1.174,"папа Григорий Великий","Pope Gregory the Great","le pape Grégoire le Grand"]],"george":[[24,0.501,0.797,0.289,"ангел спускается с посланием","An angel brings a message","Un ange apporte un message"],[25,0.49,0.309,0.33,"святой Георгий","George","saint Georges"]],"b134":[[173,0.497,0.315,0.388,"Епископ справа","The bishop on the right","L’évêque de droite"],[230,0.523,0.48,0.732,"святого Августина","Saint Augustine","saint Augustin"]],"b135":[[175,0.516,0.79,0.235,"менялы","the money changers","les changeurs"],[231,0.518,0.55,0.708,"Богоматерь семи даров","the Virgin of the Seven Gifts","la Vierge aux sept dons"]],"philip":[[22,0.514,0.687,0.25,"длинный свиток","A long scroll","Un long rouleau"],[23,0.527,0.807,0.277,"семья мастера","the family of Gaufridus","la famille du chaussetier Gaufridus"]],"b137":[[232,0.51,0.562,0.746,"Томаса Бекета","Thomas Becket","Thomas Becket"],[177,0.504,0.326,0.376,"святым Николаем","Saint Nicholas","saint Nicolas"]],"b138":[[179,0.501,0.279,0.271,"Мария прижимает сына к груди","Mary holds her son to her breast","Marie serre son fils contre elle"],[179,0.475,0.807,0.277,"Мария Магдалина","Mary Magdalene","Marie Madeleine"]],"b139":[[180,0.494,0.778,0.177,"железная решётка","the iron grating","le gril à gauche"],[181,0.477,0.895,0.159,"шартрским ткачам","The weavers of Chartres","Les tisserands de Chartres"]],"bakers":[[21,0.524,0.43,0.22,"узор на синем плаще","The pattern on the blue cloak","Le motif du manteau bleu"],[20,0.49,0.851,0.205,"круглые хлебы","round loaves","des pains ronds"]],"b141":[[182,0.509,0.479,0.278,"На крыше храма","On the Temple roof","Au sommet du Temple"],[183,0.472,0.786,0.293,"пророка Ионы","Jonah","prophète Jonas"]],"b142":[[185,0.5,0.317,0.353,"Марии в синем","Mary in blue","Marie vêtue de bleu"],[184,0.498,0.822,0.237,"епископа Шартра","the bishop of Chartres","l’évêque de Chartres"]]};
+ let chosen=null,mag=1,gaze=[0,0];
+ const contacts=new Map();
+ function clearTouch(){drag=null;contacts.clear()}
+ function markDetail(pin){
+  chosen=pin;
+  for(const node of article.querySelectorAll('.glassDetail'))node.setAttribute('aria-pressed',String(node.pin===pin))
+ }
+ function keepInView(){
+  const target=article.querySelector('.glassDetail[aria-pressed=true]');
+  if(!target||!read||closing)return;
+  const a=article.getBoundingClientRect(),b=target.getBoundingClientRect();
+  if(b.top<a.top+10||b.bottom>a.bottom-13)article.scrollTop+=b.top-a.top-(a.height-b.height)*.48
+ }
+ function passages(item){
+  const words=details[item.key]||[],field=locale==='ru'?4:locale==='en'?5:6;
+  const texts=[item.first,item.last,item.note].map(t=>locale==='ru'?t:(locale==='fr'?french:english)[t]||t);
+  const used=new Set();
+  article.querySelectorAll('p').forEach((el,j)=>{
+   el.classList.add('storyText');
+   const str=texts[j],low=str.toLowerCase(),pieces=[];
+   for(const pin of words){
+    if(used.has(pin))continue;
+    const label=pin[field],pos=low.indexOf(label.toLowerCase());
+    if(pos>-1)pieces.push({pos,pin,len:label.length})
+   }
+   const nodes=[];let end=0;
+   for(const {pos,pin,len} of pieces.sort((a,b)=>a.pos-b.pos)){
+    if(pos<end)continue;
+    used.add(pin);
+    nodes.push(str.slice(end,pos));
+    const b=document.createElement('span');
+    b.className='glassDetail';b.pin=pin;b.setAttribute('role','button');b.tabIndex=0;
+    b.setAttribute('aria-pressed',String(pin===chosen));b.setAttribute('aria-controls','church');
+    b.textContent=str.slice(pos,pos+len);
+    b.setAttribute('aria-label',phrase('Show detail: ','Voir le détail : ','Показать фрагмент «')+b.textContent+(locale==='ru'?'»':''));
+    b.onclick=()=>inspectDetail(pin);
+    b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)inspectDetail(pin)}};
+    nodes.push(b);end=pos+len
+   }
+   nodes.push(str.slice(end));el.replaceChildren(...nodes)
+  })
+ }
+ document.addEventListener('chartresLanguage',()=>{
+  if(!read||!entry)return;
+  const fraction=article.scrollTop/Math.max(1,article.scrollHeight-article.clientHeight);
+  passages(entry);article.scrollTop=fraction*Math.max(0,article.scrollHeight-article.clientHeight);keepInView()
+ });
+ function locate(pin){
+  const [id,u,v,span]=pin,g=draw.panes.find(a=>a.mat===id);
+  if(!g)return false;
+  const [x,y,z,a,,fov]=view.dest,eye=z+pavement(x)*Math.max(0,1-z/18);
+  const [A,B,D,E]=g.corners;
+  const xyz=A.map((q,i)=>u+v>=1?q+(B[i]-q)*u+(D[i]-B[i])*(1-v):q+(E[i]-q)*(1-v)+(D[i]-E[i])*u);
+  const dx=xyz[0]-nefX(x),dy=xyz[1]-nefY(y),depth=dx*C(a)+dy*S(a);
+  if(depth<=.1)return false;
+  const px=h/(2*Math.tan(fov*.5)*(w/h<.82?1.14:1)*depth);
+  gaze=[(-S(a)*dx+C(a)*dy)*px/view.width,(eye-xyz[2])*px/view.height];
+  mag=clamp(Math.min(view.frameH,view.frameW*.96)/(span*g.h*px),1.45,26);
+  return true
+ }
+ function inspectDetail(pin){
+  if(!read||closing||!leaf.classList.contains('landed'))return;
+  if(pin===chosen){zoomIn(false);return}
+  if(!locate(pin))return;
+  clearTouch();markDetail(pin);miniZoom=true;zoomLabel();keepInView();
+  draw.detail(pin[0],update);
+  const {p,shifts}=closeView();flightTo(p,[],shifts,620)
+ }
  function closeView(){
   let p=view.dest.slice(),shifts=view.shifts.slice();
   if(miniZoom){
-   const zoom=focus.mat>=50&&focus.mat<53?2.72:focus.mat===26?3.5:focus.mat>=29&&focus.mat<=38?3.3:2.95;
-   p[5]=2*Math.atan(Math.tan(p[5]/2)/zoom);
-   const maxX=Math.max(0,(view.width*zoom-view.frameW*.7)/2);
-   const maxY=Math.max(0,(view.height*zoom-view.frameH*.78)/2);
-   shifts[0]-=clamp(gaze[0]*view.width*zoom,-maxX,maxX)*2/w;
-   shifts[1]+=clamp(gaze[1]*view.height*zoom,-maxY,maxY)*2/h
+   p[5]=2*Math.atan(Math.tan(p[5]/2)/mag);
+   shifts[0]-=gaze[0]*view.width*mag*2/w;
+   shifts[1]+=gaze[1]*view.height*mag*2/h
   }
   return {p,shifts}
  }
+ function centre(){return [(1+view.shifts[0])*w*.5,(1-view.shifts[1])*h*.5]}
  function zoomIn(value,point){
-  if(!read||motion||closing||value===miniZoom)return;
-  miniZoom=value??!miniZoom;zoomLabel();
-  const centre=[(1+view.shifts[0])*w*.5,(1-view.shifts[1])*h*.5];
-  gaze=point?[clamp((point[0]-centre[0])/view.width,-.49,.49),clamp((point[1]-centre[1])/view.height,-.49,.49)]
-    :[0,entry.key==='blue'?-.265:focus.mat<29?-.14:entry.bay===130?-.18:0];
-  const {p,shifts}=closeView();flightTo(p,[],shifts,540)
+  if(!read||closing||!leaf.classList.contains('landed')||value===miniZoom)return;
+  clearTouch();markDetail(null);miniZoom=value??!miniZoom;zoomLabel();
+  mag=!miniZoom?1:focus.mat>=50&&focus.mat<53?2.72:focus.mat===26?3.5:focus.mat>=29&&focus.mat<=38?3.3:2.95;
+  const [cx,cy]=centre();
+  gaze=!miniZoom?[0,0]:point?[clamp((point[0]-cx)/view.width,-.49,.49),clamp((point[1]-cy)/view.height,-.49,.49)]
+   :[0,entry.key==='blue'?-.265:focus.mat<29?-.14:entry.bay===130?-.18:0];
+  const {p,shifts}=closeView();flightTo(p,[],shifts,490);
+  if(!miniZoom)draw.detail(focus.mat,update)
+ }
+ function touchStart(allow){
+  const [a,b]=contacts.values();
+  if(!a){drag=null;return}
+  drag={x:b?(a[0]+b[0])/2:a[0],y:b?(a[1]+b[1])/2:a[1],g:gaze.slice(),mag,
+   d:b?Math.max(12,Math.hypot(a[0]-b[0],a[1]-b[1])):0,moved:!!b||!allow}
+ }
+ function dragGlass(){
+  const [a,b]=contacts.values();
+  let x=b?(a[0]+b[0])/2:a[0],y=b?(a[1]+b[1])/2:a[1];
+  if(!drag.moved&&Math.hypot(x-drag.x,y-drag.y)<6)return;
+  drag.moved=true;
+  if(!b&&!miniZoom)return;
+  if(b)mag=clamp(drag.mag*Math.hypot(a[0]-b[0],a[1]-b[1])/drag.d,1,26);
+  const [cx,cy]=centre();
+  if(chosen)markDetail(null);
+  gaze=mag<=1?[0,0]:[clamp(drag.g[0]+((drag.x-cx)/drag.mag-(x-cx)/mag)/view.width,-.51,.51),
+   clamp(drag.g[1]+((drag.y-cy)/drag.mag-(y-cy)/mag)/view.height,-.51,.51)];
+  if(miniZoom!==(mag>1)){miniZoom=mag>1;zoomLabel();if(!miniZoom)draw.detail(focus.mat,update)}
+  const frame=closeView();cam=frame.p;goals=cam.slice();[ox,oy]=frame.shifts;changed=true;update()
  }
  function resized(){
   hide();
   if(!read||closing||view.viewport===w+'x'+h)return;
   const wasZoom=miniZoom;
-  orient();motion=null;drag=null;miniZoom=wasZoom;zoomLabel();
+  orient();motion=null;clearTouch();miniZoom=wasZoom;if(chosen){locate(chosen);keepInView()}zoomLabel();
   const {p,shifts}=closeView();cam=p;goals=cam.slice();[ox,oy]=shifts;leaf.classList.add('landed')
  }
  homeBtn.onclick=backTo;
  $('#glassPrev').onclick=()=>flip(-1);$('#glassNext').onclick=()=>flip(1);examine.onclick=()=>zoomIn();
  function key(e){
   if(!read)return false;
-  if(e.key==='Escape'){e.preventDefault();backTo()}
+  if(e.key==='Escape'){e.preventDefault();if(miniZoom&&!closing)zoomIn(false);else backTo()}
   else if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();if(!e.repeat)flip(e.key==='ArrowRight'?1:-1)}
   else if(['+','=','-'].includes(e.key)){e.preventDefault();zoomIn(e.key!=='-')}
   else if(!e.target.closest('article,button,a')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zoomIn()}
@@ -9428,23 +9636,22 @@ const tour=(()=>{
    return true
   }
   if(e.type==='pointerdown'){
-   if(!motion){screen.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,g:gaze.slice(),id:e.pointerId}}
-  }else if(drag&&e.pointerId===drag.id){
-   let dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-   if(Math.hypot(dx,dy)>6)drag.moved=true;
-   if(e.type==='pointermove'&&drag.moved&&miniZoom){
-    const mag=Math.tan(view.dest[5]/2)/Math.tan(cam[5]/2);
-    gaze=[clamp(drag.g[0]-dx/(mag*view.width),-.5,.5),clamp(drag.g[1]-dy/(mag*view.height),-.5,.5)];
-    [ox,oy]=closeView().shifts;changed=true;update()
+   if(!motion&&contacts.size<2&&e.button===0){
+    screen.setPointerCapture(e.pointerId);contacts.set(e.pointerId,[e.clientX,e.clientY]);touchStart(true)
    }
-   if(e.type!=='pointermove'){
-    let click=e.type==='pointerup'&&!drag.moved;drag=null;if(click)zoomIn(undefined,[e.clientX,e.clientY])
+  }else if(drag&&contacts.has(e.pointerId)){
+   if(e.type==='pointermove'){
+    contacts.set(e.pointerId,[e.clientX,e.clientY]);dragGlass()
+   }else{
+    const click=e.type==='pointerup'&&!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7;
+    contacts.delete(e.pointerId);touchStart(false);
+    if(click)zoomIn(undefined,[e.clientX,e.clientY])
    }
   }
   return true
  }
 function mark(fast){
-  if(read||crossing||!draw||!live||route||meridian||flight||pointers.size||held.size||ink>.001||pinned||pressed){hide();return}
+  if(read||crossing||!draw||!live||route||meridian||flight||stick||pointers.size||held.size||ink>.001||pinned||pressed){hide();return}
   let stamp=cam.join(';')+'/'+w+'/'+h;
   if(stamp===restKey)return;
   if(fast){hide();return}
@@ -9468,6 +9675,7 @@ function mark(fast){
    }
    x=((where%W)+.5)*w/W;y=(Math.floor(where/W)+.5)*h/H;
    if(x<28||y<85||y>h-(layer.classList.contains('studying')?155:118)||x>w-62)continue;
+   if(pad.offsetWidth&&y>h-221&&(x<147||x>w-122))continue;
    const rose=pane.mat>=50&&pane.mat<53;
    const priority=(rose?3.5:1)*(pane.mat===26?1.13:1)*Math.sqrt(s.N)*(1-Math.abs(y/h-.48)*.8);
    candidates.push({x,y,pane,a,priority})
@@ -9514,7 +9722,7 @@ function mark(fast){
  }
  function down(e){
   tap=null;
-  if(read||route||crossing||flight||meridian||ink>.01||pointers.size||!draw||e.button!==0||e.shiftKey)return;
+  if(read||route||crossing||flight||meridian||ink>.01||stick||pointers.size||!draw||e.button!==0||e.shiftKey)return;
   tap={x:e.clientX,y:e.clientY,id:e.pointerId,loc:stops.find(b=>b.getAttribute('aria-current')==='true')}
  }
  function movePointer(e){
@@ -9533,7 +9741,7 @@ function mark(fast){
   }
   if(!crossing&&!read&&!route)update()
  }
- return {get showing(){return !!read},get lens(){return {pxShift:ox,pyShift:oy}},mark,open,openLinkedWindow,animate,key,finish,backTo,hide,down,movePointer,release,pointer,resized,directory}
+ return {get showing(){return !!read},get lens(){return {pxShift:ox,pyShift:oy}},clearTouch,mark,open,openLinkedWindow,animate,key,finish,backTo,hide,down,movePointer,release,pointer,resized,directory}
  })();
 
  function paint(fast){
@@ -9574,7 +9782,7 @@ function mark(fast){
  function message(on=true){
   clearTimeout(help);tip.classList.toggle('wake',on);layer.classList.toggle('hints',on);
   if(!on)return;
-  tip.textContent=matchMedia('(pointer:coarse)').matches?'Коснись витража, чтобы прочитать его историю':'Нажми на витраж, чтобы прочитать его историю';
+  tip.textContent=matchMedia('(any-pointer:coarse)').matches?phrase('Drag to look around. Use the pad to walk. Tap a window to read its story.','Glissez pour regarder, déplacez-vous avec le disque. Touchez un vitrail pour lire son histoire.','Веди пальцем, чтобы осмотреться. Тяни джойстик, чтобы идти. Нажми на витраж, чтобы прочитать историю.'):'Нажми на витраж, чтобы прочитать его историю';
   if(crossing)tip.textContent='Тяни, чтобы повернуть собор  ·  Колесо или щипок — приближение';
   help=setTimeout(()=>message(false),5900)
  }
@@ -9616,6 +9824,65 @@ function mark(fast){
   p[2]=clamp(p[2],height,31.7);
   p[4]=clamp(p[4],-1.568,1.568);p[5]=clamp(p[5],.284,1.62);return p
  }
+ const pad=$('#walkPad'),thumb=pad.querySelector('i');
+ let stick=null,pair=null;
+ function stopWalking(){
+  stick=null;pad.classList.remove('walking');thumb.style.transform='';
+ }
+ function steer(e){
+  if(e.pointerId!==stick?.id)return;
+  const r=pad.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
+  const length=Math.hypot(dx,dy),radius=r.width*.31,ratio=clamp((length-4)/(radius-4),0,1)/Math.max(1,length);
+  stick.f=-dy*ratio;stick.l=dx*ratio;if(length>6)stick.moved=true;
+  thumb.style.transform='translate('+stick.l*radius+'px,'+-stick.f*radius+'px)';
+  update()
+ }
+ function walk(distance){
+  if(!stick||!live||crossing||!draw||route||gallery.showing||flight)return false;
+  const {f,l}=stick,a=goals[3];
+  if(!f&&!l)return false;
+  goals[0]+=(C(a)*f-S(a)*l)*distance;goals[1]+=(S(a)*f+C(a)*l)*distance;
+  limit(goals);return true
+ }
+ pad.onpointerdown=e=>{
+  if(stick||!draw||!live||route||crossing||gallery.showing||e.button!==0)return;
+  e.preventDefault();interrupt();pad.setPointerCapture(e.pointerId);
+  stick={id:e.pointerId,f:0,l:0,start:performance.now()};
+  pad.classList.add('walking');steer(e)
+ };
+ pad.onpointermove=steer;
+ pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{
+  if(!stick||e.pointerId!==stick.id)return;
+  const heldFor=(performance.now()-stick.start)/1000;
+  if(e.type==='pointerup'&&heldFor<.24&&!stick.moved){stick.f=1;walk(1.25)}
+  else if(e.type==='pointerup'&&heldFor<.16)walk((.16-heldFor)*6.8);
+  stopWalking();update()
+ };
+ pad.onclick=e=>{
+  if(e.detail||!live||!draw||route||crossing||gallery.showing)return;
+  interrupt();stick={f:1,l:0};walk(1.3);stopWalking();update()
+ };
+ pad.oncontextmenu=e=>e.preventDefault();
+ function pairState(){
+  const [a,b]=pointers.values();
+  return {x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,d:Math.max(12,Math.hypot(a[0]-b[0],a[1]-b[1]))}
+ }
+ function twoFingers(){
+  const point=pairState();
+  if(!pair){pair=point;return}
+  const dx=point.x-pair.x,dy=point.y-pair.y,z=point.d-pair.d;
+  if(!pair.mode){
+   if(Math.max(Math.abs(z),Math.hypot(dx,dy))<7)return;
+   pair.mode=Math.abs(z)>Math.hypot(dx,dy)*1.15?'zoom':'pan'
+  }
+  if(pair.mode==='zoom'){
+   if(crossing)skyZoom(pair.d/point.d);
+   else {goals[5]=clamp(goals[5]*pair.d/point.d,.284,1.62);update()}
+  }else if(crossing?.history)panSite(dx,dy);
+  else if(!crossing)move(-dy*.036,dx*.026);
+  pair={...point,mode:pair.mode}
+ }
+
  function move(f,l=0,z=0){
   if(crossing)return;
   let a=goals[3],b=goals[4];
@@ -9623,6 +9890,7 @@ function mark(fast){
   limit(goals);update()
  }
  function stop(){
+  stopWalking();pair=null;
   pointers.clear();held.clear();clearTimeout(refresh);clearTimeout(loiter);cancelAnimationFrame(raf);raf=prev=0;flight=null
  }
  function step(now){
@@ -9656,6 +9924,7 @@ function mark(fast){
    cam=p[j].map((v,i)=>i>=3?p[0][i]+(goals[i]-p[0][i])*dist:v+(p[j+1][i]-v)*t/flight.lengths[j]);
    if(u>=1){flight=null;cam=goals.slice()}else moving=true
   }else{
+   if(stick&&walk(dt*7.6))moving=true;
    if(held.size){
     const val=(a,b)=>Number(held.has(a)||held.has(b));
     let f=val('KeyW','ArrowUp')-val('KeyS','ArrowDown'),l=val('KeyD','ArrowRight')-val('KeyA','ArrowLeft');
@@ -9766,7 +10035,8 @@ function mark(fast){
   if(route){screen.focus({preventScroll:true});togglePass();return}
   if(!draw||pointers.size>=2||crossing?.speed)return;
   screen.focus({preventScroll:true});screen.setPointerCapture(e.pointerId);
-  pointers.set(e.pointerId,[e.clientX,e.clientY]);interrupt()
+  pointers.set(e.pointerId,[e.clientX,e.clientY]);interrupt();
+  if(pointers.size===2)pair=pairState()
  };
  screen.onpointermove=e=>{
   if(gallery.pointer(e))return;gallery.movePointer(e);
@@ -9774,18 +10044,15 @@ function mark(fast){
   let dx=e.clientX-p[0],dy=e.clientY-p[1];
   if(crossing?.speed)return;
   if(pointers.size===2){
-   let q=[...pointers.values()].find(x=>p!==x);
-   let a=Math.hypot(q[0]-p[0],q[1]-p[1]),b=Math.hypot(q[0]-e.clientX,q[1]-e.clientY);
-   if(a>15&&b>15){if(crossing)skyZoom(a/b);else goals[5]*=a/b}
-   if(crossing?.history)panSite(dx*.5,dy*.5);else move(-dy*.02,dx*.015)
+   p[0]=e.clientX;p[1]=e.clientY;twoFingers()
   }else if(crossing?.history&&(e.shiftKey||e.buttons===2))panSite(dx,dy);else if(crossing){if(crossing.history)manualView();let t=crossing.target;t[0]-=dx*.006;t[1]=clamp(t[1]+dy*.004,crossing.history?.04:-.142,1.39);update()}else if(e.shiftKey||e.buttons===2)move(0,-dx*.031,dy*.031);
   else{
-   let k=Math.min(.006,goals[5]*1.63/h);
+   let k=e.pointerType==='touch'?Math.min(.0082,goals[5]*1.68/Math.min(h,Math.max(w,295))):Math.min(.006,goals[5]*1.63/h);
    goals[3]-=dx*k;goals[4]+=dy*k;limit(goals);update()
   }
   p[0]=e.clientX;p[1]=e.clientY
  };
- screen.onpointerup=screen.onpointercancel=screen.onlostpointercapture=e=>{if(gallery.pointer(e))return;pointers.delete(e.pointerId);gallery.release(e);if(crossing?.history)update()};
+ screen.onpointerup=screen.onpointercancel=screen.onlostpointercapture=e=>{if(gallery.pointer(e))return;if(pointers.delete(e.pointerId))pair=null;gallery.release(e);if(crossing?.history)update()};
  screen.oncontextmenu=e=>e.preventDefault();
  screen.ondblclick=e=>{
   if(gallery.showing)return;
@@ -9838,8 +10105,9 @@ function mark(fast){
   }
  });
  document.addEventListener('keyup',e=>{held.delete(e.code);if(e.code==='KeyX'&&pressed){pressed=false;setInk()}});
- window.addEventListener('blur',()=>{held.clear();pointers.clear();if(pressed){pressed=false;setInk()}});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&live){prev=0;update()}});
+ function releaseHands(){held.clear();pointers.clear();pair=null;stopWalking();gallery.clearTouch();if(pressed){pressed=false;setInk()}}
+ window.addEventListener('blur',releaseHands);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseHands();else if(live){prev=0;update()}});
  window.addEventListener('resize',()=>{if(live){requestAnimationFrame(()=>{if(!live)return;gallery.resized();changed=true;update()})}});
  screen.addEventListener('webglcontextlost',e=>{e.preventDefault();gallery.finish(false);gallery.hide();if(route)endPass(false);stop();issue('Context lost')});
  screen.addEventListener('webglcontextrestored',()=>{if(live)try{draw=churchGL(screen);layer.classList.remove('unsupported');err.hidden=true;update()}catch(e){issue(e)}});
@@ -10523,7 +10791,7 @@ function previewSection(p,v){
  $('#helpBook').onclick=()=>{
   guide.innerHTML='<strong>Как осмотреть собор</strong>';
   const manual={
-   interior:[['Осмотреться','Тяни мышью или веди пальцем. Колесо и клавиши WASD двигают камеру, E и Q меняют высоту. На телефоне двигайся двумя пальцами.'],['Витражи','Нажми на стекло или подпись. Ещё одно нажатие увеличит детали. Стрелки переключают окна, Esc вернёт тебя на место.'],['Свет и каркас','Солнце открывает выбор даты и времени. Удерживай X, чтобы увидеть конструкцию. Значок арки вверху справа открывает разрез нефа.']],
+   interior:[['Осмотреться',matchMedia('(any-pointer:coarse)').matches?phrase('Drag to look around. Move the pad with your other thumb to walk. Pinch to zoom. The arrows on the right change your height.','Glissez pour regarder autour de vous. Avec l’autre pouce, faites glisser le disque pour vous déplacer. Pincez pour zoomer. Les flèches à droite règlent la hauteur.','Проведи пальцем по экрану, чтобы осмотреться. Другим пальцем тяни джойстик в сторону движения. Разведи два пальца, чтобы приблизиться. Стрелки справа меняют высоту.'):phrase('Drag to look around. Move with the wheel or WASD. E and Q change your height.','Glissez pour regarder autour de vous. Avancez avec la molette ou les touches WASD. E et Q règlent la hauteur.','Тяни мышью, чтобы осмотреться. Колесо и клавиши WASD двигают камеру, E и Q меняют высоту.')],['Витражи',phrase('Select a window or its name. Tap an underlined phrase to see the detail, then tap it again to see the whole window.','Touchez un vitrail ou son nom. Touchez un passage souligné pour voir le détail, puis une seconde fois pour retrouver la vue d’ensemble.','Нажми на витраж или его название. Коснись подчёркнутых слов в рассказе, чтобы увидеть фрагмент. Нажми ещё раз, чтобы увидеть витраж целиком.')],['Свет и каркас','Солнце открывает выбор даты и времени. Удерживай X, чтобы увидеть конструкцию. Значок арки вверху справа открывает разрез нефа.']],
    centuries:[['Переход по годам','Выбери дату или открой все этапы. Пробел запускает или останавливает показ. Стрелки переключают этапы.'],['Осмотр','Тяни для поворота. Колесо или щипок меняет масштаб. Нажми на выноску для крупного плана.'],['1217 год','В фильме «От стройки к нефу» за 28 секунд ты увидишь, как мастера ставят замковый камень, и спустишься сквозь свод в современный собор.']]
   };
   if(manual[mode])for(let [n,d] of manual[mode])guide.insertAdjacentHTML('beforeend','<p><b>'+n+'</b>'+d+'</p>');
@@ -10563,6 +10831,23 @@ function previewSection(p,v){
    if(u.href!==location.href)history.replaceState(null,'',u.href)
   }catch{}
  }
+ // Match the native browser edges to the active scene, including direct links.
+ const chromeColor=document.querySelector('meta[name="theme-color"]');
+ function pageEdges(){
+  if(!room.classList.contains('on')&&!root.dataset.scene&&root.style.getPropertyValue('--scene-edge'))return;
+  const indoor=room.classList.contains('on'),paper=room.matches('.drawing,.chronicle,.onPaper');
+  const cover=document.querySelector('#frontispiece:not([hidden]):not(.liveTitle)');
+  const dark=!cover&&(indoor?!paper:head.classList.contains('dark'));
+  const shade=cover?'#eef0f4':indoor&&room.classList.contains('reading')?'#19171d':dark?'#241d1c':indoor&&paper?'#f2ede1':'#e6e9ec';
+  if(chromeColor.content===shade&&root.style.getPropertyValue('--scene-edge')&&root.style.colorScheme===(dark?'dark':'light'))return;
+  root.style.setProperty('--scene-edge',shade);chromeColor.content=shade;
+  root.style.colorScheme=dark?'dark':'light'
+ }
+ const edgeObserver=new MutationObserver(pageEdges);
+ for(let el of [room,head,root])edgeObserver.observe(el,{attributes:true,attributeFilter:['class','hidden','data-scene']});
+ edgeObserver.observe(document.body,{childList:true});
+ pageEdges();
+
  function sync(){
   const active=tour.active, inHistory=room.classList.contains('chronicle');
   let id=active?inHistory?'centuries':'interior':t===74?'360':'film';
