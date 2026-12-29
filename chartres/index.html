@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" class="vitrail"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chartres · The Geometry of Faith</title>
 <meta name="author" content="Anna Demeshko">
@@ -15,7 +15,43 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23175689'/%3E%3Cg fill='none' stroke='%23a5d9ff' stroke-width='1.3'%3E%3Ccircle cx='16' cy='16' r='11'/%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Cpath d='M16 5v7m0 8v7M5 16h7m8 0h7M8 8l5 5m6 6 5 5M8 24l5-5m6-6 5-5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="assets/prata-latin-8585ed0b10.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/manrope-latin-8bd97e6bbb.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#eef0f4">
+<meta name="theme-color" content="#040507">
+<script>
+// Begin loading the matching pair while the drawing and fonts are parsed.
+const cathedralLight=(()=>{
+ const assets={
+ "wide": [
+  "assets/nocturne-wide-bc6abef676.webp",
+  "assets/vitrail-wide-efbbb7c7da.webp"
+ ],
+ "tall": [
+  "assets/nocturne-tall-ac35c576a9.webp",
+  "assets/vitrail-tall-cdd1770070.webp"
+ ],
+ "book": [
+  "assets/nocturne-book-796a1a30bd.webp",
+  "assets/vitrail-book-71974e9b1f.webp"
+ ]
+};
+ const cache=new Map();
+ function request(aspect){
+  const key=aspect<.696?'tall':aspect<1.225?'book':'wide';
+  if(!cache.has(key)){
+   const pair={images:[],key,ready:false};
+   pair.promise=Promise.all(assets[key].map(async (url,index)=>{
+    const im=new Image();im.decoding='async';im.fetchPriority='high';
+    im.src=url;
+    try{await im.decode()}catch{if(!im.naturalWidth)return}
+    pair.images[index]=im
+   })).then(()=>{pair.ready=true});
+   cache.set(key,pair)
+  }
+  return cache.get(key)
+ }
+ request(innerWidth/innerHeight);
+ return request
+})();
+</script>
 <script type="text/javascript">
 (()=>{
  const q=new URLSearchParams(location.search);
@@ -24,11 +60,7 @@
  root.lang=['en','ru','fr'].includes(requested)?requested:'en';
  root.classList.add('language-pending');
  window.addEventListener('load',()=>root.classList.remove('language-pending'),{once:true});
- if(q.get('view')==='interior'||location.hash==='#inside'&&!q.has('view')){
-  const shade=q.has('glass')?'#19171d':'#0a1a2c';
-  document.documentElement.style.setProperty('--scene-edge',shade);
-  document.querySelector('meta[name=theme-color]').content=shade
- }
+ root.style.setProperty('--scene-edge','#040507');root.style.colorScheme='dark'
 })();
 </script>
 <style>
@@ -3719,6 +3751,90 @@ html body dialog#notes .readingMatter p,html body #sanctuary .glassLeaf article 
 }
 
 @media(max-width:350px){html body #notes #artistPane h3{font-size:20px}}
+
+html.vitrail,html.vitrail body{background:#040507;color-scheme:dark;--snow:#f4f3ef;--milk:#eeeae4;--silver:#d2d3d5;--faint:#a5adb7}
+html.vitrail{
+ --night-glass:linear-gradient(126deg,rgba(212,224,255,.056),rgba(226,233,251,.019) 62%,rgba(226,231,247,.035));
+ --night-rim:inset 0 1px 0 #f6f7ff20,inset 0 0 0 1px #e4ecff0a,0 6px 22px #0001;
+ --opal:var(--night-glass);--opal-edge:var(--night-rim);--mist:rgb(10 13 17/.40);--mist-edge:var(--night-rim);
+ --veil:linear-gradient(132deg,#ffffff06,#fff0),rgb(9 11 15/.58);
+ --frost:blur(19px) saturate(115%);--frost-sheet:blur(29px) saturate(120%);
+ --blue-light:#c2d8fa;--blue-ink:#bbcfe8;--lit:#ffffff19;--neutral-ink:#ecebe8;--neutral-muted:#bec6cf;
+ --coal:#ebeae6;--char:#eaeae7;--soft:#b8c2ce;--accent:#bbd1e8;--note:#bed1e9;
+ --hover-wash:#ffffff0f;--hover-text:#e7f2ff;--down-wash:#ffffff1a;--ring:#bcd8ff
+}
+html.vitrail body #folio{background:#040507;--ink:#f4f3ef!important;--accent:#bed2ec!important;color:#eee;}
+html.vitrail body #frontispiece:not(.liveTitle){background:#050609}
+html.vitrail body #frontispiece .letterpress{color:#f7f5ef}
+html.vitrail body #frontispiece .edition{color:#d8dce2}
+html.vitrail body #frontispiece .lead{bottom:max(9.5vh,calc(14px + env(safe-area-inset-bottom)));color:#c6cdd6}
+html.vitrail body #mast,html.vitrail body #mast #contents,html.vitrail body #folio #actions,html.vitrail body #filmCue,
+html.vitrail body #folio footer,html.vitrail body #folio #viewer,html.vitrail body #folio #orbitZoom,
+html.vitrail body #sanctuary.chronicle #annals,html.vitrail body #sanctuary.chronicle #annals #scale{color:var(--milk);text-shadow:none;--mark:#f3f5fc}
+html.vitrail body #mast :is(#routes,#tools),html.vitrail body #folio :is(footer,#viewer):before,
+html.vitrail body #sanctuary.chronicle #scale:before,html.vitrail body #sanctuary.chronicle .flightControls,html.vitrail body #folio #orbitZoom{
+ background:var(--night-glass);box-shadow:var(--night-rim);border:0;
+ -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)
+}
+html.vitrail body #mast #routes button[data-visit][aria-current],
+html.vitrail body #folio.explore #viewer button#inside,
+html.vitrail body #sanctuary .aisleBottom .places button[aria-current=true]{
+ color:#fbfbfa;background:rgb(238 244 255/.105);box-shadow:inset 0 1px 0 #ffffff17,0 1px 5px #0001
+}
+html.vitrail body #folio #caption,html.vitrail body #folio #caption.exterior{color:#ebe8e3}
+html.vitrail body #folio #caption :is(#capno,#place){color:#adb8c8}
+html.vitrail body #folio #actions button{color:#e0e5e9;font-weight:450}
+html.vitrail body #folio #actions button:hover{color:white}
+html.vitrail body #folioDetail #zoomPaper.engraved{filter:none}
+html.vitrail body #sanctuary.chronicle #annals #leaf{
+ background:linear-gradient(127deg,#f3f6ff0b,#fff1 170%),rgba(6,9,15,.20);box-shadow:var(--night-rim);color:var(--snow);--lit:#ffffff1b
+}
+html.vitrail body #sanctuary.chronicle #annals #leaf #date23 :is(#anno,#eraName){color:#f1eee8}
+html.vitrail body #sanctuary.chronicle #annals #leaf #inscription23 #eraText{color:#c7ccd4}
+html.vitrail body #sanctuary.chronicle #annals #leaf #lookCloser button{background:#ffffff09;box-shadow:var(--night-rim);color:#e4ebf3}
+html.vitrail body #sanctuary.chronicle #annals #leaf #lookCloser button[aria-pressed=true]{background:#ffffff19}
+html.vitrail body #sanctuary.chronicle #annals #leaf.hasFilm #reenter{border-color:#ffffff14;color:#e5e9ed}
+html.vitrail body #sanctuary.chronicle #annals #leaf.hasFilm #reenter i{background:#ffffff1c;color:white}
+html.vitrail body #sanctuary.chronicle #annals #scale :is(button,time,#leafNo,#stageList){color:#d2d6dc;text-shadow:none}
+html.vitrail body #sanctuary.chronicle #annals #scale #rule #minor{border-color:#cdd7e146}
+html.vitrail body #sanctuary.chronicle #annals #scale #rule #yearStops button:before{background:#becfe682}
+html.vitrail body #sanctuary.chronicle #annals #scale #rule #yearStops button[aria-current=true]{color:white}
+html.vitrail body #sanctuary.chronicle #annals #callouts,html.vitrail body #sanctuary.chronicle #annals #callouts button{color:#eeeae5;text-shadow:0 1px 5px #030509da}
+html.vitrail body #sanctuary.chronicle #annals #callouts>svg{color:#a7b3c2;stroke:currentColor;filter:drop-shadow(0 1px 2px #05070a)}
+html.vitrail body #sanctuary.chronicle #annals #callouts .crosshair:before{border-color:#dbe4f3;background:transparent}
+html.vitrail[data-scene=interior] body #mast :is(#routes,#tools),
+html.vitrail body #sanctuary:not(.chronicle) .aisleBottom,html.vitrail body #sanctuary:not(.chronicle) .flightControls{
+ background:linear-gradient(125deg,#ffffff09,transparent),rgb(8 11 16/.28);box-shadow:var(--night-rim)
+}
+html.vitrail body #mast.dark #contents{text-shadow:0 1px 6px #0009}
+@media(max-aspect-ratio:4/5){html.vitrail body #frontispiece .lead{bottom:24vh;font-size:clamp(15px,4vw,20px)}}
+@media(max-height:630px) and (orientation:landscape){html.vitrail body #frontispiece .lead{bottom:5vh}}
+/* Keep bottom controls clear of the safe-area fade and bright roofs. */
+html.vitrail body #folio:not(.explore)>footer{z-index:2}
+html.vitrail body #folio.explore #orbitZoom,
+html.vitrail body #folio.explore #viewer:before,
+html.vitrail body:has(#folio.explore[aria-hidden="false"]) #mast :is(#routes,#tools){
+ background:var(--night-glass),rgb(7 10 16/.47)
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ html.vitrail{--night-glass:#14171d;--veil:#101317}
+ html.vitrail body #sanctuary.chronicle #annals #leaf{background:#15181d}
+}
+
+@keyframes windowTravel{
+ from{transform:translate3d(-1.43%,-.665%,0) rotate(-.21deg) scale(1.039)}
+ to{transform:translate3d(1.43%,.665%,0) rotate(.21deg) scale(1.039)}
+}
+.window-light{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;transform-origin:50% 50%;pointer-events:none;user-select:none;mix-blend-mode:screen;opacity:.97;animation:windowTravel 23s cubic-bezier(.39,0,.61,1) -11.5s infinite alternate}
+html.light-paused .window-light{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce),(update:slow){.window-light{animation:none;transform:scale(1.039)}}
+
+.title-mask{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sanctuary .window-light{opacity:.45;transition:opacity .55s}
+#sanctuary:not(.chronicle) .window-light{opacity:0;visibility:hidden;animation-play-state:paused}
+html body .window-light[hidden]{display:none}
+html[data-scene="centuries"] #folio[aria-hidden=true] .window-light,html[data-scene="interior"] #folio[aria-hidden=true] .window-light{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#sanctuary .window-light{transition:none}}
 </style></head>
 <body>
 <main id="folio">
@@ -3926,17 +4042,30 @@ function drawing(){
 }
 const strokes=drawing();
 function graphite(g,s,q,partial=false){
- g.lineWidth=s.w*(s.w>.62?.8:.91);g.strokeStyle=s.col;g.globalAlpha=s.opacity*(s.w>.72?.96:.92);
+ g.lineWidth=s.w*(s.w>.62?.8:.91);g.strokeStyle=(s.col==='#142f4b'?'#f2eee7':s.col==='#405971'?'#afbccc':'#abc6ed');
+ g.lineWidth*=s.w>.6?1.06:1.04;
+ g.globalAlpha=s.opacity*(s.w>.72?.96:.92);
  if(partial)g.setLineDash([Math.max(.001,q*s.total),3000]);g.stroke(s.path);if(partial)g.setLineDash([]);
  if(partial && s.marks.length){
   let i=s.marks.findIndex(m=>m[2]>=s.total*q);if(i<1)return;
   let [x,y,z]=s.marks[i-1],[X,Y,Z]=s.marks[i],f=(s.total*q-z)/(Z-z);
-  g.globalAlpha=s.opacity*Math.min(1,(1-q)*11);g.fillStyle='#175689';
+  g.globalAlpha=s.opacity*Math.min(1,(1-q)*11);g.fillStyle='#b0c9ec';
   g.beginPath();g.arc(x+(X-x)*f,y+(Y-y)*f,1.18,0,tau);g.fill();
  }
 }
 
 // The same window as the printed plate, sampled from the Blender scene.
+async function finishFilmProgram(gl,program){
+ const parallel=gl.getExtension('KHR_parallel_shader_compile');
+ gl.linkProgram(program);
+ if(parallel){
+  // Let the movie continue while the next scene's shaders compile.
+  while(!gl.isContextLost()&&!gl.getProgramParameter(program,parallel.COMPLETION_STATUS_KHR)){
+   await new Promise(resolve=>setTimeout(resolve,16))
+  }
+ }
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program)||'Cannot link film shaders')
+}
 async function reliefRenderer(ivory){
  const view=document.createElement('canvas'),gl=view.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,depth:true,preserveDrawingBuffer:false});
  if(!gl||!('DecompressionStream'in window))return null;
@@ -3945,7 +4074,7 @@ async function reliefRenderer(ivory){
  const program=gl.createProgram();
  function loadShader(kind,s){
   const shader=gl.createShader(kind);gl.shaderSource(shader,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(shader);
-  if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));gl.attachShader(program,shader)
+  gl.attachShader(program,shader)
  }
  loadShader(gl.VERTEX_SHADER,`
  layout(location=0) in vec3 point;
@@ -3990,7 +4119,7 @@ async function reliefRenderer(ivory){
   float alpha=smoothstep(.025,.88,rise);
   result=vec4(stone*alpha,alpha);
  }`);
- gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+ await finishFilmProgram(gl,program);
  gl.useProgram(program);const uniform=gl.getUniformLocation(program,'progress');
  const upload=(target,arr)=>{const b=gl.createBuffer();gl.bindBuffer(target,b);gl.bufferData(target,arr,gl.STATIC_DRAW)};
  upload(gl.ARRAY_BUFFER,v);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.SHORT,false,0,0);
@@ -4132,53 +4261,81 @@ function installLanguages(){
  observer.observe(document.body,{subtree:true,characterData:true,childList:true,attributes:true,attributeFilter:attrs});
 }
 
-// A single sheet of luminous vellum shared by the drawing, orbit and building site.
-// Cache its optical field at layout time. No animated or per-frame cloud textures.
-let skySheet21,skyAspect21;
-function skyPaper21(ctx,w,h){
- const aspect=w/h,seed=seedRandom(1947);
- if(!skySheet21||Math.abs(aspect-skyAspect21)>.022){
-  skyAspect21=aspect;const sheet=skySheet21=layer(),W=sheet.width=Math.round(Math.min(1120,830*aspect)),H=sheet.height=Math.round(W/aspect);
-  const c=sheet.getContext('2d'),im=c.createImageData(W,H),pix=im.data;
-  const noise=Float32Array.from({length:65536},()=>seed()-.5);
-  function n(x,y){
-   const X=Math.floor(x),Y=Math.floor(y),a=(X+256*Y)&65535;
-   x-=X;y-=Y;x=x*x*(3-2*x);y=y*y*(3-2*y);
-   return (1-y)*((1-x)*noise[a]+x*noise[(a+1)&65535])+y*((1-x)*noise[(a+256)&65535]+x*noise[(a+257)&65535])
-  }
-  function veil(x,y){
-   let a=0,m=1;
-   for(let j=0;j<7;j++){
-    a+=m*n(x,y);
-    const u=1.72*x+1.14*y;y=-1.14*x+1.72*y+73;x=u+17;m*=.54
-   }return a
-  }
-  const sq=x=>x*x,gauss=x=>Math.exp(-x*x);
-  for(let i=0,k=0;i<H;i++)for(let j=0;j<W;j++,k+=4){
-   const x=j/W,y=i/H,X=(x-.5)*Math.min(aspect,1.67),Y=y-.46;
-   const glow=Math.exp(-1.48*sq(X)-3.4*sq(Y)),rise=gauss((y-.575)/.244);
-   const v=n(4*X+28,7*y+19),mist=veil(5*X+12+v*.47,9*y+48+v*.66);
-   const air=gauss((y-.50-.135*mist-.12*v)/.166)*(.53+.37*mist);
-   const swath=gauss((y-.76-.13*mist+.065*n(x*5,y*9))/.12);
-   const cloud=Math.max(0,air+swath*(.39+.34*v));
-   const a=(X+.47)/(y+.62),ray=Math.exp(-sq((a-.34)/.44));
-   const light=((.49+.32*n(a*23,2)+.18*n(a*105,39))*ray+.24*gauss((a-.68)/.06)+.26*gauss((a-.07)/.04))*Math.max(0,1.11-y);
-   const bank=gauss((y-.86)/.20),lilac=gauss((X-.62)/.54)*gauss((y-.31)/.36);
-   const fleck=(seed()-.5)*2.65;
-   pix[k]=166+50*glow+36*light+24*rise+27*cloud+33*bank+19*lilac+fleck+5*mist;
-   pix[k+1]=188+37*glow+32*light+16*rise+23*cloud+19*bank+3*lilac+fleck+4*mist;
-   pix[k+2]=218+13*glow+21*light+9*rise+17*cloud+6*bank+8*lilac+fleck+3*mist;
-   pix[k+3]=255
-  }
-  c.putImageData(im,0,0)
+// The dark matte is shared with the 3D ground. Move only the window light.
+let skySheet21, currentLight, waitingLight;
+function mountProjection(anchor){
+ const light=document.createElement('img');
+ light.className='window-light';light.alt='';light.setAttribute('aria-hidden','true');
+ light.draggable=false;light.decoding='async';light.hidden=true;
+ anchor.after(light);return light
+}
+const filmLight=mountProjection(document.getElementById('window'));
+const modelLight=mountProjection(document.getElementById('church'));
+document.addEventListener('visibilitychange',()=>{
+ document.documentElement.classList.toggle('light-paused',document.hidden)
+});
+function setExposure(s){
+ const glow=1-.438*blend(2.1,5.3,s)+.438*blend(16.6,26.8,s);
+ const a=Math.round(1000*(.96*glow*(1-blend(26.9,32.5,s))+.49*blend(35.25,43,s)-.13*blend(60,73.99,s)))/1000;
+ if(+filmLight.style.opacity!==a||!filmLight.style.opacity)filmLight.style.opacity=a
+}
+function drawNight(g,width,height){
+ const pair=cathedralLight(width/height);
+ if(!pair.ready&&waitingLight!==pair){
+  waitingLight=pair;
+  pair.promise.then(()=>{
+   if(waitingLight!==pair||pair!==cathedralLight(w/h))return;
+   waitingLight=null;drawNight(paper.getContext('2d'),w,h);
+   cover?.relight();
+   if(tour.active)tour.refreshFrame();
+   else redraw()
+  })
  }
- ctx.save();ctx.resetTransform();ctx.drawImage(skySheet21,0,0,paper.width,paper.height);ctx.restore();
- const rand=seedRandom(311);ctx.save();ctx.globalCompositeOperation='screen';
- for(let i=0;i<w*h/4100;i++){
-  const x=w*rand(),y=h*rand(),r=.32+rand()**5*1.25;
-  ctx.fillStyle='rgba(231,246,255,'+(.18+rand()*.64)+')';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+ if(pair.ready&&currentLight!==pair){
+  waitingLight=null;
+  currentLight=pair;
+  const [stone,beam]=pair.images;
+  for(const image of [filmLight,modelLight]){
+   if(beam)image.src=beam.src;
+   image.hidden=!beam
+  }
+  if(stone)skySheet21=stone
  }
- ctx.restore()
+ // A failed or delayed asset must leave the entire drawing readable.
+ if(!skySheet21){
+  skySheet21=layer();skySheet21.width=skySheet21.height=2;
+  const base=skySheet21.getContext('2d');base.fillStyle='#050608';base.fillRect(0,0,2,2)
+ }
+ g.save();g.resetTransform();g.drawImage(skySheet21,0,0,paper.width,paper.height);g.restore()
+}
+const floatingDust=(()=>{const r=seedRandom(7895);return Array.from({length:132},()=>[r(),r(),r(),r(),r()])})();
+const stillLight=matchMedia('(prefers-reduced-motion: reduce)');
+function sunDust(g,time){
+ if(stillLight.matches)return;
+ const W=g.canvas.width,H=g.canvas.height,rare=W<H,secs=time*.18;
+ g.save();g.resetTransform();g.fillStyle='#fffbec';
+ for(const [a,b,size,speed,lag] of floatingDust){
+  const x=a+.008*sin(secs*speed+lag*8);
+  let y=b+.011*cos(2*lag+secs*speed)-.004*time*(.35+speed);
+  y-=Math.floor(y);
+  const K=x-y*(rare?1.32:.47);
+  const brightness=.22+.78*Math.exp(-((K+.1)*(K+.1))/.074);
+  const alpha=(.147+.123*sin(6.28*lag+secs*(1+speed)))*brightness;
+  if(alpha<.045)continue;
+  g.globalAlpha=alpha;g.beginPath();g.arc(x*W,y*H,(.24+size*size*.86)*dpr,0,tau);g.fill()
+ }
+ g.restore()
+}
+function drawDusk(g,time,amount){
+ if(amount<1){
+  const pool=g.createRadialGradient(cx,cy,Math.max(1,radius*.79),cx,cy,Math.max(2,Math.hypot(w*.53,h*.61)));
+  pool.addColorStop(0,'rgba(8,15,32,0)');pool.addColorStop(1,'rgba(1,2,5,.82)');
+  g.globalAlpha=Math.sin(amount*pi);g.fillStyle=pool;g.fillRect(0,0,w,h)
+ }
+ g.fillStyle=time<35?'#040509':'#07070a';g.globalAlpha=amount;g.fillRect(0,0,w,h);g.globalAlpha=1;
+ if(time>=33.5&&time<35){
+  g.globalAlpha=blend(33.5,35,time);g.fillStyle='#07070a';g.fillRect(0,0,w,h);g.globalAlpha=1
+ }
 }
 
 // The nominal diameter is that of the glazing, not the outer hood mould.
@@ -4186,7 +4343,7 @@ function skyPaper21(ctx,w,h){
 function roseMeasure(g,t,mag,center,lift){
  if(t<2.6||lift>.45)return;
  const small=w<740||h<540;
- const k=mag, R=227*k, X=cx-290*k, ink='#175689';
+ const k=mag, R=227*k, X=cx-290*k, ink='#b0c9ec';
  g.save();g.translate(cx,center);
  g.lineWidth=.68;g.strokeStyle=g.fillStyle=ink;g.lineCap='butt';
  g.globalAlpha=.89*blend(2.6,4.0,t)*(1-blend(0,.39,lift));
@@ -4258,7 +4415,7 @@ function layout(){
  cache=0;lastArt=-10;
  paper.width=canvas.width;paper.height=canvas.height;
  const g=paper.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
- skyPaper21(g,w,h);
+ drawNight(g,w,h);
 }
 function draft(t,lift){
  const still=plate.getContext('2d'),g=working.getContext('2d');
@@ -4282,7 +4439,7 @@ function draft(t,lift){
 function compass(g,t){
  let s=clip((t+.65)/4.05);if(s>=1||t<0)return;
  g.save();g.globalAlpha*=.85*(1-blend(2.94,3.4,t));g.rotate(pi*1.32+tau*s);
- g.strokeStyle='#175689';g.lineWidth=.48;g.beginPath();g.moveTo(0,7);g.lineTo(0,-242);g.moveTo(-2,-4);g.lineTo(-.53,-224);g.stroke();
+ g.strokeStyle='#b0c9ec';g.lineWidth=.48;g.beginPath();g.moveTo(0,7);g.lineTo(0,-242);g.moveTo(-2,-4);g.lineTo(-.53,-224);g.stroke();
  g.beginPath();g.arc(0,-227,3.6,0,tau);g.moveTo(-9,-227);g.lineTo(9,-227);g.stroke();g.restore()
 }
 // Marginalia: the division of the circle and the four compass centres of a quatrefoil.
@@ -4291,11 +4448,11 @@ function notes(g,t,lift){
  g.save();let S=Math.min(1.32,(cx-radius)/325,h/748);
  let off=(cx-radius)*.49;
  const wrap=(x,y,start)=>{g.restore();g.save();g.translate(x,y);g.scale(S,S);g.globalAlpha=.92*blend(start,start+.7,t)*(1-blend(.08,.72,lift));g.lineCap='round'};
- const trace=(d,time,length,width,op,color='#21394f')=>{
+ const trace=(d,time,length,width,op,color='#e3e5e3')=>{
   if(t<time)return;g.save();g.globalAlpha*=op;g.lineWidth=width;g.strokeStyle=color;
   let f=clip((t-time)/1.94);if(f<1)g.setLineDash([.01+length*f,1200]);g.stroke(new Path2D(d));g.restore()
  };
- const label=(txt,x,y,time,size=16,color='#26557c')=>{g.save();g.globalAlpha*=blend(time,time+.85,t);g.fillStyle=color;g.textAlign='center';g.font=txt.length===1?'500 '+size+'px Manrope, Arial, sans-serif':'400 '+size+'px Prata, Georgia, serif';g.fillText(localCaption(txt),x,y);g.restore()};
+ const label=(txt,x,y,time,size=16,color='#bfcddc')=>{g.save();g.globalAlpha*=blend(time,time+.85,t);g.fillStyle=color;g.textAlign='center';g.font=txt.length===1?'500 '+size+'px Manrope, Arial, sans-serif':'400 '+size+'px Prata, Georgia, serif';g.fillText(localCaption(txt),x,y);g.restore()};
  const circle=(x,y,r,time,width,op)=>trace('M'+x+' '+(y-r)+'a'+r+' '+r+' 0 1 1 -.001 0',time,tau*r,width,op);
  wrap(off,cy-radius*.28,.14);
  trace('M-80 32H72 M0 -54V60 M-50 37L43 -56 M50 37L-43 -56',.12,503,.47,.74);
@@ -4304,14 +4461,14 @@ function notes(g,t,lift){
  for(let i=0;i<4;i++){let x=16.25*cos(i*pi/2),y=16.25*sin(i*pi/2);circle(x,y,16.25,1.3+.29*i,.55,.8);circle(x,y,1,1.6+.29*i,1,.78)}
  trace('M16.25 -16.25A16.25 16.25 0 1 1 16.25 16.25A16.25 16.25 0 1 1 -16.25 16.25A16.25 16.25 0 1 1 -16.25 -16.25A16.25 16.25 0 1 1 16.25 -16.25Z',2.55,205,1.1,.98);
  trace('M19 -19A19 19 0 1 1 19 19A19 19 0 1 1 -19 19A19 19 0 1 1 -19 -19A19 19 0 1 1 19 -19Z',3.24,240,.49,.95);
- label('a',-53,-4,1.6,14,'#175689');label('b',54,-4,1.91,14,'#175689');label('Quadrilobe',0,77,2.4);
+ label('a',-53,-4,1.6,14,'#b0c9ec');label('b',54,-4,1.91,14,'#b0c9ec');label('Quadrilobe',0,77,2.4);
  wrap(w-off,cy+radius*.31,2.08);
  trace('M-70 -36H70 M-70 36H70 M-38 -61V57 M-9 -61V57 M5 -55V50 M39 -64V54',2.25,730,.45,.64);
  trace('M-54 45L49 -58 M-51 -53L46 44 M-60 0H63',2.41,410,.4,.54);
  circle(-23,-19,14.4,2.72,.47,.67);circle(21,8,17,3.04,.47,.67);
  trace('M-56 36H-38V-22a14.5 14.5 0 0 1 29 0V-8H4V8a17 17 0 0 0 34 0V-37H54 M-56 40H-34V-22a10.5 10.5 0 0 1 21 0V-4H0V8a21 21 0 0 0 42 0V-33H54',3.37,536,.88,.97);
  for(let j=0;j<10;j++)trace('M-33 '+(-15+5*j)+'l16 -16',4.71+.077*j,24,.47,.7);
- label('c',-49,-40,3.26,14,'#175689');label('d',50,41,3.55,14,'#175689');label('Profil',0,76,4.2);
+ label('c',-49,-40,3.26,14,'#b0c9ec');label('d',50,41,3.55,14,'#b0c9ec');label('Profil',0,76,4.2);
  g.restore()
 }
 function stained(g,t){
@@ -4341,9 +4498,13 @@ function paint(t){
  const end=Math.min(h/1580,w/1046);
  v=Math.min(v,w*.476/256);let magnify=v*Math.pow(end/v,church),center=cy*(1-church)+(h*.5-144*end)*church;
  let bg=ctx;
- bg.resetTransform();if(twilight<1)bg.drawImage(paper,0,0);
+ setExposure(t);
+ bg.resetTransform();if(twilight<1){
+  bg.drawImage(paper,0,0);
+  sunDust(bg,t)
+ }
  bg.setTransform(dpr,0,0,dpr,0,0);
- if(twilight>0){bg.fillStyle='#07070a';bg.globalAlpha=twilight;bg.fillRect(0,0,w,h);bg.globalAlpha=1}
+ if(twilight>0)drawDusk(bg,t,twilight)
  if(t<23)notes(bg,t-2.7*(1-blend(4,11,t)),lift);
  bg.save();bg.translate(cx,center);bg.scale(magnify,magnify);
  bg.imageSmoothingQuality='medium';
@@ -4400,7 +4561,6 @@ async function cathedralRenderer(facade){
  const program=g.createProgram();
  function shader(k,txt){
   const s=g.createShader(k);g.shaderSource(s,'#version 300 es\nprecision highp float;\n'+txt);g.compileShader(s);
-  if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));
   g.attachShader(program,s)
  }
  shader(g.VERTEX_SHADER,`
@@ -4444,7 +4604,7 @@ async function cathedralRenderer(facade){
   float opacity=shade*surface.a;
   result=vec4(value*opacity,opacity);
  }`);
- g.linkProgram(program);if(!g.getProgramParameter(program,g.LINK_STATUS))throw Error(g.getProgramInfoLog(program));
+ await finishFilmProgram(g,program);
  g.useProgram(program);
  function upload(type,arr){let b=g.createBuffer();g.bindBuffer(type,b);g.bufferData(type,arr,g.STATIC_DRAW)}
  upload(g.ARRAY_BUFFER,p);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,3,g.UNSIGNED_SHORT,false,0,0);
@@ -4486,7 +4646,7 @@ function inkSheet(d,sec){
  }
  active=run;
  function strokes(g,paths){
-  g.save();g.strokeStyle='#142f4b';
+  g.save();g.strokeStyle='#f1ede4';
   for(let j=0;j<5;j++){
    g.lineWidth=inkWidths[j];g.globalAlpha=inkValues[j];g.stroke(paths[j])
   }g.restore()
@@ -4499,7 +4659,7 @@ function shadowHatch(){
  const t=layer();t.width=t.height=492;
  const z=t.getContext('2d');z.drawImage(photos.facade,0,0,492,492);
  const px=z.getImageData(0,0,492,492).data,r=seedRandom(273);
- wash.width=wash.height=1920;const g=wash.getContext('2d');g.scale(1920/492,1920/492);g.lineWidth=.21;g.strokeStyle='#142f4b';g.beginPath();
+ wash.width=wash.height=1920;const g=wash.getContext('2d');g.scale(1920/492,1920/492);g.lineWidth=.21;g.strokeStyle='#f1ede4';g.beginPath();
  for(let y=1;y<491;y++)for(let x=1;x<491;x++){
   const i=4*(492*y+x);
   if(px[i+3]<216||r()<(px[i]*.0045)**.77)continue;
@@ -4518,12 +4678,12 @@ function flatCathedral(f){
 function measureLines(g,t){
  const F=frameData,alpha=g.globalAlpha;
  const point=(x,y,z=0)=>[F.base[0]+(x*F.r[0]+y*F.r[1])/F.span,F.base[1]-(x*F.up[0]+y*F.up[1]+z*F.up[2])/F.span];
- const stroke=(A,B,start,duration,opacity,w=.00056,color='#26557c')=>{
+ const stroke=(A,B,start,duration,opacity,w=.00056,color='#bfcddc')=>{
   let f=blend(start,start+duration,t);if(f===0)return;
   g.globalAlpha=alpha*opacity;g.lineWidth=w;g.strokeStyle=color;
   let [x,y]=A;g.beginPath();g.moveTo(x,y);g.lineTo(x+(B[0]-x)*f,y+(B[1]-y)*f);g.stroke()
  };
- const tick=(a,time)=>{let [x,y]=a;stroke([x-.0048,y],[x+.0048,y],time,.29,.88,.00092,'#175689');stroke([x,y-.0048],[x,y+.0048],time+.11,.36,.83,.00083,'#175689')};
+ const tick=(a,time)=>{let [x,y]=a;stroke([x-.0048,y],[x+.0048,y],time,.29,.88,.00092,'#b0c9ec');stroke([x,y-.0048],[x,y+.0048],time+.11,.36,.83,.00083,'#b0c9ec')};
  for(let k=0;k<2;k++){
   let s=k?1:-1;
   stroke(point(69.47,33.07,26.83),point(69.47+69*s,33.07,26.83),.06,2.18,.56);
@@ -4550,13 +4710,13 @@ function measureLines(g,t){
 function footprint(g,time,d){
  if(time<5.94||d<465)return;time-=3.84;
  g.save();let sideMargin=(w-d)/d*.5;const far=sideMargin>.386;g.translate(far?-sideMargin*.49-.13:.019,far?.316:.116);let k=(far?.26:.223)/130;g.scale(k,k);
- function line(path,len,at,b,amount,c='#21394f'){
+ function line(path,len,at,b,amount,c='#e3e5e3'){
   if(time<at)return;
   let f=clip((time-at)/2.93);
   g.save();g.lineWidth=b;g.strokeStyle=c;g.globalAlpha*=amount;if(f<1)g.setLineDash([len*f,700]);g.stroke(new Path2D(path));g.restore()
  }
  g.save();g.translate(1,0);g.scale(.92,1);
- line('M-13 0H142 M64 -42V42',253,2.17,.23,.68,'#175689');
+ line('M-13 0H142 M64 -42V42',253,2.17,.23,.68,'#b0c9ec');
  line('M-12 -16H59M-12 16H59 M-8 -25V25 M104 -30V28 M0 -22V22',304,2.25,.221,.58);
  line('M-8 -16H48V-32H80V-24H104L107 -23 110 -24.6 114 -23.5 116 -19.8 117.4 -22.6 121 -22.6 124.1 -20 124.1 -16.3 121.55 -13 124.8 -10 124.8 -6.15 128.4 -6.15 132 -3.6 133 -1.7 133 1.7 132 3.6 128.4 6.15 124.8 6.15 124.8 10 121.55 13 124.1 16.3 124.1 20 121 22.6 117.4 22.6 116 19.8 114 23.5 110 24.6 107 23 104 24H80V32H48V16H-8Z',495,2.45,.64,.97);
  line('M-8 -8H0V-16H-8ZM-8 8H0V16H-8Z M0 -8H56V-32M72 -32V-8H104A8 8 0 0 1 104 8H72V32M56 32V8H0',425,3.57,.48,.89);
@@ -4578,7 +4738,7 @@ function footprint(g,time,d){
  }
  g.restore();
  g.scale(1/k,1/k);
- g.globalAlpha*=blend(5.52,6.83,time);g.fillStyle='#26557c';g.textAlign='center';if(far){g.font='400 16px Prata, Georgia, serif';g.scale(1/d,1/d);g.fillText(localCaption('Plan de la cathédrale'),.131*d,.123*d)}
+ g.globalAlpha*=blend(5.52,6.83,time);g.fillStyle='#bfcddc';g.textAlign='center';if(far){g.font='400 16px Prata, Georgia, serif';g.scale(1/d,1/d);g.fillText(localCaption('Plan de la cathédrale'),.131*d,.123*d)}
  g.restore()
 }
 let onExterior=false;
@@ -7027,21 +7187,14 @@ const parvisShaders=(()=>{
     float trace=1.-smoothstep(.0,1.04,min(arc,min(grid.x,grid.y)));
     float axis=1.-smoothstep(0.,.20,min(abs(p.x-63.5),abs(p.y)));
     float contact=exp(-foot*.138)*smoothstep(1.91,2.4,epoch);
-    paper-=vec3(.123,.101,.084)*(trace+.73*axis)*solid;
-    paper-=vec3(.228,.209,.179)*shadow+.207*contact;
-    vec2 u=(p-vec2(63.5,0.));
-    float longAxis=1.-smoothstep(.03,.13,min(abs(u.x),abs(u.y)));
-    float mark=step(.24,fract((u.x+u.y)*.276));
-    paper-=vec3(.168,.225,.245)*mark*longAxis*solid;
-    float datum=min(abs(abs(u.y)-8.44),abs(abs(u.y)-16.72));
-    paper-=.104*(1.-smoothstep(.01,.136,datum))*solid;
-    paper+=.04*(texture(surface,p*.017).r-.5)*solid;
+    paper+=vec3(.102,.115,.138)*(trace+.67*axis)*solid;
+    paper+=vec3(.042,.046,.054)*solid;
+    paper*=1.-.52*shadow-.29*contact;
    }
    float here=1.-smoothstep(6.,15.,distance(eye,vec3(34.8,0.,38.5)));
-   vec3 blueAir=mix(vec3(.915,.927,.966),vec3(.598,.713,.866),smoothstep(-.15,.334,ray.z));
    vec2 cloud=ray.xy/(.303+max(.0,ray.z))*.327;
    float lace=texture(surface,cloud*.23).r*.68+texture(surface,cloud*.87).r*.32;
-   blueAir=mix(blueAir,vec3(1.,.945,.849),.32*smoothstep(.507,.688,lace));
+   vec3 blueAir=mix(vec3(.021,.026,.038),vec3(.094,.128,.18),.42*lace);
    result=vec4(mix(paper,blueAir,here*smoothstep(-.62,-.146,ray.z)),1.);return;
   }
   float sunUp=smoothstep(-.095,.115,solar.z),blue=smoothstep(.04,.72,solar.z);
@@ -10163,12 +10316,24 @@ let cover=null;
 const filmCue=makeFilmCue();
 
 const pause='M6 3.5V16.5 M13 3.5V16.5',play='M6 3.6L16 10L6 16.4Z';
+let lastClock=-1,lastTransport='',lastCut=-1;
 function controls(){
  let i=cuts.reduce((p,k,n)=>k<=t?n:p,0);
- $('#openDetail').hidden=t<57.34;if(i!==segment){$('#openDetail').innerHTML=i===8?'Аксонометрия <span aria-hidden="true"><svg class="etch20" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 19 19 5M6 5h13v13"/></svg></span>':'Детали <span aria-hidden="true"><svg class="etch20" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 19 19 5M6 5h13v13"/></svg></span>';segment=i;$('#jump').textContent=i>=5?'К розе':'К собору';$('#jump').classList.toggle('return',i>=5);cap.classList.toggle('exterior',i>=5);state.innerHTML='<i>'+['I','II','III','IV','V','VI','VII','VIII','IX'][i]+'</i>'+names[i]}
- slider.value=t;slider.setAttribute('aria-valuetext',names[i]+', '+Math.floor(t)+' с');
- $('#fill').style.width=t*100/74+'%';clock.textContent=(t>=60?'01:':'00:')+String(Math.floor(t%60)).padStart(2,'0');
- icon.setAttribute('d',playing?pause:play);icon.setAttribute('stroke-width',playing?2.05:.75);icon.setAttribute('fill',playing?'none':'currentColor');playButton.setAttribute('aria-label',playing?'Пауза':t>=74?'Сначала':'Продолжить');
+ const detailHidden=t<57.34;
+ if($('#openDetail').hidden!==detailHidden)$('#openDetail').hidden=detailHidden;if(i!==segment){$('#openDetail').innerHTML=i===8?'Аксонометрия <span aria-hidden="true"><svg class="etch20" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 19 19 5M6 5h13v13"/></svg></span>':'Детали <span aria-hidden="true"><svg class="etch20" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 19 19 5M6 5h13v13"/></svg></span>';segment=i;$('#jump').textContent=i>=5?'К розе':'К собору';$('#jump').classList.toggle('return',i>=5);cap.classList.toggle('exterior',i>=5);state.innerHTML='<i>'+['I','II','III','IV','V','VI','VII','VIII','IX'][i]+'</i>'+names[i]}
+ slider.value=t;$('#fill').style.width=t*100/74+'%';
+ // Avoid rewriting accessible labels and retranslating an unchanged time every frame.
+ const second=Math.floor(t);
+ if(second!==lastClock||lastCut!==i){
+  lastClock=second;lastCut=i;slider.setAttribute('aria-valuetext',names[i]+', '+second+' с');
+  clock.textContent=(t>=60?'01:':'00:')+String(second%60).padStart(2,'0')
+ }
+ const transport=playing?'Пауза':t>=74?'Сначала':'Продолжить';
+ if(lastTransport!==transport){
+  lastTransport=transport;
+  icon.setAttribute('d',playing?pause:play);icon.setAttribute('stroke-width',playing?2.05:.75);
+  icon.setAttribute('fill',playing?'none':'currentColor');playButton.setAttribute('aria-label',transport)
+ }
 }
 function redraw(){if(!frameAvailable(t))return;paint(t);controls();rig.sync(t);window.chartresUI?.film();if(cover&&!reduce)cover.draw(t)}
 function start(){
@@ -10257,7 +10422,9 @@ canvas.onpointercancel=e=>{
  rig.up(e);
  if(drag?.id===e.pointerId){if(!drag.move&&drag.was&&!drag.opening)seek(t,true);drag=null}
 };
-window.addEventListener('resize',()=>{if(ready){layout();redraw()}});
+window.addEventListener('resize',()=>{
+ if(ready&&(w!==folio.clientWidth||h!==folio.clientHeight)){layout();redraw()}
+});
 document.addEventListener('visibilitychange',start);
 const statusWeb=document.createElement('div');
 statusWeb.id='chartresLoading';statusWeb.setAttribute('role','status');statusWeb.hidden=true;document.body.appendChild(statusWeb);
@@ -11013,22 +11180,7 @@ function previewSection(p,v){
    if(u.href!==location.href)history.replaceState(null,'',u.href)
   }catch{}
  }
- // Match the native browser edges to the active scene, including direct links.
- const chromeColor=document.querySelector('meta[name="theme-color"]');
- function pageEdges(){
-  if(!room.classList.contains('on')&&!root.dataset.scene&&root.style.getPropertyValue('--scene-edge'))return;
-  const indoor=room.classList.contains('on'),paper=room.matches('.drawing,.chronicle,.onPaper');
-  const cover=document.querySelector('#frontispiece:not([hidden]):not(.liveTitle)');
-  const dark=!cover&&(indoor?!paper:head.classList.contains('dark'));
-  const shade=cover?'#eef0f4':indoor&&room.classList.contains('reading')?'#19171d':dark?'#152331':indoor&&paper?'#edf3f9':'#e6e9ec';
-  if(chromeColor.content===shade&&root.style.getPropertyValue('--scene-edge')&&root.style.colorScheme===(dark?'dark':'light'))return;
-  root.style.setProperty('--scene-edge',shade);chromeColor.content=shade;
-  root.style.colorScheme=dark?'dark':'light'
- }
- const edgeObserver=new MutationObserver(pageEdges);
- for(let el of [room,head,root])edgeObserver.observe(el,{attributes:true,attributeFilter:['class','hidden','data-scene']});
- edgeObserver.observe(document.body,{childList:true});
- pageEdges();
+ // All scenes share the same dark browser chrome, including direct links.
 
  function sync(){
   const active=tour.active, inHistory=room.classList.contains('chronicle');
@@ -11640,6 +11792,7 @@ function openFrontispiece(resumePrevious,opening=false){
  const inert=node=>{if(node&&!node.inert){behind.push(node);node.inert=true}};
  if(opening){
   root.classList.add('liveTitle');
+  sheet.classList.add('title-mask');filmLight.before(sheet);
   document.body.classList.add('inkingTitle');
   inert($('#mast'));inert(folio.querySelector('footer'))
  }else{
@@ -11654,8 +11807,10 @@ function openFrontispiece(resumePrevious,opening=false){
  function veil(){
   root.style.setProperty('--register',cy+'px');
   sheet.width=paper.width;sheet.height=paper.height;
-  if(!opening){mask.width=paper.width;mask.height=paper.height}
-  const g=mask.getContext('2d');g.drawImage(paper,0,0);
+  if(!opening){mask.width=paper.width;mask.height=paper.height;
+   if(!root.querySelector('.window-light')&&filmLight.src){const beam=filmLight.cloneNode(false);beam.style.opacity='.96';sheet.after(beam)}
+  }
+  const g=mask.getContext('2d');g.drawImage(paper,0,0);sunDust(g,0);
   g.setTransform(dpr,0,0,dpr,cx*dpr,cy*dpr);g.scale(u,u);
   // Attenuate only the pen marks beneath the lettering, keeping the outer
   // arcs visible. The paper texture sits at the same pixel coordinates.
@@ -11666,7 +11821,7 @@ function openFrontispiece(resumePrevious,opening=false){
   g.beginPath();g.arc(0,0,291,0,tau);g.fillStyle=wash;g.fill()
  }
  function paintReplay(time){
-  const g=sheet.getContext('2d');g.resetTransform();g.drawImage(paper,0,0);
+  const g=sheet.getContext('2d');g.resetTransform();g.drawImage(paper,0,0);sunDust(g,time);
   g.setTransform(dpr,0,0,dpr,cx*dpr,cy*dpr);g.scale(u,u);g.lineCap=g.lineJoin='round';
   const pos=reduce?15.6:time;
   for(const s of strokes){
@@ -11687,7 +11842,7 @@ function openFrontispiece(resumePrevious,opening=false){
   for(const old of behind)old.inert=false;
   root.remove();
   if(opening){
-   cover=null;
+   sheet.remove();cover=null;
    document.body.classList.remove('inkingTitle','controlsIn');
    document.body.style.removeProperty('--inkTools');
    if(!skipHint)filmCue.show();
@@ -11731,7 +11886,7 @@ function openFrontispiece(resumePrevious,opening=false){
  function resize(){veil();draw(opening&&!reduce?t:elapsed)}
  window.addEventListener('keydown',key,true);
  window.addEventListener('resize',resize);
- if(opening)cover={finish,draw};
+ if(opening)cover={finish,draw,relight:veil};
  else root.addEventListener('click',()=>finish());
  try{
   resize();
