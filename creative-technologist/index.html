@@ -3747,11 +3747,11 @@ function indexState(open){
  book.classList.toggle('indexing',open);
  directory.hidden=!open;studies.hidden=open;
  if(open){
-  entries[active].focus({preventScroll:true});
+  if(inputType!=='touch'&&inputType!=='pen')entries[active].focus({preventScroll:true});
   if(rect(entries[active]).bottom>innerHeight-12)entries[active].scrollIntoView({block:'center',behavior:'instant'})
  }else{
   queuePaint();
-  toggle.focus({preventScroll:true});
+  if(inputType!=='touch'&&inputType!=='pen')toggle.focus({preventScroll:true});
   if(rect(toggle).top<0)book.scrollIntoView({behavior:'instant'})
  }
 }
@@ -3870,7 +3870,9 @@ if(!calm()&&'IntersectionObserver' in window){
    root.classList.remove('has-letter');
    launch.setAttribute('aria-expanded','false');
    resetCopy();
-   launch.focus({preventScroll:true})
+   if(inputType==='touch'||inputType==='pen'){
+    if(document.activeElement===launch)launch.blur()
+   }else launch.focus({preventScroll:true})
  }
  function hide(){
    if(!card.open||pending)return;
@@ -4117,7 +4119,7 @@ function drawScript(el,word){
  trigger.addEventListener('click',e=>list.hidden?expand(e.detail===0):dismiss());
  controls.forEach(button=>button.addEventListener('click',()=>{
   const code=button.lang;
-  dismiss(true);update(code);
+  dismiss(inputType!=='touch'&&inputType!=='pen');update(code);
   try{localStorage.setItem(artLanguageKey,code)}catch{}
   try{
    const url=new URL(location.href);
