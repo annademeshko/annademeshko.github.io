@@ -14,10 +14,10 @@
 <link rel="preload" href="./apfel.woff2" as="font" type="font/woff2" crossorigin>
 <title>Anna Demeshko — Creative Technologist</title>
 <meta name="description" content="Anna Demeshko is a creative technologist who makes interactive exhibitions about art and history. Explore a woven portrait, a rose window, an unsent letter and a thousand years of faces.">
-<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" href="./art-a-32.png" sizes="32x32" type="image/png">
-<link rel="icon" type="image/svg+xml" href="./art-a.svg" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" href="./favicon.ico?v=maker-1" sizes="16x16 32x32 48x48">
+<link rel="icon" href="./maker-32.png" sizes="32x32" type="image/png">
+<link rel="icon" type="image/svg+xml" href="./maker.svg" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=maker-1">
 <style>@font-face{font-family:Suite;src:url(./suite.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Stamp;src:url(./stamp.woff2) format('woff2');font-display:swap}
 :root{--stage:#fff;--print:#1a1918;--red:#b33221;--thread:#ff4d31;--flight:cubic-bezier(.16,.8,.24,1)}
@@ -1158,6 +1158,27 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 </script>
+<style id="maker-mark">
+#art header h1{position:relative;flex:none}
+#art .atelier-mark{position:absolute;width:15%;height:auto;overflow:visible;left:103.3%;top:46.5%;transform:translateY(-50%);color:var(--spot);pointer-events:none}
+@media(min-width:701px) and (max-width:980px){#art .atelier-mark{width:14.8%;left:103%}}
+@media(max-width:700px){
+ #art header h1{width:min(33.8cqw,27.5cqh)}
+ html:lang(ru) #art header h1{width:min(31.7cqw,27.5cqh)}
+ #art .atelier-mark{width:17.5%;stroke-width:2.4;left:103.4%}
+ #art #chooseLanguage .lang-seal{width:clamp(44px,13.8cqw,80px)}
+ #art #chooseLanguage{min-height:44px;min-width:44px}
+ #art .autograph{stroke-width:3.34}
+}
+@media(max-height:520px) and (min-aspect-ratio:6/5){#art header h1,html:lang(ru) #art header h1{width:min(30cqw,44cqh)}#art #chooseLanguage .lang-seal{width:clamp(59px,16.5cqh,77px)}#art .atelier-mark{width:15.5%;left:103%}}
+@media(prefers-reduced-motion:no-preference){
+html[data-ink] #art .atelier-mark path:first-child{stroke-dasharray:178px 187px;animation:makerNeedle 342ms cubic-bezier(.18,.22,.52,.87) 2682ms backwards}
+html[data-ink] #art .atelier-mark path:last-child{stroke-dasharray:40px 49px;animation:makerSlash 133ms ease-out 3030ms backwards}
+html[data-ink="hold"] #art .atelier-mark path{animation-play-state:paused!important}
+@keyframes makerNeedle{from{stroke-dashoffset:181px}to{stroke-dashoffset:0}}
+@keyframes makerSlash{from{stroke-dashoffset:43px}to{stroke-dashoffset:0}}
+}
+</style>
 </head>
 <body>
 <main><div id="art">
@@ -1178,7 +1199,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <path d="M385 55C401 42 423 6 418 9C412 9 385 56 381 66Q396 46 412 40Q401 43 392 54C404 73 410 62 425 45"/>
   <path d="M435 42C430 36 409 58 416 65C424 71 443 42 435 40C426 38 420 63 453 53Q469 48 481 42"/>
  </g>
-</svg></h1>
+</svg><svg aria-hidden="true" focusable="false" class="atelier-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M3 39L17 7L17 39L31 7L31 39L45 7"/><path d="M7.3 29L40.7 17"/></svg></h1>
 
 <div id="languages">
  <button id="chooseLanguage" type="button" aria-expanded="false" aria-controls="languageList" aria-label="Language, English"><span class="sr">EN</span><svg class="lang-seal" aria-hidden="true" focusable="false" viewBox="0 0 158 76" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -3162,7 +3183,7 @@ const first=fonts.then(()=>{arrange();intro()});
 // Let the type settle before the first stroke. Only sign once, even
 // when the phone rotates or a preview closes during the inscription.
 first.then(()=>{
- const page=document.documentElement,mark=document.querySelector('h1 .autograph');
+ const page=document.documentElement,mark=document.querySelector('#art h1 .atelier-mark');
  if(!mark||!page.hasAttribute('data-ink'))return;
  function stopped(){
    page.removeAttribute('data-ink');
@@ -3170,7 +3191,7 @@ first.then(()=>{
    document.removeEventListener('visibilitychange',begin);
    reduce.removeEventListener('change',stopped)
  }
- function settled(e){if(e.animationName==='adWrite11')stopped()}
+ function settled(e){if(e.animationName==='makerSlash')stopped()}
  function begin(){
    if(document.hidden)return;
    document.removeEventListener('visibilitychange',begin);
