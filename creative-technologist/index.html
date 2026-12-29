@@ -866,6 +866,84 @@ html:has(#workDirectory[open]){overflow:hidden}
  #allWorks{bottom:1.2cqh;left:auto;right:var(--side)}
 }
 @media(prefers-reduced-motion:reduce){.directory li{animation:none!important}}
+
+/* The invitation sits on the same blue as links elsewhere on the page. */
+#invitation :is(a,button),#invitation :is(a,button):is(:hover,:active,:focus-visible){color:#fff}
+#languages{margin-left:auto;margin-right:clamp(20px,2.4cqw,65px);position:relative;flex:none;color:var(--spot);font:400 clamp(16px,1.34cqw,26px)/1.15 Absans,Arial,sans-serif;letter-spacing:-.02em}
+#chooseLanguage{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:.31em}
+#chooseLanguage svg{width:.81em;height:.81em;transition:transform .23s var(--ease)}
+#chooseLanguage[aria-expanded=true] svg{transform:rotate(180deg)}
+#languageList{position:absolute;top:calc(100% + 6px);right:-14px;background:white;color:var(--print);box-shadow:0 6px 36px #11193917,0 1px 5px #1119390a;padding:6px 0;width:10em;max-height:calc(100svh - 105px);overflow-y:auto;overscroll-behavior:contain}
+#languageList button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:.56em 1.08em}
+#languageList button:focus-visible{outline-offset:-4px}
+#languageList button[aria-pressed=true]{color:var(--spot)}
+#languageList button[aria-pressed=true]::after{content:"";width:.69em;height:.34em;border-left:1.55px solid;border-bottom:1.55px solid;transform:translateY(-.1em) rotate(-45deg)}
+#languageList button[lang=ru]{font:400 .94em/1.2 Arial,sans-serif}
+@media(prefers-reduced-motion:no-preference){
+ #languageList:not([hidden]){animation:unfoldLang .22s var(--ease)}
+ @keyframes unfoldLang{from{transform:translateY(-5px);opacity:0}}
+}
+@media(max-width:700px){
+ #languages{margin-right:3cqw;font-size:clamp(15px,3.98cqw,19px)}
+ header h1{width:min(40cqw,27.5cqh)}
+ .contact-link .hand{width:24.6cqw}
+}
+@media(max-height:520px) and (min-aspect-ratio:6/5){
+ #languageList{max-height:calc(100svh - 74px)}
+ header h1{width:min(30cqw,44cqh)}
+ .contact-link .hand{width:min(16.75cqw,24.5cqh)}
+}
+html:not(:lang(en)) #about .introduction{line-height:1.095;text-wrap:balance}
+html:not(:lang(en)) #about .introduction span{display:inline;white-space:normal}
+html:lang(ru) .document15 q{font-family:Georgia,'Times New Roman',serif}
+html:not(:lang(en)) .document15 q{font-size:4.85cqw;max-width:none;quotes:auto}
+html:not(:lang(en)) #process-title{width:min(20vw,430px)}
+html:not(:lang(en)) .archives{gap:.42em}
+html:not(:lang(en)) #invitationText{line-height:1.12;text-wrap:balance}
+html:not(:lang(en)) #invitationText span{line-height:1.1}
+html:not(:lang(en)) .studies dl{column-gap:1.08em}
+html:lang(ru) :is(.contact-link,#invitationHeading,#contact-title) svg.hand g{stroke-width:2.55}
+html:lang(ru) .contact-link .hand{width:clamp(128px,min(13.45cqw,24cqh),300px)}
+html:lang(ru) #invitationHeading{width:45cqw}
+@media(max-width:700px){
+ html:lang(ru) .contact-link .hand{width:28cqw}
+ html:lang(ru) header h1{width:min(38cqw,27.5cqh)}
+ html:lang(ru) #languages{margin-right:2cqw}
+}
+@media(max-height:520px) and (min-aspect-ratio:6/5){
+ html:lang(ru) .contact-link .hand{width:min(21cqw,33cqh)}
+ html:lang(ru) #invitationHeading{width:35cqw}
+}
+html:lang(ru){--serif:Georgia,"Times New Roman",serif}
+html:lang(ru) .below{--body:Arial,sans-serif}
+html:lang(ru) :is(.biography,.decision,.letter){letter-spacing:-.018em}
+html:lang(ru) .studies h3 em,html:lang(ru) #invitationText span{letter-spacing:-.047em}
+html:lang(ru) #invitationText{font-size:min(6.6cqw,7.15svh)}
+@media(min-width:851px){
+ html:not(:lang(en)) .studies h3{font-size:min(3.21vw,74px);line-height:1.06}
+ html:not(:lang(en)) .subjects{gap:2.55vw}
+ html:not(:lang(en)) .studies figcaption div{gap:1.7vw}
+}
+@media(max-width:850px){
+ html:not(:lang(en)) #process-title{width:min(40vw,290px)}
+ html:not(:lang(en)) .studies h3{font-size:min(7.37vw,53px);line-height:1.05}
+ html:not(:lang(en)) .subjects button{font-size:clamp(13px,4.0vw,25px)}
+ html:not(:lang(en)) .studies figcaption div{gap:3vw}
+ html:not(:lang(en)) .studies figcaption :is(button,.gesture){gap:.34em}
+ html:not(:lang(en)) .archives{font-size:min(3.36cqw,19px)}
+}
+@media(max-width:540px){
+ html:not(:lang(en)) .studies figcaption{font-size:clamp(12.5px,3.75vw,16px)}
+ html:not(:lang(en)) #research .gesture .icon{width:1.21em}
+ html:not(:lang(en)) #research .mainAction{gap:2.55vw}
+ html:not(:lang(en)) .meshSize{display:none}
+}
+@media(min-width:570px) and (max-width:850px) and (max-height:500px){
+ html:not(:lang(en)) #process-title{width:20vw}
+ html:not(:lang(en)) #process .subjects button{font-size:2.07vw}
+ html:not(:lang(en)) .studies h3{font-size:4.7vw}
+ html:not(:lang(en)) #process .document15 q{font-size:min(4.5cqw,6.45svh)}
+}
 </style><script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.ink='hold';
 </script>
@@ -994,6 +1072,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </g>
 </svg></h1>
 
+<div id="languages">
+ <button id="chooseLanguage" type="button" aria-expanded="false" aria-controls="languageList" aria-label="Language, English"><span>EN</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5l6 6 6-6"/></svg></button>
+ <div id="languageList" hidden role="group" aria-label="Language">
+  <button type="button" lang="en" aria-pressed="true">English</button>
+  <button type="button" lang="ru" aria-pressed="false">Русский</button>
+  <button type="button" lang="fr" aria-pressed="false">Français</button>
+  <button type="button" lang="de" aria-pressed="false">Deutsch</button>
+  <button type="button" lang="es" aria-pressed="false">Español</button>
+ </div>
+</div>
 <a class="contact-link" href="#contact" aria-label="Contact"><svg class="hand" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 270 94" fill="none" stroke="currentColor" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round">
  <g transform="translate(-1,15) rotate(-2.3)">
   <path d="M66 31C77 20 85 1 65 8C43 15 13 42 8 61C2 85 52 62 70 48"/>
@@ -1357,6 +1445,114 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 const assets={"1936":"./1936.webp","anna":"./anna.webp","christus":"./christus.webp","durer":"./durer.jpeg","bp-jacquard":"./bp-jacquard.jpeg","cathedral":"./cathedral.webp","nave":"./nave.webp","glass":"./glass.webp","ivory":"./ivory.webp","orig4":"./orig4.webp","orig5":"./orig5.webp","fc-wall":"./fc-wall.webp","fc-frame":"./fc-frame.webp"};
 const $=id=>document.getElementById(id);
 const root=document.documentElement;
+// The unmodified English text remains in the markup for indexing and no-JS readers.
+const artCodes=['en','ru','fr','de','es'],artLanguageKey='anna:creative-lang';
+const artStrings={
+ language:["Language","Язык","Langue","Sprache","Idioma"],
+ about:["About","Обо мне","À propos","Über mich","Sobre mí"],
+ notes:["Studio notes","Заметки","Carnet","Notizen","Cuaderno"],
+ contact:["Contact","Контакты","Contact","Kontakt","Contacto"],
+ intro:["I’m Anna, a creative technologist.|I make interactive exhibitions|about art and history.","Я Аня, креативный технолог.|Создаю интерактивные выставки|об искусстве и истории.","Je m’appelle Anna, je suis creative technologist.|Je crée des expositions interactives|sur l’art et l’histoire.","Ich bin Anna, Creative Technologist.|Ich gestalte interaktive Ausstellungen|zu Kunst und Geschichte.","Soy Anna, tecnóloga creativa.|Creo exposiciones interactivas|sobre arte e historia."],
+ bio:[null,"Я изучала лингвистику в Петербурге. Теперь пытаюсь перевести один музейный жест на язык интерфейса. Как податься вперёд, чтобы разглядеть картину на экране?","J’ai étudié la linguistique à Saint-Pétersbourg. Aujourd’hui, j’essaie de traduire un geste. Comment se pencher pour mieux voir un tableau quand on est devant un écran ?","Ich habe in Sankt Petersburg Sprachwissenschaft studiert. Heute versuche ich, eine Geste zu übersetzen. Wie beugt man sich am Bildschirm zu einem Gemälde vor, um es genauer zu betrachten?","Estudié Lingüística en San Petersburgo. Últimamente intento traducir un gesto. ¿Cómo te inclinas para ver de cerca un cuadro cuando está en una pantalla?"],
+ story:[null,"Люблю, когда мы с подругой в музее и вдруг одна из нас говорит другой |«Смотри!»| А там, на полях средневековой книги, крошечное лицо. Я делаю выставки, чтобы каждый мог рассмотреть такие детали вблизи, даже если до музея полмира.","Au musée, j’adore ce moment où l’on se tourne vers un ami pour lui dire |« Regarde ça ! »| C’est parfois un minuscule visage dans la marge d’un manuscrit médiéval. Je crée ces expositions pour que chacun puisse voir les œuvres d’aussi près, même à l’autre bout du monde.","Ich liebe diesen Moment im Museum, wenn du dich mit einem |„Schau mal!“| zu einer Freundin umdrehst. Vielleicht hast du am Rand einer mittelalterlichen Handschrift ein winziges Gesicht entdeckt. Ich gestalte diese Ausstellungen, damit alle der Kunst so nah kommen können, selbst am anderen Ende der Welt.","Me encanta ese momento en un museo en el que te vuelves hacia un amigo y le dices |«Mira esto»|. Quizá sea una carita en el margen de un libro medieval. Creo estas exposiciones para que cualquiera pueda acercarse así al arte, incluso desde el otro lado del mundo."],
+ letter:[null,"Я люблю работать с музеями, студиями и всеми, кому есть что рассказать.","J’aimerais travailler avec des musées, des studios et tous ceux qui ont une histoire à raconter.","Ich würde gern mit Museen, Studios und allen zusammenarbeiten, die eine Geschichte zu erzählen haben.","Me encantaría colaborar con museos, estudios y cualquiera que tenga una historia que contar."],
+ invite:[null,"Давайте сделаем выставку, |на которую можно попасть |из любой точки мира.","Créons une exposition |à visiter de partout |dans le monde.","Gestalten wir eine Ausstellung, |die man von überall aus |besuchen kann.","Hagamos una exposición |que se pueda visitar |desde cualquier lugar."],
+ backTop:["Back to the verse","К проектам","Retour aux projets","Zu den Projekten","Volver a los proyectos"],
+ copyMail:["Copy email address","Скопировать почту","Copier l’adresse e-mail","E-Mail-Adresse kopieren","Copiar el correo electrónico"],
+ closeMail:["Close contact details","Закрыть контакты","Fermer les coordonnées","Kontaktdaten schließen","Cerrar los datos de contacto"],
+ copied:["Copied","Скопировано","Copié","Kopiert","Copiado"],
+ selected:["Selected","Выделено","Sélectionné","Markiert","Seleccionado"],
+ tabs:["Research|3D studies|Interaction","Архивы|3D-этюды|Интерактив","Recherche|Études 3D|Interaction","Recherche|3D-Studien|Interaktion","Estudio|Pruebas 3D|Interacción"],
+ index:["All notes","Все записи","Tout voir","Alle Notizen","Ver todo"],
+ closeIndex:["Close index","Свернуть","Fermer","Schließen","Cerrar"],
+ q0:[null,"Сколько карт нужно,|чтобы соткать лицо?","Combien de cartes|pour tisser un visage ?","Wie viele Lochkarten|für ein gewebtes Gesicht?","¿Cuántas tarjetas|para tejer un rostro?"],
+ q1:[null,"Как складка|ловит свет?","Comment un pli|accroche-t-il la lumière ?","Wie fängt eine Falte|das Licht ein?","¿Cómo atrapa la luz|un pliegue?"],
+ q2:[null,"Можно ли встретиться|взглядом сквозь века?","Un regard peut-il|traverser les siècles ?","Hält ein Blick|über Jahrhunderte?","¿Puede una mirada|atravesar los siglos?"],
+ d0:[null,"Откуда взялась цифра в 24 000 перфокарт? С помощью ChatGPT я нашла её в примечании Ады Лавлейс и сверила текст с двумя музейными записями. Лавлейс не уточняет, о каком экземпляре портрета идёт речь, поэтому я ссылаюсь на неё.","Avec ChatGPT, j’ai retrouvé le chiffre de 24 000 cartes perforées chez Ada Lovelace. J’ai croisé sa note avec deux notices de collection. Comme elle ne précise pas l’exemplaire, je lui attribue ce chiffre.","Mit ChatGPT verfolgte ich die Zahl von 24.000 Lochkarten bis zu Ada Lovelace zurück. Ich glich ihre Notiz mit zwei Sammlungseinträgen ab. Da sie kein bestimmtes Exemplar nennt, gebe ich sie als Quelle an.","Con ayuda de ChatGPT, rastreé la cifra de 24 000 tarjetas perforadas hasta una nota de Ada Lovelace. La cotejé con dos fichas de catálogo. Como no identifica un ejemplar concreto, le atribuyo la cifra a ella."],
+ d1:[null,"Мне хотелось понять, почему складка в фильме кажется почти невесомой. С помощью ИИ я написала скрипт на Python и смоделировала в Blender один лист. В Cycles меняла только свет, сохраняя форму и положение камеры.","Pourquoi ce pli semblait-il si léger dans le film ? Avec l’aide de l’IA, j’ai écrit un script Python pour modéliser une feuille dans Blender. Dans Cycles, j’ai fait varier la lumière sans toucher à la forme ni à la caméra.","Warum wirkte die Falte im Film fast schwerelos? Mit KI schrieb ich ein Python-Skript, das in Blender ein einzelnes Blatt modelliert. In Cycles variierte ich das Licht. Kamera und Form blieben gleich.","Quería saber por qué un pliegue de la película parecía flotar. Con ayuda de la IA, escribí un script en Python para modelar una lámina en Blender. Dejé fijas la cámara y la forma y varié la luz en Cycles."],
+ d2:[null,"При смене портретов мой взгляд всё время перескакивал. Я отметила глаза на каждом портрете и с помощью Codex проверила разные варианты кадрирования в браузере. Если выровнять глаза на 42,6 % высоты кадра сверху, лица меняются, а взгляд остаётся на месте.","Mon regard sautait d’un portrait à l’autre. J’ai repéré les yeux de chaque modèle et testé plusieurs cadrages dans le navigateur avec Codex. En alignant les yeux à 42,6 % du haut du cadre, les visages défilent sans que le regard bouge.","Bei jedem Bildwechsel sprang mein Blick. Ich markierte die Augen in jedem Porträt und testete mit Codex verschiedene Ausschnitte im Browser. Liegen die Augen bei 42,6 % der Bildhöhe von oben, bleibt der Blick ruhig.","Al cambiar de retrato, se me desviaba la mirada. Marqué los ojos de cada persona y usé Codex para probar encuadres en el navegador. Con los ojos al 42,6 % de la altura desde arriba, los rostros cambian y tu mirada se queda fija."],
+ role:["My role","Моя роль","Mon rôle","Meine Rolle","Mi papel"],
+ tools:["Tools","Инструменты","Outils","Werkzeuge","Herramientas"],
+ roles:[null,"Архивный поиск, арт-дирекшн|3D-моделирование, материалы|Дизайн взаимодействия, прототипы","Recherche en archives, direction artistique|Modélisation 3D, étude des matières|Design d’interaction, prototypage","Archivrecherche, Art Direction|3D-Modellierung, Materialstudien|Interaktionsdesign, Prototyping","Investigación de archivo, dirección de arte|Modelado 3D, estudio de materiales|Diseño de interacción, prototipado"],
+ quote:[null,"Существует прекрасный тканый портрет Жаккара, для изготовления которого понадобилось |24 000 карт|.","Il existe un magnifique portrait tissé de Jacquard, dont la réalisation a nécessité |24 000 cartes|.","Es gibt ein wunderschönes gewebtes Porträt von Jacquard, für dessen Herstellung |24.000 Karten| erforderlich waren.","Existe un hermoso retrato tejido de Jacquard para cuya elaboración se necesitaron |24 000 tarjetas|."],
+ sources:["Sources","Источники","Sources","Quellen","Fuentes"],
+ sourceCount:["Three sources","Три источника","Trois sources","Drei Quellen","Tres fuentes"],
+ sourceNote:["Note F, p. 720","Прим. F, с. 720","Note F, p. 720","Anm. F, S. 720","Nota F, p. 720"],
+ noteF:["Note F","Прим. F","Note F","Anm. F","Nota F"],
+ ada:["Ada Lovelace, 1843","Ада Лавлейс, 1843","Ada Lovelace, 1843","Ada Lovelace, 1843","Ada Lovelace, 1843"],
+ compare:["compare","Сравнить","Comparer","Vergleichen","Comparar"],
+ zoom:["Magnify","Увеличить","Agrandir","Zoom","Ampliar"],
+ reset:["Reset","Сбросить","Réduire","Zurück","Restablecer"],
+ loading:["Loading…","Загрузка…","Chargement…","Lädt…","Cargando…"],
+ retry:["Retry","Повторить","Réessayer","Erneut","Reintentar"],
+ mesh:["Mesh to render","Сетка и рендер","Maillage et rendu","Gitter und Render","Malla y render"],
+ quads:["2,880 quads","2 880 граней","2 880 faces","2.880 Quads","2880 caras"],
+ scrub:["Drag to scrub","Перемотка","Parcourir","Spulen","Deslizar"],
+ still:["Still from the film","Кадр из фильма","Image du film","Filmbild","Fotograma"],
+ film:["View film","Смотреть","Voir le film","Zum Film","Ver vídeo"],
+ code:["View code","Код","Voir le code","Zum Code","Ver código"],
+ align:["Drag to align","Совместить","Aligner","Ausrichten","Alinear"],
+ line:["Target eye line","Линия глаз","Ligne des yeux","Augenlinie","Línea de los ojos"],
+ back:["Back to study","Назад","Retour","Zurück","Volver"],
+ all:["All works","Все проекты","Tous les projets","Alle Projekte","Todos los proyectos"],
+ close:["Close","Закрыть","Fermer","Schließen","Cerrar"],
+ more:["More about Anna","Подробнее об Ане","En savoir plus sur Anna","Mehr über Anna","Más sobre Anna"],
+ projects:["Four interactive works","Четыре интерактивных проекта","Quatre œuvres interactives","Vier interaktive Arbeiten","Cuatro obras interactivas"],
+ previews:["Project previews","Превью проектов","Aperçus des projets","Projektvorschau","Vistas previas"],
+ preview:["Preview ","Посмотреть проект ","Aperçu de ","Vorschau für ","Vista previa de "],
+ visit:["Open | in a new tab","Открыть | в новой вкладке","Ouvrir | dans un nouvel onglet","| in einem neuen Tab öffnen","Abrir | en otra pestaña"],
+ keys:["Enter to open. Escape to dismiss.","Enter — открыть, Escape — закрыть.","Entrée pour ouvrir, Échap pour fermer.","Mit Enter öffnen, mit Escape schließen.","Pulsa Intro para abrir y Esc para cerrar."],
+ tap:["Tap the preview to open, or tap outside to dismiss.","Коснитесь превью, чтобы открыть проект, или фона, чтобы закрыть.","Touchez l’aperçu pour ouvrir ou l’extérieur pour fermer.","Zum Öffnen auf die Vorschau tippen, zum Schließen daneben.","Toca la vista previa para abrir o fuera para cerrar."],
+ prev:["Previous note","Предыдущая запись","Note précédente","Vorige Notiz","Nota anterior"],
+ next:["Next note","Следующая запись","Note suivante","Nächste Notiz","Nota siguiente"],
+ nth:["Note | of ","Запись | из ","Note | sur ","Notiz | von ","Nota | de "],
+ zoomIn:["Magnify the weave","Увеличить плетение","Agrandir le tissage","Gewebe vergrößern","Ampliar el tejido"],
+ zoomOut:["Reset the zoom","Сбросить увеличение","Rétablir la taille initiale","Zoom zurücksetzen","Restablecer el zoom"],
+ cancelLoad:["Cancel loading the detail","Отменить загрузку фрагмента","Annuler le chargement du détail","Laden des Details abbrechen","Cancelar la carga del detalle"],
+ tryAgain:["Retry loading the detail","Загрузить фрагмент ещё раз","Recharger le détail","Detail erneut laden","Volver a cargar el detalle"],
+ jacquard:["The Library of Congress scan of the Jacquard portrait","Скан портрета Жаккара из Библиотеки Конгресса","Portrait de Jacquard numérisé par la Bibliothèque du Congrès","Scan des Jacquard-Porträts aus der Library of Congress","Retrato de Jacquard digitalizado por la Biblioteca del Congreso"],
+ fabric:["My reconstruction in blue and white threads","Моя реконструкция из синих и белых нитей","Ma reconstitution en fils bleus et blancs","Meine Rekonstruktion aus blauen und weißen Fäden","Mi reconstrucción con hilos azules y blancos"],
+ slider:["Compare the original silk portrait and the digital weave","Сравнить шёлковый портрет и цифровое плетение","Comparer le portrait en soie au tissage numérique","Seidenporträt mit digitalem Gewebe vergleichen","Comparar el retrato de seda y el tejido digital"],
+ original:["original scan","оригинал","original","Original","original"],
+ digital:["digital weave","плетение","tissage numérique","Gewebe","tejido digital"],
+ net:["mesh","сетка","maillage","Gitter","malla"],
+ render:["render","рендер","rendu","Render","render"],
+ loc:["Library of Congress","Библиотека Конгресса","Bibliothèque du Congrès","Library of Congress","Biblioteca del Congreso"],
+ met:["The Met, object 31.124","Метрополитен-музей, экспонат 31.124","The Met, œuvre 31.124","The Met, Objekt 31.124","The Met, obra 31.124"],
+ primary:["Open the 1843 text of Note F at page 720","Примечание F 1843 года, страница 720","Ouvrir la note F de 1843 à la page 720","Anmerkung F von 1843 auf Seite 720 öffnen","Abrir la nota F de 1843 en la página 720"],
+ frame:["The curved surface as a mesh in Blender","Изогнутая поверхность в виде сетки в Blender","Maillage de la surface courbe dans Blender","Gewölbte Fläche als Gitter in Blender","Malla de la superficie curva en Blender"],
+ surface:["A translucent material rendered on the same surface","Рендер той же поверхности с полупрозрачным материалом","Rendu translucide de la même surface","Dieselbe Fläche mit durchscheinendem Material","La misma superficie con un material translúcido"],
+ meshSlider:["Compare the wireframe and the finished render","Сравнить сетку и готовый рендер","Comparer le maillage au rendu final","Gitter und fertiges Rendering vergleichen","Comparar la malla y el render final"],
+ excerpt:["A silent excerpt from ","Фрагмент без звука из фильма ","Extrait muet de ","Stummer Ausschnitt aus ","Fragmento sin sonido de "],
+ timeline:["Scrub through the film","Перемотать фильм","Parcourir le film","Durch den Film spulen","Recorrer el vídeo"],
+ seconds:["seconds","с","s","Sek.","s"],
+ faces:["Three portraits with different crops and a shared guide for the eyes","Три портрета с разным кадрированием и общей линией глаз","Trois portraits recadrés avec un repère commun pour les yeux","Drei unterschiedliche Bildausschnitte mit gemeinsamer Augenlinie","Tres retratos con distintos encuadres y una guía común para los ojos"],
+ alignSlider:["Adjust the crop towards a shared eye line","Кадрировать портреты по общей линии глаз","Recadrer pour aligner les yeux","Bildausschnitte auf eine Augenlinie bringen","Ajustar el encuadre para alinear los ojos"],
+ fromTop:["from the top","от верхнего края","depuis le haut","von oben","desde arriba"],
+ exhibition:["Digital exhibition","Цифровая выставка","Exposition numérique","Digitale Ausstellung","Exposición digital"],
+ enter:["Enter","Войти","Entrer","Eintreten","Entrar"],
+ sound:["Sound off","Без звука","Son coupé","Ton aus","Sin sonido"],
+ directory:["Index","Содержание","Index","Inhalt","Índice"],
+ silk:["How did a silk portrait end up|in a paper about computing?","Как портрет на шёлке попал|в статью о вычислениях?","Un portrait en soie dans un texte|sur le calcul mécanique ?","Wie kam ein Seidenporträt|in einen Text über Rechenmaschinen?","¿Un retrato de seda en un|artículo de computación?"],
+ lead:["Explore the cathedral in 3D","Рассмотрите собор в 3D","Explorez la cathédrale en 3D","Die Kathedrale in 3D erkunden","Explora la catedral en 3D"],
+ cathedral:["Drawing|Construction|Interior","Чертёж|Строительство|Интерьер","Dessin|Construction|Intérieur","Zeichnung|Bau|Innenraum","Dibujo|Construcción|Interior"],
+ rose:["Rose du transept nord","Роза северного трансепта","Rose du transept nord","Nordrose","Rosetón del transepto norte"],
+ detail:["Detail","Детали","Détail","Detail","Detalle"],
+ view3d:["View in 3D","В 3D","Voir en 3D","In 3D ansehen","Ver en 3D"],
+ stages:["Tracery|Stone|Stained glass|Transept","Переплёт|Камень|Витраж|Трансепт","Remplage|Pierre|Vitrail|Transept","Maßwerk|Stein|Glasmalerei|Querhaus","Tracería|Piedra|Vidriera|Transepto"],
+ quattro:["Quatrefoil","Четырёхлистник","Quadrilobe","Vierpass","Cuadrifolio"],
+ profile:["Profile","Профиль","Profil","Profil","Perfil"],
+ skip:["Skip","Пропустить","Passer","Überspringen","Saltar"],
+ work:["About the work","О работе","Sur l’œuvre","Zum Werk","Sobre la obra"],
+ question:["How much of us|has changed in|a thousand years?","Как сильно мы|изменились за|тысячу лет?","Avons-nous|tant changé en|mille ans ?","Wie sehr haben|wir uns verändert|in tausend Jahren?","¿Cuánto hemos|cambiado en|mil años?"],
+ girl:["Portrait of a Young Girl","Портрет девушки","Portrait de jeune fille","Bildnis eines Mädchens","Retrato de una joven"],
+ self:["Self-Portrait","Автопортрет","Autoportrait","Selbstporträt","Autorretrato"]
+};
+let artLang=0;
+function trArt(k){return artStrings[k][artLang]}
+function artParts(k){return trArt(k).split('|')}
+function artDecimal(v){return artLang?v.replace('.',','):v}
+
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const ta=Math.PI*2,pi=Math.PI,ink='#16161a',paper='#fff',red='#a43018',blue='#1638c4';
 const clamp=v=>Math.min(1,Math.max(0,v)),mix=(a,b,t)=>a+(b-a)*t;
@@ -1729,7 +1925,7 @@ function mountGallery(){
   cursor.style.left=((year-1000)/1026*100)+'%';
   light(year);
   years(works[i][0],works[j][0],band(pct,.11,.54));
-  const txt=works[a<.5?i:j][1];
+  const name=works[a<.5?i:j][1],txt=name==='Self-Portrait'?trArt('self'):name==='Portrait of a Young Girl'?trArt('girl'):name;
   if(txt!==lastCaption){label.textContent=txt;lastCaption=txt}
   const blend=works[i][1]===works[j][1]?1:band(Math.abs(a-.5),.03,.44);
   label.style.opacity=blend;
@@ -1757,7 +1953,7 @@ function mountChapel(){
  const part=sel=>folio.querySelector(sel);
  const canvas=part('canvas'),ctx=canvas.getContext('2d',{alpha:false}),ui=part('.ch-tools'),titles=part('.ch-intro');
  const cap=part('.ch-figure'),act=part('.ch-detail'),track=part('.ch-track'),fill=part('.ch-track>div'),clock=part('time'),stage=part('.ch-stage span');
- const locale='en',localCaption=txt=>({Quadrilobe:'Quatrefoil',Profil:'Profile'}[txt]||txt);
+ const localCaption=txt=>txt==='Quadrilobe'?trArt('quattro'):txt==='Profil'?trArt('profile'):txt;
   const cut='<circle r="23.25"/><circle r="20.65"/><circle r="5.05"/><circle r="2"/>'+Array.from({length:12},(_,i)=>'<g transform="rotate('+30*i+')"><path d="M0-5.05 Q-1.6-7.5-3.54-15.67 A3.61 3.61 0 1 1 3.54-15.67 Q1.6-7.5 0-5.05Z M0-9.75V-13"/><circle cy="-16.5" r="1.85"/><path d="M3.55-13.25 5.35-19.96"/></g>').join('');
  part('.ch-id svg').innerHTML=cut;
  for(const t of [4.3,16.5,26,34,41.25,52.5,60.5]){
@@ -1946,7 +2142,7 @@ function roseMeasure(g,t,mag,center,lift){
   g.save();g.globalAlpha*=q;g.beginPath();
   for(let dir of [-1,1]){g.moveTo(px-4,dir*R+4);g.lineTo(px+4,dir*R-4)}
   g.stroke();
-  g.translate(px-10,0);g.rotate(-pi/2);g.font='500 16px Type, Arial, sans-serif';g.textAlign='center';g.fillText(locale!=='ru'?'Ø 10 m':'Ø 10 м',0,0);g.restore()
+  g.translate(px-10,0);g.rotate(-pi/2);g.font='500 16px Type, Arial, sans-serif';g.textAlign='center';g.fillText(root.lang!=='ru'?'Ø 10 m':'Ø 10 м',0,0);g.restore()
  }
  g.globalAlpha*=blend(5.4,6.6,t);
  let a=-pi/3,r=270*k;
@@ -1958,7 +2154,7 @@ function roseMeasure(g,t,mag,center,lift){
  }
  g.globalAlpha*=blend(6.7,7.15,t);
  g.textAlign='center';g.font='500 '+(small?14:16)+'px Type, Arial, sans-serif';
- if(small){g.fillText(locale!=='ru'?'Ø 10 m':'Ø 10 м',-213*k,-195*k)}
+ if(small){g.fillText(root.lang!=='ru'?'Ø 10 m':'Ø 10 м',-213*k,-195*k)}
  else g.fillText('30°',288*k/Math.SQRT2,-288*k/Math.SQRT2);
  g.restore()
 }
@@ -2131,7 +2327,7 @@ function paint(t){
    cap.style.opacity=1-blend(17,21,t);
    act.style.opacity=blend(20.75,21.5,t)*(1-blend(32.75,33.36,t));
    fill.style.width=t*100/74+'%';
-   const mark=t<16.5?'II　Tracery':t<26?'III　Stone':t<34?'IV　Stained glass':'V　Transept';
+   const step=t<16.5?0:t<26?1:t<34?2:3,mark=['II','III','IV','V'][step]+'　'+artParts('stages')[step];
    if(stage.textContent!==mark)stage.textContent=mark;
    const now='00:'+String(Math.floor(t)).padStart(2,'0');
    if(clock.textContent!==now)clock.textContent=now;
@@ -2611,7 +2807,7 @@ function show(i,method=''){
  }
  if(prev!==i){movePrint(i,prev);project(i,prev)}
  
- $('announce').textContent=opening&&method!=='mouse'?tags[i]+(mode==='key'?'. Enter to open. Escape to dismiss.':'. Tap the preview to open, or tap outside to dismiss.'):'';
+ $('announce').textContent=opening&&method!=='mouse'?tags[i]+'. '+trArt(mode==='key'?'keys':'tap'):'';
 }
 function closePreview(){
  cancelIntent();
@@ -2627,6 +2823,7 @@ function endHover(){
 player.addEventListener('pointerenter',e=>{if(mode==='mouse'&&e.pointerType==='mouse')cancelIntent()});
 player.addEventListener('pointerleave',e=>{if(mode==='mouse'&&e.pointerType==='mouse')endHover()});
 function hoverAt(e,i){
+ if(!$('languageList').hidden)return;
  if(art.classList.contains('phone'))return;
  if(e.pointerType!=='mouse'||e.buttons||performance.now()-lastTouch<650||document.hidden)return;
  if(quiet&&e.type!=='pointermove')return;
@@ -2985,23 +3182,23 @@ let previewCloth,lensRequest=0;
 async function requestZoom(){
  const ticket=++lensRequest;
  if(zoom.getAttribute('aria-busy')==='true'){
-  zoom.removeAttribute('aria-busy');zoom.querySelector('span').textContent='Magnify';
-  zoom.setAttribute('aria-label','Magnify the weave');return
+  zoom.removeAttribute('aria-busy');zoom.querySelector('span').textContent=trArt('zoom');
+  zoom.setAttribute('aria-label',trArt('zoomIn'));return
  }
  const opening=zoom.getAttribute('aria-pressed')!=='true';
  if(opening&&!studyFrames[1].silk){
   zoom.setAttribute('aria-busy','true');
-  zoom.setAttribute('aria-label','Cancel loading the detail');
-  zoom.querySelector('span').textContent='Loading…';
+  zoom.setAttribute('aria-label',trArt('cancelLoad'));
+  zoom.querySelector('span').textContent=trArt('loading');
   await prepareStudy(1);
   if(ticket!==lensRequest)return;
   zoom.removeAttribute('aria-busy');
   if(!studyFrames[1].silk){
-   zoom.querySelector('span').textContent='Retry';
-   zoom.setAttribute('aria-label','Retry loading the detail');return
+   zoom.querySelector('span').textContent=trArt('retry');
+   zoom.setAttribute('aria-label',trArt('tryAgain'));return
   }
  }
- zoom.setAttribute('aria-label',opening?'Reset the zoom':'Magnify the weave');
+ zoom.setAttribute('aria-label',opening?trArt('zoomOut'):trArt('zoomIn'));
  changeZoom()
 }
 function prepareStudy(i){
@@ -3071,7 +3268,7 @@ function seekFilm(){
  const t=.04+(film.duration-.12)*seek.valueAsNumber/100;
  const stamp=n=>String(Math.floor(n)).padStart(2,'0');
  $('time15').textContent=stamp(t)+' s '+stamp(t%1*24)+' f';
- seek.setAttribute('aria-valuetext',t.toFixed(1)+' seconds');
+ seek.setAttribute('aria-valuetext',artDecimal(t.toFixed(1))+' '+trArt('seconds'));
  if(!film.seeking&&Math.abs(film.currentTime-t)>.021)film.currentTime=t
 }
 film.addEventListener('loadedmetadata',seekFilm);
@@ -3079,7 +3276,7 @@ film.addEventListener('loadeddata',()=>film.classList.add('frameReady'));
 film.addEventListener('seeked',seekFilm);
 film.addEventListener('error',()=>{
  film.classList.remove('frameReady');seek.disabled=true;seek.hidden=true;
- $('time15').hidden=true;$('scrubLabel').textContent='Still from the film'
+ $('time15').hidden=true;$('scrubLabel').textContent=trArt('still')
 });
 function picture(){
  flight=0;
@@ -3094,8 +3291,8 @@ function picture(){
   const t=align.valueAsNumber/100,v=(eyeLine(t)*100).toFixed(1)+'%';
   canvasPage($('faces15'),paintedPosters,t);
   layers[2].style.setProperty('--eye',v);
-  $('live15').textContent=$('value15').textContent=v;
-  align.setAttribute('aria-valuetext','Target eye line '+v+' from the top')
+  $('live15').textContent=$('value15').textContent=artDecimal(v);
+  align.setAttribute('aria-valuetext',trArt('line')+' '+artDecimal(v)+' '+trArt('fromTop'))
  }
 }
 function queuePaint(){if(!flight)flight=requestAnimationFrame(picture)}
@@ -3103,7 +3300,7 @@ function track(s){
  const cut=s.value+'%';
  if(s===weave||s===mesh){
   s.closest('.stage15').style.setProperty('--cut',cut);
-  s.setAttribute('aria-valuetext',cut+(s===weave?' original scan':' mesh')+', '+(100-s.valueAsNumber)+(s===weave?'% digital weave':'% render'))
+  s.setAttribute('aria-valuetext',cut+' '+trArt(s===weave?'original':'net')+', '+(100-s.valueAsNumber)+'% '+trArt(s===weave?'digital':'render'))
  }else{
   s.closest('.stage15').style.setProperty('--amount',cut);
   queuePaint()
@@ -3114,7 +3311,7 @@ for(const s of [weave,mesh,seek,align]){
 }
 function changeZoom(){
  const target=Number(zoom.getAttribute('aria-pressed')!=='true');
- zoom.setAttribute('aria-pressed',String(!!target));zoom.querySelector('span').textContent=target?'Reset':'Magnify';
+ zoom.setAttribute('aria-pressed',String(!!target));zoom.querySelector('span').textContent=target?trArt('reset'):trArt('zoom');
  const from=magnification;let start;
  cancelAnimationFrame(lensMotion);
  function frame(now){
@@ -3136,7 +3333,7 @@ function flip(i,expanded){
   side.inert=hide;if(hide)side.setAttribute('aria-hidden','true');else side.removeAttribute('aria-hidden')
  });
  button.setAttribute('aria-expanded',String(expanded));
- button.firstElementChild.textContent=expanded?'Back to study':button.dataset.text;
+ button.firstElementChild.textContent=expanded?trArt('back'):button.dataset.text;
  if(i===1&&expanded)queuePaint()
 }
 pairs.forEach((b,i)=>b.addEventListener('click',e=>{
@@ -3188,7 +3385,7 @@ const entries=panes.map((pane,i)=>{
 });
 function indexState(open){
  toggle.setAttribute('aria-expanded',String(open));
- toggle.firstElementChild.textContent=open?'Close index':'All notes';
+ toggle.firstElementChild.textContent=open?trArt('closeIndex'):trArt('index');
  book.classList.toggle('indexing',open);
  directory.hidden=!open;studies.hidden=open;
  if(open){
@@ -3227,7 +3424,7 @@ function changePage(i){
    node.getAnimations().forEach(a=>a.cancel());
    node.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:480,delay:many?0:135,easing:'cubic-bezier(.2,.7,.25,1)',fill:'backwards'})
  }
- $('noteStatus').textContent='Note '+(i+1)+' of '+panes.length+'. '+panes[i].querySelector('h3').textContent;
+ $('noteStatus').textContent=artParts('nth').join(i+1)+panes.length+'. '+panes[i].querySelector('h3').textContent;
  queuePaint()
 }
 selectTab(active);
@@ -3262,6 +3459,13 @@ if('IntersectionObserver'in window){
  },{rootMargin:'660px 0px'});
  near.observe(book)
 }else nearStudy()
+window.addEventListener('studio-language',()=>{
+ const busy=zoom.getAttribute('aria-busy')==='true',on=zoom.getAttribute('aria-pressed')==='true';
+ const retry=artStrings.tryAgain.includes(zoom.getAttribute('aria-label'));
+ zoom.setAttribute('aria-label',trArt(busy?'cancelLoad':on?'zoomOut':retry?'tryAgain':'zoomIn'));
+ zoom.querySelector('span').textContent=trArt(busy?'loading':on?'reset':retry?'retry':'zoom');
+ track(weave);track(mesh);queuePaint()
+});
 })();
 
 const footerHand=document.querySelector('#contact .hand');
@@ -3273,7 +3477,7 @@ if(!calm()&&'IntersectionObserver' in window){
    observe.disconnect();
    if(calm())return;
    let delay=65;
-   for(const p of penStrokes){
+   for(const p of footerHand.querySelectorAll('path')){
     const duration=p.getTotalLength()*1.76;
     p.animate([{strokeDashoffset:1.04},{strokeDashoffset:0}],{duration,delay,fill:'backwards',easing:'cubic-bezier(.36,.1,.33,.98)'});
     delay+=duration+19
@@ -3332,16 +3536,219 @@ if(!calm()&&'IntersectionObserver' in window){
  copy.addEventListener('click',async()=>{
    resetCopy();
    try{await navigator.clipboard.writeText(email.textContent);if(!card.open)return;
-    copy.classList.add('done');status.textContent='Copied'
+    copy.classList.add('done');status.textContent=trArt('copied')
    }catch{
     const range=document.createRange(),selection=window.getSelection();
     range.selectNodeContents(email);selection.removeAllRanges();selection.addRange(range);
     let ok=false;try{ok=document.execCommand('copy')}catch{}
     if(ok){selection.removeAllRanges();copy.classList.add('done')}
-    status.textContent=ok?'Copied':'Selected'
+    status.textContent=ok?trArt('copied'):trArt('selected')
    }
    timer=setTimeout(resetCopy,2000)
  })
 })();
 
+// Single-line alphabets for the section titles. Each join lies at y=45.
+function drawScript(el,word){
+ const glyphs={
+  ' ':[22,''],
+  'О':[46,'M25 14C4 21-1 67 22 55C45 43 48-5 20 7C7 12 1 25 2 31M26 48Q32 60 46 45'],
+  'З':[34,'M-2 23C1 7 34-3 28 14Q24 24 10 30C37 17 35 47 10 55C-12 63-17 49 1 43M16 53Q25 55 34 45'],
+  'К':[41,'M-8 22Q-2 10 13 5L5 56M46 3Q28 22 9 33C30 21 21 75 41 45'],
+  'À':[44,'M-11 53C-10 65 9 42 34 6C30 27 19 77 44 45M-4 40Q10 35 39 34M21-5L28 0'],
+  'C':[42,'M32 23C61-10 17 3 6 29C-8 64 19 64 42 45'],
+  'Ü':[46,'M-6 21Q1 10 12 6C9 19-9 68 12 53Q24 44 38 6C30 33 21 76 46 45M21 0l1-2M31-1l1-2'],
+  'N':[47,'M-9 24Q0 11 11 7L3 57M11 7Q16 42 29 55C31 42 38-1 51 3M29 55Q36 56 47 45'],
+  'S':[40,'M28 20C54-9 4 5 7 22C9 32 38 33 26 48C12 66-22 54-3 45C7 40 22 60 40 45'],
+  'а':[32,'M0 45C8 28 23 28 19 39C15 51-4 67 0 45M21 32C17 43 12 71 32 45'],
+  'б':[29,'M0 45C2 30 9 15 21 12Q29 10 33 3C27 7 16 5 10 13Q3 22 0 45C-5 66 16 55 19 39C21 27 6 32 0 45M18 37Q19 50 29 45'],
+  'е':[23,'M0 45C19 40 17 26 6 35C-6 45-3 72 23 45'],
+  'и':[34,'M0 45L9 32C-3 73 14 54 24 32C19 46 15 69 34 45'],
+  'к':[32,'M0 45L8 32L3 56M27 31Q15 35 6 45C24 36 14 68 32 45'],
+  'м':[41,'M0 45L9 33Q6 61-2 54Q3 58 13 32L19 55L31 32C30 44 26 71 41 45'],
+  'н':[34,'M0 45L9 32L4 56M6 45Q14 44 22 42M25 32C19 51 18 67 34 45'],
+  'о':[28,'M0 45C-4 67 15 55 19 39C22 23 1 35 0 45M16 33Q13 49 28 45'],
+  'ы':[43,'M0 45L8 32C6 42-4 65 13 53C25 43 11 41 5 47Q19 47 32 32C27 48 25 69 43 45'],
+  'b':[29,'M0 45C18 27 21 4 15 6C7 8-7 64 7 56C19 49 25 27 14 34Q7 39 29 45'],
+  'c':[23,'M0 45C5 32 18 27 15 39M0 45C-7 66 12 54 23 45'],
+  'd':[32,'M0 45C7 28 22 28 19 39C14 52-5 66 0 45M18 43Q29 18 30 5C23 17 4 80 32 45'],
+  'h':[34,'M0 45C24 16 19-6 11 12Q5 28 1 56C11 37 28 20 22 43Q16 68 34 45'],
+  'i':[18,'M0 45L9 32C2 51 2 67 18 45M12 22l1-2'],
+  'í':[18,'M0 45L9 32C2 51 2 67 18 45M11 23l8-8'],
+  'k':[31,'M0 45C25 9 15-3 10 13L1 56M4 47C18 42 30 29 19 33L5 46C19 39 14 68 31 45'],
+  'm':[47,'M0 45L9 32L3 55C13 34 30 17 19 55C34 28 41 28 36 43Q31 67 47 45'],
+  'n':[33,'M0 45L9 32L3 55C16 31 28 23 22 44Q16 66 33 45'],
+  'p':[31,'M0 45L10 30L-2 76M6 47C21 20 31 33 18 50Q10 60 6 54Q21 55 31 45'],
+  'r':[26,'M0 45C12 28 7 26 5 34Q5 40 18 33C11 46 8 68 26 45'],
+  's':[23,'M0 45L12 31C8 40 23 54 5 56Q-4 56 2 51Q13 56 23 45'],
+  't':[21,'M0 45Q11 29 16 13C7 27-9 79 21 45M-2 32Q11 30 25 30'],
+  'z':[27,'M0 45Q8 31 21 33L1 55C9 51 15 62 27 45']
+ };
+ for(const [a,b] of Object.entries({a:'а',o:'о',e:'е',u:'и',т:'m',K:'К'}))glyphs[a]=glyphs[b];
+ let x=0,ink='';
+ for(const ch of word){
+  const [advance,d]=glyphs[ch];
+  if(d)ink+='<path transform="translate('+x+' 0)" d="'+d+'"/>';
+  x+=advance;
+ }
+ ink+='<path d="M'+x+' 45q9-8 28-12"/>';
+ const y=9+x*.048;
+ el.setAttribute('viewBox','0 0 '+(x+62)+' '+(y+(word.includes('p')?79:61)));
+ el.innerHTML='<g stroke-width="2.35" transform="translate(48 '+y+') rotate(-2.7) skewX(-32)">'+ink+'</g>';
+ if(el===footerHand)for(const path of el.querySelectorAll('path'))path.setAttribute('pathLength',1)
+}
+;(()=>{
+ const one=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
+ const box=$('languages'),trigger=$('chooseLanguage'),list=$('languageList');
+ const controls=many('#languageList button');
+ const originals=new WeakMap();
+ function put(node,value){
+  if(!node)return;
+  if(!originals.has(node))originals.set(node,node.nodeValue);
+  node.nodeValue=value??originals.get(node)
+ }
+ const first=(s,v)=>put(one(s).firstChild,v),last=(s,v)=>put(one(s).lastChild,v);
+ function splitLine(s,k){
+  const block=one(s),a=trArt(k)?.split('|');
+  put(block.firstChild,a?.[0]);put(block.querySelector('span').firstChild,a?.[1]);put(block.lastChild,a?.[2])
+ }
+ const names=many('#about-title,#process-title,.contact-link,#contact-title,#invitationHeading').map(el=>{
+  const svg=el.querySelector('svg');
+  return {el,svg,key:el.id==='about-title'?'about':el.id==='process-title'?'notes':'contact',original:svg.innerHTML,bounds:svg.getAttribute('viewBox')}
+ });
+ function titles(){
+  for(const {el,svg,key,original,bounds} of names){
+   const label=trArt(key);
+   if(el.getAttribute('aria-label')===label)continue;
+   el.setAttribute('aria-label',label);
+   if(label===artStrings[key][0]){
+    svg.setAttribute('viewBox',bounds);svg.innerHTML=original
+   }else drawScript(svg,label)
+  }
+ }
+ function update(code){
+  const index=artCodes.indexOf(code);
+  if(index<0)return;
+  artLang=index;root.lang=code;
+  controls.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  const term=trArt('language');
+  trigger.firstElementChild.textContent=code.toUpperCase();
+  trigger.setAttribute('aria-label',term+', '+controls[index].textContent);
+  list.setAttribute('aria-label',term);
+  titles();
+  for(const [sel,key] of Object.entries({
+   '.about-anchor':'about','.mini':'more','.poem':'projects','#display':'previews','.subjects':'notes','#indexNotes':'index',
+   '#earlierNote':'prev','#laterNote':'next','#leave14':'closeMail','#copy14':'copyMail',
+   '#scan15':'jacquard','#weave15':'fabric','#weaveSplit':'slider','#meshSplit':'meshSlider','#scrub15':'timeline',
+   '#faces15':'faces','#align15':'alignSlider','.archives a:nth-child(2)':'met','.archives a:last-child':'primary',
+   '.archives a:first-child':'loc'
+  }))one(sel).setAttribute('aria-label',trArt(key));
+  $('copy14').title=trArt('copyMail');
+  one('.top').setAttribute('aria-label',index?trArt('backTop'):'Back to the projects');
+  one('.colophon').setAttribute('aria-label',index===1?'Портфолио':index===4?'Portafolio':'Portfolio');
+  first('.about-anchor span',trArt('about'));first('.process-anchor span',trArt('notes'));
+  first('.top',trArt('backTop')+' ');first('.letter',trArt('letter'));
+  const invite=trArt('invite')?.split('|');
+  first('#invitationText',invite?.[0]);
+  many('#invitationText span').forEach((el,i)=>put(el.firstChild,invite?.[i+1]));
+  many('.introduction span').forEach((el,i)=>put(el.firstChild,artParts('intro')[i]));
+  first('.biography p',trArt('bio'));splitLine('.biography p+p','story');
+  $('announce').textContent=$('noteStatus').textContent='';
+  const total=$('worksList').children.length;
+  first('#allWorks span',trArt('all')+(total?' ('+total+')':''));
+  first('#worksHeading',trArt('all'));first('#closeWorks',trArt('close')+' ');
+  buttons.forEach((b,i)=>{
+   const label=trArt('preview')+tags[i];
+   b.setAttribute('aria-label',label);
+   visits[i].setAttribute('aria-label',artParts('visit').join(tags[i]));
+   visits[i].closest('.film').setAttribute('aria-label',label)
+  });
+  // Small project previews share the language of the portfolio.
+  const bp=one('.bp-nav');
+  put(bp.querySelector('svg').nextSibling,trArt('exhibition')+' ');
+  first('.bp-credit',index?'Anna Demeshko ↗':null);
+  first('.bp-right',trArt('sound')+'　 '+code.toUpperCase()+' ˅　 '+trArt('directory'));
+  first('.bp-bottom>div',artParts('silk')[0]);last('.bp-bottom>div',artParts('silk')[1]);
+  first('.bp-enter',trArt('enter'));first('.ls-enter',trArt('enter')+' ');last('.ls-audio',trArt('sound'));
+  first('.ch-lead',trArt('lead'));
+  const [drawing,build,inside]=artParts('cathedral');
+  first('.ch-directions span',drawing);put(one('.ch-directions').childNodes[1],build);first('.ch-directions span:last-child',inside);
+  put(one('.ch-help span').previousSibling,' '+trArt('about')+' ');first('.ch-help span',code.toUpperCase());
+  first('.ch-figure span',index===1?'Рис. 1':index===3?'Abb. 1':'Fig. 1');
+  put(one('.ch-figure').childNodes[1],' '+trArt('rose')+' ');
+  first('.ch-detail',drawing+'　　 '+trArt('detail')+' ↗');first('.ch-panel>span',trArt('view3d')+'　↗');
+  first('.ch-stage span','II　'+artParts('stages')[0]);
+  many('.fc-question>*').forEach((el,i)=>put(el.firstChild,artParts('question')[i]));
+  first('.fc-skip',trArt('skip')+' ');first('.fc-about',trArt('about'));first('.fc-detail',trArt('work')+' ↗');
+  // Keep the live studies and their current position while changing copy.
+  const entries=many('#indexNotes .entry');
+  ['research','blender','code'].forEach((id,i)=>{
+   const pane=$(id);
+   if(!pane)return;
+   const entry=entries[[...pane.parentNode.children].filter(n=>n.matches('[role=tabpanel]')).indexOf(pane)];
+   const tab=$(pane.getAttribute('aria-labelledby')),h=pane.querySelector('h3');
+   const title=trArt('q'+i)?.split('|');
+   put(h.firstChild,title?title[0]+' ':null);put(h.querySelector('em').firstChild,title?.[1]);
+   put(tab.childNodes[1],artParts('tabs')[i]);
+   put(pane.querySelector('.decision').firstChild,trArt('d'+i));
+   put(pane.querySelector('dd').firstChild,trArt('roles')?.split('|')[i]);
+   const action=pane.querySelector('.turn15');
+   action.dataset.text=trArt(['sources','film','code'][i]);
+   action.firstElementChild.textContent=action.getAttribute('aria-expanded')==='true'?trArt('back'):action.dataset.text;
+   entry.querySelector('.entry-title').textContent=h.textContent.trim();
+   entry.querySelector('.entry-medium').textContent=artParts('tabs')[i]
+  });
+  many('.studies dt').forEach((el,i)=>put(el.firstChild,trArt(i%2?'tools':'role')));
+  $('toggleIndex').firstElementChild.textContent=trArt($('toggleIndex').getAttribute('aria-expanded')==='true'?'closeIndex':'index');
+  splitLine('#sources15 q','quote');
+  first('#sources15 .bibliography span',trArt('sourceNote'));first('#sources15 .bibliography span:last-child',trArt('ada'));
+  first('.archives a:last-child',trArt('noteF')+' ');
+  first('.dragWords',index?'':'Drag to ');put(one('.dragWords').nextSibling,trArt('compare'));
+  first('#research .altAction',trArt('sourceCount'));
+  last('#blender .mainAction .gesture',' '+trArt('mesh'));first('.meshSize',trArt('quads'));
+  last('#scrubLabel',$('scrub15').disabled?trArt('still'):' '+trArt('scrub'));
+  last('#code .gesture',' '+trArt('align'));first('#math15 .bibliography span',trArt('line'));
+  one('#meshStage .recto img').alt=trArt('frame');one('.finished15').alt=trArt('surface');
+  $('sequence15').setAttribute('aria-label',trArt('excerpt')+tags[2]);
+  window.dispatchEvent(new Event('studio-language'));
+ }
+ const current=()=>controls[artLang];
+ function dismiss(focus=false){
+  if(list.hidden)return;
+  list.hidden=true;trigger.setAttribute('aria-expanded','false');
+  if(focus)trigger.focus({preventScroll:true})
+ }
+ function expand(focus){
+  closePreview();quiet=true;
+  list.hidden=false;trigger.setAttribute('aria-expanded','true');
+  if(focus)current().focus({preventScroll:true})
+ }
+ trigger.addEventListener('click',e=>list.hidden?expand(e.detail===0):dismiss());
+ controls.forEach(button=>button.addEventListener('click',()=>{
+  const code=button.lang;
+  dismiss(true);update(code);
+  try{localStorage.setItem(artLanguageKey,code)}catch{}
+  try{
+   const url=new URL(location.href);
+   url.searchParams.set('lang',code);
+   history.replaceState(history.state,'',url)
+  }catch{}
+  arrange();document.fonts.ready.then(arrange)
+ }));
+ box.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!list.hidden){e.preventDefault();dismiss(true);return}
+  if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  if(list.hidden)expand(false);
+  const i=controls.indexOf(e.target),n=controls.length;
+  const to=e.key==='Home'?0:e.key==='End'?n-1:i<0?artLang:(i+(e.key==='ArrowDown'?1:n-1))%n;
+  controls[to].focus()
+ });
+ for(const type of ['pointerdown','focusin','click'])document.addEventListener(type,e=>{if(!box.contains(e.target))dismiss()},true);
+ window.addEventListener('blur',()=>dismiss());
+ let saved;
+ try{saved=localStorage.getItem(artLanguageKey)}catch{}
+ const shared=new URLSearchParams(location.search).get('lang');
+ update(artCodes.includes(shared)?shared:artCodes.includes(saved)?saved:'en')
+})();
 </script></body></html>
