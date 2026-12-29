@@ -17,8 +17,10 @@
 body{margin:0;color:var(--ink);font:15px/1.45 'Helvetica Neue',Arial,sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}
 button,a,input{font:inherit;color:inherit;touch-action:manipulation}
 button{border:none;background:none;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;letter-spacing:-.02em}
-button:not(.piece,.shuttle,.punch,.primary):hover,a:hover{color:var(--red)}
+@media(hover:hover){button:not(.piece,.shuttle,.punch,.primary):hover,a:hover{color:var(--red)}}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+/* Start on the dialog itself. Tab still reveals focus on each control. */
+dialog[autofocus]:focus,#credits:focus{outline:none}
 button:active{opacity:.79}
 button:disabled{opacity:.5;pointer-events:none}
 [hidden]{display:none!important}
@@ -89,7 +91,7 @@ h2{font:400 clamp(36px,4vw,57px)/1.01 var(--serif);letter-spacing:-.055em;margin
 #holes button{height:40px;border-right:1px solid #6b512623;font:11px var(--mono);color:#543d22;display:flex;flex-direction:column;gap:5px}
 #holes button:before{content:'';display:block;width:min(2.5vw,19px);aspect-ratio:1;border-radius:50%;border:1px dashed #6e5031a1}
 #holes [aria-pressed=true]:before{background:#fcf9f1;box-shadow:inset 1px 2px 3px #4428049d,1px 1px #f6e5bb;border:1px solid #7e694e}
-#holes button:hover{background:#ffefd595}
+@media(hover:hover){#holes button:hover{background:#ffefd595}}
 #holes button:focus-visible{outline-offset:1px}
 .legend{gap:10px;font-size:14px;justify-content:space-between;margin:19px 0}
 .legend input{width:55%;accent-color:var(--red);cursor:pointer}
@@ -194,7 +196,7 @@ body{background:var(--paper);font-family:var(--face);font-weight:400}
 #begin{gap:.56em;font-size:clamp(28px,3.5vw,85px);letter-spacing:-.044em;font-weight:500;line-height:1.05}
 #begin svg{width:1.1em;height:1.1em;transition:transform .5s var(--timing)}
 #begin:hover svg{transform:translateX(.18em)}
-#show button:hover{color:var(--out)}
+@media(hover:hover){#show button:hover{color:var(--out)}}
 #show button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #show #machine,#show #strand,#show #handle{touch-action:none}
 #show .room:not(.active) *{animation-play-state:paused!important}
@@ -520,7 +522,7 @@ dialog h2{font-size:clamp(32px,4vw,50px)}
 #poster .close{top:-43px;right:-10px;color:white}
 .posterNav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
 #poster .posterNav button{height:44px;font-size:clamp(15px,1.32vw,23px)}
-#poster button:hover{text-decoration:underline;text-underline-offset:4px;color:white}
+@media(hover:hover){#poster button:hover{text-decoration:underline;text-underline-offset:4px;color:white}}
 #posterSave{font-weight:500}
 @media(max-height:520px){#poster{width:min(70vw,51dvh)}.posterNav{width:270px;position:relative;left:50%;transform:translateX(-50%);margin-top:0}}
 @media(max-width:760px){#studio .tools{padding-right:18px}}
@@ -642,17 +644,17 @@ dialog[open],#credits:not([hidden]) article{animation:openSheet .48s var(--inout
 dialog::backdrop,#poster::backdrop,#credits{background:rgba(13,15,28,.46);-webkit-backdrop-filter:blur(16px) saturate(.78);backdrop-filter:blur(16px) saturate(.78);animation:haze .28s ease both}
 dialog button,#credits button,#credits a{transition:background .22s,color .22s,transform .28s var(--inout),opacity .2s}
 #lab button:active,#crop button:active,#poster button:active{transform:scale(.97)}
-#poster button:hover{text-decoration:none}
+@media(hover:hover){#poster button:hover{text-decoration:none}}
 #poster .close,dialog .close,#dismiss{width:38px;height:38px;top:20px;right:20px;background:#ededeb;border-radius:50%;color:var(--ink);transition:transform .34s var(--inout),background .25s,color .25s}
-#poster .close:hover,dialog .close:hover,#dismiss:hover{background:#e2e4fa;color:var(--lead);transform:rotate(8deg)}
+@media(hover:hover){#poster .close:hover,dialog .close:hover,#dismiss:hover{background:#e2e4fa;color:var(--lead);transform:rotate(8deg)}}
 dialog button:disabled{opacity:.36}
 #poster .commit,dialog .commit,#poster .plain,dialog .plain,dialog .paperBtn{height:47px;font:500 15px/1.1 var(--face);letter-spacing:-.026em;gap:10px;border-radius:9px;padding:0 18px;white-space:nowrap;justify-content:center;align-items:center}
 #poster .commit,dialog .commit{background:var(--lead);color:white;gap:20px}
-#poster .commit:hover,dialog .commit:hover{background:#1026b7;color:white;transform:translateY(-1px)}
+@media(hover:hover){#poster .commit:hover,dialog .commit:hover{background:#1026b7;color:white;transform:translateY(-1px)}}
 #poster .plain,dialog .plain{background:transparent;color:var(--ink)}
-#poster .plain:hover,dialog .plain:hover{color:var(--lead)}
+@media(hover:hover){#poster .plain:hover,dialog .plain:hover{color:var(--lead)}}
 dialog .paperBtn{background:var(--wash);color:var(--ink)}
-dialog .paperBtn:hover{background:#e3e5f3;color:var(--lead)}
+@media(hover:hover){dialog .paperBtn:hover{background:#e3e5f3;color:var(--lead)}}
 dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4px;letter-spacing:.008em}
 #lab{width:min(946px,92vw,121dvh);padding:clamp(24px,4.4dvh,42px) clamp(28px,3.2vw,45px) clamp(24px,3.7dvh,37px)}
 .labTop{display:flex;align-items:center;gap:clamp(23px,3.3vw,60px);padding-right:36px;margin-bottom:clamp(21px,3.9dvh,40px)}
@@ -679,7 +681,7 @@ dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4
 #editCount{color:var(--lead);font-size:12px}
 .rulerTrack,.zoomSlide{flex:1;display:flex;align-items:center;gap:12px}
 .rulerTrack button,.zoomSlide button{width:34px;height:34px;border-radius:50%;color:var(--ink);background:var(--wash);flex:none}
-.rulerTrack button:hover,.zoomSlide button:hover{background:#e3e5f3;color:var(--lead)}
+@media(hover:hover){.rulerTrack button:hover,.zoomSlide button:hover{background:#e3e5f3;color:var(--lead)}}
 .selvedge{flex:1;display:block;height:40px;position:relative;isolation:isolate;min-width:0}
 #overview{position:absolute;width:100%;height:24px;top:8px;left:0;opacity:.87}
 #offset,#zoom{appearance:none;-webkit-appearance:none;width:100%;height:40px;background:transparent;cursor:pointer;display:block;margin:0;padding:0;min-width:0;outline-offset:1px;border:0}
@@ -794,13 +796,13 @@ dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4
 #sources{margin:25px 0 -12px;padding:0;list-style:none}
 #sources li{margin:0;padding:0;position:relative}
 #sources li a{display:grid;grid-template-columns:78px 1fr auto;gap:21px;align-items:center;padding:11px 9px;margin:0 -9px;color:inherit;text-decoration:none;border-radius:9px}
-#sources li a:hover{background:#eeeeea;color:var(--lead)}
+@media(hover:hover){#sources li a:hover{background:#eeeeea;color:var(--lead)}}
 #sources li img{width:78px;height:86px;object-fit:cover;filter:grayscale(.4);border-radius:3px}
 #sources li:nth-child(3) img{object-fit:none;object-position:72% 21%}
 #sources strong{font:500 19px/1.1 var(--face);letter-spacing:-.033em}
 #credits #sources p{font:400 14px/1.35 var(--face);letter-spacing:-.015em;margin-top:6px;color:#535451}
 #sources svg{transition:transform .28s var(--inout)}
-#sources a:hover svg{transform:translate(2px,-2px)}
+@media(hover:hover){#sources a:hover svg{transform:translate(2px,-2px)}}
 @media(max-width:620px){
  #credits article{padding:23px 19px}
  #credits h2{font-size:clamp(30px,8.35vw,41px);margin:8px 0 15px}
@@ -819,15 +821,15 @@ dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4
 #show .canvasTools button,#show #etch,#show #studio .tools button,#show #studio .actions button,#show #studio #inspect,#show #cardActions button,#show .paperLink{transition:background .22s,color .22s,transform .33s var(--inout),opacity .24s}
 #show #studio #new{border-radius:10px;font-weight:500;gap:19px}
 #studio #new svg,#studio #inspect svg,#save svg,#home svg,#start svg,#posterSave svg,#centerPhoto svg,#undo svg,#saveCard svg,#replay svg,#flip svg,#motifSave svg,#motifReset svg,#center svg{transition:transform .4s var(--inout)}
-#studio #new:hover svg{transform:translateY(-2px)}
-#posterSave:hover svg,#motifSave:hover svg,#save:hover svg,#saveCard:hover svg{transform:translateY(2px)}
-#flip:hover svg{transform:rotateY(180deg)}
-#center:hover svg,#replay:hover svg,#motifReset:hover svg,#centerPhoto:hover svg{transform:rotate(-46deg)}
-#undo:hover svg,#home:hover svg{transform:translateX(-2px)}
-#start:hover svg{transform:translateX(3px)}
+@media(hover:hover){#studio #new:hover svg{transform:translateY(-2px)}}
+@media(hover:hover){#posterSave:hover svg,#motifSave:hover svg,#save:hover svg,#saveCard:hover svg{transform:translateY(2px)}}
+@media(hover:hover){#flip:hover svg{transform:rotateY(180deg)}}
+@media(hover:hover){#center:hover svg,#replay:hover svg,#motifReset:hover svg,#centerPhoto:hover svg{transform:rotate(-46deg)}}
+@media(hover:hover){#undo:hover svg,#home:hover svg{transform:translateX(-2px)}}
+@media(hover:hover){#start:hover svg{transform:translateX(3px)}}
 #show #studio #inspect{background:#e5e8fb;color:#142fc6;font-weight:500;letter-spacing:-.03em;padding:0 12px;gap:9px;min-height:36px;border-radius:8px}
-#show #studio #inspect:hover{background:#1935d2;color:#fff}
-#inspect:hover svg{transform:scale(1.09)}
+@media(hover:hover){#show #studio #inspect:hover{background:#1935d2;color:#fff}}
+@media(hover:hover){#inspect:hover svg{transform:scale(1.09)}}
 #show #studio .punch{filter:drop-shadow(0 1px 1px #29160224) drop-shadow(0 3px 4px #40220812)}
 #show #studio .punch:hover{filter:drop-shadow(0 1px 1px #29160224) drop-shadow(0 5px 5px #40220820)}
 #studio .shuttle span{box-shadow:0 0 0 2px var(--paper),0 3px 7px #22190324;transition:transform .26s var(--inout)}
@@ -842,10 +844,10 @@ dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4
 #show #studio #save{height:39px;width:39px}
 #show .canvasTools #rate{font-weight:500}
 #show .canvasTools button:disabled{opacity:.42}
-#show .canvasTools button:hover,#show #studio #save:hover{background:#e5e8fb;color:var(--lead)}
+@media(hover:hover){#show .canvasTools button:hover,#show #studio #save:hover{background:#e5e8fb;color:var(--lead)}}
 #show .canvasTools button:active,#show #etch:active,#show #studio button:not(#piece,#punch):active,#show #cardActions button:active,#show .paperLink:active{transform:scale(.955)}
 #show .canvasTools #pause{color:var(--paper);background:var(--ink)}
-#show .canvasTools #pause:hover{background:var(--lead)}
+@media(hover:hover){#show .canvasTools #pause:hover{background:var(--lead)}}
 #show .canvasTools #pause i{transform:scale(.88)}
 #show #etch{padding:0 13px;border-radius:8px;background:#1412180b}
 #show #etch[aria-pressed=true],#show #etch:hover{background:#e5e8fb;color:var(--lead)}
@@ -864,8 +866,8 @@ dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4
 #notice{background:#171719;color:var(--paper);font-weight:500;font-size:14px;letter-spacing:-.018em;max-width:90vw;width:max-content;border-radius:9px;bottom:calc(var(--bar) + 10px);box-shadow:0 3px 17px #1f223422}
 #notice:not([hidden]){animation:haze .23s both}
 #openIndex .catalog path{transform-box:fill-box;transform-origin:center;transition:transform .4s var(--inout)}
-#openIndex:hover .catalog path:first-child{transform:translateX(2px)}
-#openIndex:hover .catalog path:last-child{transform:translateX(-2px)}
+@media(hover:hover){#openIndex:hover .catalog path:first-child{transform:translateX(2px)}}
+@media(hover:hover){#openIndex:hover .catalog path:last-child{transform:translateX(-2px)}}
 #show #openIndex[aria-expanded=true] .catalog path:nth-child(2){transform:scaleX(0)}
 #show #openIndex[aria-expanded=true] .catalog path:first-child{transform:translateY(7px) rotate(45deg) scaleX(.85)}
 #show #openIndex[aria-expanded=true] .catalog path:last-child{transform:translateY(-7px) rotate(-45deg) scaleX(.85)}
@@ -1193,7 +1195,8 @@ dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4
 #show #languages svg{visibility:hidden}
 #show #languages [aria-checked=true]{color:var(--hot);font-weight:500}
 #show #languages [aria-checked=true] svg{visibility:visible}
-#show #languages button:is(:hover,:focus-visible){background:#e8eaf7;color:var(--hot);outline:0}
+#show #languages button:focus-visible{background:#e8eaf7;color:var(--hot);outline:0}
+@media(hover:hover){#show #languages button:hover{background:#e8eaf7;color:var(--hot)}}
 #show #listing{display:flex;flex-direction:column;overscroll-behavior:contain}
 #show #insideMenu{flex:1 0 auto;min-height:auto;padding-bottom:2dvh;padding-top:calc(var(--bar) + 1.8dvh)}
 #show #menuFoot{flex:none;padding:2dvh 6.4vw 3.2dvh;display:flex;align-items:center;gap:clamp(32px,4vw,82px);flex-wrap:wrap}
@@ -1547,6 +1550,22 @@ dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4
 html,body{background-color:var(--browser-bg,var(--paper))}
 @media(max-width:760px),(max-height:500px) and (orientation:landscape){
  #show #skyline,#show #pathbar{position:fixed}
+ /* Safari samples solid fixed bars. Continue their colour into the moving image. */
+ #show[data-moving]:not(.open) :is(#skyline,#pathbar){background:var(--browser-bg,var(--paper))}
+ #show[data-moving]:not(.open) :is(#skyline,#pathbar)::before{
+  inset:100% 0 auto;height:70%;opacity:1;
+  background:linear-gradient(to bottom,var(--browser-bg,var(--paper)),transparent)
+ }
+ #show[data-moving]:not(.open) #pathbar::before{inset:auto 0 100%}
+ #show[data-moving="4"]:not(.open) :is(#skyline,#pathbar)::before,
+ #show[data-moving="5"]:not(.open) :is(#skyline,#pathbar)::before{opacity:0}
+ /* Keep the native sheet edges continuous with the white studio or blue index. */
+ dialog::backdrop,#poster::backdrop,#credits{
+  --edge:var(--paper);--shade:rgba(232,235,245,.87);
+  background:linear-gradient(var(--edge),var(--shade) 10%,var(--shade) 90%,var(--edge))
+ }
+ #credits{--edge:#1c36d2;--shade:rgba(14,24,94,.58)}
+ #poster,#lab,#crop,#credits article{box-shadow:0 6px 18px #0f112e1a}
 }
 #studioTip{display:none}
 @supports (container-type:size){
@@ -1726,7 +1745,7 @@ html,body{background-color:var(--browser-bg,var(--paper))}
  <button id="returnExhibit" class="paperLink"><span class="thinArrow prevArrow"></span><span data-x="backTo"></span></button>
  </div></section>
 </div>
-<div id="credits" role="dialog" aria-modal="true" aria-labelledby="creditsLabel" hidden>
+<div id="credits" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="creditsLabel" hidden>
 <article><button id="dismiss" data-l="close"><svg class="drawnIcon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button><div class="overline">Before Pixels</div><h2 id="creditsLabel" data-i="source"></h2>
 <p data-i="process"></p>
 <ol id="sources"><li><a href="https://www.metmuseum.org/art/collection/search/226344" target="_blank" rel="noopener"><img data-img="atelier" alt=""><div><strong>The Met, 38.170</strong><p data-i="ref1"></p></div><svg class="drawnIcon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
@@ -1736,16 +1755,16 @@ html,body{background-color:var(--browser-bg,var(--paper))}
 <li><a href="https://en.wikisource.org/wiki/Page:Scientific_Memoirs,_Vol._3_(1843).djvu/730" target="_blank" rel="noopener"><img data-img="memoir" alt=""><div><strong>Scientific Memoirs, III, p. 720</strong><p data-i="ref5"></p></div><svg class="drawnIcon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li></ol></article></div>
 
 <div role="status" id="speak"></div>
-<dialog id="poster" class="printPanel" data-l="posterTitle"><div class="folio printFolio"><canvas id="posterPrint" width="1680" height="2100" data-l="posterTitle"></canvas></div>
+<dialog id="poster" autofocus class="printPanel" data-l="posterTitle"><div class="folio printFolio"><canvas id="posterPrint" width="1680" height="2100" data-l="posterTitle"></canvas></div>
 <section class="folioCopy"><h2 data-t="yourPoster"></h2><p data-i="posterEnd"></p>
 <dl class="printSpec"><div><dt data-t="side"></dt><dd id="sideSpec"></dd></div><div><dt data-t="labtitle"></dt><dd id="rowSpec"></dd></div><div><dt data-t="format"></dt><dd>PNG &nbsp; 1680 × 2100</dd></div></dl>
 <div class="folioButtons"><button id="posterSave" class="commit"><span data-i="posterSave"></span><svg class="drawnIcon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg></button><button id="home" class="plain"><svg class="drawnIcon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg><span data-i="startOver"></span></button></div></section></dialog>
-<dialog id="story" aria-labelledby="storytitle"><div class="history"><img id="original" loading="lazy" src="media/arch.480c4d4.jpg" alt="À la mémoire de J. M. Jacquard, 1839. Library of Congress." data-img="arch">
+<dialog id="story" autofocus aria-labelledby="storytitle"><div class="history"><img id="original" loading="lazy" src="media/arch.480c4d4.jpg" alt="À la mémoire de J. M. Jacquard, 1839. Library of Congress." data-img="arch">
 <section><div class="micro">Lyon · 1839</div><h2 id="storytitle" data-t="storytitle"></h2>
 <p data-t="storyA"></p><p data-t="storyB"></p><p data-t="storyC"></p>
 <div class="sources">Library of Congress · <a target="_blank" rel="noopener" href="https://www.loc.gov/pictures/item/2002737214/">PGA 05948 / 01030</a><br><a target="_blank" rel="noopener" href="https://blogs.loc.gov/picturethis/2017/11/behind-the-scenes-a-cataloger-unravels-a-surprise/" data-t="interview"></a> · <a target="_blank" rel="noopener" href="https://www.metmuseum.org/art/collection/search/222531">The Met</a> · <a href="https://collections.madparis.fr/fr/document/portrait-tiss/627aded43edd9537d36d8fb4?pos=9" target="_blank" rel="noopener">MAD Paris</a></div>
 </section></div></dialog>
-<dialog id="lab" aria-labelledby="labtitle" aria-describedby="labText">
+<dialog id="lab" autofocus aria-labelledby="labtitle" aria-describedby="labText">
 <div class="labTop"><div class="rowFigure"><canvas id="locator" aria-hidden="true" width="146" height="186"></canvas><div class="rowName"><h2 id="labtitle"><span data-t="labtitle"></span> <span id="labnum"></span><span class="maxRow"> / 624</span></h2><div class="threadKey"><span id="liftKey"></span><span id="restKey"></span></div></div></div>
 <p id="labText"></p></div>
 <div class="loomWindow">
@@ -1762,7 +1781,7 @@ html,body{background-color:var(--browser-bg,var(--paper))}
 <div class="toolFoot"><button class="plain" id="undo" data-a="undo"><svg class="drawnIcon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h10a5 5 0 0 1 0 10H9M9 4l-6 6 6 6"/></svg><span data-t="undo"></span></button>
 <button class="paperBtn" id="saveCard"><svg class="drawnIcon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg><span data-t="saveCard"></span><small>SVG</small></button>
 <button class="commit" id="apply"><span data-t="apply"></span><svg class="drawnIcon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l6 6L21 5"/></svg></button></div></dialog>
-<dialog id="crop" class="printPanel" aria-labelledby="croptitle">
+<dialog id="crop" autofocus class="printPanel" aria-labelledby="croptitle">
 <div class="folio cropFolio"><div id="photoMat"><canvas id="cropPreview" width="480" height="624" tabindex="0" data-a="movePhoto"></canvas><svg id="registration" viewBox="0 0 300 390" fill="none" stroke="white" aria-hidden="true"><path stroke-width=".7" opacity=".58" d="M100 0v390M200 0v390M0 130h300M0 260h300"/><path stroke-width="4" d="M0 20V0h20M280 0h20v20m0 350v20h-20M20 390H0v-20"/></svg></div></div>
 <section class="folioCopy"><h2 id="croptitle" data-t="croptitle"></h2><p data-t="cropHint"></p>
 <div class="cropSet">
@@ -2549,6 +2568,12 @@ const startLang=()=>{
  return 'en'
 };
 const t=k=>locales[lang].studio[k],extra=k=>locales[lang].extra[k];
+function openPanel(id){
+ const panel=$(id);
+ panel.showModal();
+ if(document.activeElement!==panel)panel.focus({preventScroll:true});
+ panel.scrollTop=0
+}
 for(const dialog of document.querySelectorAll('dialog')){
  let b=document.createElement('button');b.className='close';b.dataset.a='close';
  b.innerHTML='<svg class="drawnIcon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg>';
@@ -3089,7 +3114,7 @@ function inRow(e){let r=$('macro').getBoundingClientRect();return Math.abs((e.cl
 $('macro').onclick=e=>{if(!inRow(e))return;let i=colAt(e);toggle(i);highlight(i)};
 $('macro').onpointermove=e=>{let hot=inRow(e);$('macro').style.cursor=hot?'pointer':'default';highlight(hot?colAt(e):-1)};$('macro').onpointerleave=()=>highlight(-1);
 [...holes.children].forEach((b,i)=>{
- b.onpointerenter=()=>highlight(i);b.onpointerleave=b.onblur=()=>highlight(-1);
+ b.onpointerenter=e=>{if(e.pointerType!=='touch')highlight(i)};b.onpointerleave=b.onblur=()=>highlight(-1);
  b.onfocus=()=>{if(b.matches(':focus-visible'))highlight(i)};
  b.onkeydown=e=>{
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
@@ -3102,7 +3127,7 @@ $('macro').onpointermove=e=>{let hot=inRow(e);$('macro').style.cursor=hot?'point
 $('offset').oninput=()=>{highlight(-1);detail()};
 for(let [id,d] of [['earlier',-1],['later',1]])$(id).onclick=()=>{$('offset').value=+$('offset').value+d*nCols;highlight(-1);detail()};
 $('punch').onclick=$('inspect').onclick=()=>{
- if(turning)return;stopWeave();editPick=pick;editRow=grid.slice(pick*W,pick*W+W);highlight(-1);detail();$('lab').showModal();$('lab').scrollTop=0
+ if(turning)return;stopWeave();editPick=pick;editRow=grid.slice(pick*W,pick*W+W);highlight(-1);detail();openPanel('lab')
 };
 window.addEventListener('resize',()=>{if($('lab').open)detail()});
 $('undo').onclick=()=>{editRow=grid.slice(pick*W,pick*W+W);detail()};
@@ -3122,7 +3147,7 @@ $('file').onchange=async e=>{
  const uri=URL.createObjectURL(f);let img=new Image();
  try{
   img.src=uri;await img.decode();stopWeave();photo=img;cropX=cropY=0;lastZoom=1;$('zoom').value=1;
-  cropDraw();$('crop').showModal();$('crop').scrollTop=0
+  cropDraw();openPanel('crop')
  }catch(err){notify(t('error'))}finally{URL.revokeObjectURL(uri)}
 };
 function cropDraw(){
@@ -3189,13 +3214,14 @@ let at=0,port=1,detailLevel=2,reverse=false,program=false,open=false,mutating=fa
 // Safari can sample the background at the viewport edges. Other browsers
 // also use the theme colour hint. Keep both in sync with the gallery palette.
 const themeHint=document.querySelector('meta[name="theme-color"]');
+let flightColour='';
 function syncBrowserColour(){
- const colour=getComputedStyle(show).getPropertyValue('--back').trim();
+ const colour=(!open&&flightColour)||getComputedStyle(show).getPropertyValue('--back').trim();
  if(!colour||colour===themeHint.content)return;
  document.documentElement.style.setProperty('--browser-bg',colour);
  themeHint.content=colour
 }
-new MutationObserver(syncBrowserColour).observe(show,{attributes:true,attributeFilter:['class','data-hall']});
+new MutationObserver(syncBrowserColour).observe(show,{attributes:true,attributeFilter:['class','data-hall','data-moving']});
 syncBrowserColour();
 // Measure with the current language, URL bar and safe area. Only the image yields space.
 // Very small landscape windows keep their own native scrolling.
@@ -4652,7 +4678,7 @@ function finish(k){
  arrived=performance.now();posterReady=false;gesture.spent=true;
  if(k<5&&program){program=false;adaState()}
  if(tape&&tape.panel)tape.panel.style.removeProperty('--lineShift');
- tape=null;jump=null;busy=false;
+ tape=null;jump=null;busy=false;flightColour='';
  strip.hidden=true;$('flyNumber').textContent='';show.style.removeProperty('--noteFade');show.removeAttribute('data-veil');show.removeAttribute('data-moving');$('area').inert=false;
  station=k;setBackdrop(k,true);enterRoom(at);
  if(silkStop&&!reduced.matches){
@@ -4730,7 +4756,11 @@ function pose(p){
  if(k===5)back=mixInk(cobaltRGB,paperRGB,smooth(.116,.87,t));
  bg(back,k===5?smooth(0,.389,t)*(1-smooth(.55,1,t)):alpha);
  [firstZoom,twoPrints,intoRoom,throughLoom,numbers,carryPortrait][k](t);
- let veil=k===4||k===5&&t<.42||k===3&&t>.153||k===2&&t>.208&&t<.747||k<2&&t>.172&&t<.592;
+ let veil=k===4||k===5&&t<.33||k===3&&t>.153||k===2&&t>.208&&t<.747||k<2&&t>.172&&t<.592;
+ // Match the veil and the ink changes in either direction, including paused scrubs.
+ // Only write a new tint at a colour boundary, never for every animation frame.
+ const edge=k===4?(t<.24?'#151514':'#1c36d2'):k===5?(veil?'#1c36d2':'#ffffff'):veil?'#151514':'#ffffff';
+ if(edge!==flightColour){flightColour=edge;syncBrowserColour()}
  if(veil!==e.veil){e.veil=veil;if(veil)show.dataset.veil='';else show.removeAttribute('data-veil')}
  if(k===3){
   const marks=[.188,.407,.633,.876];
@@ -4841,13 +4871,24 @@ function advance(dir){
  stepTo(station+dir)
 }
 
+// Restore the keyboard's place without moving focus to buttons after a tap.
+let keyboardNav=false;
+document.addEventListener('keydown',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey)keyboardNav=true},true);
+document.addEventListener('pointerdown',e=>{
+ const active=document.activeElement;
+ if(keyboardNav&&active?.matches('button:focus-visible,a:focus-visible')&&!active.contains(e.target))active.blur();
+ keyboardNav=false
+},true);
+function focusControl(el){
+ if(keyboardNav&&el?.isConnected)el.focus({preventScroll:true})
+}
 function menu(value){
  closeLens();
  if(tape&&tape.auto)tape.auto.mark=null;open=value;soundMix();show.classList.toggle('open',open);$('listing').inert=!open;$('area').inert=open||!!tape;$('pathbar').inert=open;$('openIndex').setAttribute('aria-expanded',open);
  if(open){
   thumbnail(at);$('listing').scrollTop=0;
   if(!reduced.matches)many('#contents button').forEach((b,k)=>b.animate([{translate:'0 .45em',clipPath:'inset(0 0 100% 0)'},{translate:'0 0',clipPath:'inset(0 0 -12% 0)'}],{duration:480,delay:k*42,easing:'cubic-bezier(.15,.64,.18,1)',fill:'backwards'}))
- }else $('openIndex').focus({preventScroll:true});
+ }else focusControl($('openIndex'));
  chrome();labelTravel()
 }
 function thumbnail(i){
@@ -4857,8 +4898,8 @@ function thumbnail(i){
  if(slot.getClientRects().length)loadPlate(thumb,thumbs[i]);$('menuCap').textContent=caption[i]
 }
 $('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);
-$('creditsBtn').onclick=()=>{many('#sources [data-img]').forEach(n=>loadPlate(n));$('credits').hidden=false;$('credits').querySelector('article').scrollTop=0;show.inert=true;$('dismiss').focus({preventScroll:true})};
-$('dismiss').onclick=()=>{$('credits').hidden=true;show.inert=false;$('creditsBtn').focus({preventScroll:true})};
+$('creditsBtn').onclick=()=>{many('#sources [data-img]').forEach(n=>loadPlate(n));$('credits').hidden=false;$('credits').querySelector('article').scrollTop=0;show.inert=true;$('credits').focus({preventScroll:true})};
+$('dismiss').onclick=()=>{$('credits').hidden=true;show.inert=false;focusControl($('creditsBtn'))};
 $('credits').onclick=e=>{if(e.target===$('credits'))$('dismiss').click()};
 for(let i=0;i<6;i++){
  let btn=document.createElement('button');btn.dataset.go=i;btn.onmouseenter=btn.onfocus=()=>thumbnail(i);$('contents').append(btn);
@@ -5119,7 +5160,7 @@ window.addEventListener('resize',()=>{cancelAnimationFrame(resizeRaf);resizeRaf=
  fitHandheld();if(program)showWeave();chrome();labelTravel();if(tape){if(tape.seg===0){let a=at;at=0;airSize();at=a}measureFlight();tape.dirty=true;pose(tape.p)}else{if(model)modelSize();airSize()}
 })});
 $('credits').addEventListener('keydown',e=>{if(e.key!=='Tab')return;
- let a=$('dismiss'),b=many('#sources a').pop();if(document.activeElement===a&&e.shiftKey){b.focus();e.preventDefault()}else if(document.activeElement===b&&!e.shiftKey){a.focus();e.preventDefault()}});
+ let a=$('dismiss'),b=many('#sources a').pop();if((document.activeElement===a||document.activeElement===$('credits'))&&e.shiftKey){b.focus();e.preventDefault()}else if(document.activeElement===b&&!e.shiftKey){a.focus();e.preventDefault()}});
 document.addEventListener('visibilitychange',()=>{if(tape&&tape.auto)tape.auto.mark=null;tickTime=performance.now();if(enabled&&!document.hidden)wakeSound();else soundMix()});
 document.querySelector('#show').addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'&&!e.target.closest('[role=slider]')&&!open){e.preventDefault();if(at===2&&!tape)$('pause').click();else advance(1)}});
 $('holes').addEventListener('click',e=>{if(e.target.closest('button'))fx('prick')});$('macro').addEventListener('click',e=>{if(inRow(e))fx('prick')});$('handle').addEventListener('pointerdown',()=>fx('lift'));
@@ -5164,7 +5205,7 @@ function makePoster(){
  for(let j=0;j<8;j++)for(let i=0;i<60;i++){
   const bit=grid[pick*480+i*8+j];if(bit)g.fillRect(903+i*12,1928+j*12,9.5,9.5)
  }
- $('sideSpec').textContent=t(back?'verso':'recto');$('rowSpec').textContent=(pick+1)+' / 624';$('poster').showModal();fx('fold',.21)
+ $('sideSpec').textContent=t(back?'verso':'recto');$('rowSpec').textContent=(pick+1)+' / 624';openPanel('poster');fx('fold',.21)
 }
 $('posterSave').onclick=()=>{
  const btn=$('posterSave');btn.disabled=true;btn.setAttribute('aria-busy','true');btn.querySelector('span').textContent=mobileLabel(2);
@@ -5222,8 +5263,8 @@ function popLocale(visible,focus=true){
  langMenu.hidden=!visible;langButton.setAttribute('aria-expanded',String(visible));
  if(visible){
   if(!reduced.matches)langMenu.animate([{opacity:0,translate:'0 -6px'},{opacity:1,translate:'0 0'}],{duration:270,easing:'cubic-bezier(.16,.76,.17,1)'});
-  options.find(o=>o.dataset.locale===lang).focus({preventScroll:true})
- }else if(focus)langButton.focus({preventScroll:true})
+  focusControl(options.find(o=>o.dataset.locale===lang))
+ }else if(focus)focusControl(langButton)
 }
 langButton.onclick=()=>popLocale(langMenu.hidden);
 langButton.onkeydown=e=>{
@@ -5293,7 +5334,7 @@ function showAuthor(on,direct=false,home=false){
   authorView=false;author.hidden=true;author.inert=true;show.classList.remove('authored');
   if(fromIndex&&!home){$('listing').inert=false;chrome();labelTravel()}
   else menu(false);
-  if(!home&&exitElement?.isConnected)exitElement.focus({preventScroll:true})
+  if(!home)focusControl(exitElement)
  }
  setQuery('#',on?'author':'');
 }
