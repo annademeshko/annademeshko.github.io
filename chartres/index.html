@@ -4128,12 +4128,15 @@ async function reliefRenderer(ivory){
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.enable(gl.DEPTH_TEST);
  gl.clearColor(0,0,0,0);
  let lost=false;view.addEventListener('webglcontextlost',()=>{lost=true});
- return (f,side)=>{
+ const renderStone=(f,side)=>{
   if(lost||gl.isContextLost())return null;
   let size=Math.max(512,Math.min(1490,Math.ceil(side)));
   if(view.width!==size){view.width=view.height=size;gl.viewport(0,0,size,size)}
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uniform,f);gl.drawElements(gl.TRIANGLES,ids.length,gl.UNSIGNED_INT,0);return view;
- }
+ };
+ // Warm the first draw during the lead-in, before the stone rises on screen.
+ if(playing&&t<14&&u>0){renderStone(0,u*1.058*564*dpr);gl.flush()}
+ return renderStone
 }
 const paperMask=document.createElement('canvas'),edgeMask=document.createElement('canvas');
 function flatRise(f){
@@ -4472,8 +4475,10 @@ function notes(g,t,lift){
  g.restore()
 }
 function stained(g,t){
- const r=glassPlate;if(r.width!==1160)r.width=r.height=1160;
- const x=r.getContext('2d');let k=1160/564;x.setTransform(k,0,0,k,580,580);x.clearRect(-282,-282,564,564);
+ const r=glassPlate;
+ const target=Math.min(1160,Math.max(568,Math.ceil(u*1.127*564*dpr)));
+ if(r.width!==target)r.width=r.height=target;
+ const x=r.getContext('2d');let k=target/564;x.setTransform(k,0,0,k,target*.5,target*.5);x.clearRect(-282,-282,564,564);
  x.globalCompositeOperation='source-over';x.fillStyle='black';
  function panel(rad1,rad2,angle,alpha){
   if(alpha<=.0001)return;x.globalAlpha=alpha;x.beginPath();
@@ -4515,7 +4520,8 @@ function paint(t){
  bg.restore();roseMeasure(bg,t,magnify,center,lift);bg.save();bg.translate(cx,center);bg.scale(magnify,magnify);
  if(t>16.5&&church<1){
   let obj=photos.ivory;
-  if(lift<1){obj=(carve&&carve(lift,magnify*564*dpr))||flatRise(lift)}
+  // The lens moves during the reveal. Allocate the buffer once at its final scale.
+  if(lift<1){obj=(carve&&carve(lift,u*1.058*564*dpr))||flatRise(lift)}
   if(t>25.15){
    bg.save();bg.globalAlpha=blend(25.15,28,t)*.68;bg.fillStyle='#191519';bg.beginPath();bg.arc(0,0,232,0,tau);bg.fill();bg.restore();
    if(t<31.18)stained(bg,t);else{bg.save();bg.beginPath();bg.arc(0,0,257,0,tau);bg.clip();bg.drawImage(photos.glass,-282,-282,564,564);bg.restore()}
@@ -10494,7 +10500,14 @@ function restoreGeometry(bytes,withTags){
 async function unpackAsset(path){
  const response=await webResource(path);
  const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
- return path.endsWith('.d1.bin')?restoreGeometry(bytes,path!==mesh):bytes
+ if(!path.endsWith('.d1.bin'))return bytes;
+ // Decode the large geometry buffers off the drawing thread when workers are available.
+ const tags=path!==mesh;
+ const decoded=await prepareShapes(function(e){
+  const result=restoreGeometry(e.data.bytes,e.data.tags);
+  postMessage(result,[result])
+ },restoreGeometry.toString(),{bytes,tags});
+ return decoded||restoreGeometry(bytes,tags)
 }
 function sceneBatch(load){
  let job=null,error=null;
