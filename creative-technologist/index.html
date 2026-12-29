@@ -61,14 +61,22 @@ button{color:inherit;text-align:inherit}
 .ls-audio svg{height:2.1cqw;width:2.1cqw}
 
 .ch-film,.ch-intro,.ch-film canvas,.ch-tools{position:absolute;inset:0;width:100%;height:100%}
-.ch-film{overflow:hidden;background:#d9e7f2;font:500 1.48cqw/1 Type,Golos,sans-serif;letter-spacing:-.02em;color:#162d44}
-.ch-intro{font:400 2.24cqw/1.2 Prata,Georgia,serif;color:#102c47;letter-spacing:-.012em;text-align:center}
+.ch-film{overflow:hidden;background:#050608;font:500 1.48cqw/1 Type,Golos,sans-serif;letter-spacing:-.02em;color:#eeeae4}
+/* The fixed 16:10 drawing, stone and window projection share one crop. */
+.ch-field{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,160cqh);aspect-ratio:8/5;isolation:isolate;overflow:hidden;background:#050608 url("../chartres/assets/nocturne-wide-bc6abef676.webp") center/100% 100% no-repeat}
+.ch-light{position:absolute;inset:0;background:url("../chartres/assets/vitrail-wide-efbbb7c7da.webp") center/100% 100% no-repeat;mix-blend-mode:screen;opacity:.96;pointer-events:none;animation:chWindowTravel 23s cubic-bezier(.39,0,.61,1) -11.5s infinite alternate paused}
+#film2.live .ch-light{animation-play-state:running}
+@keyframes chWindowTravel{
+ from{transform:translate3d(-1.43%,-.665%,0) rotate(-.21deg) scale(1.039)}
+ to{transform:translate3d(1.43%,.665%,0) rotate(.21deg) scale(1.039)}
+}
+@media(prefers-reduced-motion:reduce),(update:slow){.ch-light{animation:none;transform:scale(1.039)}}
+.ch-intro{font:400 2.24cqw/1.2 Prata,Georgia,serif;color:#f7f5ef;letter-spacing:-.012em;text-align:center}
 .ch-intro div{position:absolute;left:0;right:0;transform:translateY(-50%)}
-.ch-edition{top:28.1%;color:#234b70}
+.ch-edition{top:28.1%;color:#d8dce2}
 .ch-name{top:46.72%;font-size:15cqw;line-height:1;letter-spacing:-.011em}
-.ch-lead{top:90.2%;font-size:1.75cqw;color:#21394f}
-.ch-tools{opacity:0;--coat:rgba(251,253,255,.55);--lit:#ffffffbd;--line:#ffffffa8;--mark:#175689;color:var(--ink,#162d44)}
-.ch-tools.night{--coat:rgba(35,42,54,.76);--lit:#b1cef92e;--line:#f6fbff3d;--mark:#c8e3ff}
+.ch-lead{top:89%;font-size:1.75cqw;color:#c6cdd6}
+.ch-tools{opacity:0;--coat:linear-gradient(126deg,#d4e0ff0e,#e2e9fb05 62%,#e2e7f709),#090b0f80;--lit:#ffffff19;--line:#f6f7ff20;--mark:#f4f3ef;color:#eeeae4}
 .ch-film svg{fill:none;stroke:currentColor;stroke-width:1.45;width:1.9cqw;height:1.9cqw;stroke-linecap:round;stroke-linejoin:round}
 .ch-mast,.ch-id,.ch-help,.ch-panel,.ch-figure,.ch-stage,.ch-directions{display:flex;align-items:center}
 .ch-mast,.ch-panel{position:absolute;left:3.1%;right:3.1%;justify-content:space-between}
@@ -1261,7 +1269,7 @@ html[data-ink="hold"] #art .atelier-mark path{animation-play-state:paused!import
 <article class="film" id="film2" aria-label="Chartres preview" aria-hidden="true" inert>
  <a href="https://annademeshko.com/chartres/" target="_blank" rel="noopener" class="visit" tabindex="-1" aria-label="Open The Geometry of Faith in a new tab">
  <div class="screen" aria-hidden="true"><div class="ch-film">
- <canvas width="1088" height="680"></canvas>
+  <div class="ch-field"><canvas width="1088" height="680"></canvas><div class="ch-light"></div></div>
  <div class="ch-intro">
   <div class="ch-edition">The Geometry of Faith</div><div class="ch-name">Chartres</div>
   <div class="ch-lead">Explore the cathedral in 3D</div>
@@ -2123,7 +2131,7 @@ function mountChapel(){
  const folio=document.querySelector('.ch-film');
  if(!folio||!bitmaps.glass.naturalWidth||!bitmaps.ivory.naturalWidth||!bitmaps.cathedral.naturalWidth)return null;
  const part=sel=>folio.querySelector(sel);
- const canvas=part('canvas'),ctx=canvas.getContext('2d',{alpha:false}),ui=part('.ch-tools'),titles=part('.ch-intro');
+ const canvas=part('canvas'),ctx=canvas.getContext('2d'),beam=part('.ch-light'),ui=part('.ch-tools'),titles=part('.ch-intro');
  const cap=part('.ch-figure'),act=part('.ch-detail'),track=part('.ch-track'),fill=part('.ch-track>div'),clock=part('time'),stage=part('.ch-stage span');
  const localCaption=txt=>txt==='Quadrilobe'?trArt('quattro'):txt==='Profil'?trArt('profile'):txt;
   const cut='<circle r="23.25"/><circle r="20.65"/><circle r="5.05"/><circle r="2"/>'+Array.from({length:12},(_,i)=>'<g transform="rotate('+30*i+')"><path d="M0-5.05 Q-1.6-7.5-3.54-15.67 A3.61 3.61 0 1 1 3.54-15.67 Q1.6-7.5 0-5.05Z M0-9.75V-13"/><circle cy="-16.5" r="1.85"/><path d="M3.55-13.25 5.35-19.96"/></g>').join('');
@@ -2221,12 +2229,14 @@ function drawing(){
 }
 const strokes=drawing();
 function graphite(g,s,q,partial=false){
- g.lineWidth=s.w*(s.w>.62?.8:.91);g.strokeStyle=s.col;g.globalAlpha=s.opacity*(s.w>.72?.96:.92);
+ g.lineWidth=s.w*(s.w>.62?.8:.91);g.strokeStyle=(s.col==='#142f4b'?'#f2eee7':s.col==='#405971'?'#afbccc':'#abc6ed');
+ g.lineWidth*=s.w>.6?1.06:1.04;
+ g.globalAlpha=s.opacity*(s.w>.72?.96:.92);
  if(partial)g.setLineDash([Math.max(.001,q*s.total),3000]);g.stroke(s.path);if(partial)g.setLineDash([]);
  if(partial && s.marks.length){
   let i=s.marks.findIndex(m=>m[2]>=s.total*q);if(i<1)return;
   let [x,y,z]=s.marks[i-1],[X,Y,Z]=s.marks[i],f=(s.total*q-z)/(Z-z);
-  g.globalAlpha=s.opacity*Math.min(1,(1-q)*11);g.fillStyle='#175689';
+  g.globalAlpha=s.opacity*Math.min(1,(1-q)*11);g.fillStyle='#b0c9ec';
   g.beginPath();g.arc(x+(X-x)*f,y+(Y-y)*f,1.18,0,tau);g.fill();
  }
 }
@@ -2247,61 +2257,48 @@ function castShadow(g,object,height){
  for(let i=1;i<=5;i++)g.drawImage(u,-282+i*1.72*height,-282+i*2.35*height,564,564);
  g.restore()
 }
- // A single sheet of luminous vellum shared by the drawing, orbit and building site.
-// Cache its optical field at layout time. No animated or per-frame cloud textures.
-let skySheet21,skyAspect21;
-function skyPaper21(ctx,w,h){
- const aspect=w/h,seed=seedRandom(1947);
- if(!skySheet21||Math.abs(aspect-skyAspect21)>.022){
-  skyAspect21=aspect;const sheet=skySheet21=layer(),W=sheet.width=Math.round(Math.min(312,225*aspect)),H=sheet.height=Math.round(W/aspect);
-  const c=sheet.getContext('2d'),im=c.createImageData(W,H),pix=im.data;
-  const noise=Float32Array.from({length:65536},()=>seed()-.5);
-  function n(x,y){
-   const X=Math.floor(x),Y=Math.floor(y),a=(X+256*Y)&65535;
-   x-=X;y-=Y;x=x*x*(3-2*x);y=y*y*(3-2*y);
-   return (1-y)*((1-x)*noise[a]+x*noise[(a+1)&65535])+y*((1-x)*noise[(a+256)&65535]+x*noise[(a+257)&65535])
-  }
-  function veil(x,y){
-   let a=0,m=1;
-   for(let j=0;j<7;j++){
-    a+=m*n(x,y);
-    const u=1.72*x+1.14*y;y=-1.14*x+1.72*y+73;x=u+17;m*=.54
-   }return a
-  }
-  const sq=x=>x*x,gauss=x=>Math.exp(-x*x);
-  for(let i=0,k=0;i<H;i++)for(let j=0;j<W;j++,k+=4){
-   const x=j/W,y=i/H,X=(x-.5)*Math.min(aspect,1.67),Y=y-.46;
-   const glow=Math.exp(-1.48*sq(X)-3.4*sq(Y)),rise=gauss((y-.575)/.244);
-   const v=n(4*X+28,7*y+19),mist=veil(5*X+12+v*.47,9*y+48+v*.66);
-   const air=gauss((y-.50-.135*mist-.12*v)/.166)*(.53+.37*mist);
-   const swath=gauss((y-.76-.13*mist+.065*n(x*5,y*9))/.12);
-   const cloud=Math.max(0,air+swath*(.39+.34*v));
-   const a=(X+.47)/(y+.62),ray=Math.exp(-sq((a-.34)/.44));
-   const light=((.49+.32*n(a*23,2)+.18*n(a*105,39))*ray+.24*gauss((a-.68)/.06)+.26*gauss((a-.07)/.04))*Math.max(0,1.11-y);
-   const bank=gauss((y-.86)/.20),lilac=gauss((X-.62)/.54)*gauss((y-.31)/.36);
-   const fleck=(seed()-.5)*2.65;
-   pix[k]=166+50*glow+36*light+24*rise+27*cloud+33*bank+19*lilac+fleck+5*mist;
-   pix[k+1]=188+37*glow+32*light+16*rise+23*cloud+19*bank+3*lilac+fleck+4*mist;
-   pix[k+2]=218+13*glow+21*light+9*rise+17*cloud+6*bank+8*lilac+fleck+3*mist;
-   pix[k+3]=255
-  }
-  c.putImageData(im,0,0)
+// Same light, dust and shading as the Chartres film.
+function setExposure(s,cover){
+ const glow=1-.438*blend(2.1,5.3,s)+.438*blend(16.6,26.8,s);
+ const lit=.96*glow*(1-blend(26.9,32.5,s))+.49*blend(35.25,43,s);
+ beam.style.opacity=mix(lit,.96,cover).toFixed(3)
+}
+const floatingDust=(()=>{const r=seedRandom(7895);return Array.from({length:132},()=>[r(),r(),r(),r(),r()])})();
+const stillLight=reduce;
+function sunDust(g,time){
+ if(stillLight.matches)return;
+ const W=g.canvas.width,H=g.canvas.height,rare=W<H,secs=time*.18;
+ g.save();g.resetTransform();g.fillStyle='#fffbec';
+ for(const [a,b,size,speed,lag] of floatingDust){
+  const x=a+.008*sin(secs*speed+lag*8);
+  let y=b+.011*cos(2*lag+secs*speed)-.004*time*(.35+speed);
+  y-=Math.floor(y);
+  const K=x-y*(rare?1.32:.47);
+  const brightness=.22+.78*Math.exp(-((K+.1)*(K+.1))/.074);
+  const alpha=(.147+.123*sin(6.28*lag+secs*(1+speed)))*brightness;
+  if(alpha<.045)continue;
+  g.globalAlpha=alpha;g.beginPath();g.arc(x*W,y*H,(.24+size*size*.86)*dpr,0,tau);g.fill()
  }
- ctx.save();ctx.resetTransform();ctx.drawImage(skySheet21,0,0,paper.width,paper.height);ctx.restore();
- const rand=seedRandom(311);ctx.save();ctx.globalCompositeOperation='screen';
- for(let i=0;i<w*h/4100;i++){
-  const x=w*rand(),y=h*rand(),r=.32+rand()**5*1.25;
-  ctx.fillStyle='rgba(231,246,255,'+(.18+rand()*.64)+')';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+ g.restore()
+}
+function drawDusk(g,time,amount){
+ if(amount<1){
+  const pool=g.createRadialGradient(cx,cy,Math.max(1,radius*.79),cx,cy,Math.max(2,Math.hypot(w*.53,h*.61)));
+  pool.addColorStop(0,'rgba(8,15,32,0)');pool.addColorStop(1,'rgba(1,2,5,.82)');
+  g.globalAlpha=Math.sin(amount*pi);g.fillStyle=pool;g.fillRect(0,0,w,h)
  }
- ctx.restore()
+ g.fillStyle=time<35?'#040509':'#07070a';g.globalAlpha=amount;g.fillRect(0,0,w,h);g.globalAlpha=1;
+ if(time>=33.5&&time<35){
+  g.globalAlpha=blend(33.5,35,time);g.fillStyle='#07070a';g.fillRect(0,0,w,h);g.globalAlpha=1
+ }
 }
 
 // The nominal diameter is that of the glazing, not the outer hood mould.
 // Inventaire general, IM28000460. Dimensions remain at screen size during the rise.
 function roseMeasure(g,t,mag,center,lift){
  if(t<2.6||lift>.45)return;
- const small=w<740||h<540;
- const k=mag, R=227*k, X=cx-290*k, ink='#175689';
+ const small=art.classList.contains('phone')||w<740||h<540;
+ const k=mag, R=227*k, X=cx-290*k, ink='#b0c9ec';
  g.save();g.translate(cx,center);
  g.lineWidth=.68;g.strokeStyle=g.fillStyle=ink;g.lineCap='butt';
  g.globalAlpha=.89*blend(2.6,4.0,t)*(1-blend(0,.39,lift));
@@ -2330,7 +2327,7 @@ function roseMeasure(g,t,mag,center,lift){
  else g.fillText('30°',288*k/Math.SQRT2,-288*k/Math.SQRT2);
  g.restore()
 }
- const layer=()=>document.createElement('canvas'),plate=layer(),working=layer(),glassPlate=layer(),paper=layer();
+ const layer=()=>document.createElement('canvas'),plate=layer(),working=layer(),glassPlate=layer();
  const photos={hall:bitmaps.cathedral,glass:bitmaps.glass,ivory:bitmaps.ivory};
  const w=1088,h=680,dpr=1,cx=w*.5,cy=h*.452,radius=h*.359,u=radius/256,px=844,unit=px/668;
  let cache=0,lastArt=-10;
@@ -2339,9 +2336,6 @@ function roseMeasure(g,t,mag,center,lift){
   c.width=c.height=px;let g=c.getContext('2d');g.setTransform(unit,0,0,unit,px/2,px/2);g.lineJoin=g.lineCap='round'
  }
  cache=0;lastArt=-10;
- paper.width=canvas.width;paper.height=canvas.height;
- const g=paper.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
- skyPaper21(g,w,h);
 }
 function draft(t,lift){
  const still=plate.getContext('2d'),g=working.getContext('2d');
@@ -2365,20 +2359,21 @@ function draft(t,lift){
 function compass(g,t){
  let s=clip((t+.65)/4.05);if(s>=1||t<0)return;
  g.save();g.globalAlpha*=.85*(1-blend(2.94,3.4,t));g.rotate(pi*1.32+tau*s);
- g.strokeStyle='#175689';g.lineWidth=.48;g.beginPath();g.moveTo(0,7);g.lineTo(0,-242);g.moveTo(-2,-4);g.lineTo(-.53,-224);g.stroke();
+ g.strokeStyle='#b0c9ec';g.lineWidth=.48;g.beginPath();g.moveTo(0,7);g.lineTo(0,-242);g.moveTo(-2,-4);g.lineTo(-.53,-224);g.stroke();
  g.beginPath();g.arc(0,-227,3.6,0,tau);g.moveTo(-9,-227);g.lineTo(9,-227);g.stroke();g.restore()
 }
 // Marginalia: the division of the circle and the four compass centres of a quatrefoil.
 function notes(g,t,lift){
- if(w<980||cx-radius<248||h<655||lift>.8)return;
+ // Keep the full rose in portrait previews, without cropped side diagrams.
+ if(art.classList.contains('phone')||w<980||cx-radius<248||h<655||lift>.8)return;
  g.save();let S=Math.min(1.32,(cx-radius)/325,h/748);
  let off=(cx-radius)*.49;
  const wrap=(x,y,start)=>{g.restore();g.save();g.translate(x,y);g.scale(S,S);g.globalAlpha=.92*blend(start,start+.7,t)*(1-blend(.08,.72,lift));g.lineCap='round'};
- const trace=(d,time,length,width,op,color='#21394f')=>{
+ const trace=(d,time,length,width,op,color='#e3e5e3')=>{
   if(t<time)return;g.save();g.globalAlpha*=op;g.lineWidth=width;g.strokeStyle=color;
   let f=clip((t-time)/1.94);if(f<1)g.setLineDash([.01+length*f,1200]);g.stroke(new Path2D(d));g.restore()
  };
- const label=(txt,x,y,time,size=16,color='#26557c')=>{g.save();g.globalAlpha*=blend(time,time+.85,t);g.fillStyle=color;g.textAlign='center';g.font=txt.length===1?'500 '+size+'px Type, Arial, sans-serif':'400 '+size+'px Prata, Georgia, serif';g.fillText(localCaption(txt),x,y);g.restore()};
+ const label=(txt,x,y,time,size=16,color='#bfcddc')=>{g.save();g.globalAlpha*=blend(time,time+.85,t);g.fillStyle=color;g.textAlign='center';g.font=txt.length===1?'500 '+size+'px Type, Arial, sans-serif':'400 '+size+'px Prata, Georgia, serif';g.fillText(localCaption(txt),x,y);g.restore()};
  const circle=(x,y,r,time,width,op)=>trace('M'+x+' '+(y-r)+'a'+r+' '+r+' 0 1 1 -.001 0',time,tau*r,width,op);
  wrap(off,cy-radius*.28,.14);
  trace('M-80 32H72 M0 -54V60 M-50 37L43 -56 M50 37L-43 -56',.12,503,.47,.74);
@@ -2387,14 +2382,14 @@ function notes(g,t,lift){
  for(let i=0;i<4;i++){let x=16.25*cos(i*pi/2),y=16.25*sin(i*pi/2);circle(x,y,16.25,1.3+.29*i,.55,.8);circle(x,y,1,1.6+.29*i,1,.78)}
  trace('M16.25 -16.25A16.25 16.25 0 1 1 16.25 16.25A16.25 16.25 0 1 1 -16.25 16.25A16.25 16.25 0 1 1 -16.25 -16.25A16.25 16.25 0 1 1 16.25 -16.25Z',2.55,205,1.1,.98);
  trace('M19 -19A19 19 0 1 1 19 19A19 19 0 1 1 -19 19A19 19 0 1 1 -19 -19A19 19 0 1 1 19 -19Z',3.24,240,.49,.95);
- label('a',-53,-4,1.6,14,'#175689');label('b',54,-4,1.91,14,'#175689');label('Quadrilobe',0,77,2.4);
+ label('a',-53,-4,1.6,14,'#b0c9ec');label('b',54,-4,1.91,14,'#b0c9ec');label('Quadrilobe',0,77,2.4);
  wrap(w-off,cy+radius*.31,2.08);
  trace('M-70 -36H70 M-70 36H70 M-38 -61V57 M-9 -61V57 M5 -55V50 M39 -64V54',2.25,730,.45,.64);
  trace('M-54 45L49 -58 M-51 -53L46 44 M-60 0H63',2.41,410,.4,.54);
  circle(-23,-19,14.4,2.72,.47,.67);circle(21,8,17,3.04,.47,.67);
  trace('M-56 36H-38V-22a14.5 14.5 0 0 1 29 0V-8H4V8a17 17 0 0 0 34 0V-37H54 M-56 40H-34V-22a10.5 10.5 0 0 1 21 0V-4H0V8a21 21 0 0 0 42 0V-33H54',3.37,536,.88,.97);
  for(let j=0;j<10;j++)trace('M-33 '+(-15+5*j)+'l16 -16',4.71+.077*j,24,.47,.7);
- label('c',-49,-40,3.26,14,'#175689');label('d',50,41,3.55,14,'#175689');label('Profil',0,76,4.2);
+ label('c',-49,-40,3.26,14,'#b0c9ec');label('d',50,41,3.55,14,'#b0c9ec');label('Profil',0,76,4.2);
  g.restore()
 }
 function stained(g,t){
@@ -2424,9 +2419,10 @@ function paint(t){
  const end=Math.min(h/1580,w/1046);
  v=Math.min(v,w*.476/256);let magnify=v*Math.pow(end/v,church),center=cy*(1-church)+(h*.5-144*end)*church;
  let bg=ctx;
- bg.resetTransform();if(twilight<1)bg.drawImage(paper,0,0);
+ bg.resetTransform();bg.clearRect(0,0,w,h);
+ if(twilight<1)sunDust(bg,t);
  bg.setTransform(dpr,0,0,dpr,0,0);
- if(twilight>0){bg.fillStyle='#07070a';bg.globalAlpha=twilight;bg.fillRect(0,0,w,h);bg.globalAlpha=1}
+ if(twilight>0)drawDusk(bg,t,twilight)
  if(t<23)notes(bg,t-2.7*(1-blend(4,11,t)),lift);
  bg.save();bg.translate(cx,center);bg.scale(magnify,magnify);
  bg.imageSmoothingQuality='medium';
@@ -2458,24 +2454,29 @@ function paint(t){
  }
  bg.restore();
 }
- // A reduced frontispiece. Reuse the same paper as the compass drawing
- // with its ink attenuated underneath the type, as on the original title.
+ // Fade only the ink below the lettering. The stone and light are behind
+ // and above the transparent drawing, so neither needs a per-frame copy.
  prepare();
  const veil=layer(),start=layer(),mask=veil.getContext('2d');
  start.width=veil.width=w;start.height=veil.height=h;
- mask.drawImage(paper,0,0);mask.translate(cx,cy);mask.scale(u,u);
+ mask.fillRect(0,0,w,h);mask.translate(cx,cy);mask.scale(u,u);
  mask.globalCompositeOperation='destination-out';
  const wash=mask.createLinearGradient(0,-248,0,248);
  for(const [p,a] of [[0,1],[.12,.96],[.24,.15],[.35,.04],[.64,.04],[.74,.34],[.88,.97],[1,1]])
    wash.addColorStop(p,'rgba(0,0,0,'+a+')');
  mask.beginPath();mask.arc(0,0,291,0,tau);mask.fillStyle=wash;mask.fill();
- function blendSheet(image,alpha){
-   if(alpha<=0)return;
-   ctx.save();ctx.resetTransform();ctx.globalAlpha=alpha;ctx.drawImage(image,0,0);ctx.restore()
+ function titlePlate(open,returning){
+   ctx.save();ctx.resetTransform();
+   ctx.globalCompositeOperation='destination-out';
+   if(open<1){ctx.globalAlpha=1-open;ctx.drawImage(veil,0,0)}
+   if(returning>0){
+    ctx.globalAlpha=returning;ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation='lighter';ctx.drawImage(start,0,0)
+   }
+   ctx.restore()
  }
- // The 74-second film is abridged to the rose window sequence.
- // Use the exhibition clock for both the frames and the moving scrubber.
- const shots=[[0,8.5],[1.23,16.5],[1.97,24.95],[2.94,30.9],[3.64,33.44],[4.88,40],[6.84,40]];
+ // Keep the title legible after the hover aperture has finished opening.
+ const shots=[[0,1.3],[1.45,2.4],[2.65,7.8],[3.38,16.5],[4.12,24.95],[5.09,30.9],[5.79,33.44],[7.03,40],[8.99,40]];
  function cue(s){
    for(let i=1;i<shots.length;i++){
      const [a,t]=shots[i-1],[b,z]=shots[i];
@@ -2485,17 +2486,14 @@ function paint(t){
  }
  let prior=-1;
  function frame(time,fixed){
-   const s=fixed?0:Math.max(time,0)%6.84;
+   const s=fixed?0:Math.max(time,0)%8.99;
    if(s>=prior&&s-prior<.022&&prior>=0)return;
-   if(s>=4.88&&prior>=4.88&&s<6.02&&prior<6.02)return;
+   if(s>=7.03&&prior>=7.03&&s<8.17&&prior<8.17)return;
    prior=s;
-   const t=cue(s),open=blend(.83,1.23,s),returning=blend(6.02,6.84,s);
-   paint(t);blendSheet(veil,1-open);blendSheet(start,returning);
-   titles.style.opacity=1-blend(.85,1.12,s)+blend(6.21,6.77,s);
-   ui.style.opacity=open*(1-blend(6.02,6.43,s));
-   ui.classList.toggle('night',t>=29.6);
-   const k=blend(29.52,29.71,t);
-   ui.style.setProperty('--ink','rgb('+[22+215*k,45+203*k,68+187*k].map(Math.round).join(',')+')');
+   const t=cue(s),open=blend(2.08,2.65,s),returning=blend(8.17,8.99,s);
+   paint(t);titlePlate(open,returning);setExposure(t,1-open+returning);
+   titles.style.opacity=1-blend(2.02,2.52,s)+blend(8.36,8.92,s);
+   ui.style.opacity=open*(1-blend(8.17,8.58,s));
    cap.style.opacity=1-blend(17,21,t);
    act.style.opacity=blend(20.75,21.5,t)*(1-blend(32.75,33.36,t));
    fill.style.width=t*100/74+'%';
