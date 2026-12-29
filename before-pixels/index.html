@@ -1832,7 +1832,7 @@ function engrave(){
  if(printed||!front.complete||!front.naturalWidth)return;
  const g=jacquardPrint.getContext('2d',{willReadFrequently:true});
  g.imageSmoothingQuality='high';
- g.drawImage(front,254,78,222,296,0,0,512,512);
+ g.drawImage(front,284,120,162,216,0,0,512,512);
  const frame=g.getImageData(0,0,512,512),d=frame.data;
  // Preserve intermediate tones in the shadows of the original silk.
  for(let i=0;i<d.length;i+=4){
@@ -1846,15 +1846,13 @@ function engrave(){
 }
 window.silkPortrait=()=>{engrave();return jacquardPrint};
 window.clothFeed=phase=>{
+ // The silk is held under tension over the beam. The leading edge
+ // advances one course at a time as the beater comes forward.
  const i=Math.floor(phase),t=Math.max(0,Math.min(1,(phase-i-.828)/.172));
- // Four fine picks per visible bundle in the magnified weave.
- return (i%2304+t*t*(3-2*t))*(.00225/4)
+ const rows=Math.max(0,i+t*t*(3-2*t));
+ return .19125*rows/(85+rows)
 };
-// The crossing follows the right-hand pupil while the face is in view.
-window.loomAim=feed=>{
- const d=Math.min(.288,feed),u=Math.max(0,Math.min(1,(feed-.39)/.906));
- return .810+d*(1-u*u*(3-2*u))
-};
+window.loomAim=feed=>.858+feed*.14;
 window.onLoomPlate=fn=>{
  if(!printed)front.addEventListener('load',()=>{engrave();fn()},{once:true})
 };
@@ -2025,11 +2023,10 @@ void main(){
    surf*=vec3(.98,.974,.956);
    spec=.22+fw*.093*thread;hard=31.;
  }else if(mat<5.5){
-   // Distance along the cloth is continuous over the guide, including
-   // the return of the pattern after 2304 throws of the shuttle.
+   // Follow the warp over the guide, measuring distance along the cloth.
    float y=UV.y;
-   float pick=y-feed;
-   vec2 st=vec2(P.x-.018,aim-y)/.00225;
+   float pick=y-.14*feed;
+   vec2 st=vec2(P.x-.024,aim-y)/.00225;
    st+=vv.xy*(.39/max(.3,vv.z))*smoothstep(3.,16.,projection.x);
    vec2 wav=texture2D(grain,vec2(P.x,pick)*.97).xy;
    float pattern=texture2D(portrait,vec2(.5+P.x/.972,pick/1.296)).r;
@@ -2066,6 +2063,26 @@ void main(){
    float sheen=pow(max(0.,dot(normal,normalize(L+vv))),8.);
    surf+=vec3(.12,.106,.064)*sheen*(.36+.65*pat)*(1.-near);
    spec=.108-.078*near;hard=24.;
+   // The woven lower half meets bare warp just above the eyes.
+   float end=P.x*222.5;
+   float fine=visiblePitch(end*6.28318);
+   float thread=fract(end);
+   float band=fract(end*.125);
+   float split=abs(band-.5);
+   float strand=sin((end-.25)*6.28318);
+   float delta=.824-feed-y+.0026*sin(P.x*42.)+.0012*wav.x;
+   float comb=.003*sin(floor(end)*23.93)+.0018*cos(floor(end*0.25)*25.2);
+   float selvage=1.-smoothstep(.481,.489,ax);
+   float warp=smoothstep(-.0008,.0008,delta+comb)*selvage;
+   float shade=.81+.16*(wav.g-.5)+.028*sin(floor(end*.125)*15.41)+.075*sin(floor(end)*8.79);
+   shade+=.24*strand*fine+.07*cos(3.14159*end)*visiblePitch(end*3.14159);
+   shade-=.21*smoothstep(.424,.50,split)*visiblePitch(end*.7854);
+   vec3 yarn=mix(vec3(.32,.259,.175),ecru,shade);
+   yarn*=1.-.38*exp(-abs(delta)*62.);
+   yarn*=1.-.68*near*smoothstep(.36,.495,abs(thread-.5));
+   surf=mix(surf,yarn,warp);
+   surf*=1.-.39*selvage*(1.-smoothstep(.0008,.005,abs(delta+.005+comb*.64)));
+   spec+=.1*warp;
  }else if(mat<6.5){
    vec3 scratch=texture2D(grain,UV*vec2(2.,.41)).rgb;
    surf*=.90+.085*cos(UV.x*380.)*visiblePitch(UV.x*380.)+.11*(scratch.z-.5);spec=.04;
@@ -2530,7 +2547,7 @@ gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,de
 gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,tex);
 gl.uniform1i(u.shadows,1);
 let lastDepth=false,shadowPhase=-100,shadowTime=-100;
-const shots=[[.123,1.645,.024,.514,.194,4.83],[.872,2.77,-.064,1.115,.224,1.94],[.04,1.65,-.08,.194,.074,1.62],[0,1.028,.867,.13,.344,1.787]];
+const shots=[[.123,1.645,.024,.514,.194,4.83],[.872,2.77,-.064,1.115,.224,1.94],[.04,1.65,-.08,.194,.074,1.62],[0,.994,.918,.106,.288,1.74]];
 let focusID=-1,from=shots[0],cam=from,last=0;
 function ease(v){v=max(0,min(1,v));return v*v*(3.-2.*v)}
 
@@ -4070,7 +4087,7 @@ function crossedSilk(){
    float light=(.274+.675*k)*ao+.159*max(N.z,0.);
    float hair=1.+(.67*fibre.r+.46*fine.r+.20*variation)*breadth;
    float gold=step(50.,lane);
-   vec2 world=vec2(.018,aim-feed)+vec2(position.x,-position.y)*.00225;
+   vec2 world=vec2(.024,aim-.14*feed)+vec2(position.x,-position.y)*.00225;
    float mask=texture2D(silkPrint,vec2(.5+world.x/.972,world.y/1.296)).r;
    float dominant=mix(.124,.93,gold)+(.5-mask)*.42;
    gold=mix(clamp(dominant,.014,1.),gold,maskDetail);
@@ -4502,7 +4519,7 @@ function silkCamera(p,phase){
  const rot=lens(p,[[0,.087],[.305,.03],[.453,-.018],[.536,-.13],[.67,-.451],[.77,-.412],[.856,-.605],[1,-.686]]);
  const tilt=lens(p,[[0,.071],[.28,.074],[.41,.148],[.487,.192],[.57,.356],[.655,.669],[.729,.577],[.802,.211],[.864,.117],[1,.062]]);
  const y=1.016+.419+.117*Math.PI/2-window.loomAim(window.clothFeed(phase));
- const centre=[.018,y,1.157].map((k,i)=>{
+ const centre=[.024,y,1.157].map((k,i)=>{
   const d=1-smooth(-.004,[.244,.202,.219][i],p),u=1-smooth(-.004,[.244,.202,.219][i],0);
   return k+(camera[i]-k)*Math.pow(d/u,[1.55,1.65,1.36][i])
  });
