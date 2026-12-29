@@ -275,7 +275,6 @@ body{background:var(--paper);font-family:var(--face);font-weight:400}
 #enlarge{position:relative;width:100%;height:55dvh;max-width:100%;min-height:275px}
 #specimen{position:relative;display:flex;overflow:hidden;cursor:zoom-in;width:100%;height:100%;touch-action:pan-y;opacity:1!important;transition:none}
 #glassImg{height:100%;width:100%;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}
-#enlarge.fibres #glassImg{object-fit:cover}
 
 
 
@@ -466,7 +465,6 @@ dialog h2{font-size:clamp(32px,4vw,50px)}
 .chips{order:2;gap:3vw}
 .chips button{font-size:15px;height:40px}
 #enlarge{width:100%;height:min(41dvh,103vw);min-height:195px}
-#enlarge.fibres #glassImg{object-fit:contain}
 #specimen:after{bottom:0;right:0;width:38px;height:38px;line-height:38px;font-size:25px}
 #glass{width:min(50vw,28dvh)}
 #specCap{font-size:12px}
@@ -1571,7 +1569,7 @@ dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4
 <div class="chips" id="stops"><button data-stop="2" data-i="thread"></button><button data-stop="1" data-i="face"></button><button data-stop="0" data-i="all"></button></div>
 <button class="paperLink" id="otherSide"><svg width="21" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 13 C-5 5 7 3 12 3S29 6 20 13M4 7v6h6M10 15h5"/></svg> <span id="sideLabel"></span></button>
 </div>
-<div id="enlarge"><button id="specimen"><img id="glassImg" alt="George Washington · Michel-Marie Carquillat, 1865" data-img="fibre"><span class="optic" aria-hidden="true"><canvas></canvas></span><span class="lensKey" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><g class="finder"><circle cx="10.1" cy="10.1" r="7.2"/><path d="M15.2 15.2 21.3 21.3M6.6 10.1h7m-3.5-3.5v7"/></g><path class="shut" d="M5 5l14 14m-14 0L19 5"/></svg><span data-i="magnify"></span></span></button><div class="cap" id="specCap"></div></div>
+<div id="enlarge"><button id="specimen"><img id="glassImg" alt="George Washington · Michel-Marie Carquillat, 1865" data-img="face"><span class="optic" aria-hidden="true"><canvas></canvas></span><span class="lensKey" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><g class="finder"><circle cx="10.1" cy="10.1" r="7.2"/><path d="M15.2 15.2 21.3 21.3M6.6 10.1h7m-3.5-3.5v7"/></g><path class="shut" d="M5 5l14 14m-14 0L19 5"/></svg><span data-i="magnify"></span></span></button><div class="cap" id="specCap"></div></div>
 </div></section>
 <section class="room dark" id="ada" inert>
 <div class="set adaSet" id="noteLayout"><div class="desc">
@@ -3075,7 +3073,7 @@ if($('original').complete&&$('original').naturalWidth)archive();else $('original
 'use strict';
 const one=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)],mm=matchMedia('(max-width:760px)');
 const tr=key=>locales[lang].exhibition[key],rooms=many('.room'),show=$('show'),keys=['start','portrait','loom','silk','code','studio'],caption=['Library of Congress, PGA 05948','The Met  /  38.170','Jacquard  /  3D','The Met  /  X.266','Note F  /  720','480 × 624'],thumbs=['arch','atelier','atelier','fibre','memoir','arch'];
-let at=0,port=1,detailLevel=2,reverse=false,program=false,open=false,mutating=false,visited=false;
+let at=0,port=1,detailLevel=1,reverse=false,program=false,open=false,mutating=false,visited=false;
 // Measure with the current language, URL bar and safe area. Only the image yields space.
 // Very small landscape windows keep their own native scrolling.
 function fitHandheld(which){
@@ -3234,11 +3232,17 @@ function attachLens(b,imageAt,spot,scaleAt){
  }
 }
 attachLens($('portal'),()=>$(port?'frontArt':'archiveArt'),()=>port?[.278,.467]:[.563,.514],()=>port?2.75:3.5);
-attachLens($('specimen'),()=>$('glassImg'),()=>[.5,.5],()=>detailLevel===2?1.95:2.55);
+// The same pupil anchors the loom transition and the magnifier on each plate.
+function silkEye(){
+ if(detailLevel===2)return [.44,.65];
+ if(detailLevel===1)return [reverse?.37:.63,.44];
+ return [reverse?.52:.48,.39]
+}
+attachLens($('specimen'),()=>$('glassImg'),silkEye,()=>detailLevel===2?1.95:2.55);
 window.addEventListener('resize',()=>{for(const n of [$('portal'),$('specimen')])n._measure()},{passive:true});
 $('expandPort').onclick=()=>stepTo(port?2:3);
 function eyeState(){
- $('specimen').setAttribute('aria-pressed','false');$('enlarge').classList.toggle('fibres',detailLevel===2);
+ $('specimen').setAttribute('aria-pressed','false');
  $('eyeCopy').textContent=reverse?tr('verso'):tr('eyes')[detailLevel];
  $('sideLabel').textContent=t(reverse?'front':'flip');
  $('specCap').textContent='The Met  ·  X.266  /  '+tr('eyeCaps')[reverse?3:detailLevel];
@@ -4224,7 +4228,7 @@ function intoRoom(p){
  }
 }
 function scaleImage(z,a=1){
- let g=$('glassImg'),bounds=fitted(g,lensCrop,detailLevel===2&&!mm.matches);
+ let g=$('glassImg'),bounds=fitted(g,lensCrop);
  let big=framed(bounds,rx*1.35,ry*1.38);
  let q=blendBox(bounds,big,z),clip=lensCrop.map((v,i)=>lerp(v,[0,0,rx,ry][i],smooth(0,.52,z)));
  photo(g,q,a,0,clip)
@@ -4263,8 +4267,8 @@ function camAxis(camera){
  return [Math.atan2(Math.sin(angle),Math.cos(angle)),Math.PI/2-pitchAngle]
 }
 function silkBeyond(p){
- let img=$('glassImg'),bounds=fitted(img,lensCrop,detailLevel===2&&!mm.matches);
- const pin=detailLevel===2?[.44,.65]:detailLevel===1?[.49,.5]:[.56,.54];
+ let img=$('glassImg'),bounds=fitted(img,lensCrop);
+ const pin=silkEye();
  // Hold the pupil under the aperture until the lens has cleared the last fibre.
  const settle=smooth(.88,1,p),cx=lerp(rx*.5,bounds[0]+pin[0]*bounds[2],settle);
  const cy=lerp(ry*.5,bounds[1]+pin[1]*bounds[3],settle);
@@ -4297,8 +4301,8 @@ function throughLoom(p){
  else if(!micro||join>0){
   const u=smooth(.503,.79,p);
   if(u>0){
-   const img=$('glassImg'),end=fitted(img,lensCrop,detailLevel===2&&!mm.matches);
-   const full=framed(end,rx*1.776,ry*1.776,.44,.65);
+   const img=$('glassImg'),end=fitted(img,lensCrop);
+   const full=framed(end,rx*1.776,ry*1.776,...silkEye());
    if(p<.88)photo(img,full,u);else silkBeyond(p)
   }
  }
