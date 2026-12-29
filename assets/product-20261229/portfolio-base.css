@@ -1448,3 +1448,10 @@ html[data-theme=dark] .markChoice button[aria-pressed=true]{background:#98afff1e
  #viewer.explore .screenPicker .longName{display:none}
  #viewer.explore .screenPicker .shortName{display:inline}
 }
+
+/* State examples in the Air library. Hide the caption only while the image is magnified. */
+#viewer #stage.imageview.systemView:not(.large):has(.airLegend){flex-direction:column;gap:clamp(12px,2.4vh,24px)}
+#viewer #stage.imageview.systemView:not(.large):has(.airLegend) img{min-height:0;flex:0 1 auto;max-height:calc(100% - 74px)}
+#viewer .airLegend{flex:none;color:#47536b;max-width:60ch;margin:0 auto;text-align:center;padding:0 14px 8px;font-size:clamp(14px,1.3vw,16px);line-height:1.45;text-wrap:balance}
+#viewer .large .airLegend{display:none}
+@media(max-height:500px){#viewer .airLegend{font-size:13px;padding:0 12px;max-width:78ch}#viewer #stage.imageview.systemView:not(.large):has(.airLegend) img{max-height:calc(100% - 56px)}}
