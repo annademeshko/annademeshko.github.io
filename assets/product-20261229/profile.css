@@ -115,5 +115,5 @@ html[lang=ru] .mast nav,html[lang=ru] .contents,html[lang=ru] .fine{font-family:
  .resume .paper h4{font-size:10.8pt;margin:8pt 0 1pt}.paper p{margin-top:4px}
  .paper .profile{font-size:10.5pt}.paper ul{padding-left:17px}
  .paper li {margin:3.5px 0}
- .paper .jobCase,.cvLinks a{text-decoration:none}
+ .resume .paper .jobCase,.resume .paper .cvLinks a{display:inline;min-height:0;text-decoration:none}
 }
