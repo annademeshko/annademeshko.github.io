@@ -6,14 +6,18 @@
 <meta property="og:url" content="https://annademeshko.com/art/">
 <meta property="og:title" content="Anna Demeshko — Interactive exhibitions">
 <meta property="og:description" content="Four interactive works about art and history, with notes from the studio.">
-<meta property="og:image" content="https://annademeshko.com/art/woven.webp">
+<meta property="og:image" content="https://annademeshko.com/art/bp-jacquard.jpeg">
 <meta property="og:type" content="website">
+<link rel="preload" href="./bp-jacquard.jpeg" as="image">
 <link rel="preload" href="./absans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./ortical.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./apfel.woff2" as="font" type="font/woff2" crossorigin>
 <title>Anna Demeshko — Interactive exhibitions</title>
 <meta name="description" content="Anna Demeshko makes interactive exhibitions about art and history. Explore a woven portrait, a rose window, an unsent letter and a thousand years of faces.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2092%2092%22%3E%3Cpath%20d%3D%22M9%2075C18%2059%2051%2024%2068%2012Q76%205%2074%2014C71%2030%2049%2069%2054%2080M13%2057Q31%2046%2084%2041%22%20fill%3D%22none%22%20stroke%3D%22%23193cce%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="./art-a-32.png" sizes="32x32" type="image/png">
+<link rel="icon" type="image/svg+xml" href="./art-a.svg" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <style>@font-face{font-family:Suite;src:url(./suite.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Stamp;src:url(./stamp.woff2) format('woff2');font-display:swap}
 :root{--stage:#f9f7f0;--print:#26211c;--red:#b33221;--thread:#ff4d31;--flight:cubic-bezier(.16,.8,.24,1)}
@@ -202,8 +206,8 @@ button{color:inherit;text-align:inherit}
 .line .sample{align-self:center;display:inline-block;position:relative;height:.766em;overflow:hidden;flex:none;margin-top:.02em;isolation:isolate}
 .sample :is(img,canvas){display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .line .blue{width:1.9em}
-.blue img{object-position:center 37%;transform:scale(1.55)}
-.blue{filter:contrast(1.11) saturate(1.09)}
+.blue img{object-position:center 17.1%;transform:scale(3.2);filter:grayscale(1) contrast(1.25)}
+.blue{background:#f8f8fc}
 .line .arc{width:1.56em;background:#383442}
 .arc img{object-position:center 64%;transform:scale(2.4)}
 .line .gaze{width:1.9em;margin-left:.085em}
@@ -527,19 +531,19 @@ nav.colophon{--unit:min(8.7cqw,calc(var(--room)*.322),160px);display:grid;left:5
 #process{min-height:0}
 #process .notes-intro{margin-bottom:clamp(20px,3vw,60px)}
 .notebook{--gap:1.55vw;--small:clamp(15px,1.21vw,26px);font:400 var(--copy)/1.34 var(--body);letter-spacing:-.013em}
-.booknav,.booknav [role=tablist],.worklink,.notebook figcaption,.notebook label,.notebook figcaption a,.notebook summary,.folio13,.codeleaf div{display:flex;align-items:center}
+.booknav,.booknav [role=tablist],.worklink,.notebook figcaption,.notebook label,.notebook figcaption a,.folio13,.codeleaf div{display:flex;align-items:center}
 .booknav,.notebook figcaption,.folio13,.codeleaf div{justify-content:space-between}
 .booknav{margin-bottom:clamp(8px,1vw,18px);font:400 clamp(18px,1.75vw,39px)/1.2 var(--body);letter-spacing:-.025em}
 .booknav [role=tablist]{gap:clamp(20px,2.4vw,48px)}
 .booknav [role=tab]{min-height:44px;position:relative;transition:color .25s}
 .booknav [role=tab]:after{content:'';position:absolute;left:0;right:0;bottom:calc(50% - .8em);height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .36s var(--ease)}
 .booknav [aria-selected=true]:after{transform:scaleX(1)}
-.notebook [aria-selected=true],.notebook button:hover,.notebook a:not(.leaf):hover,.notebook label,.notebook summary{color:var(--spot)}
+.notebook [aria-selected=true],.notebook button:hover,.notebook a:not(.leaf):hover,.notebook label{color:var(--spot)}
 .worklink,.notebook figcaption a{gap:.4em;min-height:44px}
 .notebook .icon{width:.82em;height:.82em;stroke-width:1.8}
 .notebook a:hover .icon{transform:translate(12%,-12%)}
 .leaves{display:grid;isolation:isolate}
-.leaves [role=tabpanel],.note13{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start;min-width:0}
+.leaves [role=tabpanel]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start;min-width:0}
 .leaves [role=tabpanel]{grid-area:1/1;align-content:start;opacity:1;visibility:visible;transition:opacity .32s ease,visibility 0s}
 .leaves [role=tabpanel][aria-hidden=true]{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .28s ease,visibility 0s .32s}
 .leaves figure{min-width:0}
@@ -549,7 +553,7 @@ nav.colophon{--unit:min(8.7cqw,calc(var(--room)*.322),160px);display:grid;left:5
 .leaf input{z-index:5;opacity:0;cursor:ew-resize;touch-action:pan-y pinch-zoom;appearance:none;-webkit-appearance:none;border:0;padding:0}
 .leaf input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:1px}
 .leaf input::-moz-range-thumb{width:1px;height:1px;border:0}
-.leaf:has(:focus-visible),.notebook summary:focus-visible{outline:2px solid var(--spot);outline-offset:4px}
+.leaf:has(:focus-visible){outline:2px solid var(--spot);outline-offset:4px}
 .drag13:not(#organza):after{position:absolute;content:'';bottom:0;left:0;width:var(--amount,10%);height:3px;background:var(--spot);box-shadow:0 0 0 1px #ffffff38;pointer-events:none}
 #organza{--amount:36%;background:#102336}
 #light13{clip-path:inset(0 0 0 var(--amount))}
@@ -573,29 +577,120 @@ nav.colophon{--unit:min(8.7cqw,calc(var(--room)*.322),160px);display:grid;left:5
 .codeleaf output{font:400 20.5cqw/.96 var(--body);font-variant-numeric:tabular-nums;letter-spacing:-.065em;margin:auto 5cqw}
 .codeleaf pre{margin:0 5.3cqw 4.1cqw}
 .codeleaf code{font:400 3cqw/1.26 PlexM,monospace;letter-spacing:0}
-.note13{grid-column:1/-1;margin-top:clamp(6px,1.08vw,28px)}
-.note13 p{max-width:28em;letter-spacing:-.014em;text-wrap:pretty;line-height:1.36}
-.notebook details{align-self:start;min-width:0}
-.notebook summary{cursor:pointer;min-height:44px;list-style:none;gap:.55em;width:fit-content;margin-top:min(0px,calc(.68em - 22px));letter-spacing:-.013em}
-.notebook summary::-webkit-details-marker{display:none}
-.notebook summary:after{content:'';width:.73em;height:.73em;background:linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat;transition:transform .34s var(--ease)}
-.notebook details[open] summary:after{transform:rotate(45deg)}
-.notebook details p{font-size:.92em;margin-top:.4em;max-width:29em;color:#3b3b40}
-.notebook details[open] p{animation:appear13 .3s ease both}
-@keyframes appear13{from{opacity:0}to{opacity:1}}
 @media(max-width:850px) and (orientation:portrait),(max-width:695px){
  .notebook{--gap:3vw;--small:clamp(14px,3.8vw,22px)}
  .booknav{display:block;font-size:clamp(18px,5.1vw,28px);margin-bottom:5px}
  .booknav [role=tablist]{gap:0;justify-content:space-between}
  .booknav .worklink{width:fit-content;font-size:.88em}
- .leaves [role=tabpanel],.note13{grid-template-columns:minmax(0,1fr)}
+ .leaves [role=tabpanel]{grid-template-columns:minmax(0,1fr)}
  .notebook figcaption{padding:0}
- .note13{margin:2vw 0 0 7.5vw;gap:1.4vw}
- .notebook summary{margin:0}
- .notebook details p{font-size:1em}
  .folio13,.codeleaf div{font-size:max(2.4cqw,10px)}
  .excerpt q{font-size:6.16cqw}
  .codeleaf code{font-size:3.52cqw}
+}
+
+/* Each caption travels with its own artefact. */
+.notebook{--gap:1.55vw;--small:clamp(15px,1.21vw,26px)}
+.notebook figcaption{font-size:var(--small);padding-top:0;min-height:44px;line-height:1.15;letter-spacing:-.012em;gap:.45em;margin-top:clamp(1px,.5vw,9px)}
+.notebook figcaption :is(a,label){display:inline-flex;align-items:center;min-height:44px;gap:.41em;white-space:nowrap}
+.notebook figcaption label{color:var(--spot);cursor:ew-resize}
+.notebook figcaption .icon{flex:none}
+.notebook label .icon{width:1.55em;height:.94em;stroke-width:1.7}
+.notebook figcaption a:hover{color:var(--spot)}
+.notebook .source14{color:inherit;text-decoration-line:underline;text-decoration-color:#999a9d;text-decoration-thickness:1px;text-underline-offset:.14em}
+.notebook .source14:hover{color:var(--spot);text-decoration-color:currentColor}
+.notebook figure{display:flex;flex-direction:column;align-self:start}
+.notebook .leaf{width:100%;flex:none}
+.note14{font:400 clamp(17px,1.48vw,30px)/1.34 var(--body);letter-spacing:-.012em;max-width:28em;margin-top:clamp(10px,1.28vw,28px);text-wrap:pretty}
+#time13{font:400 .88em/1.2 PlexM,monospace;letter-spacing:0}
+#code .codeleaf output{font-variant-numeric:tabular-nums}
+#blender .seam:before{border-color:var(--spot)}
+#process .booknav [role=tab]{padding-block:.15em}
+#process .booknav a{min-width:0}
+#process .booknav a .icon{flex:none}
+#process .practice{max-width:27em}
+#process .excerpt q svg{width:113%;left:-6%}
+#process .excerpt q span{padding-right:.02em}
+#about .look14{position:relative;white-space:nowrap}
+.look14 svg{position:absolute;height:.36em;width:103%;left:-1%;bottom:-.18em;overflow:visible;color:var(--spot)}
+@media(max-width:850px) and (orientation:portrait),(max-width:695px){
+ .notebook{--gap:clamp(25px,8vw,60px);--small:clamp(14px,3.8vw,22px)}
+ .booknav{font-size:clamp(16px,4.89vw,26px)}
+ .notebook .leaf{width:100%}
+ .notebook figcaption{margin-top:0}
+ .notebook .note14{font-size:var(--copy);margin:1.7vw 0 0 0;max-width:30em}
+ #process .practice{max-width:28em}
+}
+@media(max-width:360px){.notebook figcaption{font-size:13px}.notebook label .icon{width:1.3em}.notebook figcaption :is(a,label){gap:.34em}}
+@media(min-width:696px) and (max-width:850px) and (orientation:landscape){
+ .notebook figcaption{font-size:14px}
+ .booknav{font-size:17px}
+}
+@media(max-width:850px) and (orientation:portrait),(max-width:695px){
+ @supports (grid-template-rows:subgrid){
+  .leaves{grid-template-rows:auto auto;row-gap:var(--gap)}
+  .leaves [role=tabpanel]{grid-row:1/3;grid-template-rows:subgrid;row-gap:inherit}
+ }
+}
+.phone:not(.compact) .blue img{object-position:center 14%;transform:scale(3.75)}
+
+/* A folded blue note under the hand-lettered contact link. */
+html{scrollbar-gutter:stable}
+html.has-letter{overflow:hidden}
+.contact-link:hover .down{transform:translate(.1em,.09em) rotate(-45deg)}
+#invitation{
+ --inset:max(var(--side),env(safe-area-inset-right));--cap:max(14px,2.4svh,env(safe-area-inset-top));
+ margin:0;position:fixed;inset:var(--cap) var(--inset) auto auto;
+ width:min(452px,calc(100% - var(--inset) * 2));height:auto;
+ max-width:none;max-height:calc(100dvh - var(--cap) * 2);border:0;padding:0;
+ color:white;background:var(--spot);overscroll-behavior:contain;
+ font:400 18px/1.26 Absans,Apfel,Arial,sans-serif;letter-spacing:-.02em;
+ transform-origin:94% 7%;container-type:inline-size;
+}
+#invitation::backdrop{background:rgba(255,255,255,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#invitation[open]{animation:openLetter .44s var(--ease) both}
+#invitation[open]::backdrop{animation:letterVeil .36s ease both}
+#invitation[open].depart{animation:closeLetter .22s ease both}
+#invitation[open].depart::backdrop{animation:letterFade .22s ease both}
+@keyframes openLetter{from{opacity:0;clip-path:inset(0 0 90% 65%);transform:translate(0,-3px)}to{opacity:1;clip-path:inset(0);transform:none}}
+@keyframes closeLetter{to{opacity:0;transform:translateY(-5px) scale(.988)}}
+@keyframes letterVeil{from{opacity:0}to{opacity:1}}
+@keyframes letterFade{from{opacity:1}to{opacity:0}}
+.paper14{padding:5.6cqw 7.3cqw 4.7cqw}
+.corner14,.direct14,.elsewhere14{display:flex;align-items:center;justify-content:space-between}
+#invitationHeading{width:37cqw}
+#invitation :focus-visible{outline:2px solid #fff;outline-offset:3px}
+#invitation button{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-right:-11px}
+#invitation button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s var(--ease)}
+#leave14:hover svg{transform:rotate(90deg)}
+#invitationText{font-size:clamp(22px,6.65cqw,30px);line-height:1.105;letter-spacing:-.036em;margin:8cqw 0 9cqw;text-wrap:pretty}
+#email14{display:inline-flex;align-items:center;min-height:44px;font-size:5.66cqw;letter-spacing:-.027em}
+#invitation a{text-decoration-color:transparent;text-underline-offset:.18em;text-decoration-thickness:1px}
+#invitation a:hover{text-decoration-line:underline;text-decoration-color:currentColor}
+#invitation .elsewhere14{justify-content:flex-start;gap:6.5cqw;font-size:clamp(15px,4.27cqw,20px)}
+.elsewhere14 a{display:inline-flex;align-items:center;gap:.32em;min-height:44px}
+.elsewhere14 a .icon{width:.81em;height:.81em;stroke-width:1.7}
+.elsewhere14 a:hover .icon{transform:translate(10%,-10%)}
+#invitation #copy14 svg{width:20px;height:20px}
+#copy14:hover svg{transform:translateY(-2px)}
+#copy14 g{transition:opacity .15s}
+#copy14.done g{opacity:0}
+.check14{stroke-dasharray:1.05;stroke-dashoffset:1.05;transition:stroke-dashoffset .2s}
+.done .check14{stroke-dashoffset:0}
+#copied14{margin-left:auto;font-size:.81em}
+#invitation ::selection{background:white;color:var(--spot)}
+@media(max-height:465px){
+ #invitation{--cap:8px}
+ .paper14{padding-block:2.4cqw 1cqw}
+ #invitationText{font-size:min(6cqw,7.2svh);margin:2.1svh 0 3svh}
+ #invitationHeading{width:30cqw}
+}
+@media(max-width:415px){
+ #invitation{--inset:max(12px,env(safe-area-inset-right))}
+ .paper14{padding-inline:6.3cqw}
+ #invitationHeading{width:39cqw}
+ #email14{font-size:5.8cqw}
+ #copied14{font-size:.77em}
 }
 
 </style><script>
@@ -740,7 +835,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V21M3.5 12.5 12 21l8.5-8.5"/></svg></a>
 </header>
 <section class="poem" aria-label="Four interactive works">
-<button data-idx="0" aria-label="Preview Before Pixels" aria-expanded="false" aria-controls="film1"><span class="line"><span class="part"><em>Before</em><span class="sample blue"><img data-piece="woven" alt=""><canvas aria-hidden="true"></canvas></span><b>Pixels</b></span></span></button>
+<button data-idx="0" aria-label="Preview Before Pixels" aria-expanded="false" aria-controls="film1"><span class="line"><span class="part"><em>Before</em><span class="sample blue"><img data-piece="bp-jacquard" alt=""><canvas aria-hidden="true"></canvas></span><b>Pixels</b></span></span></button>
 <button data-idx="1" aria-label="Preview The Geometry of Faith" aria-expanded="false" aria-controls="film2"><span class="line"><span class="part"><b>The Ge<span class="sample circle"><img data-piece="glass" alt=""><canvas aria-hidden="true"></canvas></span>metry</b></span><span class="part"><em>of Faith</em></span></span></button>
 <button data-idx="2" aria-label="Preview The Things We Never Said" aria-expanded="false" aria-controls="film3"><span class="line"><span class="part"><em>The Things</em><span class="sample arc"><img data-piece="nave" alt=""><canvas aria-hidden="true"></canvas></span></span><span class="part"><b>We Never Said</b></span></span></button>
 <button data-idx="3" aria-label="Preview A Thousand Years of Faces" aria-expanded="false" aria-controls="film4"><span class="line"><span class="part"><b>A Thousand</b></span><span class="part"><em>Years of</em><span class="sample gaze"><img data-piece="christus" alt=""><canvas aria-hidden="true"></canvas></span><b>Faces</b></span></span></button>
@@ -898,8 +993,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <figure class="portrait" id="portrait"><div id="framing"><img data-piece="anna" alt="Anna Demeshko" width="600" height="600"></div></figure>
   <p class="introduction"><span>I’m Anna, a product designer.</span> <span>I make interactive exhibitions</span> <span>about art and history.</span></p>
   <div class="biography">
-   <p>I studied linguistics in St&nbsp;Petersburg. These days I’m trying to translate a very particular gesture. How do you lean in to look at a painting on a screen?</p>
-   <p>I love the small things in medieval art. A face in the margin of a book. A stitch in a sleeve. I build these projects so you can get that close, wherever you live.</p>
+   <p>I studied linguistics in St&nbsp;Petersburg. These days I’m trying to translate a gesture. How do you lean in to look at a painting on a screen?</p>
+   <p>I love that moment in a museum when you turn to a friend and say, <span class="look14">“Look at this.”<svg viewBox="0 0 132 10" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.32" stroke-linecap="round" aria-hidden="true"><path d="M1 7Q63 -1 129 3Q137 4 99 6"/></svg></span> Maybe it’s a tiny face in the margin of a medieval book. I make these exhibitions so anyone can get that close to art, even from half a world away.</p>
   </div>
  </section>
  <section id="process" aria-labelledby="process-title">
@@ -919,14 +1014,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      </g>
     </svg>
    </h2>
-   <p class="practice">I use AI to follow leads in archives, write scripts for Blender and prototype interactions. Try three of my working sketches.</p>
+   <p class="practice">I use AI to trace references and build prototypes. I check each claim against original texts and museum records, then test how the story feels on screen.</p>
   </div>
   <div class="notebook">
    <div class="booknav">
     <div role="tablist" aria-label="Studio notes">
      <button id="tab-research" type="button" aria-selected="true" aria-controls="research" role="tab">Research</button>
-     <button id="tab-blender" type="button" aria-selected="false" aria-controls="blender" tabindex="-1" role="tab">Blender</button>
-     <button id="tab-code" type="button" aria-selected="false" aria-controls="code" tabindex="-1" role="tab">Code</button>
+     <button id="tab-blender" type="button" aria-selected="false" aria-controls="blender" tabindex="-1" role="tab">3D studies</button>
+     <button id="tab-code" type="button" aria-selected="false" aria-controls="code" tabindex="-1" role="tab">Interaction</button>
     </div>
     <a class="worklink" id="noteLink" href="https://annademeshko.com/before-pixels/" target="_blank" rel="noopener"><span>Before Pixels</span><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
    </div>
@@ -938,8 +1033,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        <input id="zoom13" type="range" min="0" max="100" value="10" aria-label="Zoom into the simulated weave">
       </div>
       <figcaption><label for="zoom13"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Magnify silk</label>
-       <a href="https://www.metmuseum.org/art/collection/search/222531" target="_blank" rel="noopener noreferrer" aria-label="See the original silk portrait in The Met collection, accession 31.124">The Met, 31.124 <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
+       <a href="https://www.loc.gov/item/2002737214/" target="_blank" rel="noopener noreferrer" aria-label="The Jacquard portrait at the Library of Congress">Library of Congress <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
       </figcaption>
+      <p class="note14">I compared the Library’s scan with <a class="source14" href="https://www.metmuseum.org/art/collection/search/222531" target="_blank" rel="noopener noreferrer">The Met’s record</a>. Both date the silk portrait to 1839. The blue weave here is my reconstruction in code.</p>
      </figure>
      <figure>
       <a class="leaf excerpt" href="https://www.hist-math.fr/textes/Lovelace1843_SketchAnalytical.pdf#page=55" target="_blank" rel="noopener noreferrer" aria-describedby="ref13">
@@ -947,15 +1043,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        <q>There is in existence a beautiful woven portrait of Jacquard, in the fabrication of which <span>24,000 cards<svg aria-hidden="true" viewBox="0 0 202 63" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M170 8C119 1 11 8 5 35C0 59 103 58 146 53C205 47 217 20 164 12C139 8 111 8 86 13" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span> were required.</q>
        <span class="folio13"><span>Ada Lovelace</span><span>1843</span></span>
       </a>
-      <figcaption id="ref13"><span>Typeset excerpt</span><a target="_blank" rel="noopener noreferrer" href="https://www.hist-math.fr/textes/Lovelace1843_SketchAnalytical.pdf#page=55">Note F, p. 720 <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a></figcaption>
+      <figcaption id="ref13"><span>Ada Lovelace, 1843</span><a target="_blank" rel="noopener noreferrer" href="https://www.hist-math.fr/textes/Lovelace1843_SketchAnalytical.pdf#page=55">Note F, p. 720 <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a></figcaption>
+      <p class="note14">I traced the figure of 24,000 cards to a note by Ada Lovelace. She doesn’t say which copy of the portrait she means, so I attribute the number to her account.</p>
      </figure>
-     <div class="note13">
-      <p>How many punched cards does it take to weave a face? I ask AI to trace the story, then check the museum record and Lovelace’s own words. Here I’ve rebuilt the weave in code so you can see a portrait dissolve into threads.</p>
-      <details>
-       <summary>Example AI prompt</summary>
-       <p>Trace the card count for the woven portrait of Jacquard. Find the museum record and the passage in Ada Lovelace’s 1843 notes. Give me the printed page number. Can we tell if both sources describe the same copy? Separate evidence from guesses.</p>
-      </details>
-     </div>
     </div>
     <div id="blender" role="tabpanel" aria-labelledby="tab-blender" aria-hidden="true" inert>
      <figure>
@@ -965,7 +1055,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        <span class="seam" aria-hidden="true"></span>
        <input id="compare13" type="range" min="0" max="100" value="36" aria-label="Compare the Blender mesh with the finished render">
       </div>
-      <figcaption><label for="compare13"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Mesh to render</label><span>Blender · Cycles</span></figcaption>
+      <figcaption><label for="compare13"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Compare layers</label><span>Blender · Cycles</span></figcaption>
+      <p class="note14">I wrote a Blender script with AI to build this sheet from 2,880 quads. I locked the camera to see how light shapes the folds without changing the geometry.</p>
      </figure>
      <figure>
       <div class="leaf drag13">
@@ -973,15 +1064,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        <video muted playsinline disablepictureinpicture preload="none" id="sequence13" aria-label="Film excerpt from The Things We Never Said"></video>
        <input id="scrub13" type="range" min="0" max="100" value="45" aria-label="Scrub through the film">
       </div>
-      <figcaption><label for="scrub13"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Scrub the film</label><output id="time13" for="scrub13">00:00</output></figcaption>
+      <figcaption><label for="scrub13"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Scrub the film</label><output id="time13" aria-label="Seconds and frames" for="scrub13">00:00</output></figcaption>
+      <p class="note14">This shot made me curious about the instant a fold catches the light. I went back through the film frame by frame, then made the study to isolate that glint.</p>
      </figure>
-     <div class="note13">
-      <p>How much light does a fold need before it feels like silk? I went back to the film and made a new study in Blender. AI helped me script the folds. I wanted the eye to follow that thin line of light along the edge.</p>
-      <details>
-       <summary>Example AI prompt</summary>
-       <p>Write a Blender Python script for one sheet with an 80 × 36 grid. Let me adjust the twist and depth of the folds separately. Make a wireframe view and a translucent render with the same orthographic camera so I can compare them.</p>
-      </details>
-     </div>
     </div>
     <div id="code" role="tabpanel" aria-labelledby="tab-code" aria-hidden="true" inert>
      <figure>
@@ -990,24 +1075,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        <input id="align13" type="range" min="0" max="100" value="100" aria-label="Change the crop to align the eyes of the sitters">
       </div>
       <figcaption><label for="align13"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Align the eyes</label><span>Crop study</span></figcaption>
+      <p class="note14">I wanted to move between centuries without losing anyone’s gaze. I marked the eyes in each painting and used AI to try different crops in the browser.</p>
      </figure>
      <figure>
       <div class="leaf codeleaf">
        <div><span>Eye line</span><span>y / height</span></div>
-       <output id="eye13" for="align13">42.6%</output>
+       <output id="eye13" aria-label="Eye line as a percentage of image height" for="align13">42.6%</output>
        <pre><code>function eyeLine(t) {
   return mix(0.5, 0.426, t)
 }</code></pre>
       </div>
-      <figcaption><span>Live calculation</span><span>JavaScript</span></figcaption>
+      <figcaption><span>Eye line</span><span>JavaScript</span></figcaption>
+      <p class="note14">I settled on an eye line just above centre. Move the slider to see how a shift of a few percentage points changes where your own eyes come to rest.</p>
      </figure>
-     <div class="note13">
-      <p>I wanted to move through a thousand years of portraits without losing anyone’s gaze. I use AI to prototype different crops, then adjust each pair of eyes. Here you can move them into line just above centre.</p>
-      <details>
-       <summary>Example AI prompt</summary>
-       <p>Given the eye coordinates I’ve marked on each portrait, build a canvas study with one slider. Move from a centred crop to a shared eye line at 42.6% of the frame height. Keep the proportions of each painting intact.</p>
-      </details>
-     </div>
     </div>
    </div>
   </div>
@@ -1025,7 +1105,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </g>
 </svg>
 </h2>
-   <div class="correspondence"><p class="letter">I’d love to hear from museums, studios and people with a story to tell.</p>
+   <div class="correspondence"><p class="letter">I’d love to work with museums, studios and anyone with a story to share.</p>
     <a class="address" href="mailto:annademeshko.v@gmail.com">annademeshko.v@gmail.com</a>
     <div class="profiles">
      <a href="https://www.linkedin.com/in/anna-demeshko-534755238/" target="_blank" rel="noopener">LinkedIn <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.9H16.1V15.4"/></svg></a>
@@ -1036,10 +1116,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </footer>
 </div>
 </main>
+<dialog id="invitation" aria-labelledby="invitationHeading" aria-describedby="invitationText">
+ <div class="paper14">
+  <div class="corner14">
+   <h2 id="invitationHeading" aria-label="Contact"><svg class="hand" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 270 94" fill="none" stroke="currentColor" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round">
+ <g transform="translate(-1,15) rotate(-2.3)">
+  <path d="M66 31C77 20 85 1 65 8C43 15 13 42 8 61C2 85 52 62 70 48"/>
+  <path stroke-width="1.85" d="M61 10C37 21 7 51 9 67"/>
+  <path d="M85 42C78 35 57 60 65 65C73 70 94 43 85 40C78 38 73 59 99 48Q106 40 104 44L93 65C108 49 121 36 124 41C127 45 110 63 117 65C126 68 156 27 161 17C156 22 136 52 134 63Q132 72 159 50"/>
+  <path stroke-width="2.05" d="M128 40Q152 36 178 35"/>
+  <path d="M179 45C175 32 146 62 154 65C162 69 181 45 184 40C168 67 172 70 195 52"/>
+  <path d="M209 47C215 28 185 51 186 63C188 74 226 44 242 16C238 18 215 54 215 63C215 72 247 55 265 46"/>
+  <path stroke-width="2.06" d="M209 40Q232 36 262 35"/>
+ </g>
+</svg></h2>
+   <button id="leave14" aria-label="Close contact details" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button>
+  </div>
+  <p id="invitationText">Let’s make an exhibition people can visit from anywhere.</p>
+  <div class="direct14">
+   <a id="email14" href="mailto:annademeshko.v@gmail.com">annademeshko.v@gmail.com</a>
+   <button id="copy14" aria-label="Copy email address" title="Copy email address">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g><rect x="8" y="8" width="12" height="13" rx="1.5"/><path d="M15.5 5.2V4A1.5 1.5 0 0 0 14 2.5H5A1.5 1.5 0 0 0 3.5 4v10A1.5 1.5 0 0 0 5 15.5h.2"/></g><path class="check14" pathLength="1" d="M3 12.5 9 18 21 5"/></svg>
+   </button>
+  </div>
+  <div class="elsewhere14">
+   <a href="https://www.linkedin.com/in/anna-demeshko-534755238/" target="_blank" rel="noopener">LinkedIn <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.9H16.1V15.4"/></svg></a>
+     <a href="https://t.me/annademeshko" target="_blank" rel="noopener">Telegram <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.9H16.1V15.4"/></svg></a>
+   <span role="status" id="copied14"></span>
+  </div>
+ </div>
+</dialog>
+
 <noscript><style>#art{display:none}</style><p>Anna Demeshko</p><p><a href="https://annademeshko.com/before-pixels/">Before Pixels</a><br><a href="https://annademeshko.com/chartres/">The Geometry of Faith</a><br><a href="https://annademeshko.com/thethingsweneversaid/">The Things We Never Said</a><br><a href="https://annademeshko.com/athousandyearsoffaces/">A Thousand Years of Faces</a></p></noscript>
 <script>
 'use strict';
-const assets={"1936":"./1936.webp","anna":"./anna.webp","woven":"./woven.webp","christus":"./christus.webp","durer":"./durer.jpeg","bp-jacquard":"./bp-jacquard.jpeg","cathedral":"./cathedral.webp","nave":"./nave.webp","glass":"./glass.webp","ivory":"./ivory.webp","orig4":"./orig4.webp","orig5":"./orig5.webp","fc-wall":"./fc-wall.webp","fc-frame":"./fc-frame.webp"};
+const assets={"1936":"./1936.webp","anna":"./anna.webp","christus":"./christus.webp","durer":"./durer.jpeg","bp-jacquard":"./bp-jacquard.jpeg","cathedral":"./cathedral.webp","nave":"./nave.webp","glass":"./glass.webp","ivory":"./ivory.webp","orig4":"./orig4.webp","orig5":"./orig5.webp","fc-wall":"./fc-wall.webp","fc-frame":"./fc-frame.webp"};
 const $=id=>document.getElementById(id);
 const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
@@ -1933,12 +2044,40 @@ function changePortrait(t){
  face(k,sitters[n],w,h);
  if(m>0){k.globalAlpha=m;face(k,sitters[(n+1)%5],w,h);k.globalAlpha=1}
 }
+// The cover, its transition and the preview use the same Jacquard scan.
+let swatch14;
+function portraitOfJacquard(w,h){
+ if(swatch14?.width===w&&swatch14.height===h)return swatch14;
+ const im=bitmaps['bp-jacquard'];
+ if(!im.naturalWidth)return null;
+ const fabric=document.createElement('canvas');fabric.width=w;fabric.height=h;
+ const ctx=fabric.getContext('2d',{willReadFrequently:true});
+ const size=92,width=size*w/h;
+ ctx.imageSmoothingQuality='high';
+ ctx.drawImage(im,363-width/2,265-size/2,width,size,0,0,w,h);
+ const scan=ctx.getImageData(0,0,w,h),a=scan.data,rand=seed(1839);
+ for(let y=0;y<h;y++){
+  const row=rand()-.5;
+  for(let x=0;x<w;x++){
+   const off=(y*w+x)*4;
+   const shade=clamp((a[off+1]-39)/136);
+   const isWarp=(Math.floor(x/3)*3+Math.floor(y/3)*5)%8;
+   const lace=shade>(isWarp+.5)/8?1:0;
+   const thread=(((lace?x:y)%3)-1)*.040+.07*row+(rand()-.5)*.09;
+   const l=clamp(shade*.69+lace*.31+thread);
+   a[off]=22+230*l;a[off+1]=52+200*l;a[off+2]=185+64*l;
+  }
+ }
+ ctx.putImageData(scan,0,0);
+ return swatch14=fabric
+}
 function thumbnail(i,p=1){
  const c=tiles[i],w=c.width,h=c.height,g=painters[i];
  if(!g||!pictured)return;
  g.clearRect(0,0,w,h);
  if(i===0){
-   if(p>=1)face(g,['woven',.509,.396,.2543],w,h);
+   const portrait=portraitOfJacquard(w,h);if(!portrait)return;
+   if(p>=1)g.drawImage(portrait,0,0);
    else{
     const n=28;
     for(let j=0;j<n;j++){
@@ -1946,7 +2085,7 @@ function thumbnail(i,p=1){
      const shift=(j%2?1:-1)*w*(1-v)*(.42+.33*Math.sin(j*5)**2);
      const y=Math.floor(j*h/n);
      g.save();g.beginPath();g.rect(0,y,w,Math.ceil(h/n)+1);g.clip();
-     g.translate(shift,0);face(g,['woven',.509,.396,.2543],w,h);g.restore()
+     g.translate(shift,0);g.drawImage(portrait,0,0);g.restore()
     }
    }
  }else if(i===1){
@@ -2067,7 +2206,7 @@ function arrange(){
  const top=roof+Math.max(14,h*(land?.042:phone?.055:.061));
  const area=land?w*.509:phone?w*.904:w*.926;
  const x0=land?w*.028:(w-area)*.5;
- const left=phone?[0,1,0,1]:[.08,.219,0,.078];
+ const left=phone?[.5,1,0,1]:[0,.219,0,.078];
  const widths=phone?[1,.97,.99,.986]:[.64,.78,.9,.922];
  const free=h-top,space=land?free-h*.042:free*(phone?.593:.576);
  const normal=Math.min(phone?w*.124:area*.092,space*(phone?.132:.246));
@@ -2083,7 +2222,7 @@ function arrange(){
  const blockH=total*correction+3*gap;
  let y=top+Math.max(0,space-blockH)*(land?.5:.43);
  buttons.forEach((el,i)=>{
-  const b=rows[i],x=x0+(phone?(area-b.w)*left[i]:area*left[i]);
+  const b=rows[i],x=x0+(i===0?(area-b.w)/2:phone?(area-b.w)*left[i]:area*left[i]);
   el.style.fontSize=b.sz+'px';el.style.transform='translate3d('+x+'px,'+y+'px,0)';
   el.style.setProperty('--pad',-Math.min(gap*.47,Math.max(0,(44-b.h)/2))+'px');y+=b.h+gap
  });
@@ -2459,7 +2598,7 @@ function jacquard(){
 }
 function silkStudy(g,w,h,t){
  if(!atlas)jacquard();
- if(!atlas){fragment(g,bitmaps.woven,.509,.396,.85*Math.pow(.55,t),w,h);return}
+ if(!atlas){fragment(g,bitmaps['bp-jacquard'],.496,.269,.56*Math.pow(.25,t),w,h);return}
  const a=t*t*(1.68-.68*t);
  const sw=atlas.width*Math.pow(.075,a),sh=Math.min(atlas.height,sw*h/w);
  const sx=atlas.width*(.5-.018*band(t,.07,.74))-sw/2,sy=atlas.height*(.5-.036*band(t,.18,.74))-sh/2;
@@ -2565,7 +2704,6 @@ function changePage(n){
    if(here)leaves[i].removeAttribute('aria-hidden');
    else{
      leaves[i].setAttribute('aria-hidden','true');
-     leaves[i].querySelector('details').open=false
    }
  });
  link.href=visits[work].href;link.firstElementChild.textContent=tags[work];
@@ -2609,5 +2747,68 @@ if(!calm()&&'IntersectionObserver' in window){
  },{threshold:.44});
  observe.observe(footerHand)
 }
+
+;(()=>{
+ const launch=document.querySelector('.contact-link'),card=$('invitation'),dismiss=$('leave14'),copy=$('copy14'),email=$('email14'),status=$('copied14');
+ if(!card.showModal)return;
+ let pending=0,timer=0,fromOutside=false;
+ function resetCopy(){clearTimeout(timer);copy.classList.remove('done');status.textContent=''}
+ function finish(){
+   clearTimeout(pending);pending=0;
+   if(card.open)card.close();
+   card.classList.remove('depart');
+   root.classList.remove('has-letter');
+   launch.setAttribute('aria-expanded','false');
+   resetCopy();
+   launch.focus({preventScroll:true})
+ }
+ function hide(){
+   if(!card.open||pending)return;
+   if(calm()){finish();return}
+   card.classList.add('depart');pending=setTimeout(finish,230)
+ }
+ launch.setAttribute('aria-haspopup','dialog');
+ launch.setAttribute('aria-controls',card.id);
+ launch.setAttribute('aria-expanded','false');
+ launch.setAttribute('role','button');
+ launch.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();launch.click()}});
+ launch.addEventListener('click',e=>{
+   e.preventDefault();
+   if(card.open)return;
+   closePreview();quiet=true;
+   launch.setAttribute('aria-expanded','true');
+   root.classList.add('has-letter');
+   card.showModal();
+   dismiss.focus({preventScroll:true});
+   if(!calm())for(const path of $('invitationHeading').querySelectorAll('path')){
+     const length=path.getTotalLength()+2;
+     const i=[...$('invitationHeading').querySelectorAll('path')].indexOf(path);
+     path.animate([{strokeDasharray:length+' '+length,strokeDashoffset:length},{strokeDasharray:length+' '+length,strokeDashoffset:0}],{delay:125+63*i,duration:190,fill:'backwards',easing:'ease-in-out'})
+   }
+ });
+ card.addEventListener('cancel',e=>{e.preventDefault();hide()});
+ dismiss.addEventListener('click',hide);
+ card.addEventListener('pointerdown',e=>{fromOutside=e.target===card});
+ card.addEventListener('click',e=>{if(fromOutside&&e.target===card)hide();fromOutside=false});
+ card.addEventListener('keydown',e=>{
+   if(e.key!=='Tab')return;
+   const last=card.querySelector('.elsewhere14 a:last-of-type');
+   if(e.shiftKey&&document.activeElement===dismiss){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();dismiss.focus()}
+ });
+ copy.addEventListener('click',async()=>{
+   resetCopy();
+   try{await navigator.clipboard.writeText(email.textContent);if(!card.open)return;
+    copy.classList.add('done');status.textContent='Copied'
+   }catch{
+    const range=document.createRange(),selection=window.getSelection();
+    range.selectNodeContents(email);selection.removeAllRanges();selection.addRange(range);
+    let ok=false;try{ok=document.execCommand('copy')}catch{}
+    if(ok){selection.removeAllRanges();copy.classList.add('done')}
+    status.textContent=ok?'Copied':'Selected'
+   }
+   timer=setTimeout(resetCopy,2000)
+ })
+})();
 
 </script></body></html>
