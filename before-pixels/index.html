@@ -1832,13 +1832,17 @@ function engrave(){
  if(printed||!front.complete||!front.naturalWidth)return;
  const g=jacquardPrint.getContext('2d',{willReadFrequently:true});
  g.imageSmoothingQuality='high';
- g.drawImage(front,284,120,162,216,0,0,512,512);
+ g.drawImage(front,325.5,192.15432,69,256,0,0,512,512);
  const frame=g.getImageData(0,0,512,512),d=frame.data;
  // Preserve intermediate tones in the shadows of the original silk.
+ const pixels=new Uint8ClampedArray(d);
+ // A subtle local contrast pass brings out small features at the scale of the yarn.
  for(let i=0;i<d.length;i+=4){
-  const light=(.27*d[i]+.65*d[i+1]+.08*d[i+2]-34)/145;
-  const dark=1-Math.pow(Math.min(1,Math.max(0,light)),.74);
   const x=i/4%512,y=i>>11,rim=Math.min(x,511-x,y,511-y);
+  const mid=.27*pixels[i]+.65*pixels[i+1]+.08*pixels[i+2];
+  const around=rim<14?mid:(pixels[i-44+1]+pixels[i+44+1]+pixels[i-6144+1]+pixels[i+6144+1])*.25;
+  const light=(mid-34+.39*(pixels[i+1]-around))/145;
+  const dark=1-Math.pow(Math.min(1,Math.max(0,light)),.74);
   const tone=rim<5?.035:rim===6?.64:rim<10?.11:dark;
   d[i]=d[i+1]=d[i+2]=Math.round(255*tone)
  }
@@ -1846,13 +1850,13 @@ function engrave(){
 }
 window.silkPortrait=()=>{engrave();return jacquardPrint};
 window.clothFeed=phase=>{
- // The silk is held under tension over the beam. The leading edge
- // advances one course at a time as the beater comes forward.
+ // One course becomes visible at the reed each time a pick is beaten in.
+ // Keep the eye on the displayed part of the continuous silk during long visits.
  const i=Math.floor(phase),t=Math.max(0,Math.min(1,(phase-i-.828)/.172));
  const rows=Math.max(0,i+t*t*(3-2*t));
- return .19125*rows/(85+rows)
+ return .2025*rows/(90+rows)
 };
-window.loomAim=feed=>.858+feed*.14;
+window.loomAim=feed=>0.748+feed;
 window.onLoomPlate=fn=>{
  if(!printed)front.addEventListener('load',()=>{engrave();fn()},{once:true})
 };
@@ -1870,7 +1874,7 @@ attribute vec4 info;
 uniform vec3 right,up,eye,target,projection;
 uniform vec2 origin;
 uniform vec2 scale;
-uniform float advance,depthOnly,shuttle,lift,beat,grip;
+uniform float advance,depthOnly,shuttle,lift,beat,grip,selvedge,pack;
 varying vec3 N,P,C;
 varying vec2 UV;
 varying float mat;
@@ -1887,6 +1891,15 @@ void main(){
  else if(d<8.6){q.y+=lift*.103;}
  else if(d<9.6){q.y-=lift*.103;}
  else if(d<10.6){q.y+=.078*abs(lift)*clamp((p.y-2.9)*4.,0.,1.);}
+ else if(d<11.6){
+    // Draw the weft from the last bound edge to the eye of the shuttle.
+    // The beater lays this pick against the silk before the next feed.
+    float travel=clamp(p.x,0.,1.);
+    float end=mix(shuttle+.075,-selvedge,pack);
+    q.x=mix(selvedge,end,travel);
+    q.y+=mix(1.151,1.169,travel)*(1.-pack)+1.144*pack;
+    q.z+=mix(.622,mix(.622,.587,travel),1.-pack);
+ }
  }
  if(info.z>6.5&&info.z<7.5){
  float seam=abs(fract(info.x-advance+.5)-.5);
@@ -2025,11 +2038,11 @@ void main(){
  }else if(mat<5.5){
    // Follow the warp over the guide, measuring distance along the cloth.
    float y=UV.y;
-   float pick=y-.14*feed;
-   vec2 st=vec2(P.x-.024,aim-y)/.00225;
+   float pick=y-feed;
+   vec2 st=vec2(P.x-0.1267826,aim-y)/.00225;
    st+=vv.xy*(.39/max(.3,vv.z))*smoothstep(3.,16.,projection.x);
    vec2 wav=texture2D(grain,vec2(P.x,pick)*.97).xy;
-   float pattern=texture2D(portrait,vec2(.5+P.x/.972,pick/1.296)).r;
+   float pattern=texture2D(portrait,vec2(.5+P.x/.972,(pick+.25)/3.6062609)).r;
    float ax=abs(P.x);
    float edge=abs(ax-.522);
    float border=1.-smoothstep(.0012,.0038,abs(edge-.021));
@@ -2063,26 +2076,6 @@ void main(){
    float sheen=pow(max(0.,dot(normal,normalize(L+vv))),8.);
    surf+=vec3(.12,.106,.064)*sheen*(.36+.65*pat)*(1.-near);
    spec=.108-.078*near;hard=24.;
-   // The woven lower half meets bare warp just above the eyes.
-   float end=P.x*222.5;
-   float fine=visiblePitch(end*6.28318);
-   float thread=fract(end);
-   float band=fract(end*.125);
-   float split=abs(band-.5);
-   float strand=sin((end-.25)*6.28318);
-   float delta=.824-feed-y+.0026*sin(P.x*42.)+.0012*wav.x;
-   float comb=.003*sin(floor(end)*23.93)+.0018*cos(floor(end*0.25)*25.2);
-   float selvage=1.-smoothstep(.481,.489,ax);
-   float warp=smoothstep(-.0008,.0008,delta+comb)*selvage;
-   float shade=.81+.16*(wav.g-.5)+.028*sin(floor(end*.125)*15.41)+.075*sin(floor(end)*8.79);
-   shade+=.24*strand*fine+.07*cos(3.14159*end)*visiblePitch(end*3.14159);
-   shade-=.21*smoothstep(.424,.50,split)*visiblePitch(end*.7854);
-   vec3 yarn=mix(vec3(.32,.259,.175),ecru,shade);
-   yarn*=1.-.38*exp(-abs(delta)*62.);
-   yarn*=1.-.68*near*smoothstep(.36,.495,abs(thread-.5));
-   surf=mix(surf,yarn,warp);
-   surf*=1.-.39*selvage*(1.-smoothstep(.0008,.005,abs(delta+.005+comb*.64)));
-   spec+=.1*warp;
  }else if(mat<6.5){
    vec3 scratch=texture2D(grain,UV*vec2(2.,.41)).rgb;
    surf*=.90+.085*cos(UV.x*380.)*visiblePitch(UV.x*380.)+.11*(scratch.z-.5);spec=.04;
@@ -2128,7 +2121,7 @@ const prog=gl.createProgram();
 for(let sh of [shader(gl.VERTEX_SHADER,vsrc),shader(gl.FRAGMENT_SHADER,fsrc)]){gl.attachShader(prog,sh);gl.deleteShader(sh)}
 gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
 gl.useProgram(prog);
-let u={};for(let k of 'eye up right scale target shuttle lift beat grip advance depthOnly shadows blueprint inkScale feed aim projection origin'.split(' '))u[k]=gl.getUniformLocation(prog,k);
+let u={};for(let k of 'eye up right scale target shuttle lift beat grip selvedge pack advance depthOnly shadows blueprint inkScale feed aim projection origin'.split(' '))u[k]=gl.getUniformLocation(prog,k);
 const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
 {
  const t=new Uint8Array(512*256*4),ph=Float32Array.from({length:256},()=>rand()-.5);
@@ -2363,6 +2356,8 @@ dyn=1;
  Z(z+.053,z+.058,.075,y+.001,.0102,bronze,1,16);Z(z+.058,z+.060,.075,y+.001,.0076,brass,1,16);Z(z+.060,z+.061,.075,y+.001,.0041,inside,2,12);
  wire([.016,y+.032,z+.007],[.075,y+.002,z+.038],.0015,ruby);
 }
+dyn=11;
+wire([0,0,0],[1,0,0],.0024,ruby);
 dyn=0;
 // Heddle eyes, suspended harness, return weights
 for(let i=0;i<96;i++){
@@ -2547,7 +2542,7 @@ gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,de
 gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,tex);
 gl.uniform1i(u.shadows,1);
 let lastDepth=false,shadowPhase=-100,shadowTime=-100;
-const shots=[[.123,1.645,.024,.514,.194,4.83],[.872,2.77,-.064,1.115,.224,1.94],[.04,1.65,-.08,.194,.074,1.62],[0,.994,.918,.106,.288,1.74]];
+const shots=[[.123,1.645,.024,.514,.194,4.83],[.872,2.77,-.064,1.115,.224,1.94],[.04,1.65,-.08,.194,.074,1.62],[0,.976,.946,.075,.306,1.753]];
 let focusID=-1,from=shots[0],cam=from,last=0;
 function ease(v){v=max(0,min(1,v));return v*v*(3.-2.*v)}
 
@@ -2594,6 +2589,8 @@ function draw(angle=0,pitch=0,zoom=1,phase=0,focus=0,blueprint=0,ride=null){
  let i=A.floor(phase),r=phase-i,sign=i%2?-1:1;
  gl.uniform1f(u.shuttle,.516*sign*(2*ease((r-.362)/.336)-1));
  gl.uniform1f(u.lift,sign*(ease((r-.165)/.232)-ease((r-.677)/.178)));
+ gl.uniform1f(u.selvedge,-.56*sign);
+ gl.uniform1f(u.pack,ease((r-.711)/.119));
  gl.uniform1f(u.beat,.212*(ease((r-.682)/.148)-ease((r-.836)/.152)));
  gl.uniform1f(u.grip,.056*(ease(r/.073)-ease((r-.084)/.078)));
  gl.uniform1f(u.advance,(i%300)+ease(r/.165));
@@ -3329,7 +3326,7 @@ window.addEventListener('load',()=>{
 
 function localise(){
  many('[data-i]').forEach(n=>n.textContent=tr(n.dataset.i));
- many('[data-l]').forEach(n=>{n.title=tr(n.dataset.l);n.setAttribute('aria-label',n.title)});
+ many('[data-l]').forEach(n=>{const label=tr(n.dataset.l);n.setAttribute('aria-label',label);if(n!==canvas)n.title=label});
  $('wordmark').title=tr('rooms')[0];$('studioHeading').textContent=tr('studioTitle');$('bars').setAttribute('aria-label',extra('hallNav'));
  many('#contents button').forEach((n,j)=>n.innerHTML='<span>0'+j+'</span>'+tr('names')[j]);
  many('#bars button').forEach((n,j)=>{n.title=tr('names')[j+1];n.setAttribute('aria-label',n.title)});
@@ -4087,8 +4084,8 @@ function crossedSilk(){
    float light=(.274+.675*k)*ao+.159*max(N.z,0.);
    float hair=1.+(.67*fibre.r+.46*fine.r+.20*variation)*breadth;
    float gold=step(50.,lane);
-   vec2 world=vec2(.024,aim-.14*feed)+vec2(position.x,-position.y)*.00225;
-   float mask=texture2D(silkPrint,vec2(.5+world.x/.972,world.y/1.296)).r;
+   vec2 world=vec2(0.1267826,aim-feed)+vec2(position.x,-position.y)*.00225;
+   float mask=texture2D(silkPrint,vec2(.5+world.x/.972,(world.y+.25)/3.6062609)).r;
    float dominant=mix(.124,.93,gold)+(.5-mask)*.42;
    gold=mix(clamp(dominant,.014,1.),gold,maskDetail);
    vec3 rgb=mix(vec3(.141,.117,.103),vec3(.839,.709,.501),gold)*(.958+.153*(seed-.5)+.185*variation);
@@ -4519,7 +4516,7 @@ function silkCamera(p,phase){
  const rot=lens(p,[[0,.087],[.305,.03],[.453,-.018],[.536,-.13],[.67,-.451],[.77,-.412],[.856,-.605],[1,-.686]]);
  const tilt=lens(p,[[0,.071],[.28,.074],[.41,.148],[.487,.192],[.57,.356],[.655,.669],[.729,.577],[.802,.211],[.864,.117],[1,.062]]);
  const y=1.016+.419+.117*Math.PI/2-window.loomAim(window.clothFeed(phase));
- const centre=[.024,y,1.157].map((k,i)=>{
+ const centre=[0.1267826,y,1.157].map((k,i)=>{
   const d=1-smooth(-.004,[.244,.202,.219][i],p),u=1-smooth(-.004,[.244,.202,.219][i],0);
   return k+(camera[i]-k)*Math.pow(d/u,[1.55,1.65,1.36][i])
  });
