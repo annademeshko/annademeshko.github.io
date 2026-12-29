@@ -104,7 +104,7 @@ function home(){return `<div class="wrap studio"><section class="helloY split">
  </g>
 </svg></h1>
 <div class="helloText"><p><span>Senior Product Designer&nbsp;&amp; Creative&nbsp;Technologist</span><br>5+ лет опыта</p>
-<p>Веду продукты от первых интервью до запуска. Работаю с дизайном, кодом и ИИ.</p><div class="baseCity">Калининград, Россия &nbsp;·&nbsp; Открыта к переезду</div>
+<p>Проектирую сложные B2B-сервисы и&nbsp;мобильные приложения. Веду дизайн от&nbsp;первых интервью до&nbsp;запуска. Собираю прототипы в&nbsp;коде и&nbsp;создаю собственные продукты.</p><div class="baseCity">Калининград, Россия &nbsp;·&nbsp; Открыта к переезду</div>
 <div class="reach"><div class="address"><a href="mailto:annademeshko.v@gmail.com">annademeshko.v@gmail.com</a><button type="button" class="copyEmail" title="Скопировать почту" aria-label="Скопировать почту"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.2"/><path d="M4.6 13H4a1.65 1.65 0 0 1-1.6-1.65V4A1.65 1.65 0 0 1 4.1 2.4h7.25A1.65 1.65 0 0 1 13 4v.6"/></svg><span role="status"></span></button></div>
 <div class="socials"><a href="${linked}" rel="noopener" target="_blank">LinkedIn${diag}</a><a href="https://t.me/annademeshko" rel="noopener" target="_blank">Telegram${diag}</a></div></div></div>
 </section>

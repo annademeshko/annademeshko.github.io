@@ -1,4 +1,8 @@
 
+/* Portfolio introduction */
+.exhibitions,.helloText p a.exhibitions{color:var(--cobalt);text-decoration:underline 1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.16em}
+.exhibitions:is(:hover,:focus-visible),.helloText p a.exhibitions:is(:hover,:focus-visible){text-decoration-color:currentColor}
+
 /* Profile */
 .bio .bioStart,.bio .bioBlock{display:grid;grid-template-columns:minmax(0,37fr) minmax(0,63fr);gap:4.7%;align-items:start}
 .bio .bioStart{padding-top:clamp(57px,8.7vh,116px)}

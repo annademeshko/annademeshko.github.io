@@ -111,8 +111,8 @@ function home(){return `<div class="wrap studio"><section class="helloY split">
   <path d="M435 42C430 36 409 58 416 65C424 71 443 42 435 40C426 38 420 63 453 53Q469 48 481 42"/>
  </g>
 </svg></h1>
-<div class="helloText"><p><span>Senior Product Designer&nbsp;&amp; Creative&nbsp;Technologist</span><br>5+ years of experience</p>
-<p>I take products from the first user interviews to launch. I work across design, code and AI.</p><div class="baseCity">Belgrade, Serbia &nbsp;·&nbsp; Open to relocation</div>
+<div class="helloText"><p><span>Senior Product Designer&nbsp;&amp; Creative&nbsp;Technologist</span><br>5+ years in product design</p>
+<p>I design and build digital products, from AI tools for enterprise teams to mobile apps of my own. I&nbsp;also create <a class="exhibitions" href="https://annademeshko.com/creative-technologist/" target="_blank" rel="noopener" aria-label="Interactive exhibitions (opens in a new tab)">interactive exhibitions</a> about art and&nbsp;history.</p><div class="baseCity">Belgrade, Serbia &nbsp;·&nbsp; Open to relocation</div>
 <div class="reach"><div class="address"><a href="mailto:annademeshko.v@gmail.com">annademeshko.v@gmail.com</a><button type="button" class="copyEmail" title="Copy email address" aria-label="Copy email address"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.2"/><path d="M4.6 13H4a1.65 1.65 0 0 1-1.6-1.65V4A1.65 1.65 0 0 1 4.1 2.4h7.25A1.65 1.65 0 0 1 13 4v.6"/></svg><span role="status"></span></button></div>
 <div class="socials"><a href="${linked}" rel="noopener" target="_blank">LinkedIn${diag}</a><a href="https://t.me/annademeshko" rel="noopener" target="_blank">Telegram${diag}</a></div></div></div>
 </section>
