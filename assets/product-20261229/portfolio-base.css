@@ -659,7 +659,7 @@ h2,.sectioncopy h2,.next h2{font-size:var(--medium);line-height:1.2;letter-spaci
 .study .demo,.study .mobile-gallery,.study .leadart>.art{margin:var(--small) 0 0;width:100%;max-width:none}
 .study .leadart>*:first-child{margin-top:0}
 .demo{display:flex;flex-direction:column}
-.theatre{order:-1;position:relative;padding:var(--mat);width:100%}
+.theatre{position:relative;padding:var(--mat);width:100%}
 .theatre .board,.theatre .before{border-radius:clamp(4px,.75vw,11px);background:#10141c}
 .tools,.kitTabs{gap:6px 24px}
 .demo .tools{margin:13px 0 0}
@@ -963,7 +963,7 @@ details[open] summary:after{content:'−'}
 .study .theatre .board,.study .theatre .before{box-shadow:0 8px 36px #131c3810}
 #money .phoneMat .phones{max-width:1090px;gap:5%}
 #money .phoneMat .phones button{max-width:47.5%;flex-basis:47.5%}
-.study .demo .tools{margin-top:14px}
+
 .kit{margin-top:clamp(48px,5.1vw,76px)}
 .kitTop{margin-bottom:26px}
 .kitTop h3,.described h3{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.03em;line-height:1.13}
@@ -1013,7 +1013,7 @@ details[open] summary:after{content:'−'}
  .study .art .phones,.study .phoneMat .phones{gap:3.2%}
  .previewNote{min-height:245px}
  .study .kitMat .specimens{gap:10px}
- .study .demo .tools{margin-top:6px}
+ 
  .modeSet button{font-size:14px}
 }
 .modeArt .specimen:focus-visible,.kitMat .specimen:focus-visible,.phones button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
@@ -1283,3 +1283,96 @@ html[data-theme=dark] .markChoice button[aria-pressed=true]{background:#98afff1e
  .studio .helloY .baseCity{margin-top:14px}
 }
 @media(min-width:810px) and (max-height:800px){.studio .helloY{padding-block:clamp(48px,8.5vh,80px) clamp(60px,10.6vh,100px)}}
+
+/* Screens and zoom share the top edge of each interactive example. */
+.study .demo .tools{
+ display:flex;align-items:center;justify-content:space-between;flex-flow:row nowrap;
+ gap:12px;width:100%;margin:0 0 12px;container-type:inline-size
+}
+.study .demo .tools .screenPicker,#viewer .screenPicker{
+ display:flex;align-items:center;flex-wrap:wrap;column-gap:clamp(16px,2.1vw,30px);row-gap:0
+}
+.study .demo .tools button,#viewer .screenPicker button{
+ box-sizing:border-box;min-width:0;min-height:44px;background:transparent;
+ padding:8px 0;font:inherit;font-weight:400;font-size:15px;letter-spacing:-.016em;
+ line-height:1.35;color:var(--dim);text-align:left;white-space:nowrap;cursor:pointer;
+ transition:color .14s;opacity:1;border-radius:0
+}
+.study .demo .tools .screenPicker [aria-pressed=true],#viewer .screenPicker [aria-pressed=true]{
+ color:var(--cobalt);text-decoration:underline;text-decoration-thickness:1.3px;text-underline-offset:6px
+}
+.screenPicker .shortName{display:none}
+.study .demo .tools button[data-expand]{
+ display:inline-flex;justify-content:flex-end;align-items:center;gap:8px;
+ min-width:44px;min-height:44px;flex-shrink:0;color:var(--fg);margin:0
+}
+.study .demo .tools .expandGlyph{display:block;width:17px;height:17px}
+.study .demo .tools .expandWord{display:inline}
+.study .demo figcaption{margin-top:16px;max-width:76ch;text-wrap:pretty}
+.study .theatre .before{aspect-ratio:1440/942}
+.study .theatre .before img{display:block;width:100%;height:100%;object-fit:contain}
+.study .tools button:focus-visible,#viewer button:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+@media(hover:hover){
+ .study .demo .tools button[data-expand]:hover,.study .demo .tools .screenPicker button:hover,#viewer .screenPicker button:hover{color:var(--cobalt);opacity:1}
+}
+@media(max-width:740px){
+ .study .demo .tools{margin:0 0 6px;gap:6px}
+ .study .demo .tools .screenPicker,#viewer .screenPicker{column-gap:clamp(11px,3.8vw,19px)}
+ .study .demo .tools button,#viewer .screenPicker button{font-size:14px;letter-spacing:-.019em}
+ .study .demo .tools .expandGlyph{width:19px;height:19px}
+ .study .demo .tools .expandWord{display:none}
+ .study .demo figcaption{margin-top:13px}
+}
+@container(max-width:470px){
+ .tools .screenPicker .longName{display:none}
+ .tools .screenPicker .shortName{display:inline}
+}
+@container(min-width:344px) and (max-width:470px){
+ .tools .screenPicker [data-load=details] .longName,.tools .screenPicker [data-load=review] .longName{display:inline}
+ .tools .screenPicker [data-load=details] .shortName,.tools .screenPicker [data-load=review] .shortName{display:none}
+}
+@container(max-width:340px){
+ .study .demo .tools .screenPicker{column-gap:11px}
+ .study .demo .tools .screenPicker button{font-size:13px}
+}
+@container(max-width:309px){
+ .study .demo .tools .screenPicker:has(:nth-child(4)){display:grid;grid-template-columns:auto auto;gap:0 25px}
+}
+#viewer.explore[open]{display:flex;flex-direction:column;overscroll-behavior:contain}
+#viewer.explore .dialogBar{height:auto;flex:none;min-height:64px;gap:6px 16px;padding:8px 22px}
+#viewer.explore .screenPicker{flex:1}
+#viewer.explore #viewerLabel{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#viewer.explore #viewTools{gap:0;flex-shrink:0}
+#viewer.explore #viewTools button{min-height:40px;min-width:40px;background:transparent;color:var(--fg);padding:4px 7px;font-size:18px}
+#viewer.explore #viewTools button[data-resize="0"]{font-variant-numeric:tabular-nums;font-size:14px;min-width:58px}
+#viewer.explore #viewTools button:hover{background:var(--panel)}
+#viewer.explore #close{min-height:40px;color:var(--fg);line-height:1.25}
+#viewer.explore #close:hover{color:var(--cobalt);background:var(--panel)}
+#viewer.explore #stage{height:auto;flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain}
+#viewer.explore #stage.reference{display:flex;container-type:size}
+#viewer.explore #stage.reference img{flex:none;width:calc(var(--mag,1) * 100%);height:auto;width:calc(var(--mag,1) * min(100cqw,100cqh * var(--aspect,1.7)));margin:auto;min-width:0;max-width:none;max-height:none;object-fit:contain}
+@media(max-width:820px){
+ #viewer.explore .dialogBar{flex-wrap:wrap;padding:6px 14px 4px;gap:0 12px}
+ #viewer.explore #viewerLabel{position:static;height:auto;width:auto;clip-path:none;letter-spacing:-.02em;color:var(--dim);font-size:15px}
+ #viewer.explore .screenPicker{order:1;flex:1 0 100%}
+ #viewer.explore #viewTools button{min-width:38px;min-height:42px}
+ #viewer.explore #close{padding:7px 11px;min-height:36px}
+}
+@media(max-width:470px){
+ #viewer .screenPicker .longName{display:none}
+ #viewer .screenPicker .shortName{display:inline}
+}
+@media(min-width:370px) and (max-width:470px){
+ #viewer .screenPicker [data-load=details] .longName,#viewer .screenPicker [data-load=review] .longName{display:inline}
+ #viewer .screenPicker [data-load=details] .shortName,#viewer .screenPicker [data-load=review] .shortName{display:none}
+}
+@media(max-width:370px){
+ #viewer.explore .dialogBar{padding-inline:10px;column-gap:6px}
+ #viewer .screenPicker button{font-size:13px}
+}
+@media(max-width:620px){html[lang=ru] .study .kitTop h3:after{content:'Увеличить'}}
+#stage .waitingFrame{visibility:hidden}
+#stage iframe[aria-hidden=true]{pointer-events:none}
+#viewer.explore .screenPicker button:focus-visible{outline-offset:0;border-radius:4px}
+#viewer.explore .screenPicker button:focus:not(:focus-visible){outline:none}
+@media (prefers-reduced-motion:reduce){.study .demo .tools button,#viewer .screenPicker button{transition:none}}

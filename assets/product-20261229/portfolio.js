@@ -103,7 +103,16 @@ function home(){return `<div class="wrap studio"><section class="helloY split">
 <section id="projects" aria-label="Projects">${projects.map(projectRow).join('')}</section>${concepts()}</div>`}
 function about(){return `<div class="wrap bio"><section class="bioStart split"><figure class="portraitPhoto"><img data-asset="pic" width="400" height="400" alt="Anna Demeshko" fetchpriority="high"></figure><div class="story"><h1>Anna Demeshko</h1><p class="bioRole">Senior Product Designer · Belgrade, Serbia</p><p>I grew up in Vladivostok and moved to St Petersburg to study linguistics. A few years later, I earned a master’s in information security at ITMO.</p><p>I use both degrees as a designer. In <a href="#copilot">CoPilot</a>, for example, I kept coming back to one word, “Failed”. Two checks had finished and a third had timed out. How could I show an analyst that the first two results were still useful? That’s the kind of puzzle I love.</p><p>Sometimes I build the whole thing myself. I wanted a journal where I could record feeling excited and anxious at the same time. That’s how I ended up designing and coding <a href="#amaurel">Amaurel</a>.</p><div class="aboutlinks"><a href="#cv">CV</a><a href="mailto:annademeshko.v@gmail.com">Email</a><a href="https://www.linkedin.com/in/anna-demeshko-534755238/" target="_blank" rel="noopener">LinkedIn</a><a href="https://t.me/annademeshko" target="_blank" rel="noopener">Telegram</a></div></div></section><section class="bioBlock split"><h2>Outside of work</h2><div><p>When I travel, I’m usually the one who stops to look at every stained-glass window. My fascination with medieval history led me to build <a href="https://annademeshko.com/chartres/" target="_blank" rel="noopener">The Geometry of Faith ↗</a>, an interactive exhibition about the geometry of a rose window at Chartres Cathedral.</p><p>I play the violin and piano, and I love learning languages. I’ve even been learning a little Elvish.</p><div class="aboutlinks"><a class="artlink" href="https://annademeshko.com/creative-technologist/" target="_blank" rel="noopener">Explore my exhibitions ↗</a><a href="https://open.spotify.com/playlist/14TdC0nbL1qSOms0uueJ5V" target="_blank" rel="noopener">My Spotify playlist ↗</a></div></div></section><section class="bioBlock split"><h2>Work experience</h2><div class="experience"><div><h3>AppSec Solutions</h3><p>Senior Product Designer<br>Sep 2024 – Aug 2026</p></div><div><h3>Freelance</h3><p>Product & UX/UI Designer<br>Jan 2022 – Aug 2026</p></div><div><h3>Positron / Grokhotov Studio</h3><p>UX/UI Designer<br>Jan 2023 – Dec 2024</p></div></div></section></div>`}
 
-const demo=(id,list,note,compare='')=>`<figure class="demo"><div class="tools">${list.map((scene,i)=>`<button data-load="${scene}" aria-pressed="${!i}">${scenes[id][scene]}</button>`).join('')}${compare?'<button data-before="'+compare+'" aria-pressed="false">Before</button>':''}<button data-expand aria-label="Expand prototype"><span class="expandWord">Expand ⤢</span><svg class="expandGlyph" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8V2.5H8M12 2.5H17.5V8M17.5 12V17.5H12M8 17.5H2.5V12"/></svg></button></div><div class="theatre">${board(id,list[0],'live')}${compare?'<button class="before" hidden data-zoom="'+compare+'">'+img(compare,alt[compare])+'</button>':''}</div><figcaption>${note}</figcaption></figure>`;
+
+// The same set of views stays available when a prototype is expanded.
+const inRussian=root.lang==='ru';
+const shorten=inRussian?{failure:'Данные',offline:'Сбой',before:'До'}:
+ {details:'Code',review:'History',parameters:'Queue',setup:'Start scan',failure:'Partial results',empty:'First run',clean:'Clear',offline:'Error',dashboard:'Overview',drill:'Applications',edit:'Layout',settings:'Settings',states:'Data states'};
+const viewLabel=(id,scene)=>{
+ const full=scene==='before'?(inRussian?'До изменений':'Before'):scenes[id][scene],short=shorten[scene];
+ return short&&short!==full?'<span class="longName">'+full+'</span><span class="shortName">'+short+'</span>':full
+};
+const demo=(id,list,note,compare='')=>`<figure class="demo"><div class="tools"><div class="screenPicker" role="group" aria-label="Prototype screens">${list.map((scene,i)=>`<button data-load="${scene}" aria-pressed="${!i}">${viewLabel(id,scene)}</button>`).join('')}${compare?'<button data-before="'+compare+'" aria-pressed="false">'+viewLabel(id,'before')+'</button>':''}</div><button type="button" aria-haspopup="dialog" data-expand aria-label="Expand prototype"><span class="expandWord">Expand</span><svg class="expandGlyph" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8V2.5H8M12 2.5H17.5V8M17.5 12V17.5H12M8 17.5H2.5V12"/></svg></button></div><div class="theatre">${board(id,list[0],'live')}${compare?'<button class="before" hidden data-original="'+compare+'">'+img(compare,alt[compare])+'</button>':''}</div><figcaption>${note}</figcaption></figure>`;
 const panel=(ref,label,title,html,visual='')=>`<section class="chapter" id="${ref}"><div class="sectioncopy split"><div class="chapterHead"><div class="kicker"><span>${label.slice(0,2)}</span>${label.slice(5)}</div><h2>${title}</h2></div><div class="prose">${html}</div></div>${visual}</section>`;
 const leads={
  copilot:"I designed how security analysts check AI findings against code and past decisions.",
@@ -301,14 +310,14 @@ function bootDemos(){
  document.head.append(lib);
 }
 function paintBoard(node,reset=false){
- if(!node.isConnected||!node.clientWidth)return;
+ if(!node.isConnected||!node.clientWidth||node.classList.contains('reference'))return;
  const {project:id,scene}=node.dataset,cp=id==='copilot',thumb=node.classList.contains('cover'),big=node===stage;
  if(!apps[id]){node.dataset.requested='yes';if(!big)stillPreview(node);bootDemos();return}
  const dark=root.dataset.theme==='dark';let fr=node.querySelector('iframe');
  const opts=new URLSearchParams({view:scene,theme:dark?(cp?'night':'dark'):'light'});
  if(!cp&&!thumb){opts.set('period','7d');if(scene==='drill')opts.set('levels','0,1')}
  if(thumb)opts.set('still','1');
- const wh=big?[Math.max(390,Math.round(node.clientWidth/zoom)),Math.max(560,Math.round(node.clientHeight/zoom))]:[cp?(thumb?1536:1440):1440,cp?(thumb?864:900):942];
+ const wh=big?[Math.max(320,Math.round(node.clientWidth/zoom)),Math.max(560,Math.round(node.clientHeight/zoom))]:[cp?(thumb?1536:1440):1440,cp?(thumb?864:900):942];
  const scale=big?zoom:Math.max(node.clientWidth/wh[0],node.clientHeight/wh[1]);
  if(!fr||reset){
    if(!big){stillPreview(node);delete node.dataset.live;if(node.matches(':hover'))node.dataset.live='true'}
@@ -317,8 +326,22 @@ function paintBoard(node,reset=false){
    if(thumb){fr.tabIndex=-1;fr.setAttribute('aria-hidden','true');fr.inert=true}
    if(!big&&!thumb&&matchMedia('(max-width:740px)').matches)fr.tabIndex=-1;
    fr.srcdoc=apps[id].replace('SCENEVALUE',()=>opts.toString()).replace('INTERURL',()=>apps.inter);
-   fr.onload=()=>{signal(node);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(fr.isConnected)fr.classList.add('rendered')}))};
-   node.replaceChildren(fr)
+   // Keep the previous frame visible until the chosen screen has painted.
+   const backdrop=big&&reset?node.querySelector('iframe.rendered'):null;
+   fr.onload=()=>{
+     if(!fr.isConnected)return;
+     signal(fr.parentElement);
+     requestAnimationFrame(()=>requestAnimationFrame(()=>{
+       if(!fr.isConnected)return;
+       fr.classList.add('rendered');fr.classList.remove('waitingFrame');
+       if(backdrop?.isConnected&&fr.parentElement===stage&&stage.firstElementChild===fr)backdrop.remove()
+     }))
+   };
+   if(backdrop){
+     for(const other of Array.from(node.children))if(other!==backdrop)other.remove();
+     backdrop.inert=true;backdrop.setAttribute('aria-hidden','true');
+     fr.classList.add('waitingFrame');node.prepend(fr)
+   }else node.replaceChildren(fr)
  }
  fr.style.width=wh[0]+'px';fr.style.height=wh[1]+'px';fr.style.transform='scale('+scale+')';if(big)signal(node)
 }
@@ -420,16 +443,113 @@ stage.addEventListener('touchend',e=>{if(!gesture||selectedBoard||slideKeys.leng
  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6)showImage(dx<0?1:-1)
 },{passive:true});
 stage.addEventListener('click',e=>{if(!selectedBoard&&e.target.matches('img')){stage.classList.toggle('large');if(stage.classList.contains('large')){stage.scrollTo(Math.max(0,stage.scrollWidth-stage.clientWidth)/2,Math.max(0,stage.scrollHeight-stage.clientHeight)/2)}}});
-function expand(node){
- node.dataset.live='true';
- savedFocus=document.activeElement;selectedBoard=node;zoom=1;stage.className='appview';stage.dataset.project=node.dataset.project;stage.dataset.scene=node.dataset.scene;
- $('#viewerLabel').textContent=labels[node.dataset.project]+' · '+scenes[node.dataset.project][node.dataset.scene];
- $('#viewTools').innerHTML='<button data-resize="-1" aria-label="Zoom out">−</button><button data-resize="0" aria-label="Reset zoom">100%</button><button data-resize="1" aria-label="Zoom in">+</button>';
- viewer.showModal();const f=node.querySelector('iframe');
- if(f&&typeof stage.moveBefore==='function')stage.moveBefore(f,null);
- paintBoard(stage);
+
+// The dialog reuses the active iframe where supported. Only explicit screen changes reset the prototype.
+const toolbar=$('#viewTools');
+let stillZoom=1;
+function chooseScreen(button){
+ const inDialog=viewer.contains(button);
+ if(button.getAttribute('aria-pressed')==='true')return;
+ select(button);
+ if(inDialog){showScreen(button);return}
+ const fig=button.closest('.demo'),node=fig.querySelector('.board'),prior=fig.querySelector('.before');
+ const {before,load}=button.dataset;
+ if(prior)prior.hidden=!before;
+ node.hidden=!!before;
+ if(load){
+   node.dataset.scene=load;
+   paintBoard(node,true);
+   node.dataset.live='true'
+ }
 }
-viewer.addEventListener('close',()=>{if(selectedBoard?.isConnected){const f=stage.querySelector('iframe');if(f&&typeof selectedBoard.moveBefore==='function'&&!selectedBoard.firstChild)selectedBoard.moveBefore(f,null);paintBoard(selectedBoard);signal(selectedBoard)}stage.replaceChildren();if(savedFocus?.isConnected)savedFocus.focus({preventScroll:true});selectedBoard=null});
+function resizeView(step){
+ if(stage.classList.contains('reference')){
+   stillZoom=step?Math.min(4,Math.max(.5,stillZoom+step*.25)):1;
+   const photo=stage.querySelector('img');
+   photo.style.setProperty('--mag',stillZoom);
+   const ratio=()=>{if(photo.naturalHeight)photo.style.setProperty('--aspect',photo.naturalWidth/photo.naturalHeight)};
+   if(photo.complete)ratio();else photo.onload=ratio;
+   photo.style.cursor=stillZoom>1?'zoom-out':'zoom-in';
+   toolbar.querySelector('[data-resize="0"]').textContent=Math.round(100*stillZoom)+'%';
+   requestAnimationFrame(()=>stage.scrollTo(Math.max(0,stage.scrollWidth-stage.clientWidth)/2,Math.max(0,stage.scrollHeight-stage.clientHeight)/2))
+ }else{
+   zoom=step?Math.min(1.6,Math.max(.5,Math.round((zoom+step*.1)*10)/10)):1;
+   toolbar.querySelector('[data-resize="0"]').textContent=Math.round(100*zoom)+'%';
+   paintBoard(stage)
+ }
+}
+function showScreen(button,opening=false){
+ const {load,before}=button.dataset,id=selectedBoard.dataset.project;
+ stage.scrollTo(0,0);
+ stage.classList.toggle('reference',!!before);
+ if(before){
+   delete stage.dataset.project;delete stage.dataset.scene;delete stage.dataset.requested;
+   stage.innerHTML=img(before,alt[before]);fillImages(stage);
+   resizeView(0)
+ }else{
+   stage.dataset.project=id;stage.dataset.scene=load;
+   toolbar.querySelector('[data-resize="0"]').textContent=Math.round(100*zoom)+'%';
+   paintBoard(stage,!opening)
+ }
+}
+function expand(node){
+ if(viewer.open)return;
+ const fig=node.closest('.demo');
+ savedFocus=fig.contains(document.activeElement)?document.activeElement:fig.querySelector('[data-expand]');
+ selectedBoard=node;zoom=1;
+ const tabs=fig.querySelector('.screenPicker').cloneNode(true);
+ const active=tabs.querySelector('[aria-pressed=true]');
+ viewer.classList.add('explore');
+ $('#viewerLabel').textContent=labels[node.dataset.project];
+ toolbar.before(tabs);
+ toolbar.innerHTML='<button data-resize="-1" aria-label="Zoom out">−</button><button data-resize="0" aria-label="Reset zoom">100%</button><button data-resize="1" aria-label="Zoom in">+</button>';
+ stage.className='appview';
+ active.autofocus=true;
+ viewer.showModal();
+ const f=node.querySelector('iframe');
+ if(!node.hidden&&f&&typeof stage.moveBefore==='function')stage.moveBefore(f,null);
+ showScreen(active,true)
+}
+function restoreScreen(){
+ const tab=viewer.querySelector('.screenPicker [aria-pressed=true]');
+ if(!tab||!selectedBoard.isConnected)return;
+ const fig=selectedBoard.closest('.demo'),prior=fig.querySelector('.before');
+ const original=fig.querySelectorAll('.screenPicker button')[Array.from(tab.parentElement.children).indexOf(tab)];
+ select(original);
+ const {before,load}=tab.dataset;
+ selectedBoard.hidden=!!before;if(prior)prior.hidden=!before;
+ if(before)return;
+ const changed=selectedBoard.dataset.scene!==load;
+ selectedBoard.dataset.scene=load;
+ const f=stage.querySelector('iframe');
+ if(f&&typeof selectedBoard.moveBefore==='function'){
+   selectedBoard.replaceChildren();selectedBoard.moveBefore(f,null);
+   paintBoard(selectedBoard)
+ }else paintBoard(selectedBoard,changed);
+ stillPreview(selectedBoard);selectedBoard.dataset.live='true';signal(selectedBoard)
+}
+viewer.addEventListener('close',()=>{
+ if(selectedBoard){
+   restoreScreen();
+   viewer.querySelector('.screenPicker')?.remove();
+   viewer.classList.remove('explore');
+   delete stage.dataset.project;delete stage.dataset.scene;delete stage.dataset.requested;
+   if(!savedFocus?.getClientRects().length)savedFocus=selectedBoard.closest('.demo')?.querySelector('[data-expand]')
+ }
+ stage.replaceChildren();stage.className='';toolbar.replaceChildren();
+ if(savedFocus?.isConnected)savedFocus.focus({preventScroll:true});
+ selectedBoard=null
+});
+document.addEventListener('keydown',e=>{
+ const button=e.target.closest('.screenPicker button');
+ if(!button||e.metaKey||e.ctrlKey||e.altKey||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ const group=Array.from(button.parentElement.children),n=group.length;
+ const index=e.key==='Home'?0:e.key==='End'?n-1:(group.indexOf(button)+(e.key==='ArrowRight'?1:-1)+n)%n;
+ e.preventDefault();group[index].focus({preventScroll:true});chooseScreen(group[index])
+});
+stage.addEventListener('click',e=>{
+ if(selectedBoard&&stage.classList.contains('reference')&&e.target.matches('img'))resizeView(stillZoom>1?0:4)
+});
 viewer.addEventListener('click',e=>{if(e.target===viewer||e.target===stage&&stage.classList.contains('imageview'))viewer.close()});
 $('#close').onclick=()=>viewer.close();
 $('#theme').onclick=()=>{const sun=root.dataset.theme==='dark';root.dataset.theme=sun?'light':'dark';$$('[data-poster]').forEach(n=>n.src=media[n.dataset.poster+'-'+root.dataset.theme]);$('#theme').setAttribute('aria-label','Switch to '+(sun?'dark':'light')+' theme');$$('.board').forEach(n=>{stillPreview(n);if(n.querySelector('iframe')){if(n.classList.contains('cover'))paintBoard(n,true);else signal(n)}})};
@@ -472,15 +592,15 @@ document.addEventListener('click',e=>{
   area.querySelector('figcaption').textContent=kitGroups[k][i][2];
 
  }
- if(d.expand!==undefined)expand(b.closest('.demo').querySelector('.board'));
- if(d.resize!==undefined){zoom=+d.resize?Math.max(.5,Math.min(1.6,zoom+.1*Number(d.resize))):1;$('#viewTools button:nth-child(2)').textContent=Math.round(zoom*100)+'%';paintBoard(stage)}
- if(d.load||d.before){const fig=b.closest('.demo'),node=fig.querySelector('.board'),prior=fig.querySelector('.before');select(b);if(prior)prior.hidden=!d.before;node.hidden=!!d.before;fig.querySelector('[data-expand]').hidden=!!d.before;if(d.load){node.dataset.scene=d.load;paintBoard(node,true);node.dataset.live='true'}}
+ if(d.original||d.expand!==undefined)expand(b.closest('.demo').querySelector('.board'));
+ if(d.resize!==undefined)resizeView(+d.resize);
+ if(d.load||d.before)chooseScreen(b);
  if(d.layout){select(b);$('#reason').textContent=reasons[d.layout]}
  if(d.state){select(b);changeStatus(+d.state)}
  if(d.sev){select(b);severity(+d.sev)}
  if(d.day){select(b);day(+d.day)}
 });
-window.addEventListener('resize',()=>{if(viewer.open&&selectedBoard)paintBoard(stage)});
+window.addEventListener('resize',()=>{if(viewer.open&&selectedBoard&&!stage.classList.contains('reference'))paintBoard(stage)});
 window.addEventListener('scroll',highlight,{passive:true});
 document.addEventListener('change',e=>{if(e.target.matches('.contents select')){if(!e.target.value)return;const key=current+'/'+e.target.value;if(location.hash==='#'+key)route();else location.hash=key;e.target.blur()}});
 window.addEventListener('hashchange',route);
