@@ -128,10 +128,10 @@ const roles={
  elsewhere:['Product designer','With an iOS developer','In development']
 };
 const intro=(id)=>`<section class="caseStart"><h1>${labels[id]}</h1><div class="caseIntro"><div class="caseLead"><p>${leads[id]}</p>${resultLine(id,true)}</div><div class="who">${roles[id].map(s=>'<div>'+s+'</div>').join('')}<div class="stageLine">${evidence[id].stage}</div><div class="jump"><button type="button" class="short" aria-pressed="false">Quick read</button>${['copilot','track','amaurel'].includes(id)?'<a href="#'+id+'/system">Design system <span>↓</span></a>':''}</div></div></div></section>`;
-const toc=(items)=>`<nav class="contents" aria-label="Case sections"><a href="#projects" class="allwork">← Projects</a><select aria-label="Jump to section"><option value="">Jump to section</option>${items.map(([id,text])=>'<option value="'+id+'">'+text+'</option>').join('')}</select>${items.map(([id,text])=>'<a href="#'+id+'">'+text+'</a>').join('')}<button id="brief" aria-pressed="false">Quick read</button></nav>`;
+const toc=(items)=>`<nav class="contents" aria-label="Case sections"><a href="#projects" class="allwork">← Projects</a><select aria-label="Jump to section"><option value="">Sections</option>${items.map(([id,text])=>'<option value="'+id+'">'+text+'</option>').join('')}</select>${items.map(([id,text])=>'<a href="#'+id+'">'+text+'</a>').join('')}<button id="brief" aria-pressed="false">Quick read</button></nav>`;
 const context={"copilot":{"title":"What changed for analysts?","body":"Analysts lost their place each time they switched tabs to verify a warning. I worked with a PM, an analyst and two engineers to ship a first version in about a month, from scan setup to the final decision.","stat":"From setup to review","sub":"With the queue still visible, analysts can check the code, see why a colleague dismissed a warning and decide whether that reasoning still applies."},"track":{"title":"What did the chart leave out?","body":"The old dashboard enlarged a chart when an engineer clicked a bar. To assign a fix, they still had to find the matching applications and rebuild the filters. I redesigned that handoff.","stat":"Three dashboard templates","sub":"I designed a different starting point for each role. All three use the same filters and the same path to the application list."},"remate":{"title":"Who pays if the fourth player never joins?","body":"A player wants a game tonight. The club needs four people to confirm a court. I designed match search, booking and payments so a solo player could tell what was guaranteed before committing any money.","stat":"A booking I could test","sub":"I handed the flows to engineering. In a follow-up prototype, I tested what happens when two people try to rebook the last spot."},"amaurel":{"title":"A journal I can use in the moment","body":"My therapist suggested keeping a journal. I rarely had the notebook with me, and by evening I was rating the whole day. I built Amaurel so I could save a feeling now and return to it later.","stat":"One entry, two feelings","sub":"I can rate joy and anxiety separately in the same entry. Changing one rating leaves the other intact."},"elsewhere":{"title":"Can I afford the cheaper apartment?","body":"I was planning a move abroad when I shifted a freelance payment by a few days. My month-end balance stayed the same. On the day the deposit was due, I was short.","stat":"The cost of waiting","sub":"In the example, the cheaper apartment needs €930 more upfront. A two-day delay turns a €600 balance into a €300 shortfall."}};
 const summary=id=>{const c=context[id];return '<section class="overview split"><div><h2>'+c.title+'</h2><p>'+c.body+'</p></div><div><h2>'+c.stat+'</h2><p>'+c.sub+'</p></div></section>'};
-const study=(id,opening,sections,media,full,next)=>`<article class="wrap study ${id}-study">${opening}<div class="leadart">${media}</div>${toc(sections)}<div class="deep">${summary(id)}${full.replace('id="result"','id="result" data-proof="'+id+'"')}</div><a class="next" href="#${next}"><span>Next case</span><h2>${labels[next]} ${diag}</h2></a></article>`;
+const study=(id,opening,sections,media,full,next)=>`<article class="wrap study ${id}-study">${opening}<div class="leadart">${media}${shots[id]?'<p class="galleryHint">Tap to enlarge. Swipe to browse the screens.</p>':''}</div>${toc(sections)}<div class="deep">${summary(id)}${full.replace('id="result"','id="result" data-proof="'+id+'"')}</div><a class="next" href="#${next}"><span>Next case</span><h2>${labels[next]} ${diag}</h2></a></article>`;
 const brief=(what,why,outcome)=>`<div class="brief" hidden><div><h3>My contribution</h3><p>${what}</p></div><div><h3>Key decision</h3><p>${why}</p></div><div><h3>Outcome</h3><p>${outcome}</p></div></div>`;
 const figure=(keys,note)=>'<figure class="mobile-gallery"><div class="phoneMat">'+phones(keys)+'</div><figcaption>'+note+'</figcaption></figure>';
 Object.assign(alt,{
@@ -170,7 +170,7 @@ const cpStates=`<div class="lab statuslab"><div class="kicker">CoPilot · Report
 function copilot(){return study('copilot',
 intro('copilot'),
 [['layouts','Layout'],['history','Decisions'],['eng','Engineering'],['system','Design system'],['result','Outcome']],
-demo('copilot',['details','review','parameters'],'Interactive prototype · Sample data. Open a finding to compare the code with the previous review.'),
+demo('copilot',['details','review','parameters'],'<span class="regularNote">Interactive prototype · Sample data. Open a finding to compare the code with the previous review.</span><span class="touchNote">Tap the preview to try CoPilot. Compare the code with the last review using sample data.</span>'),
 brief('I worked with a PM, an analyst and two engineers. I designed the scan setup, report queue, evidence view and decision history.','When the advice service failed, the two completed checks were still useful. I gave each stage its own status so analysts could review the available evidence.','Analysts estimated that a large scan took 2–3 hours to review with CoPilot, down from 6–8. This includes automated analysis.')+
 panel('layouts','01 / Interaction design','How much space does the code need?',
 `<p>A full-screen view gave the code plenty of room. It also hid the queue, so the analyst had to leave the evidence to find the next report. I compared three layouts using the same finding.</p>
@@ -195,7 +195,7 @@ const priorities=`<div class="lab priority"><div class="kicker">Same seven days 
 function track(){return study('track',
 intro('track'),
 [['scope','Priorities'],['owner','Handoff'],['roles','Templates'],['shared','Controls'],['system','Design system'],['result','Outcome']],
-demo('track',['dashboard','drill'],'Explore the updated dashboard or switch to the original Track screen. The prototype uses sample data.','tdash'),
+demo('track',['dashboard','drill'],'<span class="regularNote">Explore the updated dashboard or switch to the original Track screen. The prototype uses sample data.</span><span class="touchNote">Tap the preview to try the filters with sample data. Choose Before to see the original dashboard.</span>','tdash'),
 brief('I audited the original dashboard, mapped the questions different roles needed to answer and designed the widget library, settings and detail views.','I kept the date and severity filters when opening a chart. A link preserves those criteria so the application owner can work from the same selection.','We shipped three starter dashboards and direct access to owners. The new link takes the owner straight to the filtered list. I don’t have a measure of time saved.')+
 panel('scope','01 / Prioritisation','Which application comes first?',
 `<p>I walked through a weekly review in the original dashboard. The longest bar looked like a good place to start. But the answer changed as soon as I narrowed the review to critical findings.</p>
@@ -295,8 +295,28 @@ function arrange(){
  setLayout();flowSize=new ResizeObserver(setLayout);flowSize.observe(shelf)
 }
 const routes={home,about,copilot,track,remate,amaurel,elsewhere,cv};
-let current='',observer,frameSizer;
+let current='',returningTo='',observer,frameSizer;
 const viewer=$('#viewer'),stage=$('#stage');
+const touchPreview=matchMedia('(max-width:740px),(pointer:coarse) and (max-width:1100px)');
+let previewEntry=null;
+// Give Back one step for the overlay without changing the address or rebuilding the case.
+function presentPreview(){
+ viewer.showModal();
+ const source=selectedBoard||savedFocus;
+ if(!touchPreview.matches || !source)return;
+ const key=history.state?.portfolioPreview;
+ if(key && key===previewEntry?.key)return;
+ const entry={source,key:Date.now(),route:location.href};
+ try{history.pushState({...history.state,portfolioPreview:entry.key},'');previewEntry=entry}catch{}
+}
+window.addEventListener('popstate',event=>{
+ if(!previewEntry)return;
+ if(event.state?.portfolioPreview!==previewEntry.key){if(viewer.open)viewer.close();return}
+ const {source,route}=previewEntry;
+ if(!viewer.open&&source.isConnected&&route===location.href){
+  if(source.matches('.board'))expand(source);else if(source.dataset.zoom)gallery(source.dataset.zoom)
+ }
+});
 let savedFocus=null,zoom=1,selectedBoard=null;
 function fillImages(scope=document){scope.querySelectorAll('img[data-asset]').forEach(n=>{if(!n.hasAttribute('src')){if(!n.closest('#item-copilot,.leadart,#stage,.bioStart')&&n.closest('.piece,.chapter,.collection'))n.loading='lazy';n.src=media[n.dataset.asset]}})}
 let booting=false;
@@ -317,14 +337,14 @@ function paintBoard(node,reset=false){
  const opts=new URLSearchParams({view:scene,theme:dark?(cp?'night':'dark'):'light'});
  if(!cp&&!thumb){opts.set('period','7d');if(scene==='drill')opts.set('levels','0,1')}
  if(thumb)opts.set('still','1');
- const wh=big?[Math.max(320,Math.round(node.clientWidth/zoom)),Math.max(560,Math.round(node.clientHeight/zoom))]:[cp?(thumb?1536:1440):1440,cp?(thumb?864:900):942];
+ const wh=big?[Math.max(320,Math.round(node.clientWidth/zoom)),Math.max(touchPreview.matches?280:560,Math.round(node.clientHeight/zoom))]:[cp?(thumb?1536:1440):1440,cp?(thumb?864:900):942];
  const scale=big?zoom:Math.max(node.clientWidth/wh[0],node.clientHeight/wh[1]);
  if(!fr||reset){
    if(!big){stillPreview(node);delete node.dataset.live;if(node.matches(':hover'))node.dataset.live='true'}
    fr=document.createElement('iframe');fr.title=labels[id]+' / '+scenes[id][scene];fr.setAttribute('sandbox','allow-scripts allow-downloads');
    fr.setAttribute('referrerpolicy','no-referrer');
    if(thumb){fr.tabIndex=-1;fr.setAttribute('aria-hidden','true');fr.inert=true}
-   if(!big&&!thumb&&matchMedia('(max-width:740px)').matches)fr.tabIndex=-1;
+   
    fr.srcdoc=apps[id].replace('SCENEVALUE',()=>opts.toString()).replace('INTERURL',()=>apps.inter);
    // Keep the previous frame visible until the chosen screen has painted.
    const backdrop=big&&reset?node.querySelector('iframe.rendered'):null;
@@ -343,6 +363,7 @@ function paintBoard(node,reset=false){
      fr.classList.add('waitingFrame');node.prepend(fr)
    }else node.replaceChildren(fr)
  }
+ if(!thumb){if(!big&&touchPreview.matches)fr.tabIndex=-1;else fr.removeAttribute('tabindex')}
  fr.style.width=wh[0]+'px';fr.style.height=wh[1]+'px';fr.style.transform='scale('+scale+')';if(big)signal(node)
 }
 function signal(node){const fr=node.querySelector('iframe');if(!fr||node.classList.contains('cover'))return;
@@ -375,11 +396,15 @@ window.addEventListener('message',e=>{
 function linkTo(page,anchor){
  if(viewer.open)viewer.close();
  const previous=current;
+ if(page!==current)previewEntry=null;
+ if(anchor==='projects' && returningTo){
+  history.replaceState({...history.state,fromProject:returningTo,top:32},'');returningTo=''
+ }
  if(page!==current){
   current=page;root.dataset.page=page;
   $('#content').innerHTML=routes[page]();document.title=page==='home'?'Anna Demeshko — Senior Product Designer':labels[page]+' — Anna Demeshko';
   const c=$('.study');if(c){const block=c.querySelector('[data-proof]');if(block)block.querySelector('.chapterHead').insertAdjacentHTML('beforeend',exhibit[page]);const b=$('.brief');c.insertBefore(b,$('.leadart'));c.querySelectorAll('.chapter').forEach(section=>{let lab=section.querySelector('.lab');if(lab)section.querySelector('.chapterHead').append(lab)})}
-  fillImages();arrange();arm();wake();if($('.study')){const n=$('.brief').textContent.trim().split(/\s+/).length;$('#brief').dataset.time=Math.max(15,Math.ceil(n/15)*5);$('#brief').textContent='Quick read · '+$('#brief').dataset.time+'s';$('.short').textContent=$('#brief').textContent}if(page==='copilot')changeStatus(0);if(page==='track')severity(0);if(page==='elsewhere')day(1);
+  fillImages();arrange();arm();wake();if($('.study')){const n=$('.brief').textContent.trim().split(/\s+/).length;$('#brief').dataset.time=Math.max(15,Math.ceil(n/15)*5);$('#brief').textContent='Quick read · '+$('#brief').dataset.time+'s';$('.short').textContent=$('#brief').textContent;formatBrief()}if(page==='copilot')changeStatus(0);if(page==='track')severity(0);if(page==='elsewhere')day(1);
   $('#content').focus({preventScroll:true});window.scrollTo(0,0)
  }
  const dest=anchor&&document.getElementById(anchor);
@@ -406,15 +431,83 @@ function highlight(){
  const sel=$('.contents select');if(sel&&document.activeElement!==sel)sel.selectedIndex=i+1;
  const links=$$('.contents a:not(.allwork)');links.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
 }
+function formatBrief(){
+ const btn=$('#brief');
+ const [action,duration]=btn.textContent.split(' · ');
+ if(!duration)return;
+ const suffix=document.createElement('span');suffix.className='estimate';suffix.textContent=' · '+duration;
+ btn.replaceChildren(action,suffix)
+}
 function toggleBrief(){
  const b=$('#brief'),active=b.getAttribute('aria-pressed')!=='true';
  $('.brief').hidden=!active;$('.deep').hidden=active;
  [b,$('.short')].forEach(t=>{t.setAttribute('aria-pressed',active);t.textContent=active?'Full story':'Quick read · '+b.dataset.time+'s'});
- $('.contents').classList.toggle('compact',active);
+ formatBrief();$('.contents').classList.toggle('compact',active);
  const start=active?$('.brief'):$('.leadart');
  window.scrollTo(0,Math.max(0,scrollY+start.getBoundingClientRect().top-105));
  if(!active){arm();highlight()}
 }
+const shortCaption={
+ "r1": "€7 payment hold",
+ "r2": "Spot reserved",
+ "r3": "Payment made",
+ "r4": "Open matches",
+ "r5": "One open spot",
+ "r6": "Hold released",
+ "r7": "Nearby match",
+ "aa1": "Choose feelings",
+ "aa2": "Rate feelings",
+ "aa3": "Weekly diary",
+ "aa4": "Voice note",
+ "aa5": "Edit suggestions",
+ "aa6": "Shared entries",
+ "aa7": "Locked diary",
+ "e0": "Rent and deposit",
+ "e1": "€300 short",
+ "e2": "Split deposit",
+ "colight": "CoPilot · Light",
+ "codark": "CoPilot · Dark",
+ "trlight": "Track · Light",
+ "trdark": "Track · Dark",
+ "feedback": "Scan results",
+ "stage": "Scan stages",
+ "button": "Button states",
+ "row": "Report row",
+ "select": "Menus",
+ "severity": "Severity levels",
+ "dashboard": "Dashboards",
+ "feelings": "Feeling icons",
+ "chips": "Feeling tags",
+ "tile": "Feeling cards",
+ "slider": "Intensity",
+ "evidence": "Checklist",
+ "inline": "Messages",
+ "field": "Text inputs",
+ "check": "Checkboxes",
+ "filters": "Filters",
+ "indicators": "Indicators",
+ "option": "Menu item",
+ "segment": "Time range",
+ "tabs": "Tabs",
+ "search": "Search",
+ "dropdown": "Select field",
+ "dates": "Calendar",
+ "pagination": "Pagination",
+ "sidebar": "Sidebar",
+ "account": "Account menu",
+ "switches": "Filter toggle",
+ "pick": "Joy and anxiety",
+ "rating": "Feeling ratings",
+ "diary": "Diary entries",
+ "phrase": "Prompts",
+ "amaicons": "Amaurel icons",
+ "amafield": "Note and search",
+ "amacta": "Entry actions",
+ "tabbar": "Tab bar",
+ "setting": "Settings",
+ "sharing": "Shared fields",
+ "charts": "Dates and charts"
+};
 let slideKeys=[],slideIndex=0,gesture=null;
 function gallery(k){
  savedFocus=document.activeElement;selectedBoard=null;
@@ -422,12 +515,13 @@ function gallery(k){
  const parent=button?.closest('.stream,.phones,.kitMat,.modeArt,.sequence');
  slideKeys=parent?Array.from(parent.querySelectorAll('[data-zoom]'),b=>b.dataset.zoom):[k];
  slideIndex=Math.max(0,slideKeys.indexOf(k));stage.className='imageview';showImage(0);
- viewer.showModal()
+ presentPreview()
 }
 function showImage(step){
  slideIndex=(slideIndex+step+slideKeys.length)%slideKeys.length;
  const k=slideKeys[slideIndex],multi=slideKeys.length>1;
- $('#viewerLabel').textContent=alt[k];$('#viewerLabel').setAttribute('aria-live','polite');
+ const title=shortCaption[k]||alt[k]?.split(' · ')[0];
+ $('#viewerLabel').textContent=touchPreview.matches?title:alt[k];$('#viewerLabel').setAttribute('aria-live','polite');
  const tools=$('#viewTools');
  if(multi){
    if(!tools.querySelector('[data-slide]'))tools.innerHTML='<button data-slide="-1" aria-label="Previous image">←</button><small></small><button data-slide="1" aria-label="Next image">→</button>';
@@ -437,12 +531,31 @@ function showImage(step){
  stage.innerHTML=img(k,alt[k]);fillImages(stage);stage.scrollTo(0,0);
 }
 viewer.addEventListener('keydown',e=>{if(!selectedBoard&&slideKeys.length>1&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();showImage(e.key==='ArrowRight'?1:-1)}});
-stage.addEventListener('touchstart',e=>{gesture=e.touches.length===1?e.touches[0]:null},{passive:true});
-stage.addEventListener('touchend',e=>{if(!gesture||selectedBoard||slideKeys.length<=1||stage.classList.contains('large'))return;
- const t=e.changedTouches[0];const dx=t.clientX-gesture.clientX,dy=t.clientY-gesture.clientY;gesture=null;
- if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6)showImage(dx<0?1:-1)
+function rememberPoint(photo,event){
+ const box=photo.getBoundingClientRect();
+ if(!box.width||!box.height)return ()=>{};
+ const x=(event.clientX-box.left)/box.width,y=(event.clientY-box.top)/box.height;
+ return ()=>{
+  if(!photo.isConnected)return;
+  const next=photo.getBoundingClientRect();
+  stage.scrollBy({left:next.left+x*next.width-event.clientX,top:next.top+y*next.height-event.clientY,behavior:'instant'})
+ }
+}
+stage.addEventListener('touchstart',e=>{
+ gesture=!selectedBoard&&slideKeys.length>1&&e.touches.length===1&&!stage.classList.contains('large')&&(window.visualViewport?.scale||1)<=1.01?e.touches[0]:null
 },{passive:true});
-stage.addEventListener('click',e=>{if(!selectedBoard&&e.target.matches('img')){stage.classList.toggle('large');if(stage.classList.contains('large')){stage.scrollTo(Math.max(0,stage.scrollWidth-stage.clientWidth)/2,Math.max(0,stage.scrollHeight-stage.clientHeight)/2)}}});
+stage.addEventListener('touchcancel',()=>{gesture=null},{passive:true});
+stage.addEventListener('touchend',e=>{
+ const start=gesture;gesture=null;
+ if(!start||e.touches.length||!e.changedTouches.length)return;
+ const t=e.changedTouches[0],dx=t.clientX-start.clientX,dy=t.clientY-start.clientY;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.6)showImage(dx<0?1:-1)
+},{passive:true});
+stage.addEventListener('click',e=>{
+ if(selectedBoard||!e.target.matches('img'))return;
+ const keepPoint=rememberPoint(e.target,e);
+ if(stage.classList.toggle('large'))keepPoint();else stage.scrollTo(0,0)
+});
 
 // The dialog reuses the active iframe where supported. Only explicit screen changes reset the prototype.
 const toolbar=$('#viewTools');
@@ -462,7 +575,7 @@ function chooseScreen(button){
    node.dataset.live='true'
  }
 }
-function resizeView(step){
+function resizeView(step,keepPoint){
  if(stage.classList.contains('reference')){
    stillZoom=step?Math.min(4,Math.max(.5,stillZoom+step*.25)):1;
    const photo=stage.querySelector('img');
@@ -471,7 +584,7 @@ function resizeView(step){
    if(photo.complete)ratio();else photo.onload=ratio;
    photo.style.cursor=stillZoom>1?'zoom-out':'zoom-in';
    toolbar.querySelector('[data-resize="0"]').textContent=Math.round(100*stillZoom)+'%';
-   requestAnimationFrame(()=>stage.scrollTo(Math.max(0,stage.scrollWidth-stage.clientWidth)/2,Math.max(0,stage.scrollHeight-stage.clientHeight)/2))
+   if(keepPoint)keepPoint();else stage.scrollTo(Math.max(0,stage.scrollWidth-stage.clientWidth)/2,Math.max(0,stage.scrollHeight-stage.clientHeight)/2)
  }else{
    zoom=step?Math.min(1.6,Math.max(.5,Math.round((zoom+step*.1)*10)/10)):1;
    toolbar.querySelector('[data-resize="0"]').textContent=Math.round(100*zoom)+'%';
@@ -503,9 +616,9 @@ function expand(node){
  $('#viewerLabel').textContent=labels[node.dataset.project];
  toolbar.before(tabs);
  toolbar.innerHTML='<button data-resize="-1" aria-label="Zoom out">−</button><button data-resize="0" aria-label="Reset zoom">100%</button><button data-resize="1" aria-label="Zoom in">+</button>';
- stage.className='appview';
+ stage.className='appview';stage.setAttribute('data-loading',inRussian?'Загружаем прототип…':'Loading prototype…');
  active.autofocus=true;
- viewer.showModal();
+ presentPreview();
  const f=node.querySelector('iframe');
  if(!node.hidden&&f&&typeof stage.moveBefore==='function')stage.moveBefore(f,null);
  showScreen(active,true)
@@ -536,9 +649,10 @@ viewer.addEventListener('close',()=>{
    delete stage.dataset.project;delete stage.dataset.scene;delete stage.dataset.requested;
    if(!savedFocus?.getClientRects().length)savedFocus=selectedBoard.closest('.demo')?.querySelector('[data-expand]')
  }
- stage.replaceChildren();stage.className='';toolbar.replaceChildren();
+ stage.replaceChildren();stage.className='';stage.removeAttribute('data-loading');toolbar.replaceChildren();
  if(savedFocus?.isConnected)savedFocus.focus({preventScroll:true});
- selectedBoard=null
+ selectedBoard=null;gesture=null;
+ if(previewEntry&&history.state?.portfolioPreview===previewEntry.key)history.back()
 });
 document.addEventListener('keydown',e=>{
  const button=e.target.closest('.screenPicker button');
@@ -548,7 +662,7 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();group[index].focus({preventScroll:true});chooseScreen(group[index])
 });
 stage.addEventListener('click',e=>{
- if(selectedBoard&&stage.classList.contains('reference')&&e.target.matches('img'))resizeView(stillZoom>1?0:4)
+ if(selectedBoard&&stage.classList.contains('reference')&&e.target.matches('img'))resizeView(stillZoom>1?0:4,stillZoom>1?null:rememberPoint(e.target,e))
 });
 viewer.addEventListener('click',e=>{if(e.target===viewer||e.target===stage&&stage.classList.contains('imageview'))viewer.close()});
 $('#close').onclick=()=>viewer.close();
@@ -565,6 +679,7 @@ document.addEventListener('input',e=>{if(e.target.matches('.moods input'))e.targ
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(a&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){
+  if(a.matches('.contents .allwork'))returningTo='item-'+current;
   if(a.matches('.piece')){try{history.replaceState({...history.state,fromProject:a.id,top:a.getBoundingClientRect().top},'')}catch{}}
   e.preventDefault();const dest=a.getAttribute('href').slice(1);
   const key=a.closest('.contents')&&dest!=='projects'?current+'/'+dest:['top','contact','content'].includes(dest)?current+'/'+dest:dest;
@@ -572,7 +687,7 @@ document.addEventListener('click',e=>{
   return
  }
  const b=e.target.closest('button');
- if(!b){const node=e.target.closest('.board.live');if(node&&matchMedia('(max-width:740px)').matches)expand(node);return}
+ if(!b){const node=e.target.closest('.board.live');if(node&&touchPreview.matches)expand(node);return}
  const d=b.dataset;
  if(b.id==='brief'||b.matches('.short'))toggleBrief();
  if(b.id==='print')window.print();

@@ -120,10 +120,10 @@ const roles={
  elsewhere:['Продуктовый дизайнер','Вместе с iOS-разработчиком','В разработке']
 };
 const intro=(id)=>`<section class="caseStart"><h1>${labels[id]}</h1><div class="caseIntro"><div class="caseLead"><p>${leads[id]}</p>${resultLine(id,true)}</div><div class="who">${roles[id].map(s=>'<div>'+s+'</div>').join('')}<div class="stageLine">${evidence[id].stage}</div><div class="jump"><button type="button" class="short" aria-pressed="false">Кратко</button>${['copilot','track','amaurel'].includes(id)?'<a href="#'+id+'/system">Дизайн-система <span>↓</span></a>':''}</div></div></div></section>`;
-const toc=(items)=>`<nav class="contents" aria-label="Разделы кейса"><a href="#projects" class="allwork">← Проекты</a><select aria-label="Перейти к разделу"><option value="">Перейти к разделу</option>${items.map(([id,text])=>'<option value="'+id+'">'+text+'</option>').join('')}</select>${items.map(([id,text])=>'<a href="#'+id+'">'+text+'</a>').join('')}<button id="brief" aria-pressed="false">Кратко</button></nav>`;
+const toc=(items)=>`<nav class="contents" aria-label="Разделы кейса"><a href="#projects" class="allwork">← Проекты</a><select aria-label="Перейти к разделу"><option value="">Разделы</option>${items.map(([id,text])=>'<option value="'+id+'">'+text+'</option>').join('')}</select>${items.map(([id,text])=>'<a href="#'+id+'">'+text+'</a>').join('')}<button id="brief" aria-pressed="false">Кратко</button></nav>`;
 const context={"copilot":{"title":"Что изменилось для аналитиков?","body":"Чтобы проверить предупреждение, аналитики переключались между вкладками и теряли нужную строку в очереди. Вместе с продакт-менеджером, аналитиком и двумя инженерами мы примерно за месяц выпустили первую версию. В ней можно пройти весь путь от настройки сканирования до решения по уязвимости.","stat":"От настройки до проверки","sub":"Очередь остаётся на экране. Аналитик может свериться с кодом, узнать, почему коллега отклонил похожее предупреждение, и решить, применимы ли его доводы в этот раз."},"track":{"title":"Чего не хватало на графике?","body":"Раньше по клику на столбец дашборд просто увеличивал график. Чтобы назначить ответственного за исправление, инженеру приходилось заново настраивать фильтры и искать нужные приложения. Я изменила этот переход.","stat":"Три шаблона дашборда","sub":"Для каждой роли я выбрала свой набор показателей на первом экране. Во всех трёх шаблонах одинаково работают фильтры и переход к списку приложений."},"remate":{"title":"Кто платит, если четвёртый игрок не найдётся?","body":"Игрок хочет сыграть сегодня вечером. Клуб подтвердит бронь корта, только когда наберутся четверо. Я спроектировала поиск матчей, бронирование и оплату так, чтобы игрок без команды ещё до оплаты понимал, что ему гарантировано.","stat":"Проверка бронирования","sub":"Я передала сценарии разработчикам. Позже на отдельном прототипе проверила, что произойдёт, если два игрока одновременно попытаются заново забронировать последнее место."},"amaurel":{"title":"Дневник, который всегда под рукой","body":"На психотерапии мне предложили вести дневник. Блокнота под рукой обычно не было, а к вечеру я уже оценивала день целиком. Я создала Amaurel, чтобы записывать чувства в тот момент, когда их испытываю, и возвращаться к ним позже.","stat":"Одна запись, два чувства","sub":"В одной записи я могу отдельно оценить радость и тревогу. Если я меняю интенсивность одного чувства, оценка второго остаётся прежней."},"elsewhere":{"title":"Хватит ли мне денег на квартиру подешевле?","body":"Когда я планировала переезд за границу, я попробовала сдвинуть в расчётах дату оплаты за фриланс на несколько дней. Остаток на конец месяца не изменился. А в день внесения залога денег уже не хватало.","stat":"Цена задержки","sub":"В этом примере за квартиру с меньшей арендной платой нужно сразу внести на 930 € больше. Если деньги придут вовремя, у меня останется 600 €. Если перевод задержится на два дня, мне не хватит 300 €."}};
 const summary=id=>{const c=context[id];return '<section class="overview split"><div><h2>'+c.title+'</h2><p>'+c.body+'</p></div><div><h2>'+c.stat+'</h2><p>'+c.sub+'</p></div></section>'};
-const study=(id,opening,sections,media,full,next)=>`<article class="wrap study ${id}-study">${opening}<div class="leadart">${media}</div>${toc(sections)}<div class="deep">${summary(id)}${full.replace('id="result"','id="result" data-proof="'+id+'"')}</div><a class="next" href="#${next}"><span>Следующий кейс</span><h2>${labels[next]} ${diag}</h2></a></article>`;
+const study=(id,opening,sections,media,full,next)=>`<article class="wrap study ${id}-study">${opening}<div class="leadart">${media}${shots[id]?'<p class="galleryHint">Откройте макет и листайте экраны влево или вправо.</p>':''}</div>${toc(sections)}<div class="deep">${summary(id)}${full.replace('id="result"','id="result" data-proof="'+id+'"')}</div><a class="next" href="#${next}"><span>Следующий кейс</span><h2>${labels[next]} ${diag}</h2></a></article>`;
 const brief=(what,why,outcome)=>`<div class="brief" hidden><div><h3>Мой вклад</h3><p>${what}</p></div><div><h3>Ключевое решение</h3><p>${why}</p></div><div><h3>Результат</h3><p>${outcome}</p></div></div>`;
 const figure=(keys,note)=>'<figure class="mobile-gallery"><div class="phoneMat">'+phones(keys)+'</div><figcaption>'+note+'</figcaption></figure>';
 Object.assign(alt,{"colight":"CoPilot в светлой теме","codark":"CoPilot в тёмной теме","trlight":"Track в светлой теме","trdark":"Track в тёмной теме","feedback":"Результаты анализа при загрузке, отсутствии данных, фильтрации, ошибке, ограничении доступа и отсутствии уязвимостей","stage":"Пять состояний этапа анализа","button":"Пять стилей кнопок, у каждого по пять состояний","row":"Состояния строки отчёта № 246","select":"Режим сканирования, фильтр по критичности и меню виджета","severity":"Пять уровней критичности в выбранном и невыбранном состояниях","dashboard":"Состояния переключателя дашбордов","feelings":"21 символ из библиотеки эмоций Amaurel","chips":"Набор меток для 21 эмоции","tile":"Варианты карточек эмоций","slider":"Ползунки интенсивности","evidence":"Два состояния списка проверок","inline":"Информационные сообщения, подтверждения, ошибки и предупреждения","field":"Состояния поля ввода","check":"Варианты флажка, включая частичный выбор","filters":"Состояния фильтров","indicators":"Индикаторы найденных уязвимостей, критических проблем, заблокированных компонентов и времени","option":"Состояния пункта меню","segment":"Переключатель периода","tabs":"Состояния вкладок навигации","search":"Состояния поиска","dropdown":"Состояния поля выбора","dates":"Состояния календаря","pagination":"Состояния номеров страниц","sidebar":"Варианты боковой панели CoPilot","account":"Кнопка меню аккаунта","switches":"Переключатель фильтров дашборда","pick":"Выбраны тревога и радость","rating":"Две независимые оценки интенсивности чувств","diary":"Варианты записей в дневнике","phrase":"Подсказки для начала записи","amaicons":"Библиотека иконок Amaurel","amafield":"Состояния полей заметки и поиска","amacta":"Действия «Сохранить», «Добавить» и «Удалить»","tabbar":"Варианты панели вкладок","setting":"Строки списка настроек","sharing":"Выбор полей, которыми можно поделиться","charts":"Выбор даты и графики в обеих темах"});
@@ -158,7 +158,7 @@ const cpStates=`<div class="lab statuslab"><div class="kicker">CoPilot · Отч
 function copilot(){return study('copilot',
 intro('copilot'),
 [['layouts','Компоновка'],['history','Решения'],['eng','Разработка'],['system','Дизайн-система'],['result','Итоги']],
-demo('copilot',['details','review','parameters'],'Интерактивный прототип на тестовых данных. Откройте срабатывание и сопоставьте код с выводами прошлой проверки.'),
+demo('copilot',['details','review','parameters'],'<span class="regularNote">Интерактивный прототип на тестовых данных. Откройте срабатывание и сопоставьте код с выводами прошлой проверки.</span><span class="touchNote">Нажмите на макет и откройте «Историю», чтобы сверить код с прошлым решением. Данные тестовые.</span>'),
 brief('Я работала с продакт-менеджером, аналитиком и двумя разработчиками. Спроектировала настройку сканирования, очередь отчётов, просмотр кода и историю решений.','Когда сервис рекомендаций не отвечал, результаты двух проверок уже были готовы. Я дала каждому этапу свой статус, чтобы аналитики могли сразу приступить к разбору.','По оценке аналитиков, с CoPilot разбор крупного скана занимал 2–3 часа вместо 6–8. В эту оценку входит и автоматический анализ.')+
 panel('layouts','01 / Проектирование интерфейса','Сколько места нужно для кода?',
 `<p>В полноэкранном режиме для кода хватало места, зато пропадала очередь. Чтобы найти следующий отчёт, аналитику приходилось закрывать текущий. На примере одного срабатывания я сравнила три варианта компоновки.</p>
@@ -183,7 +183,7 @@ const priorities=`<div class="lab priority"><div class="kicker">Одна и та
 function track(){return study('track',
 intro('track'),
 [['scope','Приоритеты'],['owner','Передача задачи'],['roles','Шаблоны'],['shared','Настройки'],['system','Дизайн-система'],['result','Итоги']],
-demo('track',['dashboard','drill'],'Изучите новый дашборд или переключитесь на прежнюю версию Track. В прототипе использованы тестовые данные.','tdash'),
+demo('track',['dashboard','drill'],'<span class="regularNote">Изучите новый дашборд или переключитесь на прежнюю версию Track. В прототипе использованы тестовые данные.</span><span class="touchNote">Нажмите на макет, чтобы попробовать фильтры на тестовых данных. Вкладка «До» покажет прежний дашборд.</span>','tdash'),
 brief('Я провела аудит дашборда, разобрала задачи инженеров и тимлидов и спроектировала библиотеку виджетов, настройки и экраны детализации.','При переходе от графика к списку приложений я сохранила фильтры по периоду и уровню критичности. По ссылке владелец приложения открывает ту же выборку.','Мы выпустили три шаблона дашбордов. Теперь с графика можно сразу перейти к списку приложений и их владельцев, а владельцу отправить ссылку с нужными фильтрами. Экономию времени мы не измеряли.')+
 panel('scope','01 / Приоритеты','Какое приложение проверить первым?',
 `<p>Я попробовала провести еженедельный разбор на старом дашборде. Казалось логичным начать с приложения, у которого на графике самая длинная полоса. Но стоило оставить только критические уязвимости, и первым в списке оказалось другое приложение.</p>
@@ -285,8 +285,28 @@ function arrange(){
  setLayout();flowSize=new ResizeObserver(setLayout);flowSize.observe(shelf)
 }
 const routes={home,about,copilot,track,remate,amaurel,elsewhere,cv};
-let current='',observer,frameSizer;
+let current='',returningTo='',observer,frameSizer;
 const viewer=$('#viewer'),stage=$('#stage');
+const touchPreview=matchMedia('(max-width:740px),(pointer:coarse) and (max-width:1100px)');
+let previewEntry=null;
+// Give Back one step for the overlay without changing the address or rebuilding the case.
+function presentPreview(){
+ viewer.showModal();
+ const source=selectedBoard||savedFocus;
+ if(!touchPreview.matches || !source)return;
+ const key=history.state?.portfolioPreview;
+ if(key && key===previewEntry?.key)return;
+ const entry={source,key:Date.now(),route:location.href};
+ try{history.pushState({...history.state,portfolioPreview:entry.key},'');previewEntry=entry}catch{}
+}
+window.addEventListener('popstate',event=>{
+ if(!previewEntry)return;
+ if(event.state?.portfolioPreview!==previewEntry.key){if(viewer.open)viewer.close();return}
+ const {source,route}=previewEntry;
+ if(!viewer.open&&source.isConnected&&route===location.href){
+  if(source.matches('.board'))expand(source);else if(source.dataset.zoom)gallery(source.dataset.zoom)
+ }
+});
 let savedFocus=null,zoom=1,selectedBoard=null;
 function fillImages(scope=document){scope.querySelectorAll('img[data-asset]').forEach(n=>{if(!n.hasAttribute('src')){if(!n.closest('#item-copilot,.leadart,#stage,.bioStart')&&n.closest('.piece,.chapter,.collection'))n.loading='lazy';n.src=media[n.dataset.asset]}})}
 let booting=false;
@@ -307,14 +327,14 @@ function paintBoard(node,reset=false){
  const opts=new URLSearchParams({view:scene,theme:dark?(cp?'night':'dark'):'light'});
  if(!cp&&!thumb){opts.set('period','7d');if(scene==='drill')opts.set('levels','0,1')}
  if(thumb)opts.set('still','1');
- const wh=big?[Math.max(320,Math.round(node.clientWidth/zoom)),Math.max(560,Math.round(node.clientHeight/zoom))]:[cp?(thumb?1536:1440):1440,cp?(thumb?864:900):942];
+ const wh=big?[Math.max(320,Math.round(node.clientWidth/zoom)),Math.max(touchPreview.matches?280:560,Math.round(node.clientHeight/zoom))]:[cp?(thumb?1536:1440):1440,cp?(thumb?864:900):942];
  const scale=big?zoom:Math.max(node.clientWidth/wh[0],node.clientHeight/wh[1]);
  if(!fr||reset){
    if(!big){stillPreview(node);delete node.dataset.live;if(node.matches(':hover'))node.dataset.live='true'}
    fr=document.createElement('iframe');fr.title=labels[id]+' / '+scenes[id][scene];fr.setAttribute('sandbox','allow-scripts allow-downloads');
    fr.setAttribute('referrerpolicy','no-referrer');
    if(thumb){fr.tabIndex=-1;fr.setAttribute('aria-hidden','true');fr.inert=true}
-   if(!big&&!thumb&&matchMedia('(max-width:740px)').matches)fr.tabIndex=-1;
+   
    fr.srcdoc=apps[id].replace('SCENEVALUE',()=>opts.toString()).replace('INTERURL',()=>apps.inter);
    // Keep the previous frame visible until the chosen screen has painted.
    const backdrop=big&&reset?node.querySelector('iframe.rendered'):null;
@@ -333,6 +353,7 @@ function paintBoard(node,reset=false){
      fr.classList.add('waitingFrame');node.prepend(fr)
    }else node.replaceChildren(fr)
  }
+ if(!thumb){if(!big&&touchPreview.matches)fr.tabIndex=-1;else fr.removeAttribute('tabindex')}
  fr.style.width=wh[0]+'px';fr.style.height=wh[1]+'px';fr.style.transform='scale('+scale+')';if(big)signal(node)
 }
 function signal(node){const fr=node.querySelector('iframe');if(!fr||node.classList.contains('cover'))return;
@@ -365,11 +386,15 @@ window.addEventListener('message',e=>{
 function linkTo(page,anchor){
  if(viewer.open)viewer.close();
  const previous=current;
+ if(page!==current)previewEntry=null;
+ if(anchor==='projects' && returningTo){
+  history.replaceState({...history.state,fromProject:returningTo,top:32},'');returningTo=''
+ }
  if(page!==current){
   current=page;root.dataset.page=page;
   $('#content').innerHTML=routes[page]();document.title=page==='home'?'Анна Демешко — Продуктовый дизайнер':labels[page]+' — Анна Демешко';
   const c=$('.study');if(c){const block=c.querySelector('[data-proof]');if(block)block.querySelector('.chapterHead').insertAdjacentHTML('beforeend',exhibit[page]);const b=$('.brief');c.insertBefore(b,$('.leadart'));c.querySelectorAll('.chapter').forEach(section=>{let lab=section.querySelector('.lab');if(lab)section.querySelector('.chapterHead').append(lab)})}
-  fillImages();arrange();arm();wake();if($('.study')){const n=$('.brief').textContent.trim().split(/\s+/).length;$('#brief').dataset.time=Math.max(15,Math.ceil(n/15)*5);$('#brief').textContent='Кратко · '+$('#brief').dataset.time+' с';$('.short').textContent=$('#brief').textContent}if(page==='copilot')changeStatus(0);if(page==='track')severity(0);if(page==='elsewhere')day(1);
+  fillImages();arrange();arm();wake();if($('.study')){const n=$('.brief').textContent.trim().split(/\s+/).length;$('#brief').dataset.time=Math.max(15,Math.ceil(n/15)*5);$('#brief').textContent='Кратко · '+$('#brief').dataset.time+' с';$('.short').textContent=$('#brief').textContent;formatBrief()}if(page==='copilot')changeStatus(0);if(page==='track')severity(0);if(page==='elsewhere')day(1);
   $('#content').focus({preventScroll:true});window.scrollTo(0,0)
  }
  const dest=anchor&&document.getElementById(anchor);
@@ -396,15 +421,83 @@ function highlight(){
  const sel=$('.contents select');if(sel&&document.activeElement!==sel)sel.selectedIndex=i+1;
  const links=$$('.contents a:not(.allwork)');links.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
 }
+function formatBrief(){
+ const btn=$('#brief');
+ const [action,duration]=btn.textContent.split(' · ');
+ if(!duration)return;
+ const suffix=document.createElement('span');suffix.className='estimate';suffix.textContent=' · '+duration;
+ btn.replaceChildren(action,suffix)
+}
 function toggleBrief(){
  const b=$('#brief'),active=b.getAttribute('aria-pressed')!=='true';
  $('.brief').hidden=!active;$('.deep').hidden=active;
  [b,$('.short')].forEach(t=>{t.setAttribute('aria-pressed',active);t.textContent=active?'Весь кейс':'Кратко · '+b.dataset.time+' с'});
- $('.contents').classList.toggle('compact',active);
+ formatBrief();$('.contents').classList.toggle('compact',active);
  const start=active?$('.brief'):$('.leadart');
  window.scrollTo(0,Math.max(0,scrollY+start.getBoundingClientRect().top-105));
  if(!active){arm();highlight()}
 }
+const shortCaption={
+ "r1": "Резерв 7 €",
+ "r2": "Бронь до 17:30",
+ "r3": "Матч оплачен",
+ "r4": "Матчи по времени",
+ "r5": "Одно место",
+ "r6": "Резерв снят",
+ "r7": "Матч рядом",
+ "aa1": "Выбор чувств",
+ "aa2": "Оценка чувств",
+ "aa3": "Дневник за неделю",
+ "aa4": "Заметка голосом",
+ "aa5": "Правка подсказок",
+ "aa6": "Выбор записей",
+ "aa7": "Дневник закрыт",
+ "e0": "Аренда и залог",
+ "e1": "Не хватает 300 €",
+ "e2": "Залог по частям",
+ "colight": "CoPilot · День",
+ "codark": "CoPilot · Ночь",
+ "trlight": "Track · День",
+ "trdark": "Track · Ночь",
+ "feedback": "Результаты анализа",
+ "stage": "Этапы анализа",
+ "button": "Кнопки",
+ "row": "Строка отчёта",
+ "select": "Меню",
+ "severity": "Уровни риска",
+ "dashboard": "Дашборды",
+ "feelings": "Значки эмоций",
+ "chips": "Метки эмоций",
+ "tile": "Карточки эмоций",
+ "slider": "Сила эмоции",
+ "evidence": "Проверки",
+ "inline": "Сообщения",
+ "field": "Поля ввода",
+ "check": "Флажки",
+ "filters": "Фильтры",
+ "indicators": "Индикаторы",
+ "option": "Пункт меню",
+ "segment": "Период",
+ "tabs": "Вкладки",
+ "search": "Поиск",
+ "dropdown": "Поле выбора",
+ "dates": "Календарь",
+ "pagination": "Номера страниц",
+ "sidebar": "Боковая панель",
+ "account": "Меню профиля",
+ "switches": "Переключатель фильтров",
+ "pick": "Тревога и радость",
+ "rating": "Оценки чувств",
+ "diary": "Записи",
+ "phrase": "Подсказки",
+ "amaicons": "Иконки Amaurel",
+ "amafield": "Заметка и поиск",
+ "amacta": "Действия",
+ "tabbar": "Панель вкладок",
+ "setting": "Настройки",
+ "sharing": "Общие поля",
+ "charts": "Даты и графики"
+};
 let slideKeys=[],slideIndex=0,gesture=null;
 function gallery(k){
  savedFocus=document.activeElement;selectedBoard=null;
@@ -412,12 +505,13 @@ function gallery(k){
  const parent=button?.closest('.stream,.phones,.kitMat,.modeArt,.sequence');
  slideKeys=parent?Array.from(parent.querySelectorAll('[data-zoom]'),b=>b.dataset.zoom):[k];
  slideIndex=Math.max(0,slideKeys.indexOf(k));stage.className='imageview';showImage(0);
- viewer.showModal()
+ presentPreview()
 }
 function showImage(step){
  slideIndex=(slideIndex+step+slideKeys.length)%slideKeys.length;
  const k=slideKeys[slideIndex],multi=slideKeys.length>1;
- $('#viewerLabel').textContent=alt[k];$('#viewerLabel').setAttribute('aria-live','polite');
+ const title=shortCaption[k]||alt[k]?.split(' · ')[0];
+ $('#viewerLabel').textContent=touchPreview.matches?title:alt[k];$('#viewerLabel').setAttribute('aria-live','polite');
  const tools=$('#viewTools');
  if(multi){
    if(!tools.querySelector('[data-slide]'))tools.innerHTML='<button data-slide="-1" aria-label="Предыдущее изображение">←</button><small></small><button data-slide="1" aria-label="Следующее изображение">→</button>';
@@ -427,12 +521,31 @@ function showImage(step){
  stage.innerHTML=img(k,alt[k]);fillImages(stage);stage.scrollTo(0,0);
 }
 viewer.addEventListener('keydown',e=>{if(!selectedBoard&&slideKeys.length>1&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();showImage(e.key==='ArrowRight'?1:-1)}});
-stage.addEventListener('touchstart',e=>{gesture=e.touches.length===1?e.touches[0]:null},{passive:true});
-stage.addEventListener('touchend',e=>{if(!gesture||selectedBoard||slideKeys.length<=1||stage.classList.contains('large'))return;
- const t=e.changedTouches[0];const dx=t.clientX-gesture.clientX,dy=t.clientY-gesture.clientY;gesture=null;
- if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6)showImage(dx<0?1:-1)
+function rememberPoint(photo,event){
+ const box=photo.getBoundingClientRect();
+ if(!box.width||!box.height)return ()=>{};
+ const x=(event.clientX-box.left)/box.width,y=(event.clientY-box.top)/box.height;
+ return ()=>{
+  if(!photo.isConnected)return;
+  const next=photo.getBoundingClientRect();
+  stage.scrollBy({left:next.left+x*next.width-event.clientX,top:next.top+y*next.height-event.clientY,behavior:'instant'})
+ }
+}
+stage.addEventListener('touchstart',e=>{
+ gesture=!selectedBoard&&slideKeys.length>1&&e.touches.length===1&&!stage.classList.contains('large')&&(window.visualViewport?.scale||1)<=1.01?e.touches[0]:null
 },{passive:true});
-stage.addEventListener('click',e=>{if(!selectedBoard&&e.target.matches('img')){stage.classList.toggle('large');if(stage.classList.contains('large')){stage.scrollTo(Math.max(0,stage.scrollWidth-stage.clientWidth)/2,Math.max(0,stage.scrollHeight-stage.clientHeight)/2)}}});
+stage.addEventListener('touchcancel',()=>{gesture=null},{passive:true});
+stage.addEventListener('touchend',e=>{
+ const start=gesture;gesture=null;
+ if(!start||e.touches.length||!e.changedTouches.length)return;
+ const t=e.changedTouches[0],dx=t.clientX-start.clientX,dy=t.clientY-start.clientY;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.6)showImage(dx<0?1:-1)
+},{passive:true});
+stage.addEventListener('click',e=>{
+ if(selectedBoard||!e.target.matches('img'))return;
+ const keepPoint=rememberPoint(e.target,e);
+ if(stage.classList.toggle('large'))keepPoint();else stage.scrollTo(0,0)
+});
 
 // The dialog reuses the active iframe where supported. Only explicit screen changes reset the prototype.
 const toolbar=$('#viewTools');
@@ -452,7 +565,7 @@ function chooseScreen(button){
    node.dataset.live='true'
  }
 }
-function resizeView(step){
+function resizeView(step,keepPoint){
  if(stage.classList.contains('reference')){
    stillZoom=step?Math.min(4,Math.max(.5,stillZoom+step*.25)):1;
    const photo=stage.querySelector('img');
@@ -461,7 +574,7 @@ function resizeView(step){
    if(photo.complete)ratio();else photo.onload=ratio;
    photo.style.cursor=stillZoom>1?'zoom-out':'zoom-in';
    toolbar.querySelector('[data-resize="0"]').textContent=Math.round(100*stillZoom)+'%';
-   requestAnimationFrame(()=>stage.scrollTo(Math.max(0,stage.scrollWidth-stage.clientWidth)/2,Math.max(0,stage.scrollHeight-stage.clientHeight)/2))
+   if(keepPoint)keepPoint();else stage.scrollTo(Math.max(0,stage.scrollWidth-stage.clientWidth)/2,Math.max(0,stage.scrollHeight-stage.clientHeight)/2)
  }else{
    zoom=step?Math.min(1.6,Math.max(.5,Math.round((zoom+step*.1)*10)/10)):1;
    toolbar.querySelector('[data-resize="0"]').textContent=Math.round(100*zoom)+'%';
@@ -493,9 +606,9 @@ function expand(node){
  $('#viewerLabel').textContent=labels[node.dataset.project];
  toolbar.before(tabs);
  toolbar.innerHTML='<button data-resize="-1" aria-label="Уменьшить">−</button><button data-resize="0" aria-label="Исходный масштаб">100%</button><button data-resize="1" aria-label="Увеличить">+</button>';
- stage.className='appview';
+ stage.className='appview';stage.setAttribute('data-loading',inRussian?'Загружаем прототип…':'Loading prototype…');
  active.autofocus=true;
- viewer.showModal();
+ presentPreview();
  const f=node.querySelector('iframe');
  if(!node.hidden&&f&&typeof stage.moveBefore==='function')stage.moveBefore(f,null);
  showScreen(active,true)
@@ -526,9 +639,10 @@ viewer.addEventListener('close',()=>{
    delete stage.dataset.project;delete stage.dataset.scene;delete stage.dataset.requested;
    if(!savedFocus?.getClientRects().length)savedFocus=selectedBoard.closest('.demo')?.querySelector('[data-expand]')
  }
- stage.replaceChildren();stage.className='';toolbar.replaceChildren();
+ stage.replaceChildren();stage.className='';stage.removeAttribute('data-loading');toolbar.replaceChildren();
  if(savedFocus?.isConnected)savedFocus.focus({preventScroll:true});
- selectedBoard=null
+ selectedBoard=null;gesture=null;
+ if(previewEntry&&history.state?.portfolioPreview===previewEntry.key)history.back()
 });
 document.addEventListener('keydown',e=>{
  const button=e.target.closest('.screenPicker button');
@@ -538,7 +652,7 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();group[index].focus({preventScroll:true});chooseScreen(group[index])
 });
 stage.addEventListener('click',e=>{
- if(selectedBoard&&stage.classList.contains('reference')&&e.target.matches('img'))resizeView(stillZoom>1?0:4)
+ if(selectedBoard&&stage.classList.contains('reference')&&e.target.matches('img'))resizeView(stillZoom>1?0:4,stillZoom>1?null:rememberPoint(e.target,e))
 });
 viewer.addEventListener('click',e=>{if(e.target===viewer||e.target===stage&&stage.classList.contains('imageview'))viewer.close()});
 $('#close').onclick=()=>viewer.close();
@@ -555,6 +669,7 @@ document.addEventListener('input',e=>{if(e.target.matches('.moods input'))e.targ
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(a&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){
+  if(a.matches('.contents .allwork'))returningTo='item-'+current;
   if(a.matches('.piece')){try{history.replaceState({...history.state,fromProject:a.id,top:a.getBoundingClientRect().top},'')}catch{}}
   e.preventDefault();const dest=a.getAttribute('href').slice(1);
   const key=a.closest('.contents')&&dest!=='projects'?current+'/'+dest:['top','contact','content'].includes(dest)?current+'/'+dest:dest;
@@ -562,7 +677,7 @@ document.addEventListener('click',e=>{
   return
  }
  const b=e.target.closest('button');
- if(!b){const node=e.target.closest('.board.live');if(node&&matchMedia('(max-width:740px)').matches)expand(node);return}
+ if(!b){const node=e.target.closest('.board.live');if(node&&touchPreview.matches)expand(node);return}
  const d=b.dataset;
  if(b.id==='brief'||b.matches('.short'))toggleBrief();
  if(b.id==='print')window.print();
