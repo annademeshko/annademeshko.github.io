@@ -21,6 +21,14 @@
 .bio .experience p{font-size:18px;margin-top:4px}
 .bio .experience>div+div{margin-top:24px}
 .bio .story p a:hover,.bio .bioBlock a:hover{color:var(--cobalt)}
+.bio .story .bioRole{max-width:none;text-wrap:balance}
+.bio .bioRole span{display:block;color:var(--fg);margin-bottom:3px}
+.bio .bioRole+p>span{display:block;color:var(--fg);text-wrap:balance;margin-bottom:.4em}
+.bio .bioRole small{font-size:.92em;display:inline-block}
+.bio .bioRole small+small:before{content:"·";padding-inline:.38em}
+.bio .story p a,.bio .bioBlock p a{text-decoration:underline 1px;text-decoration-color:color-mix(in srgb,currentColor 34%,transparent);text-underline-offset:.16em}
+.bio .story p a:hover,.bio .bioBlock p a:hover{text-decoration-color:currentColor}
+.bio .bioBlock h2{text-wrap:balance}
 /* Contacts */
 #top{position:relative;z-index:25;overflow:visible}
 .reachHub{position:relative;align-self:stretch;display:flex;align-items:center}
