@@ -144,8 +144,8 @@ body{background:var(--paper);font-family:var(--face);font-weight:400}
 #pathbar{bottom:0;z-index:8}
 #skyline button,#pathbar button{pointer-events:all;height:44px}
 #monogram{display:none}
-#wordmark{gap:14px}
-.sigil{width:44px;height:31px}
+#wordmark{gap:clamp(10px,.8vw,16px)}
+.sigil{width:clamp(42px,3.2vw,60px);height:auto;flex-shrink:0}
 #brand{font-size:clamp(21px,1.9vw,38px);font-weight:600;letter-spacing:-.048em}
 #kicker{display:none}
 [data-hall="0"]:not(.open) #brand{display:none}
@@ -203,9 +203,9 @@ body{background:var(--paper);font-family:var(--face);font-weight:400}
 @media(max-width:760px){
 :root{--grid:5vw;--bar:clamp(57px,8.5dvh,84px)}
 #skyline,#pathbar{font-size:14px}
-#wordmark{gap:9px}#brand{font-size:19px}
+#wordmark{gap:8px}#brand{font-size:19px}
 #kicker{font-size:13px}
-.sigil{width:33px;height:24px}
+.sigil{width:34px}
 #sndLabel,#openIndex span,#previous{display:none}
 .rightNav{gap:5.2vw}#wave i{width:1.65px}#wave{gap:1.65px}
 #pathbar,#skyline{background:var(--back)}
@@ -534,7 +534,7 @@ dialog h2{font-size:clamp(32px,4vw,50px)}
 @media(prefers-reduced-motion:reduce){#show *{scroll-behavior:auto!important}}
 /* Symbols are cut from the same woven repeat as the studio. */
 
-#wordmark .sigil{width:36px;height:36px;color:var(--tone)}
+#wordmark .sigil{color:var(--tone)}
 #wordmark:hover .sigil{color:var(--out)}
 #brand{letter-spacing:-.05em}
 #sound svg{width:35px;height:23px}
@@ -589,7 +589,6 @@ dialog h2{font-size:clamp(32px,4vw,50px)}
  #show #machineHint{font-size:13px}
 }
 @media(max-width:760px){
- #wordmark .sigil{width:28px;height:28px}
  #sound svg{width:33px}.catalog{width:24px}
  #track{left:40%}#bars{gap:0}#bars button{width:8.35vw}
  #bars button svg{width:clamp(21px,6.1vw,28px);height:auto}
@@ -1261,7 +1260,7 @@ dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4
  .coverBottom p{white-space:pre-line;font-size:clamp(15px,4.28vw,23px)}
  #show #contents{max-width:100%}
 }
-@media(max-width:355px){#show #brand{font-size:17px}#show #wordmark{gap:6px}#show #wordmark .sigil{width:25px}#show .rightNav{gap:9px}#show #kicker{max-width:8em;font-size:11.5px}}
+@media(max-width:355px){#show #brand{font-size:17px}#show #wordmark{gap:6px}#show #wordmark .sigil{width:30px}#show .rightNav{gap:9px}#show #kicker{max-width:8em;font-size:11.5px}}
 @media(max-height:500px) and (orientation:landscape){#show #insideMenu{display:block}#show #aside{display:none}#show.open #contents button{font-size:clamp(20px,5.8dvh,31px)}#show #menuFoot{flex-direction:row;gap:25px}#show .coverBottom p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#language svg{transition:none}}
 
@@ -1301,7 +1300,6 @@ dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4
 @media(max-width:760px){
  #show #wordmark{white-space:normal;line-height:1.07;text-align:left;justify-content:flex-start}
  #show #kicker{max-width:min(10em,35vw);white-space:normal;text-wrap:balance}
- #show #wordmark .sigil{flex-shrink:0}
  #show #brand{white-space:nowrap}
 }
 /* Phone layouts keep controls in reach while Safari's toolbars change height. */
@@ -1655,8 +1653,8 @@ html,body{background-color:var(--browser-bg,var(--paper))}
  #show #studio .intro{margin-block:8px 12px}
 }
 
-</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%209%209%22%20fill%3D%22%23203ad7%22%3E%3Cpath%20d%3D%22M4%200H5V1H4ZM1%201H2V2H1ZM3%201H6V2H3ZM7%201H8V2H7ZM2%202H4V3H2ZM5%202H7V3H5ZM1%203H3V4H1ZM6%203H8V4H6ZM0%204H2V5H0ZM4%204H5V5H4ZM7%204H9V5H7ZM1%205H3V6H1ZM6%205H8V6H6ZM2%206H4V7H2ZM5%206H7V7H5ZM1%207H2V8H1ZM3%207H6V8H3ZM7%207H8V8H7ZM4%208H5V9H4Z%22%2F%3E%3C%2Fsvg%3E"></head><body><div id="show" data-hall="0">
-<div id="skyline"><div id="brandGroup"><button id="wordmark" data-go="0" aria-label="Before Pixels"><canvas id="monogram" width="132" height="87" aria-hidden="true"></canvas><svg class="sigil" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><path d="M4 0H5V1H4ZM1 1H2V2H1ZM3 1H6V2H3ZM7 1H8V2H7ZM2 2H4V3H2ZM5 2H7V3H5ZM1 3H3V4H1ZM6 3H8V4H6ZM0 4H2V5H0ZM4 4H5V5H4ZM7 4H9V5H7ZM1 5H3V6H1ZM6 5H8V6H6ZM2 6H4V7H2ZM5 6H7V7H5ZM1 7H2V8H1ZM3 7H6V8H3ZM7 7H8V8H7ZM4 8H5V9H4Z"/></svg><span id="brand">Before Pixels</span><span id="kicker" data-i="coverTitle"></span></button><button id="byAnna" data-artist><span data-x="onCover"></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg></button></div>
+</style><link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cstyle%3Epath%7Bfill%3A%231c36d2%7D%40media(prefers-color-scheme%3Adark)%7Bpath%7Bfill%3A%23a4baff%7D%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M0%203H11V4H0Z%20M14%202h2v2h-2Z%20M0%205H9V6H0Z%20M11%205h2v2h-2Z%20M0%207H7V8H0Z%20M8%207h2v2H8Z%20M0%209H8V11H0Z%20M12%209h2v2h-2Z%20M0%2012H12V14H0Z%22%2F%3E%3C%2Fsvg%3E"></head><body><div id="show" data-hall="0">
+<div id="skyline"><div id="brandGroup"><button id="wordmark" data-go="0" aria-label="Before Pixels"><canvas id="monogram" width="132" height="87" aria-hidden="true"></canvas><svg class="sigil" viewBox="0 0 42 23" aria-hidden="true" fill="currentColor"><path d="M0 2H31V5H0Z M38 0h4v4h-4Z M0 6.5H26V9.5H0Z M31 5h4v4h-4Z M0 11H21V14H0Z M26 10h4v4h-4Z M0 15.5H22V14.5H26V18.5H0Z M33 14h4v4h-4Z M0 20H28V19H32V23H0Z"/></svg><span id="brand">Before Pixels</span><span id="kicker" data-i="coverTitle"></span></button><button id="byAnna" data-artist><span data-x="onCover"></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg></button></div>
 <div class="rightNav">
 <button id="sound" aria-pressed="false"><svg id="threadsound" viewBox="0 0 46 28" width="46" height="28" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M0 14C8 14 9 2 17 2S29 26 36 26Q41 26 46 14"/><path d="M0 14C8 14 9 8 17 8S29 20 36 20Q41 20 46 14"/><path d="M0 14C9 14 9 21 17 21S29 7 36 7Q41 7 46 14"/></svg><span id="sndLabel"></span></button>
 <div class="langsWrap"><button id="language" aria-controls="languages" aria-haspopup="menu" aria-expanded="false"><span>EN</span><svg width="11" height="8" viewBox="0 0 11 8" stroke="currentColor" stroke-width="1.55" fill="none" aria-hidden="true"><path d="m1 1.5 4.5 4.3L10 1.5"/></svg></button><div id="languages" role="menu" hidden><button type="button" lang="en" data-locale="en" tabindex="-1" role="menuitemradio"><span>English</span><svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m1 7 5.5 5.2L17 1.7"/></svg></button><button type="button" lang="ru" data-locale="ru" tabindex="-1" role="menuitemradio"><span>Русский</span><svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m1 7 5.5 5.2L17 1.7"/></svg></button><button type="button" lang="de" data-locale="de" tabindex="-1" role="menuitemradio"><span>Deutsch</span><svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m1 7 5.5 5.2L17 1.7"/></svg></button><button type="button" lang="fr" data-locale="fr" tabindex="-1" role="menuitemradio"><span>Français</span><svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m1 7 5.5 5.2L17 1.7"/></svg></button><button type="button" lang="es" data-locale="es" tabindex="-1" role="menuitemradio"><span>Español</span><svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m1 7 5.5 5.2L17 1.7"/></svg></button></div></div>
@@ -5185,10 +5183,11 @@ function makePoster(){
  const line=(v,x,y,s,w=500,side='left')=>{g.textAlign=side;box(v,s,w);g.fillText(v,x,y)};
  g.fillStyle=paperTone;g.fillRect(0,0,1680,2100);
  g.fillStyle=ink;
- g.save();g.translate(66,56);g.scale(87/9,87/9);
+ // The 42 × 23 header artwork prints at 3×, centred on the exhibition label.
+ g.save();g.translate(66,65);g.scale(3,3);
  for(let elem of many('.sigil path'))g.fill(new Path2D(elem.getAttribute('d')));
  g.restore();
- line(tr('coverTitle'),184,116,43,500);
+ line(tr('coverTitle'),218,116,43,500);
  line('480 × 624',1615,116,43,500,'right');
  g.textAlign='left';const title='Before Pixels',m=box(title,250,650);
  const Wt=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,Ht=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
