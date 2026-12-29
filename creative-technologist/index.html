@@ -974,6 +974,45 @@ html:lang(ru) #invitationText{font-size:min(6.6cqw,7.15svh)}
 }
 @media(prefers-reduced-motion:reduce){.lang-seal .chev,.lang-seal .oval{transition:none}}
 
+
+/* The north rose. The compass drawing moves against a fixed reference. */
+#roseStage{background:#e8f0fa;--diagram:45%}
+#roseStage #roseDraft{width:var(--diagram);height:100%}
+#roseStage .roseReference{position:absolute;container-type:size;inset:0 0 0 var(--diagram);overflow:hidden;background:#d9e5f1}
+#roseStage .recto{background:#070608}
+#roseStage .recto,#roseStage .verso{display:grid;grid-template:100% / 100%;place-items:center}
+#roseStage .verso{background:linear-gradient(124deg,#eff6fc,#ccdbe8)}
+#roseStage .roseReference img{position:relative;inset:auto;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+#roseStage .recto img{clip-path:circle(45.65% at 50% 50%);width:100%;width:min(100cqw,100cqh);height:auto;aspect-ratio:1}
+#roseStage .verso img{filter:drop-shadow(.32cqw .65cqw .51cqw #24314b36)}
+#roseValue{font-variant-numeric:tabular-nums;min-width:3ch;color:var(--spot)}
+#process .note-nav:not(.many) .subjects{gap:2vw}
+@media(min-width:851px){
+ #process:not(.indexing) .notes-intro{column-gap:2.55vw}
+ #process .note-nav:not(.many) .subjects button{font-size:clamp(16px,1.66vw,39px)}
+ #process .index-toggle{font-size:clamp(15px,1.47vw,34px)}
+}
+@media(min-width:851px) and (max-width:1070px){
+ #process:not(.indexing) #process-title{width:23vw}
+ #process .note-nav:not(.many) .subjects{gap:1.55vw}
+}
+@media(max-width:850px){
+ #process .note-nav:not(.many) .subjects{gap:0}
+ #process .note-nav:not(.many) .subjects button{font-size:clamp(13px,4.1vw,22px);min-width:44px}
+ #process .note-nav:not(.many) .subjects sup{margin-right:.32em}
+ #roseStage{aspect-ratio:1.62}
+}
+@media(min-width:601px) and (max-width:850px){
+ #process .note-nav:not(.many) .subjects button{font-size:2.94vw}
+}
+@media(min-width:570px) and (max-width:850px) and (max-height:500px){
+ #process .note-nav:not(.many) .subjects{width:100%;gap:1.5vw}
+ #process .note-nav:not(.many) .subjects button{font-size:clamp(13px,2.1vw,17px)}
+ #process:not(.indexing) .notes-intro{grid-template-columns:1fr auto auto;gap:2.35vw}
+ #process:not(.indexing) #process-title{width:22vw}
+ #process #roseStage{aspect-ratio:1.91}
+}
+
 </style><script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.ink='hold';
 </script>
@@ -1291,6 +1330,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="biography">
    <p>I studied linguistics in St&nbsp;Petersburg. These days I’m trying to translate a gesture. How do you lean in to look at a painting on a screen?</p>
    <p>I love that moment in a museum when you turn to a friend and say, <span class="look14">“Look at this.”<svg viewBox="0 0 132 10" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.32" stroke-linecap="round" aria-hidden="true"><path d="M1 7Q63 -1 129 3Q137 4 99 6"/></svg></span> Maybe it’s a tiny face in the margin of a medieval book. I make these exhibitions so anyone can get that close to art, even from half a world away.</p>
+   <p id="authorRole">I research each story, design the interactions and build the exhibition for the web.</p>
   </div>
  </section>
  <section id="process" aria-labelledby="process-title">
@@ -1316,6 +1356,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button type="button" id="tab-research" aria-controls="research" aria-selected="true" role="tab"><sup aria-hidden="true">01</sup>Research<svg class="pencil15" aria-hidden="true" viewBox="0 0 200 11" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M2 8C50 1 124 1 189 4C206 6 191 6 153 8" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></button>
      <button type="button" id="tab-blender" aria-controls="blender" tabindex="-1" aria-selected="false" role="tab"><sup aria-hidden="true">02</sup>3D studies<svg class="pencil15" aria-hidden="true" viewBox="0 0 200 11" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M2 8C50 1 124 1 189 4C206 6 191 6 153 8" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></button>
      <button type="button" id="tab-code" aria-controls="code" tabindex="-1" aria-selected="false" role="tab"><sup aria-hidden="true">03</sup>Interaction<svg class="pencil15" aria-hidden="true" viewBox="0 0 200 11" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M2 8C50 1 124 1 189 4C206 6 191 6 153 8" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></button>
+     <button type="button" id="tab-chartres" aria-controls="chartres-note" tabindex="-1" aria-selected="false" role="tab"><sup aria-hidden="true">04</sup>Geometry<svg class="pencil15" aria-hidden="true" viewBox="0 0 200 11" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M2 8C50 1 124 1 189 4C206 6 191 6 153 8" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></button>
     </div>
     <button id="laterNote" type="button" class="note-move" aria-label="Next note" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12H22M14 4l8 8-8 8"/></svg></button>
    </div>
@@ -1410,6 +1451,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <dl><dt>My role</dt><dd>Interaction design, prototyping</dd><dt>Tools</dt><dd>Codex, JavaScript, Canvas</dd></dl>
     <a class="open15" target="_blank" rel="noopener" href="https://annademeshko.com/athousandyearsoffaces/">A Thousand Years of Faces <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
    </div>
+   <div id="chartres-note" role="tabpanel" aria-labelledby="tab-chartres" aria-hidden="true" inert>
+    <h3>Why turn the petals <em>by 15°?</em></h3>
+    <figure>
+     <div class="stage15" id="roseStage">
+      <canvas id="roseDraft" role="img" aria-label="Construction detail of the north rose at Chartres"></canvas>
+      <div class="roseReference" id="roseReference">
+       <div class="recto"><img data-piece="glass" alt="The north rose of Chartres in stained glass"></div>
+       <div class="verso" id="stoneReference" aria-hidden="true" inert><img data-piece="ivory" alt="Model of the stone framework of the north rose"></div>
+      </div>
+      <input id="roseAngle" type="range" min="0" max="30" step="1" value="15" aria-label="Rotate the petals relative to the diamonds">
+     </div>
+     <figcaption>
+      <div class="sharedAction"><span class="gesture"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Drag to rotate</span><output id="roseValue" for="roseAngle">15°</output></div>
+      <button class="turn15" aria-controls="stoneReference" aria-expanded="false" data-text="Stone tracery"><span>Stone tracery</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10H22M14 2l8 8-8 8"/></svg></button>
+     </figcaption>
+    </figure>
+    <p class="decision">In the north rose at Chartres, each petal points between two diamonds. To recreate that rhythm, I drew one petal with two compass arcs and repeated it twelve times, 30° apart. Then I turned the whole ring by half a step.</p>
+    <dl><dt>My role</dt><dd>Geometric drawing, interaction design</dd><dt>Tools</dt><dd>JavaScript, Canvas, WebGL 2</dd></dl>
+    <a class="open15" target="_blank" rel="noopener" href="https://annademeshko.com/chartres/">The Geometry of Faith <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
+   </div>
   </div>
  </section>
  <footer id="contact" aria-labelledby="contact-title">
@@ -1496,7 +1557,20 @@ const artStrings={
  closeMail:["Close contact details","Закрыть контакты","Fermer les coordonnées","Kontaktdaten schließen","Cerrar los datos de contacto"],
  copied:["Copied","Скопировано","Copié","Kopiert","Copiado"],
  selected:["Selected","Выделено","Sélectionné","Markiert","Seleccionado"],
- tabs:["Research|3D studies|Interaction","Архивы|3D-этюды|Интерактив","Recherche|Études 3D|Interaction","Recherche|3D-Studien|Interaktion","Estudio|Pruebas 3D|Interacción"],
+ tabs:["Research|3D studies|Interaction|Geometry","Архивы|3D-этюды|Интерактив|Геометрия","Recherche|Études 3D|Interaction|Géométrie","Recherche|3D-Studien|Interaktion|Geometrie","Estudio|Pruebas 3D|Interacción|Geometría"],
+ authorRole:["I research each story, design the interactions and build the exhibition for the web.","Для каждой выставки я изучаю источники, продумываю, как зритель будет взаимодействовать с экспонатами, и разрабатываю сайт.","Pour chaque exposition, je mène les recherches, je conçois les interactions et je développe le site.","Für jede Ausstellung recherchiere ich die Geschichte, entwerfe die Interaktionen und setze alles im Web um.","Investigo cada historia, diseño las interacciones y desarrollo la exposición para la web."],
+ shortSubjects:["Research|3D|Code|Geometry","Архивы|3D|Код|Геометрия","Recherche|3D|Code|Géométrie","Archiv|3D|Code|Geometrie","Estudio|3D|Código|Geometría"],
+ q3:[null,"Зачем поворачивать|лепестки на 15°?","Pourquoi décaler|les pétales de 15° ?","Warum die Blätter|um 15° drehen?","¿Por qué girar|los pétalos 15°?"],
+ d3:[null,"В северной розе Шартрского собора каждый лепесток направлен точно между двумя ромбами. Чтобы передать этот ритм, я построила лепесток из двух дуг, повторила его 12 раз с шагом в 30° и повернула весь ряд на полшага.","Dans la rose nord de Chartres, chaque pétale pointe entre deux losanges. Pour retrouver ce rythme, j’ai tracé un pétale avec deux arcs de cercle, puis je l’ai répété douze fois, tous les 30°. J’ai ensuite décalé la couronne d’un demi-pas.","In der Nordrose von Chartres zeigt jedes Blütenblatt zwischen zwei Rauten. Ich zeichnete ein Blatt aus zwei Kreisbögen und wiederholte es zwölfmal im Abstand von 30°. Dann drehte ich den ganzen Kranz um einen halben Schritt weiter.","En el rosetón norte de Chartres, cada pétalo apunta al hueco entre dos rombos. Dibujé un pétalo con dos arcos y lo repetí doce veces, cada 30°. Después giré el anillo medio paso para reproducir ese ritmo."],
+ rotateRose:["Drag to rotate","Повернуть","Faire pivoter","Drehen","Girar"],
+ showGlass:["Stained glass","Витраж","Vitrail","Glasmalerei","Vidriera"],
+ showStone:["Stone tracery","Переплёт","Pierre","Maßwerk","Piedra"],
+ roseDiagram:["Construction detail of the north rose at Chartres. The blue petals rotate beneath the fixed diamonds.","Фрагмент чертежа северной розы Шартра. Синие лепестки вращаются под неподвижными ромбами.","Détail du tracé de la rose nord de Chartres. Les pétales bleus tournent sous les losanges fixes.","Detail der Nordrose von Chartres. Die blauen Blütenblätter drehen sich unter den feststehenden Rauten.","Detalle del rosetón norte de Chartres. Los pétalos azules giran bajo los rombos fijos."],
+ roseGlass:["The north rose of Chartres in stained glass","Витраж северной розы Шартрского собора","Vitrail de la rose nord de Chartres","Glasfenster der Nordrose von Chartres","Vidriera del rosetón norte de Chartres"],
+ roseStone:["Model of the stone framework of the north rose","Модель каменного переплёта северной розы","Modèle du réseau de pierre de la rose nord","Modell des steinernen Maßwerks der Nordrose","Modelo de la tracería de piedra del rosetón norte"],
+ roseRotate:["Rotate the petals relative to the diamonds","Повернуть лепестки относительно ромбов","Décaler les pétales par rapport aux losanges","Blütenblätter gegenüber den Rauten drehen","Girar los pétalos respecto a los rombos"],
+ roseAligned:["between the diamonds","между ромбами","entre les losanges","zwischen den Rauten","entre los rombos"],
+ roseAxis:["in line with the diamonds","на одной оси с ромбами","dans l’axe des losanges","auf einer Achse mit den Rauten","alineados con los rombos"],
  index:["All notes","Все записи","Tout voir","Alle Notizen","Ver todo"],
  closeIndex:["Close index","Свернуть","Fermer","Schließen","Cerrar"],
  q0:[null,"Сколько карт нужно,|чтобы соткать лицо?","Combien de cartes|pour tisser un visage ?","Wie viele Lochkarten|für ein gewebtes Gesicht?","¿Cuántas tarjetas|para tejer un rostro?"],
@@ -1507,7 +1581,7 @@ const artStrings={
  d2:[null,"При смене портретов мой взгляд всё время перескакивал. Я отметила глаза на каждом портрете и с помощью Codex проверила разные варианты кадрирования в браузере. Если выровнять глаза на 42,6 % высоты кадра сверху, лица меняются, а взгляд остаётся на месте.","Mon regard sautait d’un portrait à l’autre. J’ai repéré les yeux de chaque modèle et testé plusieurs cadrages dans le navigateur avec Codex. En alignant les yeux à 42,6 % du haut du cadre, les visages défilent sans que le regard bouge.","Bei jedem Bildwechsel sprang mein Blick. Ich markierte die Augen in jedem Porträt und testete mit Codex verschiedene Ausschnitte im Browser. Liegen die Augen bei 42,6 % der Bildhöhe von oben, bleibt der Blick ruhig.","Al cambiar de retrato, se me desviaba la mirada. Marqué los ojos de cada persona y usé Codex para probar encuadres en el navegador. Con los ojos al 42,6 % de la altura desde arriba, los rostros cambian y tu mirada se queda fija."],
  role:["My role","Моя роль","Mon rôle","Meine Rolle","Mi papel"],
  tools:["Tools","Инструменты","Outils","Werkzeuge","Herramientas"],
- roles:[null,"Архивный поиск, арт-дирекшн|3D-моделирование, материалы|Дизайн взаимодействия, прототипы","Recherche en archives, direction artistique|Modélisation 3D, étude des matières|Design d’interaction, prototypage","Archivrecherche, Art Direction|3D-Modellierung, Materialstudien|Interaktionsdesign, Prototyping","Investigación de archivo, dirección de arte|Modelado 3D, estudio de materiales|Diseño de interacción, prototipado"],
+ roles:[null,"Архивный поиск, арт-дирекшн|3D-моделирование, материалы|Дизайн взаимодействия, прототипы|Геометрическое построение, интерактив","Recherche en archives, direction artistique|Modélisation 3D, étude des matières|Design d’interaction, prototypage|Tracé géométrique, design d’interaction","Archivrecherche, Art Direction|3D-Modellierung, Materialstudien|Interaktionsdesign, Prototyping|Geometrische Konstruktion, Interaktionsdesign","Investigación de archivo, dirección de arte|Modelado 3D, estudio de materiales|Diseño de interacción, prototipado|Dibujo geométrico, diseño de interacción"],
  quote:[null,"Существует прекрасный тканый портрет Жаккара, для изготовления которого понадобилось |24 000 карт|.","Il existe un magnifique portrait tissé de Jacquard, dont la réalisation a nécessité |24 000 cartes|.","Es gibt ein wunderschönes gewebtes Porträt von Jacquard, für dessen Herstellung |24.000 Karten| erforderlich waren.","Existe un hermoso retrato tejido de Jacquard para cuya elaboración se necesitaron |24 000 tarjetas|."],
  sources:["Sources","Источники","Sources","Quellen","Fuentes"],
  sourceCount:["Three sources","Три источника","Trois sources","Drei Quellen","Tres fuentes"],
@@ -3202,7 +3276,7 @@ if(!calm()&&'IntersectionObserver'in window){
 }
 const book=$('process');
 const pairs=[...book.querySelectorAll('.turn15')],weave=$('weaveSplit'),mesh=$('meshSplit'),zoom=$('lens15'),film=$('sequence15'),seek=$('scrub15'),align=$('align15');
-const layers=[$('weaveStage'),$('meshStage'),$('gazeStage')];
+const layers=pairs.map(button=>button.closest('figure').querySelector('.stage15'));
 let active=0,painted=false,closeBy=false,flight=0,magnification=0,lensMotion=0;
 function eyeLine(t) {
   return mix(0.5, 0.426, t)
@@ -3253,7 +3327,7 @@ function nearStudy(){
 function canvasPage(canvas,draw,f){
  const cw=canvas.clientWidth,ch=canvas.clientHeight;
  if(!cw||!ch)return;
- const comparison=draw===window15;
+ const comparison=draw===window15||draw===drawRoseDetail;
  const d=comparison?Math.min(3,Math.max(1.25,devicePixelRatio||1),3150/cw,2600/ch):
                    Math.min(2.35,devicePixelRatio||1.5,2050/cw);
  const w=Math.round(d*cw),h=Math.round(d*ch);
@@ -3307,8 +3381,94 @@ film.addEventListener('error',()=>{
  film.classList.remove('frameReady');seek.disabled=true;seek.hidden=true;
  $('time15').hidden=true;$('scrubLabel').textContent=trArt('still')
 });
+// Same compass radii and 30° repeat as the Chartres film. Only the
+// blue drawing turns. The reference images retain their original registration.
+const roseAngle=$('roseAngle'),roseCanvas=$('roseDraft');
+function drawRoseDetail(g,w,h,angle){
+ const rad=pi/180,k=Math.min(w/144,h/224),ink='#193cce',slate='#234265',soft='#849bb5';
+ const cx=w/2,cy=h*.5+94*k;
+ g.save();g.fillStyle='#e8f0fa';g.fillRect(0,0,w,h);
+ g.translate(cx,cy);g.scale(k,k);g.lineCap='round';g.lineJoin='round';
+ const weight=width=>Math.max(width,.62/k);
+ function stroke(p,color,width,fill){
+  if(fill){g.fillStyle=fill;g.fill(p)}
+  g.strokeStyle=color;g.lineWidth=weight(width);g.stroke(p)
+ }
+ function line(x1,y1,x2,y2,c=soft,v=.3){
+  const p=new Path2D();p.moveTo(x1,y1);p.lineTo(x2,y2);stroke(p,c,v)
+ }
+ function arc(x,y,r,c=soft,v=.3,start=0,end=ta){
+  const p=new Path2D();p.arc(x,y,r,start,end);stroke(p,c,v)
+ }
+ function cross(x,y,d=1.5,c=slate){
+  line(x-d,y,x+d,y,c,.48);line(x,y-d,x,y+d,c,.48)
+ }
+ function turn(a,draw){g.save();g.rotate(a*rad);draw();g.restore()}
+ function diamond(r){
+  const p=new Path2D();p.moveTo(0,-145.8-r);p.lineTo(r,-145.8);
+  p.lineTo(0,-145.8+r);p.lineTo(-r,-145.8);p.closePath();return p
+ }
+ function petal(o){
+  const p=new Path2D();
+  p.arc(0,-58,10+o,pi-.26,.26,true);
+  p.arc(0,-94,20+o,.26,-pi-.26,true);
+  p.closePath();return p
+ }
+ g.globalAlpha=.58;
+ for(const r of [33.2,41,58,94,115,145.8,171,191,212])arc(0,0,r);
+ for(let i=0;i<24;i++)turn(i*15,()=>{
+  line(0,0,0,-230);for(const r of [58,94,145.8,171])line(-1.6,-r,1.6,-r,slate,.47)
+ });
+ line(-220,0,220,0);
+ g.globalAlpha=1;
+ for(const r of [24.4,26.5,28,40,42,44.7])arc(0,0,r,slate,r===28||r===44.7?1:.4);
+ cross(0,0,3);
+ for(let i=0;i<12;i++){
+  turn(i*30,()=>{
+   arc(0,-33.2,5.25,slate,.67);arc(0,-33.2,6.7,slate,.36);
+
+  });
+  turn(i*30-15,()=>{
+   arc(0,-145.8,30.8,soft,.38);line(-43,-145.8,43,-145.8);
+   line(-36,-109.8,36,-181.8);
+   for(const r of [30.8,33.05,34.8,37.15,38.67])stroke(diamond(r),slate,r===30.8||r===38.67?.86:.33);
+   cross(0,-145.8,2.4);
+   for(let j=0;j<13;j++)line(2+j*2.15,-174+j*2.15,2+j*2.15,-179+j*2.15,slate,.28)
+  })
+ }
+ // Adjacent diamonds are one full step apart.
+ arc(0,0,187,slate,.56,-105*rad,-75*rad);
+ for(const side of [-1,1])turn(side*15,()=>{
+  line(0,-184,0,-193,slate,.5);line(-1.6,-189,1.6,-185,slate,.8)
+ });
+ g.fillStyle='#e8f0fa';g.fillRect(-15,-195,30,17);
+ g.fillStyle=slate;g.textAlign='center';g.textBaseline='middle';
+ g.font='400 12px PlexM,monospace';g.fillText('30°',0,-186.5);
+ for(let j=0;j<12;j++)turn(j*30-15+angle,()=>{
+  const accent=j===0;
+  stroke(petal(5.48),ink,accent?1.06:.7,accent?'rgba(25,60,206,.13)':'rgba(25,60,206,.05)');
+  for(const r of [0,1.32,2.72,4.04])stroke(petal(r),ink,r===0?.97:.34);
+  arc(0,-94,20,ink,.47);arc(0,-58,10,ink,.47);
+  cross(0,-94,2,ink);cross(0,-58,1.6,ink);
+  for(let n=0;n<16;n++){const a=pi*1.1+n*1.5/16;line(20.3*Math.cos(a),-94+20.3*Math.sin(a),24.7*Math.cos(a+.045),-94+24.7*Math.sin(a+.045),ink,.35)}
+  if(accent){
+   g.setLineDash([2.4,2.2]);line(0,0,0,-153,ink,.6);g.setLineDash([]);
+   arc(0,-94,1.25,ink,1.2)
+  }
+ });
+ g.restore()
+}
+function rotateDrawing(){
+ const a=roseAngle.valueAsNumber,angle=a+'°';
+ $('roseValue').textContent=angle;
+ roseAngle.setAttribute('aria-valuetext',angle+(a===15?', '+trArt('roseAligned'):a===0||a===30?', '+trArt('roseAxis'):''));
+ canvasPage(roseCanvas,drawRoseDetail,a)
+}
+roseAngle.addEventListener('input',queuePaint);
+roseAngle.addEventListener('change',queuePaint);
 function picture(){
  flight=0;
+ if(active===3)rotateDrawing();
  if(active===0&&closeBy&&(bitmaps['bp-jacquard'].naturalWidth||studyFrames[0].silk)){
   canvasPage($('scan15'),window15,false);canvasPage($('weave15'),window15,true)
  }
@@ -3362,7 +3522,7 @@ function flip(i,expanded){
   side.inert=hide;if(hide)side.setAttribute('aria-hidden','true');else side.removeAttribute('aria-hidden')
  });
  button.setAttribute('aria-expanded',String(expanded));
- button.firstElementChild.textContent=expanded?trArt('back'):button.dataset.text;
+ button.firstElementChild.textContent=expanded?trArt(i===3?'showGlass':'back'):button.dataset.text;
  if(i===1&&expanded)queuePaint()
 }
 pairs.forEach((b,i)=>b.addEventListener('click',e=>{
@@ -3391,7 +3551,7 @@ const tabs=panes.map((pane,i)=>{
  return tab
 });
 function tabsTemplate(){return subjects.querySelector('button').cloneNode(true)}
-const many=tabs.length>3;
+const many=tabs.length>4;
 browsing.classList.toggle('many',many);
 studies.classList.toggle('extended',many);
 $('earlierNote').hidden=$('laterNote').hidden=!many;
@@ -3447,6 +3607,9 @@ function changePage(i){
  if(!tabs[i]||i===active)return;
  active=i;
  selectTab(i);
+ if(location.hash==='#chartres-note'&&panes[i].id!=='chartres-note'){
+  history.replaceState(history.state,'','#process')
+ }
  if(pairs[i]?.getAttribute('aria-expanded')==='true')flip(i,false);
  if(!calm()&&directory.hidden){
    const node=panes[i].querySelector('h3');
@@ -3457,6 +3620,16 @@ function changePage(i){
  queuePaint()
 }
 selectTab(active);
+function readRoseLink(){
+ if(location.hash!=='#chartres-note')return;
+ if(!directory.hidden)indexState(false);
+ changePage(panes.indexOf($('chartres-note')));
+ book.scrollIntoView({behavior:'instant',block:'start'})
+}
+window.addEventListener('hashchange',readRoseLink);
+window.addEventListener('load',()=>{
+ if(location.hash==='#chartres-note')document.fonts.ready.then(()=>requestAnimationFrame(readRoseLink))
+},{once:true});
 const step=(i,d)=>(i+tabs.length+d)%tabs.length;
 $('earlierNote').addEventListener('click',()=>changePage(step(active,-1)));
 $('laterNote').addEventListener('click',()=>changePage(step(active,1)));
@@ -3662,6 +3835,11 @@ function drawScript(el,word){
    }else drawScript(svg,label)
   }
  }
+ const compactNotes=matchMedia('(max-width:600px), (max-width:850px) and (max-height:500px)');
+ compactNotes.addEventListener('change',()=>{
+  const text=artParts(compactNotes.matches?'shortSubjects':'tabs');
+  ['tab-research','tab-blender','tab-code','tab-chartres'].forEach((id,i)=>put($(id).childNodes[1],text[i]))
+ });
  function update(code){
   const index=artCodes.indexOf(code);
   if(index<0)return;
@@ -3689,7 +3867,7 @@ function drawScript(el,word){
   first('#invitationText',invite?.[0]);
   many('#invitationText span').forEach((el,i)=>put(el.firstChild,invite?.[i+1]));
   many('.introduction span').forEach((el,i)=>put(el.firstChild,artParts('intro')[i]));
-  first('.biography p',trArt('bio'));splitLine('.biography p+p','story');
+  first('.biography p',trArt('bio'));splitLine('.biography p+p','story');first('#authorRole',trArt('authorRole'));
   $('announce').textContent=$('noteStatus').textContent='';
   const total=$('worksList').children.length;
   first('#allWorks span',trArt('all')+(total?' ('+total+')':''));
@@ -3719,19 +3897,19 @@ function drawScript(el,word){
   first('.fc-skip',trArt('skip')+' ');first('.fc-about',trArt('about'));first('.fc-detail',trArt('work')+' ↗');
   // Keep the live studies and their current position while changing copy.
   const entries=many('#indexNotes .entry');
-  ['research','blender','code'].forEach((id,i)=>{
+  ['research','blender','code','chartres-note'].forEach((id,i)=>{
    const pane=$(id);
    if(!pane)return;
    const entry=entries[[...pane.parentNode.children].filter(n=>n.matches('[role=tabpanel]')).indexOf(pane)];
    const tab=$(pane.getAttribute('aria-labelledby')),h=pane.querySelector('h3');
    const title=trArt('q'+i)?.split('|');
    put(h.firstChild,title?title[0]+' ':null);put(h.querySelector('em').firstChild,title?.[1]);
-   put(tab.childNodes[1],artParts('tabs')[i]);
+   put(tab.childNodes[1],artParts(compactNotes.matches?'shortSubjects':'tabs')[i]);
    put(pane.querySelector('.decision').firstChild,trArt('d'+i));
    put(pane.querySelector('dd').firstChild,trArt('roles')?.split('|')[i]);
    const action=pane.querySelector('.turn15');
-   action.dataset.text=trArt(['sources','film','code'][i]);
-   action.firstElementChild.textContent=action.getAttribute('aria-expanded')==='true'?trArt('back'):action.dataset.text;
+   action.dataset.text=trArt(['sources','film','code','showStone'][i]);
+   action.firstElementChild.textContent=action.getAttribute('aria-expanded')==='true'?trArt(i===3?'showGlass':'back'):action.dataset.text;
    entry.querySelector('.entry-title').textContent=h.textContent.trim();
    entry.querySelector('.entry-medium').textContent=artParts('tabs')[i]
   });
@@ -3745,6 +3923,11 @@ function drawScript(el,word){
   last('#blender .mainAction .gesture',' '+trArt('mesh'));first('.meshSize',trArt('quads'));
   last('#scrubLabel',$('scrub15').disabled?trArt('still'):' '+trArt('scrub'));
   last('#code .gesture',' '+trArt('align'));first('#math15 .bibliography span',trArt('line'));
+  last('#chartres-note .gesture',' '+trArt('rotateRose'));
+  $('roseAngle').setAttribute('aria-label',trArt('roseRotate'));
+  $('roseDraft').setAttribute('aria-label',trArt('roseDiagram'));
+  one('#roseReference .recto img').alt=trArt('roseGlass');
+  one('#stoneReference img').alt=trArt('roseStone');
   one('#meshStage .recto img').alt=trArt('frame');one('.finished15').alt=trArt('surface');
   $('sequence15').setAttribute('aria-label',trArt('excerpt')+tags[2]);
   window.dispatchEvent(new Event('studio-language'));
