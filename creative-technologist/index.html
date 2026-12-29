@@ -613,7 +613,7 @@ nav.colophon{bottom:max(20px,env(safe-area-inset-bottom,0px));--unit:clamp(70px,
 #live15{font:400 18.5cqw/1 var(--body);letter-spacing:-.067em;margin:auto 5.3cqw}
 .code15 pre{margin:0 5.3cqw 4.7cqw;line-height:1.15}
 .code15 code{font:400 3.18cqw/1.24 PlexM,monospace}
-.eyeGuide{pointer-events:none;position:absolute;left:0;top:var(--eye,42.6%);width:100%;height:1px;background:repeating-linear-gradient(90deg,white 0 6px,transparent 6px 12px);box-shadow:0 1px 2px #1112;opacity:.38;transition:opacity .34s}
+.eyeGuide{pointer-events:none;position:absolute;left:0;top:var(--eye,50%);width:100%;height:1px;background:repeating-linear-gradient(90deg,white 0 6px,transparent 6px 12px);box-shadow:0 1px 2px #1112;opacity:.38;transition:opacity .34s}
 .eyeGuide:before,.eyeGuide:after{content:'';position:absolute;height:3px;width:3.3cqw;top:-1px;background:#fff}
 .eyeGuide:after{right:0}
 #gazeStage:has(input:is(:active,:focus-visible,:hover)) .eyeGuide{opacity:.94}
@@ -1013,6 +1013,44 @@ html:lang(ru) #invitationText{font-size:min(6.6cqw,7.15svh)}
  #process #roseStage{aspect-ratio:1.91}
 }
 
+
+/* Keep preview arrows monochrome on platforms with color emoji. */
+:is(.bp-credit,.ch-detail,.ch-panel>span,.fc-detail)::after{
+ content:'';display:inline-block;width:.87em;height:.87em;margin-left:.28em;vertical-align:-.05em;background:currentColor;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 17 17 3M5 3h12v12' fill='none' stroke='black' stroke-width='1.7'/%3E%3C/svg%3E") center/contain no-repeat
+}
+/* Touch navigation and gesture surfaces */
+#previewBack{display:none;position:absolute;left:0;top:50%;transform:translateY(-50%);align-items:center;gap:.45em;min-height:44px;color:var(--spot);font:400 clamp(15px,4.2vw,20px)/1.1 var(--body);letter-spacing:-.02em}
+#previewBack svg{height:1.04em;width:1.18em}
+#art.open.touched header h1{visibility:hidden}
+#art.open.touched #previewBack{display:flex}
+#roseStage #roseAngle,#roseStage .dragSurface{width:var(--diagram)}
+#code .is-aligned .sharedAction,#code .is-aligned #value15{color:var(--spot)}
+#code .is-aligned .gesture svg{display:none}
+#code .is-aligned .gesture::before{content:'';display:inline-block;width:.78em;height:.39em;border:solid currentColor;border-width:0 0 1.65px 1.65px;transform:translateY(-.1em) rotate(-45deg)}
+#roseReference{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#roseReference img{-webkit-user-drag:none;pointer-events:none}
+.stage15 .dragSurface{display:none;position:absolute;inset:0;z-index:5;cursor:ew-resize;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+@media(any-pointer:coarse){
+ .stage15 .dragSurface{display:block}
+ #gazeStage:has(.dragging) .eyeGuide{opacity:.94}
+ .stage15:has(.dragging) .seam15 svg{width:clamp(40px,7.6cqw,70px)}
+}
+#filmToggle{color:var(--spot);height:44px;width:44px;justify-content:center;flex:none;margin-left:-10px;margin-right:-7px}
+#filmToggle svg{width:21px;height:21px;fill:currentColor}
+#filmToggle:not(.playing) .pauseGlyph,#filmToggle.playing .playGlyph,#filmToggle[hidden]{display:none}
+#blender figcaption .altAction{gap:clamp(8px,1.3vw,24px)}
+#time15{white-space:nowrap;min-width:5ch}
+#blender .altAction.busy #scrubLabel svg,#blender .altAction.busy #time15{display:none}
+@media(max-width:600px){
+ #scrubLabel svg{display:none}
+ #blender .altAction{min-width:0}
+ #blender figcaption .altAction{gap:2.1vw}
+}
+@media(max-width:349px){
+ #blender .altAction:not(.busy) #time15{display:none}
+}
+
 </style><script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.ink='hold';
 </script>
@@ -1124,6 +1162,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body>
 <main><div id="art">
 <header>
+<button type="button" id="previewBack"><svg class="icon" aria-hidden="true" viewBox="0 0 24 20"><path d="M23 10H2M10.5 2L2 10l8.5 8"/></svg><span>Projects</span></button>
 <h1 aria-label="Anna Demeshko"><svg class="autograph" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 484 94" fill="none" stroke="currentColor" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round">
  <g transform="translate(-2,16) rotate(-2.3)">
   <path d="M6 69C14 54 46 20 62 8Q69 3 68 10C65 26 44 66 48 73"/>
@@ -1191,7 +1230,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <article class="film" id="film1" aria-label="Before Pixels preview" aria-hidden="true" inert>
  <a href="https://annademeshko.com/before-pixels/" target="_blank" rel="noopener" class="visit" tabindex="-1" aria-label="Open Before Pixels in a new tab">
  <div class="screen" aria-hidden="true"><div class="bp-scene" aria-hidden="true">
- <div class="bp-nav"><svg class="bp-mark" viewBox="0 0 13 13" aria-hidden="true" fill="currentColor"><path d="M6 0h1v1h-1Z"/><path d="M6 12h1v1h-1Z"/><path d="M2 1h1v1h-1ZM5 1h1v1h-1ZM6 1h1v1h-1ZM7 1h1v1h-1ZM10 1h1v1h-1Z"/><path d="M2 11h1v1h-1ZM5 11h1v1h-1ZM6 11h1v1h-1ZM7 11h1v1h-1ZM10 11h1v1h-1Z"/><path d="M1 2h1v1h-1ZM2 2h1v1h-1ZM3 2h1v1h-1ZM5 2h1v1h-1ZM7 2h1v1h-1ZM9 2h1v1h-1ZM10 2h1v1h-1ZM11 2h1v1h-1Z"/><path d="M1 10h1v1h-1ZM2 10h1v1h-1ZM3 10h1v1h-1ZM5 10h1v1h-1ZM7 10h1v1h-1ZM9 10h1v1h-1ZM10 10h1v1h-1ZM11 10h1v1h-1Z"/><path d="M2 3h1v1h-1ZM3 3h1v1h-1ZM4 3h1v1h-1ZM6 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM10 3h1v1h-1Z"/><path d="M2 9h1v1h-1ZM3 9h1v1h-1ZM4 9h1v1h-1ZM6 9h1v1h-1ZM8 9h1v1h-1ZM9 9h1v1h-1ZM10 9h1v1h-1Z"/><path d="M3 4h1v1h-1ZM5 4h1v1h-1ZM6 4h1v1h-1ZM7 4h1v1h-1ZM9 4h1v1h-1Z"/><path d="M3 8h1v1h-1ZM5 8h1v1h-1ZM6 8h1v1h-1ZM7 8h1v1h-1ZM9 8h1v1h-1Z"/><path d="M1 5h1v1h-1ZM2 5h1v1h-1ZM4 5h1v1h-1ZM5 5h1v1h-1ZM7 5h1v1h-1ZM8 5h1v1h-1ZM10 5h1v1h-1ZM11 5h1v1h-1Z"/><path d="M1 7h1v1h-1ZM2 7h1v1h-1ZM4 7h1v1h-1ZM5 7h1v1h-1ZM7 7h1v1h-1ZM8 7h1v1h-1ZM10 7h1v1h-1ZM11 7h1v1h-1Z"/><path d="M0 6h1v1h-1ZM1 6h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1ZM6 6h1v1h-1ZM8 6h1v1h-1ZM9 6h1v1h-1ZM11 6h1v1h-1ZM12 6h1v1h-1Z"/></svg>Digital exhibition <span class="bp-credit">By Anna Demeshko ↗</span><span class="bp-right">Sound off　 EN ˅　 Index</span><svg class="bp-menu" width="27" height="22" viewBox="0 0 27 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 4h6m3 0h18"/><path d="M0 11h18m3 0h6"/><path d="M0 18h6m3 0h18"/></svg></div>
+ <div class="bp-nav"><svg class="bp-mark" viewBox="0 0 13 13" aria-hidden="true" fill="currentColor"><path d="M6 0h1v1h-1Z"/><path d="M6 12h1v1h-1Z"/><path d="M2 1h1v1h-1ZM5 1h1v1h-1ZM6 1h1v1h-1ZM7 1h1v1h-1ZM10 1h1v1h-1Z"/><path d="M2 11h1v1h-1ZM5 11h1v1h-1ZM6 11h1v1h-1ZM7 11h1v1h-1ZM10 11h1v1h-1Z"/><path d="M1 2h1v1h-1ZM2 2h1v1h-1ZM3 2h1v1h-1ZM5 2h1v1h-1ZM7 2h1v1h-1ZM9 2h1v1h-1ZM10 2h1v1h-1ZM11 2h1v1h-1Z"/><path d="M1 10h1v1h-1ZM2 10h1v1h-1ZM3 10h1v1h-1ZM5 10h1v1h-1ZM7 10h1v1h-1ZM9 10h1v1h-1ZM10 10h1v1h-1ZM11 10h1v1h-1Z"/><path d="M2 3h1v1h-1ZM3 3h1v1h-1ZM4 3h1v1h-1ZM6 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM10 3h1v1h-1Z"/><path d="M2 9h1v1h-1ZM3 9h1v1h-1ZM4 9h1v1h-1ZM6 9h1v1h-1ZM8 9h1v1h-1ZM9 9h1v1h-1ZM10 9h1v1h-1Z"/><path d="M3 4h1v1h-1ZM5 4h1v1h-1ZM6 4h1v1h-1ZM7 4h1v1h-1ZM9 4h1v1h-1Z"/><path d="M3 8h1v1h-1ZM5 8h1v1h-1ZM6 8h1v1h-1ZM7 8h1v1h-1ZM9 8h1v1h-1Z"/><path d="M1 5h1v1h-1ZM2 5h1v1h-1ZM4 5h1v1h-1ZM5 5h1v1h-1ZM7 5h1v1h-1ZM8 5h1v1h-1ZM10 5h1v1h-1ZM11 5h1v1h-1Z"/><path d="M1 7h1v1h-1ZM2 7h1v1h-1ZM4 7h1v1h-1ZM5 7h1v1h-1ZM7 7h1v1h-1ZM8 7h1v1h-1ZM10 7h1v1h-1ZM11 7h1v1h-1Z"/><path d="M0 6h1v1h-1ZM1 6h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1ZM6 6h1v1h-1ZM8 6h1v1h-1ZM9 6h1v1h-1ZM11 6h1v1h-1ZM12 6h1v1h-1Z"/></svg>Digital exhibition <span class="bp-credit">By Anna Demeshko</span><span class="bp-right">Sound off　 EN ˅　 Index</span><svg class="bp-menu" width="27" height="22" viewBox="0 0 27 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 4h6m3 0h18"/><path d="M0 11h18m3 0h6"/><path d="M0 18h6m3 0h18"/></svg></div>
  <svg class="bp-title" viewBox="0 0 1000 145" preserveAspectRatio="none"><text x="-9" y="142" textLength="1015" lengthAdjust="spacingAndGlyphs" fill="currentColor">Before Pixels</text></svg>
  <div class="bp-loom"><canvas id="pieces"></canvas></div>
  <div class="bp-bottom"><div>How did a silk portrait end up<br>in a paper about computing?</div><div class="bp-enter">Enter<svg class="bp-spindle" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M24 3V43M6 25L24 43L42 25"/><path d="M17 3Q17 12 21 17T24 32M31 3Q31 12 27 17T24 32"/></svg></div></div>
@@ -1213,12 +1252,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <div class="ch-help"><svg viewBox="0 0 24 24"><path d="M1 21h22M4 21v-8l3-1.6M20 21v-8l-3-1.6M7 21V8l5-6 5 6v13M7 8h10M7 15Q7 11 12 9Q17 11 17 15M4 11Q5 9 7 9M20 11Q19 9 17 9"/></svg> About <span>EN</span></div>
   </div>
   <div class="ch-figure"><span>Fig. 1</span> Rose du transept nord <span>Chartres</span></div>
-  <div class="ch-detail">Drawing　　 Detail ↗</div>
+  <div class="ch-detail">Drawing　　 Detail</div>
   <div class="ch-panel">
    <svg viewBox="0 0 20 20"><path d="M6 3.5V16.5 M13 3.5V16.5" stroke-width="2.1"/></svg>
    <div class="ch-stage"><span>II　Tracery</span> <svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></div>
    <div class="ch-track"><div></div></div>
-   <time>00:13</time><span>View in 3D　↗</span>
+   <time>00:13</time><span>View in 3D</span>
   </div>
  </div>
 </div>
@@ -1297,7 +1336,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </div>
  <div class="fc-info">
   <div class="fc-year"></div>
-  <div class="fc-caption"><div class="fc-title"></div><div class="fc-detail">About the work ↗</div></div>
+  <div class="fc-caption"><div class="fc-title"></div><div class="fc-detail">About the work</div></div>
   <div class="fc-rail"><div class="fc-hand"></div><div class="fc-dates"><span>1000</span><span>1250</span><span>1500</span><span>1750</span><span>2026</span></div></div>
  </div>
 </div>
@@ -1412,12 +1451,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="verso" id="reel15" aria-hidden="true" inert>
        <img data-piece="nave" alt="">
        <video muted playsinline disablepictureinpicture preload="none" id="sequence15" aria-label="A silent excerpt from The Things We Never Said"></video>
-       <input id="scrub15" type="range" min="0" max="100" step=".1" value="45" aria-label="Scrub through the film">
+       <input id="scrub15" type="range" min="0" max="100" step=".1" value="0" aria-label="Scrub through the film">
       </div>
      </div>
      <figcaption>
       <div class="mainAction"><span class="gesture"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Mesh to render</span><span class="meshSize">2,880 quads</span></div>
-      <div class="altAction"><span id="scrubLabel" class="gesture"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Drag to scrub</span><output id="time15" for="scrub15">00:00</output></div>
+      <div class="altAction"><button type="button" id="filmToggle" aria-controls="sequence15" aria-label="Play film"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="playGlyph" d="M5 3.75 20 12 5 20.25Z"/><path class="pauseGlyph" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><span id="scrubLabel" class="gesture"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Drag to scrub</span><output id="time15" for="scrub15">00:00</output></div>
       <button class="turn15" aria-controls="reel15" aria-expanded="false" data-text="View film"><span>View film</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10H22M14 2l8 8-8 8"/></svg></button>
      </figcaption>
     </figure>
@@ -1435,15 +1474,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
       <div class="verso code15" id="math15" aria-hidden="true" inert>
        <div class="bibliography"><span>Target eye line</span><span>JavaScript</span></div>
-       <span id="live15" aria-hidden="true">42.6%</span>
+       <span id="live15" aria-hidden="true">50.0%</span>
        <pre><code>function eyeLine(t) {
   return mix(0.5, 0.426, t)
 }</code></pre>
       </div>
-      <input id="align15" type="range" min="0" max="100" step="1" value="100" aria-label="Adjust the crop towards a shared eye line">
+      <input id="align15" type="range" min="0" max="100" step="1" value="0" aria-label="Adjust the crop towards a shared eye line">
      </div>
      <figcaption>
-      <div class="sharedAction"><span class="gesture"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Drag to align</span><output id="value15" for="align15">42.6%</output></div>
+      <div class="sharedAction"><span class="gesture"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Drag to align</span><output id="value15" for="align15">50.0%</output></div>
       <button class="turn15" aria-controls="math15" aria-expanded="false" data-text="View code"><span>View code</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10H22M14 2l8 8-8 8"/></svg></button>
      </figcaption>
     </figure>
@@ -1552,6 +1591,9 @@ const artStrings={
  story:[null,"Люблю, когда мы с подругой в музее и вдруг одна из нас говорит другой |«Смотри!»| А там, на полях средневековой книги, крошечное лицо. Я делаю выставки, чтобы каждый мог рассмотреть такие детали вблизи, даже если до музея полмира.","Au musée, j’adore ce moment où l’on se tourne vers un ami pour lui dire |« Regarde ça ! »| C’est parfois un minuscule visage dans la marge d’un manuscrit médiéval. Je crée ces expositions pour que chacun puisse voir les œuvres d’aussi près, même à l’autre bout du monde.","Ich liebe diesen Moment im Museum, wenn du dich mit einem |„Schau mal!“| zu einer Freundin umdrehst. Vielleicht hast du am Rand einer mittelalterlichen Handschrift ein winziges Gesicht entdeckt. Ich gestalte diese Ausstellungen, damit alle der Kunst so nah kommen können, selbst am anderen Ende der Welt.","Me encanta ese momento en un museo en el que te vuelves hacia un amigo y le dices |«Mira esto»|. Quizá sea una carita en el margen de un libro medieval. Creo estas exposiciones para que cualquiera pueda acercarse así al arte, incluso desde el otro lado del mundo."],
  letter:[null,"Я люблю работать с музеями, студиями и всеми, кому есть что рассказать.","J’aimerais travailler avec des musées, des studios et tous ceux qui ont une histoire à raconter.","Ich würde gern mit Museen, Studios und allen zusammenarbeiten, die eine Geschichte zu erzählen haben.","Me encantaría colaborar con museos, estudios y cualquiera que tenga una historia que contar."],
  invite:[null,"Давайте сделаем выставку, |на которую можно попасть |из любой точки мира.","Créons une exposition |à visiter de partout |dans le monde.","Gestalten wir eine Ausstellung, |die man von überall aus |besuchen kann.","Hagamos una exposición |que se pueda visitar |desde cualquier lugar."],
+ projectsLink:["Projects","К проектам","Projets","Projekte","Proyectos"],
+ startClip:["Play film","Воспроизвести","Lire le film","Film abspielen","Reproducir"],
+ pauseClip:["Pause film","Пауза","Pause","Pause","Pausa"],
  backTop:["Back to the verse","К проектам","Retour aux projets","Zu den Projekten","Volver a los proyectos"],
  copyMail:["Copy email address","Скопировать почту","Copier l’adresse e-mail","E-Mail-Adresse kopieren","Copiar el correo electrónico"],
  closeMail:["Close contact details","Закрыть контакты","Fermer les coordonnées","Kontaktdaten schließen","Cerrar los datos de contacto"],
@@ -1599,6 +1641,7 @@ const artStrings={
  still:["Still from the film","Кадр из фильма","Image du film","Filmbild","Fotograma"],
  film:["View film","Смотреть","Voir le film","Zum Film","Ver vídeo"],
  code:["View code","Код","Voir le code","Zum Code","Ver código"],
+ aligned:["Aligned","Совмещено","Alignés","Ausgerichtet","Alineados"],
  align:["Drag to align","Совместить","Aligner","Ausrichten","Alinear"],
  line:["Target eye line","Линия глаз","Ligne des yeux","Augenlinie","Línea de los ojos"],
  back:["Back to study","Назад","Retour","Zurück","Volver"],
@@ -2912,6 +2955,11 @@ function show(i,method=''){
  
  $('announce').textContent=opening&&method!=='mouse'?tags[i]+'. '+trArt(mode==='key'?'keys':'tap'):'';
 }
+$('previewBack').addEventListener('click',e=>{
+ const was=chosen;
+ closePreview();
+ if(!e.detail&&was>=0)buttons[was].focus({preventScroll:true})
+});
 function closePreview(){
  cancelIntent();
  if(chosen>=0)show(-1);
@@ -2954,7 +3002,7 @@ document.addEventListener('pointerdown',e=>{
  inputType=e.pointerType;cancelIntent();quiet=false;
  if(inputType==='touch'||inputType==='pen')lastTouch=performance.now();
  if(chosen>=0&&mode==='tap'&&!e.target.closest('button,a')){closePreview();return}
- if(chosen>=0&&!e.target.closest('.poem button,#player'))closePreview()
+ if(chosen>=0&&!e.target.closest('.poem button,#player,#previewBack'))closePreview()
 },true);
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.metaKey||e.ctrlKey)return;
@@ -2964,7 +3012,7 @@ document.addEventListener('keydown',e=>{
  if(n<0||!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;
  e.preventDefault();buttons[(n+(['ArrowDown','ArrowRight'].includes(e.key)?1:3))%4].focus({preventScroll:true})
 });
-document.addEventListener('focusin',e=>{if(chosen>=0&&!e.target.closest('.poem button,#player'))closePreview()});
+document.addEventListener('focusin',e=>{if(chosen>=0&&!e.target.closest('.poem button,#player,#previewBack'))closePreview()});
 deck.addEventListener('pointerdown',e=>{
  if(e.pointerType==='mouse'||!e.isPrimary||chosen<0)return;
  touchDrag={id:e.pointerId,x:e.clientX,y:e.clientY,i:chosen};ignoreClick=0
@@ -3191,7 +3239,9 @@ async function weavePrint(source,macro){
   }
  }
  const cloth=textileCanvas(cols*scale,rows*scale),g=cloth.getContext('2d',{alpha:false});
- const pixels=g.createImageData(cloth.width,cloth.height),dst=pixels.data;
+ // Upload one short strip at a time instead of retaining a second full canvas.
+ const stripRows=8;
+ const pixels=g.createImageData(cloth.width,stripRows*scale),dst=pixels.data;
  const profile=macro?[.68,.98,1.09,.98,1.02,.82]:[.86,1.06,.94];
  const curl=macro?[.31,.085,0,0,.06,.33]:[.24,0,.21];
  const warp=Float32Array.from({length:cloth.width},()=>.957+random()*.085);
@@ -3211,14 +3261,14 @@ async function weavePrint(source,macro){
    const shade=clamp((raw[4*k+1]-35)/152);
    for(let j=0;j<scale;j++){
     const py=y*scale+j;
-    let at=(py*step+x*scale)*4;
+    let at=((py-begin*scale)*step+x*scale)*4;
     for(let i=0;i<scale;i++){
      const px=x*scale+i,across=white?i:j,along=white?j:i;
      const ends=along<scale/2?before:after;
      const rolling=ends?1-curl[along]:1;
      const fiber=white?warp[px]:weft[py];
      const gloss=macro?(level[detail[4*((py>>1)*scanWidth+(px>>1))+1]]-shade):0;
-     const l=profile[across]*rolling*fiber+noise[(at>>2)&32767];
+     const l=profile[across]*rolling*fiber+noise[(py*step+px)&32767];
      const glint=(white?4:14)*light[across]*rolling;
      const tone=gloss*82;
      dst[at++]=(r+tone)*l+glint;dst[at++]=(green+tone*.91)*l+glint;dst[at++]=(b+tone*.32)*l+glint;dst[at++]=255
@@ -3228,15 +3278,16 @@ async function weavePrint(source,macro){
  }
  }
  let limit=performance.now()+9;
- for(let y=0;y<rows;y+=8){
-  paintRows(y,Math.min(rows,y+8));
+ for(let y=0;y<rows;y+=stripRows){
+  const count=Math.min(stripRows,rows-y);
+  paintRows(y,y+count);
+  g.putImageData(pixels,0,y*scale,0,0,step,count*scale);
   if(performance.now()>limit){
    if(globalThis.scheduler?.yield)await scheduler.yield();
    else await new Promise(resolve=>setTimeout(resolve,0));
    limit=performance.now()+8
   }
  }
- g.putImageData(pixels,0,0);
  return cloth
 }
 ;(()=>{
@@ -3322,7 +3373,9 @@ function prepareStudy(i){
 }
 function nearStudy(){
  closeBy=true;
- prepareStudy(0);prepareStudy(1);queuePaint()
+ prepareStudy(0);
+ if(!matchMedia('(any-pointer:coarse)').matches)prepareStudy(1);
+ queuePaint()
 }
 function canvasPage(canvas,draw,f){
  const cw=canvas.clientWidth,ch=canvas.clientHeight;
@@ -3366,21 +3419,84 @@ function window15(g,w,h,isSilk){
  }
  if(blend>0){g.globalAlpha=blend;print(detail,fine);g.globalAlpha=1}
 }
-function seekFilm(){
- if(!Number.isFinite(film.duration)||!film.duration)return;
- const t=.04+(film.duration-.12)*seek.valueAsNumber/100;
- const stamp=n=>String(Math.floor(n)).padStart(2,'0');
- $('time15').textContent=stamp(t)+' s '+stamp(t%1*24)+' f';
- seek.setAttribute('aria-valuetext',artDecimal(t.toFixed(1))+' '+trArt('seconds'));
- if(!film.seeking&&Math.abs(film.currentTime-t)>.021)film.currentTime=t
+// The clip only runs while its study is open. Seeking by hand freezes
+// the current frame and the transport can resume it from that position.
+const transport=$('filmToggle'),reel=$('reel15'),timer=$('time15');
+let frameRequest=0,manualSeek=false;
+function refreshTransport(){
+ const failed=!!film.error,loading=!!film.getAttribute('src')&&!film.classList.contains('frameReady')&&!failed;
+ transport.hidden=failed;
+ transport.classList.toggle('playing',!film.paused);
+ transport.setAttribute('aria-label',trArt(film.paused?'startClip':'pauseClip'));
+ timer.hidden=failed;
+ $('scrubLabel').parentElement.classList.toggle('busy',loading||failed);
+ $('scrubLabel').lastChild.textContent=' '+trArt(failed?'still':loading?'loading':'scrub')
 }
-film.addEventListener('loadedmetadata',seekFilm);
-film.addEventListener('loadeddata',()=>film.classList.add('frameReady'));
+function timeAt(t){
+ const stamp=n=>String(Math.floor(n)).padStart(2,'0');
+ const clock=stamp(t)+' s '+stamp(t%1*24)+' f';
+ if(timer.textContent===clock)return;
+ timer.textContent=clock;
+ seek.setAttribute('aria-valuetext',artDecimal(t.toFixed(1))+' '+trArt('seconds'))
+}
+function filmTick(){
+ frameRequest=0;
+ if(!film.paused&&film.duration){
+  const progress=clamp(film.currentTime/film.duration);
+  seek.valueAsNumber=progress*100;
+  reel.style.setProperty('--amount',seek.value+'%');
+  timeAt(film.currentTime);
+  frameRequest=requestAnimationFrame(filmTick)
+ }
+}
+function stopClip(){
+ film.pause();cancelAnimationFrame(frameRequest);frameRequest=0;
+ refreshTransport()
+}
+function runClip(){
+ manualSeek=false;
+ if(film.ended||film.duration-film.currentTime<.06)film.currentTime=0;
+ film.play().catch(refreshTransport)
+}
+function showClip(){
+ film.muted=true;
+ if(!film.getAttribute('src')){
+  film.preload='auto';film.src=view('.ls-scene').getAttribute('src')
+ }
+ if(!calm())runClip();
+ refreshTransport()
+}
+function seekFilm(){
+ if(!manualSeek||!Number.isFinite(film.duration)||!film.duration||film.seeking)return;
+ const t=Math.min(film.duration-.04,film.duration*seek.valueAsNumber/100);
+ timeAt(t);
+ manualSeek=false;
+ if(Math.abs(film.currentTime-t)>.021)film.currentTime=t
+}
+transport.addEventListener('click',()=>film.paused?runClip():stopClip());
+film.addEventListener('play',refreshTransport);
+film.addEventListener('playing',()=>{
+ refreshTransport();cancelAnimationFrame(frameRequest);filmTick()
+});
+film.addEventListener('pause',refreshTransport);
+film.addEventListener('ended',()=>{
+ seek.value=100;reel.style.setProperty('--amount','100%');
+ timeAt(film.duration);refreshTransport()
+});
+film.addEventListener('loadedmetadata',()=>{if(manualSeek)seekFilm();else timeAt(film.currentTime)});
+function readyClip(){film.classList.add('frameReady');refreshTransport()}
+film.addEventListener('loadeddata',readyClip);
+film.addEventListener('canplay',readyClip);
 film.addEventListener('seeked',seekFilm);
 film.addEventListener('error',()=>{
- film.classList.remove('frameReady');seek.disabled=true;seek.hidden=true;
- $('time15').hidden=true;$('scrubLabel').textContent=trArt('still')
+ film.classList.remove('frameReady');seek.disabled=true;seek.hidden=true;refreshTransport()
 });
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopClip()});
+if('IntersectionObserver' in window)new IntersectionObserver(items=>{
+ if(!items[0].isIntersecting&&!film.paused)stopClip()
+}).observe(reel);
+reduce.addEventListener('change',()=>{if(calm())stopClip()});
+
 // Same compass radii and 30° repeat as the Chartres film. Only the
 // blue drawing turns. The reference images retain their original registration.
 const roseAngle=$('roseAngle'),roseCanvas=$('roseDraft');
@@ -3466,22 +3582,68 @@ function rotateDrawing(){
 }
 roseAngle.addEventListener('input',queuePaint);
 roseAngle.addEventListener('change',queuePaint);
+
+// Preserve native range controls for keyboard and assistive technology.
+// On a touch screen, wait for the direction before committing a value.
+function touchRange(input){
+ const pad=document.createElement('span');
+ pad.className='dragSurface';pad.setAttribute('aria-hidden','true');
+ input.after(pad);
+ let start=null;
+ function move(x,commit=false){
+  const r=pad.getBoundingClientRect(),lo=Number(input.min),hi=Number(input.max);
+  const fraction=clamp((x-r.left)/r.width);
+  const edge=input===align&&r.right-x<=Math.min(30,r.width*.07);
+  const before=input.value;
+  input.valueAsNumber=edge?hi:lo+(hi-lo)*fraction;
+  if(before!==input.value)input.dispatchEvent(new Event('input',{bubbles:true}));
+  if(commit)input.dispatchEvent(new Event('change',{bubbles:true}))
+ }
+ pad.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||input.disabled)return;
+  start={id:e.pointerId,x:e.clientX,y:e.clientY,horizontal:false};
+  pad.setPointerCapture(e.pointerId)
+ });
+ pad.addEventListener('pointermove',e=>{
+  if(!start||start.id!==e.pointerId)return;
+  if(!start.horizontal){
+   const dx=Math.abs(e.clientX-start.x),dy=Math.abs(e.clientY-start.y);
+   if(Math.max(dx,dy)<7)return;
+   if(dy>=dx){start=null;return}
+   start.horizontal=true;
+   pad.classList.add('dragging')
+  }
+  move(e.clientX)
+ });
+ function clear(){start=null;pad.classList.remove('dragging')}
+ pad.addEventListener('pointerup',e=>{
+  if(!start||start.id!==e.pointerId)return;
+  if(start.horizontal||Math.abs(e.clientY-start.y)<7)move(e.clientX,true);
+  clear()
+ });
+ pad.addEventListener('lostpointercapture',clear);
+ pad.addEventListener('pointercancel',clear)
+}
+for(const input of [weave,mesh,seek,align,roseAngle])touchRange(input);
+$('roseReference').addEventListener('click',()=>pairs[3].click());
+
 function picture(){
  flight=0;
  if(active===3)rotateDrawing();
  if(active===0&&closeBy&&(bitmaps['bp-jacquard'].naturalWidth||studyFrames[0].silk)){
   canvasPage($('scan15'),window15,false);canvasPage($('weave15'),window15,true)
  }
- if(active===1&&pairs[1].getAttribute('aria-expanded')==='true'){
-  if(!film.hasAttribute('src')){film.preload='auto';film.src=view('.ls-scene').getAttribute('src')}
-  seekFilm()
- }
+ if(active===1&&manualSeek&&pairs[1].getAttribute('aria-expanded')==='true')seekFilm();
  if(active===2&&painted){
   const t=align.valueAsNumber/100,v=(eyeLine(t)*100).toFixed(1)+'%';
   canvasPage($('faces15'),paintedPosters,t);
   layers[2].style.setProperty('--eye',v);
   $('live15').textContent=$('value15').textContent=artDecimal(v);
-  align.setAttribute('aria-valuetext',trArt('line')+' '+artDecimal(v)+' '+trArt('fromTop'))
+  const matched=t===1,frame=layers[2].closest('figure');
+  frame.classList.toggle('is-aligned',matched);
+  const label=frame.querySelector('.gesture').lastChild,action=' '+trArt(matched?'aligned':'align');
+  if(label.nodeValue!==action)label.nodeValue=action;
+  align.setAttribute('aria-valuetext',(matched?trArt('aligned')+', ':'')+trArt('line')+' '+artDecimal(v)+' '+trArt('fromTop'))
  }
 }
 function queuePaint(){if(!flight)flight=requestAnimationFrame(picture)}
@@ -3491,12 +3653,17 @@ function track(s){
   s.closest('.stage15').style.setProperty('--cut',cut);
   s.setAttribute('aria-valuetext',cut+' '+trArt(s===weave?'original':'net')+', '+(100-s.valueAsNumber)+'% '+trArt(s===weave?'digital':'render'))
  }else{
-  s.closest('.stage15').style.setProperty('--amount',cut);
+  if(s===seek)reel.style.setProperty('--amount',cut);
+   else s.closest('.stage15').style.setProperty('--amount',cut);
   queuePaint()
  }
 }
 for(const s of [weave,mesh,seek,align]){
- track(s);s.addEventListener('input',()=>track(s));s.addEventListener('change',()=>track(s))
+ function adjust(){
+  if(s===seek){if(!film.paused)stopClip();manualSeek=true}
+  track(s)
+ }
+ track(s);s.addEventListener('input',adjust);s.addEventListener('change',adjust)
 }
 function changeZoom(){
  const target=Number(zoom.getAttribute('aria-pressed')!=='true');
@@ -3513,6 +3680,7 @@ function changeZoom(){
  }
  lensMotion=requestAnimationFrame(frame)
 }
+zoom.addEventListener('pointerdown',()=>prepareStudy(1),{once:true,passive:true});
 zoom.addEventListener('click',requestZoom);
 function flip(i,expanded){
  const button=pairs[i],stage=layers[i],outer=stage.closest('figure');
@@ -3523,7 +3691,7 @@ function flip(i,expanded){
  });
  button.setAttribute('aria-expanded',String(expanded));
  button.firstElementChild.textContent=expanded?trArt(i===3?'showGlass':'back'):button.dataset.text;
- if(i===1&&expanded)queuePaint()
+ if(i===1){if(expanded)showClip();else stopClip()}
 }
 pairs.forEach((b,i)=>b.addEventListener('click',e=>{
  const open=b.getAttribute('aria-expanded')!=='true';
@@ -3573,6 +3741,7 @@ const entries=panes.map((pane,i)=>{
  return btn
 });
 function indexState(open){
+ if(open)stopClip();
  toggle.setAttribute('aria-expanded',String(open));
  toggle.firstElementChild.textContent=open?trArt('closeIndex'):trArt('index');
  book.classList.toggle('indexing',open);
@@ -3605,6 +3774,7 @@ function selectTab(i){
 }
 function changePage(i){
  if(!tabs[i]||i===active)return;
+ if(active===1)stopClip();
  active=i;
  selectTab(i);
  if(location.hash==='#chartres-note'&&panes[i].id!=='chartres-note'){
@@ -3666,7 +3836,7 @@ window.addEventListener('studio-language',()=>{
  const retry=artStrings.tryAgain.includes(zoom.getAttribute('aria-label'));
  zoom.setAttribute('aria-label',trArt(busy?'cancelLoad':on?'zoomOut':retry?'tryAgain':'zoomIn'));
  zoom.querySelector('span').textContent=trArt(busy?'loading':on?'reset':retry?'retry':'zoom');
- track(weave);track(mesh);queuePaint()
+ track(weave);track(mesh);refreshTransport();queuePaint()
 });
 })();
 
@@ -3862,6 +4032,7 @@ function drawScript(el,word){
   one('.top').setAttribute('aria-label',index?trArt('backTop'):'Back to the projects');
   one('.colophon').setAttribute('aria-label',index===1?'Портфолио':index===4?'Portafolio':'Portfolio');
   first('.about-anchor span',trArt('about'));first('.process-anchor span',trArt('notes'));
+  first('#previewBack span',trArt('projectsLink'));
   first('.top',trArt('backTop')+' ');first('.letter',trArt('letter'));
   const invite=trArt('invite')?.split('|');
   first('#invitationText',invite?.[0]);
@@ -3881,7 +4052,7 @@ function drawScript(el,word){
   // Small project previews share the language of the portfolio.
   const bp=one('.bp-nav');
   put(bp.querySelector('svg').nextSibling,trArt('exhibition')+' ');
-  first('.bp-credit',index?'Anna Demeshko ↗':null);
+  first('.bp-credit',index?'Anna Demeshko':null);
   first('.bp-right',trArt('sound')+'　 '+code.toUpperCase()+' ˅　 '+trArt('directory'));
   first('.bp-bottom>div',artParts('silk')[0]);last('.bp-bottom>div',artParts('silk')[1]);
   first('.bp-enter',trArt('enter'));first('.ls-enter',trArt('enter')+' ');last('.ls-audio',trArt('sound'));
@@ -3891,10 +4062,10 @@ function drawScript(el,word){
   put(one('.ch-help span').previousSibling,' '+trArt('about')+' ');first('.ch-help span',code.toUpperCase());
   first('.ch-figure span',index===1?'Рис. 1':index===3?'Abb. 1':'Fig. 1');
   put(one('.ch-figure').childNodes[1],' '+trArt('rose')+' ');
-  first('.ch-detail',drawing+'　　 '+trArt('detail')+' ↗');first('.ch-panel>span',trArt('view3d')+'　↗');
+  first('.ch-detail',drawing+'　　 '+trArt('detail'));first('.ch-panel>span',trArt('view3d'));
   first('.ch-stage span','II　'+artParts('stages')[0]);
   many('.fc-question>*').forEach((el,i)=>put(el.firstChild,artParts('question')[i]));
-  first('.fc-skip',trArt('skip')+' ');first('.fc-about',trArt('about'));first('.fc-detail',trArt('work')+' ↗');
+  first('.fc-skip',trArt('skip')+' ');first('.fc-about',trArt('about'));first('.fc-detail',trArt('work'));
   // Keep the live studies and their current position while changing copy.
   const entries=many('#indexNotes .entry');
   ['research','blender','code','chartres-note'].forEach((id,i)=>{
@@ -3922,7 +4093,7 @@ function drawScript(el,word){
   first('#research .altAction',trArt('sourceCount'));
   last('#blender .mainAction .gesture',' '+trArt('mesh'));first('.meshSize',trArt('quads'));
   last('#scrubLabel',$('scrub15').disabled?trArt('still'):' '+trArt('scrub'));
-  last('#code .gesture',' '+trArt('align'));first('#math15 .bibliography span',trArt('line'));
+  last('#code .gesture',' '+trArt($('align15').valueAsNumber===100?'aligned':'align'));first('#math15 .bibliography span',trArt('line'));
   last('#chartres-note .gesture',' '+trArt('rotateRose'));
   $('roseAngle').setAttribute('aria-label',trArt('roseRotate'));
   $('roseDraft').setAttribute('aria-label',trArt('roseDiagram'));
