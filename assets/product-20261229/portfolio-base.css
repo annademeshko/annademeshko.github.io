@@ -415,12 +415,12 @@ h2,.sectioncopy h2,.next h2{font-size:var(--medium);line-height:1.2;letter-spaci
 .shot{transition:transform .68s var(--travel)}
 .tile:is(.copilot,.track) .shot{border-radius:1.7cqw;box-shadow:0 1.3cqw 5cqw #28304a24,0 .3cqw .8cqw #28304a10}
 .copilot .cut0{top:22%;left:39%;width:54%;z-index:1}
-.copilot .cut0 img{width:237.4%;margin-left:-135.1%;margin-top:-10.2%}
+
 .copilot .cut1{width:113%;left:7%;top:10%;max-width:74%}
-.copilot .cut1 img{width:152.703%}
+
 .track .cut0{width:98%;left:18%;top:10%}
 .track .cut1{left:7%;top:30%;width:51%;aspect-ratio:1.269}
-.track .cut1 img{width:381%;margin-left:-68.25%;margin-top:-90%}
+
 .tile:is(.remate,.elsewhere) .shot{filter:drop-shadow(0 1.4cqw 1.7cqw #171e3830)}
 .tile.remate .shot{width:25.5%;top:50%;translate:0 -50%}
 .tile.remate .cut0{left:7%}
@@ -597,7 +597,7 @@ h2,.sectioncopy h2,.next h2{font-size:var(--medium);line-height:1.2;letter-spaci
 .studio .tile,.theatre,.study .leadart>.art,.phoneMat,.kitMat{background:var(--ink);border-radius:8px;isolation:isolate;overflow:hidden}
 .studio .tile{aspect-ratio:3/2}
 .tile.copilot .cut1{max-width:70%;left:8%;top:12%;border-radius:1.55cqw}
-.tile.copilot .cut1 img{width:163%}
+
 .tile.copilot .cut0{width:52%;left:40%;top:23%}
 .tile.track .cut0{top:12%;left:18%}
 .tile.track .cut1{left:8%;top:31%}
@@ -927,10 +927,10 @@ details[open] summary:after{content:'−'}
 .studio .tile.copilot{aspect-ratio:1.75}
 .studio .tile.track{aspect-ratio:1.68}
 .studio .tile.copilot .cut1{inset:0 auto auto 0;width:88%;max-width:none;aspect-ratio:1536/864}
-.studio .tile.copilot .cut1 img{width:100%}
+
 .studio .tile.copilot .cut0{inset:auto 0 0 auto;width:46%;aspect-ratio:1.01}
 .studio .tile.track .cut0{inset:0 0 auto auto;width:84%;aspect-ratio:1440/942}
-.studio .tile.track .cut1{inset:auto auto 0 0;width:45%}
+.studio .tile.track .cut1{inset:auto auto 0 0;width:45%;aspect-ratio:378/298}
 .studio .tile:is(.copilot,.track) .shot{box-shadow:0 .6cqw 2.2cqw #1426480f,0 .15cqw .4cqw #14264807}
 .studio .tile.copilot .cut0,.studio .tile.track .cut1{box-shadow:0 1.1cqw 3.8cqw #14264822,0 .22cqw .7cqw #1426480c}
 .studio .tile:is(.remate,.amaurel,.elsewhere){aspect-ratio:1.475}
@@ -1208,7 +1208,7 @@ html[data-theme=dark] .markChoice button[aria-pressed=true]{background:#98afff1e
 .helloY .reach{margin-top:15px}
 .studio .helloY{padding-block:clamp(72px,10.6vh,139px) clamp(82px,12.4vh,171px)}
 .studio .tile.copilot .cut0{aspect-ratio:606/484;width:48.6%}
-.studio .tile.copilot .cut0 img{width:237.62376%;margin-left:-135.31353%;margin-top:-66.34%}
+.studio .tile:is(.copilot,.track) .shot img{width:100%;height:100%;object-fit:cover}
 .studio .tile.track .cut0{width:87%}
 .summary .credit{line-height:1.42;gap:1px 0}
 .summary .credit .delivery{display:block;flex:0 0 100%}

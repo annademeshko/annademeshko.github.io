@@ -61,7 +61,23 @@ elsewhere:`<div class="proof">
 
 const projects=[["copilot","Очередь отчётов остаётся на экране, пока аналитик сверяет выводы ИИ с кодом и историей решений.","Единственный дизайнер продукта","AppSec Solutions · 2025"],["track","Я изменила поведение графика. Теперь инженер может найти ответственную команду и отправить ей отфильтрованный список проблем.","Продуктовый дизайнер","AppSec Solutions · 2026"],["remate","Я спроектировала бронирование места и оплату для тех, кто ищет компанию для игры в падел.","Старший продуктовый дизайнер","Контракт · iOS"],["amaurel","Я придумала и разработала дневник в Telegram, где можно записать сразу несколько чувств и оценить каждое отдельно.","Дизайн и разработка","Telegram Mini App"],["elsewhere","Я придумала, как сравнить две квартиры по аренде и залогу, если из-за задержки перевода переезд может сорваться.","Продуктовый дизайнер","Свой проект · iOS"]];
 const forward='<svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><path d="M2 16h26.5m-11-11 11 11-11 11"/></svg>';
-function crop(name,slot){return '<span class="'+slot+'">'+img(name)+'</span>'}
+// Homepage only. The floating details are separate renders at their own pixel densities.
+const homePreviews={
+ 'inspection':['co-code',606,484,[576,772,1200],'(min-width: 1400px) 386px, (min-width: 1200px) calc(29.179vw - 23.343px), (min-width: 810px) calc(48.6vw - 38.88px), calc(48.6vw - 19.44px)'],
+ 'copilot-light':['co-list',1536,864,[1056,1396,2112],'(min-width: 1400px) 698px, (min-width: 1200px) calc(52.834vw - 42.267px), (min-width: 810px) calc(88vw - 70.4px), calc(88vw - 35.2px)'],
+ 'selection':['tr-list',1440,942,[1056,1380,2112],'(min-width: 1400px) 690px, (min-width: 1200px) calc(52.234vw - 41.787px), (min-width: 810px) calc(87vw - 69.6px), calc(87vw - 34.8px)'],
+ 'track-light':['tr-chart',378,298,[576,714,1200],'(min-width: 1400px) 357px, (min-width: 1200px) calc(27.018vw - 21.614px), (min-width: 810px) calc(45vw - 36px), calc(45vw - 18px)']
+};
+function homeImage(name){
+ const preview=homePreviews[name];
+ if(!preview)return img(name);
+ const [key,w,h,widths,sizes]=preview;
+ const url=width=>'/assets/product-20261229/home/'+key+'-'+width+'.webp';
+ const srcset=widths.map(width=>url(width)+' '+width+'w').join(', ');
+ const loading=key.startsWith('tr-')?'lazy':'eager';
+ return `<img data-asset="${name}" alt="" draggable="false" width="${w}" height="${h}" loading="${loading}" decoding="async" sizes="${sizes}" srcset="${srcset}" src="${url(widths[1])}">`;
+}
+function crop(name,slot){return '<span class="'+slot+'">'+homeImage(name)+'</span>'}
 Object.assign(media,{inspection:stills.detailsDark,selection:stills.drillLight});
 function tile(id){
  let frames={copilot:['inspection','copilot-light'],track:['selection','track-light'],remate:['r1','r2','r3'],amaurel:['aa1','aa2','aa3'],elsewhere:['e0','e1','e2'],concepts:['x2','x9','x6']}[id];
