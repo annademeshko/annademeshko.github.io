@@ -233,7 +233,7 @@ a:focus-visible,button:focus-visible,.rose:focus-within{outline:2px solid var(--
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 a,button{transition:color .27s}
 .icon{display:inline-block;width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:square;transition:transform .38s var(--ease)}
-#art{position:relative;width:100%;margin:auto;height:100vh;height:100svh;min-height:530px;isolation:isolate;overflow:hidden;container-type:size}
+#art{position:relative;width:100%;margin:auto;height:100vh;height:100svh;min-height:315px;isolation:isolate;overflow:hidden;container-type:size}
 header{position:absolute;display:flex;align-items:center;justify-content:space-between;font-size:clamp(16px,min(1.295cqw,2.1cqh),30px);line-height:1.18;letter-spacing:-.012em;z-index:3;left:var(--side);right:var(--side);top:max(3.35cqh,env(safe-area-inset-top))}
 h1{line-height:1;white-space:nowrap;width:clamp(192px,min(18.9cqw,34cqh),435px);color:var(--spot)}
 .autograph,.hand{width:100%;height:auto;overflow:visible}
@@ -245,7 +245,7 @@ nav a,.contact-link,.profiles a,.top,.study button{display:inline-flex;align-ite
 .poem button{transition:color .32s ease;will-change:auto}
 .poem button.current,.poem button:focus-visible{color:var(--spot)}
 .line .blue{mix-blend-mode:multiply}
-.shelf{position:absolute;left:0;right:0;bottom:0;display:grid;place-items:center}
+.shelf{position:absolute;inset:0;pointer-events:none}
 .colophon{position:absolute;inset:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(17px,3cqh,40px);opacity:1;transition:opacity .28s .12s}
 .bio{display:flex;align-items:center;gap:.93em;font-size:clamp(17px,min(1.54cqw,2.74cqh),32px);line-height:1.22;letter-spacing:-.015em}
 .bio img{width:3.11em;aspect-ratio:1;object-fit:cover}
@@ -332,7 +332,6 @@ footer .hand{width:89%}
  header h1{width:min(30cqw,44cqh)}
  .contact-link .hand{width:min(16.75cqw,24.5cqh)}
  nav{display:none}
- #art .shelf{right:2.4%;left:56.9%;top:20%;bottom:0}
  #art .bio{max-width:90%;font-size:clamp(13px,1.88vw,16px);gap:.66em}
  #art .bio br{display:none}
  #art .bio img{width:2.84em}
@@ -382,7 +381,7 @@ html[data-ink="hold"] .autograph > g > path{animation-play-state:paused!importan
 html{overflow-x:clip}
 html,body,#art{overflow-anchor:none}
 /* One portrait connects the index with the author. */
-nav.colophon{--unit:min(8.7cqw,calc(var(--room)*.322),160px);display:grid;left:50%;right:auto;transform:translateX(-50%);grid-template-columns:1fr auto 1fr;width:max-content;max-width:96%;gap:min(2.4cqw,48px);font-size:clamp(16px,min(1.48cqw,2.4cqh),30px);letter-spacing:-.02em;line-height:1;align-items:center}
+nav.colophon{bottom:max(20px,env(safe-area-inset-bottom,0px));--unit:clamp(70px,min(8.7cqw,10.65cqh),160px);display:grid;left:50%;right:auto;transform:translateX(-50%);grid-template-columns:1fr auto 1fr;width:max-content;max-width:96%;gap:min(2.4cqw,48px);font-size:clamp(16px,min(1.48cqw,2.4cqh),30px);letter-spacing:-.02em;line-height:1;align-items:center}
 .about-anchor{justify-self:end}
 .process-anchor{justify-self:start}
 .colophon .icon{width:1em;height:1em;stroke-width:1.55}
@@ -399,12 +398,11 @@ nav.colophon{--unit:min(8.7cqw,calc(var(--room)*.322),160px);display:grid;left:5
 .portrait.moving #framing img{transition:none}
 @media (hover:hover) and (pointer:fine){.colophon a:hover .icon{transform:translateY(.16em)}}
 @media(max-width:980px){
- nav.colophon{--unit:min(18.7vw,calc(var(--room)*.335),122px);gap:min(5.2vw,36px);font-size:clamp(15px,4.2vw,19px)}
+ nav.colophon{--unit:min(18.7vw,122px);gap:min(5.2vw,36px);font-size:clamp(15px,4.2vw,19px)}
  .colophon .icon{width:.94em;height:.94em}
 }
 @media(max-height:520px) and (min-aspect-ratio:6/5){
- nav.colophon{--unit:min(15cqw,calc(var(--room)*.46));grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:.32em 1.35em;font-size:clamp(14px,1.9vw,18px)}
- .mini{grid-column:1/3;grid-row:1;justify-self:center}
+ nav.colophon{--unit:clamp(67px,18.3cqh,84px);gap:min(3cqw,24px);font-size:clamp(14px,1.9vw,18px)}
 }
 .below{--copy:clamp(17px,1.53vw,30px);--body:Absans,Apfel,Arial,sans-serif;max-width:2300px;margin:auto}
 .written{line-height:0;color:var(--spot);font-size:0}
@@ -462,7 +460,6 @@ nav.colophon{--unit:min(8.7cqw,calc(var(--room)*.322),160px);display:grid;left:5
 #art .poem button .sample{transition:opacity .15s}
 #art.open .poem .current .sample{opacity:0;transition:none}
 
-#art .shelf{pointer-events:none}
 #art .colophon,#art.open.keep .colophon{opacity:1;pointer-events:auto}
 #art .poem button{transition:color .25s ease,opacity .28s ease}
 #art .poem button.current{color:var(--spot)}
@@ -870,9 +867,19 @@ html:has(#workDirectory[open]){overflow:hidden}
 /* The invitation sits on the same blue as links elsewhere on the page. */
 #invitation :is(a,button),#invitation :is(a,button):is(:hover,:active,:focus-visible){color:#fff}
 #languages{margin-left:auto;margin-right:clamp(20px,2.4cqw,65px);position:relative;flex:none;color:var(--spot);font:400 clamp(16px,1.34cqw,26px)/1.15 Absans,Arial,sans-serif;letter-spacing:-.02em}
-#chooseLanguage{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:.31em}
-#chooseLanguage svg{width:.81em;height:.81em;transition:transform .23s var(--ease)}
-#chooseLanguage[aria-expanded=true] svg{transform:rotate(180deg)}
+/* Align the ink, including the optical centre of the handwritten Contact. */
+header .contact-link .hand{transform:translateY(-6%)}
+:is(html:lang(en),html:lang(fr)) header .contact-link .hand{transform:translateY(-2.5%)}
+#chooseLanguage{min-width:44px;min-height:44px;display:grid;place-items:center;position:relative}
+#chooseLanguage .lang-seal{width:clamp(72px,min(5.9cqw,10.65cqh),132px);height:auto;overflow:visible}
+.lang-seal .oval{stroke-width:1.55;transition:fill .23s;fill:white}
+.lang-seal .script{stroke-width:3.45}
+.lang-seal .chev{transform-origin:125px 39px;transition:transform .26s var(--ease);stroke-width:3}
+#chooseLanguage[aria-expanded=true] .chev{transform:rotate(180deg)}
+#chooseLanguage:is(:hover,[aria-expanded=true]) .oval{fill:#f1f5ff}
+#chooseLanguage:focus-visible{outline:none}
+#chooseLanguage:focus-visible .oval{stroke-width:4.6;fill:#eff3ff}
+@media(forced-colors:active){#chooseLanguage:focus-visible{outline:2px solid ButtonText}}
 #languageList{position:absolute;top:calc(100% + 6px);right:-14px;background:white;color:var(--print);box-shadow:0 6px 36px #11193917,0 1px 5px #1119390a;padding:6px 0;width:10em;max-height:calc(100svh - 105px);overflow-y:auto;overscroll-behavior:contain}
 #languageList button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:.56em 1.08em}
 #languageList button:focus-visible{outline-offset:-4px}
@@ -944,6 +951,29 @@ html:lang(ru) #invitationText{font-size:min(6.6cqw,7.15svh)}
  html:not(:lang(en)) .studies h3{font-size:4.7vw}
  html:not(:lang(en)) #process .document15 q{font-size:min(4.5cqw,6.45svh)}
 }
+@media(max-width:900px){
+ #chooseLanguage .lang-seal{width:clamp(68px,9.7cqw,86px)}
+}
+@media(max-width:700px){
+ #chooseLanguage .lang-seal{width:clamp(54px,16.9cqw,84px)}
+ .lang-seal .script{stroke-width:3.75}
+ .lang-seal .oval{stroke-width:2}
+ .lang-seal .chev{stroke-width:3.5}
+ #languages{margin-right:2.55cqw}
+ header h1{width:min(38.5cqw,27.5cqh)}
+ .contact-link .hand{width:23.8cqw}
+ html:lang(ru) header h1{width:min(36.75cqw,27.5cqh)}
+ html:lang(ru) .contact-link .hand{width:26.3cqw}
+ html:lang(ru) #languages{margin-right:2.2cqw}
+}
+@media(max-height:520px) and (min-aspect-ratio:6/5){
+ #chooseLanguage .lang-seal{width:clamp(59px,16.5cqh,77px)}
+ header h1,html:lang(ru) header h1{width:min(30cqw,44cqh)}
+ .contact-link .hand{width:min(16.75cqw,24.5cqh)}
+ html:lang(ru) .contact-link .hand{width:min(21cqw,33cqh)}
+}
+@media(prefers-reduced-motion:reduce){.lang-seal .chev,.lang-seal .oval{transition:none}}
+
 </style><script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.ink='hold';
 </script>
@@ -1073,7 +1103,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </svg></h1>
 
 <div id="languages">
- <button id="chooseLanguage" type="button" aria-expanded="false" aria-controls="languageList" aria-label="Language, English"><span>EN</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5l6 6 6-6"/></svg></button>
+ <button id="chooseLanguage" type="button" aria-expanded="false" aria-controls="languageList" aria-label="Language, English"><span class="sr">EN</span><svg class="lang-seal" aria-hidden="true" focusable="false" viewBox="0 0 158 76" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path class="oval" d="M80 2C127 1 156 12 156 36C156 60 126 73 78 74C33 75 2 62 2 40C2 16 33 3 80 2Z"/>
+  <path class="script" transform="translate(9 2)" d="M55 24C73 6 29 20 24 31Q20 38 43 33C30 34 8 44 14 55C20 66 44 51 58 38M58 38L49 55C63 38 80 27 75 37C70 47 62 59 75 53Q82 50 96 41"/>
+  <path class="chev" d="M114 34L125 45L136 34"/>
+ </svg></button>
  <div id="languageList" hidden role="group" aria-label="Language">
   <button type="button" lang="en" aria-pressed="true">English</button>
   <button type="button" lang="ru" aria-pressed="false">Русский</button>
@@ -2533,7 +2567,7 @@ function loadSamples(){
  }
  arrive(began)
 }
-const shelf=art.querySelector('.shelf'),note=art.querySelector('.colophon');
+const note=art.querySelector('.colophon');
 const mobileQuery=matchMedia('(max-aspect-ratio:4/5), (max-width:560px) and (max-aspect-ratio:1/1)');
 const wideQuery=matchMedia('(max-height:520px) and (min-aspect-ratio:6/5)');
 const fine=matchMedia('(hover:hover) and (pointer:fine)');
@@ -2561,10 +2595,10 @@ function sizeFolio(i,w,x,bb){
  }
  l.style.left=w*.031-bb.x+'px';r.style.left=w-x+w*.021-bb.x+'px';
 }
-function measureFilms(w,h,roof,land,phone){
- const a=rect(art),gap=land?8:Math.min(.028*h,.019*w),pad=phone?w*.047:w*.0355;
+function measureFilms(w,h,roof,phone){
+ const a=rect(art),gap=Math.min(.028*h,.019*w),pad=phone?w*.047:w*.0355;
  const upper=roof+Math.max(8,h*.020),lower=h-Math.max(13,h*.037);
- const centrePrint=!phone&&!land;
+ const centrePrint=!phone;
  art.classList.toggle('folio',centrePrint);
  const start=rect(buttons[0]),end=rect(buttons[3]);
  const near=rect(note).top-a.top;
@@ -2580,10 +2614,7 @@ function measureFilms(w,h,roof,land,phone){
   const before=b.top-a.top-gap,after=b.bottom-a.top+gap;
   const above=before-upper>lower-after;
   let width,height,x,y;
-  if(land){
-   width=w*.398;height=Math.min(h*.70,width/1.6);width=height*1.6;
-   x=w-pad-width;y=upper+(lower-upper-height)/2;
-  }else if(centrePrint){
+  if(centrePrint){
    width=Math.min(w*.54,(bottom-upper)*1.6);height=width/1.6;
    x=(w-width)*.5;
    y=Math.max(upper,Math.min(bottom-height,(start.top+end.bottom-height)/2-a.top));
@@ -2604,35 +2635,33 @@ function arrange(){
  art.classList.toggle('phone',phone);
  const roof=rect(headline).bottom-rect(art).top;
  const top=roof+Math.max(14,h*(land?.042:phone?.055:.061));
- const area=land?w*.509:phone?w*.904:w*.926;
- const x0=land?w*.028:(w-area)*.5;
+ const area=phone?w*.904:w*.926;
+ const x0=(w-area)*.5;
  const left=phone?[.5,1,0,1]:[0,.219,0,.078];
  const widths=phone?[1,.97,.99,.986]:[.64,.78,.9,.922];
- const free=h-top,space=land?free-h*.042:free*(phone?.593:.576);
+ const bandHeight=rect(note).top-rect(headline).bottom;
+ const free=h-top,space=land?bandHeight*.78:Math.min(bandHeight*.82,free*(phone?.67:.576));
  const normal=Math.min(phone?w*.124:area*.092,space*(phone?.132:.246));
  buttons.forEach(el=>{el.style.fontSize='100px';el.style.transform='none'});
  const rows=buttons.map((el,i)=>{
   const box=rect(el);const sz=Math.min(normal,100*widths[i]*area/box.width);
   return {sz,w:box.width*sz/100,h:box.height*sz/100}
  });
- let gap=Math.min(normal*(phone?.665:.118),space*(phone?.071:.069));
+ let gap=Math.min(normal*(phone?.88:.118),space*(phone?.084:.069));
  const total=rows.reduce((s,b)=>s+b.h,0);
  const correction=Math.min(1,(space-3*gap)/total);
  for(const b of rows){b.w*=correction;b.h*=correction;b.sz*=correction}
  const blockH=total*correction+3*gap;
- let y=top+Math.max(0,space-blockH)*(land?.5:.43);
+ // Centre the titles between the signature and the visible strip of the portrait.
+ const headroom=Math.max(0,bandHeight-blockH);
+ let y=roof+headroom*(land?.5:phone?.45:.438);
  buttons.forEach((el,i)=>{
   const b=rows[i],x=x0+(i===0?(area-b.w)/2:phone?(area-b.w)*left[i]:area*left[i]);
   el.style.fontSize=b.sz+'px';el.style.transform='translate3d('+x+'px,'+y+'px,0)';
   el.style.setProperty('--pad',-Math.min(gap*.47,Math.max(0,(44-b.h)/2))+'px');y+=b.h+gap
  });
- const limit=y-gap;
- shelf.style.top=land?'20%':(limit+h*(phone?.02:.025))+'px';
- const available=land?h*.8:h-limit-h*(phone?.02:.025);
-
  art.classList.add('is-ready');
- note.style.setProperty('--room', Math.round(available)+'px');
- measureFilms(w,h,roof,land,phone);
+ measureFilms(w,h,roof,phone);
  measurePortraits();
  if(loom)loom.resize();
  resizeSamples();placeCurrent()
@@ -2896,7 +2925,7 @@ const miniature=note.querySelector('.mini'),authorPhoto=$('portrait'),crop=$('fr
 let bounds=null,moveFrame=0,settledPhoto=false;
 function measurePortraits(){
  const a=rect(miniature),b=rect(authorPhoto),y=window.scrollY;
- const tx=a.left+a.width*.5-b.left-b.width*.5,ty=a.top+a.height*.5-b.top-b.height*.42;
+ const tx=a.left+a.width*.5-b.left-b.width*.5,ty=a.top+a.height*.42-b.top-b.height*.42;
  const z=a.width/Math.max(1,b.width);
  const dy=Math.max(200,Math.min(art.offsetHeight*.874,b.top+y-innerHeight*.115));
  bounds={dx:tx,dy:ty,z,h:a.height/Math.max(1,b.height*z),travel:dy};
@@ -3601,6 +3630,13 @@ function drawScript(el,word){
  const one=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
  const box=$('languages'),trigger=$('chooseLanguage'),list=$('languageList');
  const controls=many('#languageList button');
+ const languageMark={
+  en:'M55 24C73 6 29 20 24 31Q20 38 43 33C30 34 8 44 14 55C20 66 44 51 58 38M58 38L49 55C63 38 80 27 75 37C70 47 62 59 75 53Q82 50 96 41',
+  ru:'M18 57C25 43 38 24 40 19C34 28 21 51 19 57M18 30C23 15 74 9 57 27Q48 37 26 39C43 35 33 60 49 52Q55 49 63 36L67 31C41 75 78 46 86 31C75 51 70 65 101 40',
+  fr:'M19 58Q43 24 43 18M12 29C15 16 53 22 77 13M19 42C29 37 48 36 58 35M42 53Q50 49 63 31C53 41 73 35 78 31C65 44 53 66 96 41',
+  de:'M21 56C26 43 41 21 40 17Q30 31 19 57M12 27C18 13 65 8 60 26C55 44 18 67 11 54C8 49 26 43 36 44M57 47C71 45 89 26 76 31C57 38 40 73 98 40',
+  es:'M55 24C73 6 29 20 24 31Q20 38 43 33C30 34 8 44 14 55C22 67 56 41 67 30C56 39 74 53 53 55Q44 54 54 49Q63 55 96 39'
+ };
  const originals=new WeakMap();
  function put(node,value){
   if(!node)return;
@@ -3633,6 +3669,7 @@ function drawScript(el,word){
   controls.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
   const term=trArt('language');
   trigger.firstElementChild.textContent=code.toUpperCase();
+  trigger.querySelector('.script').setAttribute('d',languageMark[code]);
   trigger.setAttribute('aria-label',term+', '+controls[index].textContent);
   list.setAttribute('aria-label',term);
   titles();
