@@ -2843,41 +2843,101 @@ Promise.all([first,ready]).then(()=>{
  else setTimeout(prepareChapel,500);
  runProject()
 });
-// Weave the source photograph at two scales. Each cell represents which yarn passes over the other.
-let atlas=null;
-function jacquard(){
- const im=bitmaps['bp-jacquard'];if(!im.naturalWidth)return;
- const nx=400,ny=266,px=7,py=7;
- const small=document.createElement('canvas');small.width=nx;small.height=ny;
- const ctx=small.getContext('2d',{willReadFrequently:true});
- ctx.drawImage(im,110,103,510,340,0,0,nx,ny);
- const src=ctx.getImageData(0,0,nx,ny).data,r=seed(3913),err=new Float32Array(nx+1);
- const cloth=document.createElement('canvas'),w=cloth.width=nx*px,h=cloth.height=ny*py;
- const g=cloth.getContext('2d'),image=g.createImageData(w,h),a=image.data;
- const stamp=[[.66,.86,.96,1,.97,.88,.72],[.68,.90,1,.95,.97,.84,.71]];
- for(let y=0;y<ny;y++){
-  let last=0;
-  const row=(r()-.5)*.064;
-  for(let x=0;x<nx;x++){
-   const cover=clamp((178-src[4*(y*nx+x)+1])/140+row);
-   const v=cover+.21*err[x]+.13*last;
-   const dark=v>((x*3+y*5)%8)*.104+.078;
-   last=err[x]=v-Number(dark);
-   const ink=dark?.825+.175*cover:cover*.195;
-   const thread=1+(r()-.5)*.072;
-   const rr=245-226*ink,gg=243-197*ink,bb=237-33*ink;
-   for(let dy=0;dy<py;dy++){
-     let k=((y*py+dy)*w+x*px)*4;
-     for(let dx=0;dx<px;dx++){
-       const l=dark?dy:dx,u=dark?dx:dy;
-       const s=((stamp[dark?1:0][l]*.96+.054)*(u===0||u===6?.921:1)*thread+(r()-.5)*.078);
-       const tuft=dark?((l===0||l===6)&&y%3===0?1.13:1):1;
-       a[k++]=s*rr;a[k++]=s*gg;a[k++]=tuft*s*bb;a[k++]=255;
-     }
+// The Jacquard study uses the recto of LC-DIG-pga-05948, not the small
+// photograph in the title. All coordinates refer to the 10470 × 14334 master.
+// https://tile.loc.gov/image-services/iiif/master:pnp:pga:05900:05948u/info.json
+const studyFrames=[
+ {x:1578,y:1476,w:7314,h:4876,url:'./jacquard-study.webp'},
+ {x:4250,y:3190,w:1800,h:1200,url:'./jacquard-detail.jpeg'}
+];
+function textileCanvas(w,h){
+ const canvas=document.createElement('canvas');
+ canvas.width=w;canvas.height=h;return canvas
+}
+// Shade one warp/weft crossing at a time. Adjacent threads that pass
+// over several picks stay continuous instead of forming square pixels.
+async function weavePrint(source,macro){
+ const cols=macro?600:780,rows=cols*2/3,scale=macro?6:3;
+ const samples=textileCanvas(cols,rows),sg=samples.getContext('2d',{willReadFrequently:true});
+ sg.imageSmoothingQuality='high';
+ sg.drawImage(source,0,0,cols,rows);
+ const raw=sg.getImageData(0,0,cols,rows).data,random=seed(9324);
+ // Sample the scanned highlights as well as the small-scale draft. Each
+ // crossing in the detail corresponds to a three-pixel square in the master.
+ let detail;
+ if(macro){
+  const photo=textileCanvas(source.width,source.height),pg=photo.getContext('2d',{willReadFrequently:true});
+  pg.drawImage(source,0,0);
+  detail=pg.getImageData(0,0,source.width,source.height).data;
+  photo.width=photo.height=1
+ }
+ const over=new Uint8Array(cols*rows),tones=new Float32Array(cols*rows);
+ const err=new Float32Array(cols+1);
+ for(let y=0;y<rows;y++){
+  let previous=0;
+  for(let x=0;x<cols;x++){
+   const k=y*cols+x;
+   const shade=clamp((raw[4*k+1]-35)/152);
+   // A satin draft with staggered tie-downs. The little holes are
+   // intentional. Their density gives the portrait its half tones.
+   const pick=((x*3+y*5)%8+.5)/8+(random()-.5)*.24;
+   const bias=.19*err[x]+.14*previous;
+   const value=shade+bias;
+   const threshold=macro?.41*pick+.295:pick;
+   const top=+(value>threshold);
+   previous=err[x]=value-top;
+   over[k]=top;
+   tones[k]=macro?(.5*shade+top*.5):(.52*shade+top*.48)
+  }
+ }
+ const cloth=textileCanvas(cols*scale,rows*scale),g=cloth.getContext('2d',{alpha:false});
+ const pixels=g.createImageData(cloth.width,cloth.height),dst=pixels.data;
+ const profile=macro?[.68,.98,1.09,.98,1.02,.82]:[.86,1.06,.94];
+ const curl=macro?[.31,.085,0,0,.06,.33]:[.24,0,.21];
+ const warp=Float32Array.from({length:cloth.width},()=>.957+random()*.085);
+ const weft=Float32Array.from({length:cloth.height},()=>.94+random()*.12);
+ const noise=Float32Array.from({length:32768},()=>(random()-.5)*.092);
+ const light=Float32Array.from(profile,v=>Math.max(0,v-.94)*6);
+ const level=Float32Array.from({length:256},(_,i)=>clamp((i-35)/152));
+ const step=cloth.width,scanWidth=source.width;
+ // Keep the pixel loop synchronous in short strips. Yield between strips
+ // so scrolling and a quick change of tab are still processed.
+ function paintRows(begin,end){
+ for(let y=begin;y<end;y++){
+  for(let x=0;x<cols;x++){
+   const k=y*cols+x,white=over[k],v=tones[k],dir=white?cols:1;
+   const before=over[k-dir]!==white,after=over[k+dir]!==white;
+   const r=15+231*v,b=183+69*v,green=42+203*v;
+   const shade=clamp((raw[4*k+1]-35)/152);
+   for(let j=0;j<scale;j++){
+    const py=y*scale+j;
+    let at=(py*step+x*scale)*4;
+    for(let i=0;i<scale;i++){
+     const px=x*scale+i,across=white?i:j,along=white?j:i;
+     const ends=along<scale/2?before:after;
+     const rolling=ends?1-curl[along]:1;
+     const fiber=white?warp[px]:weft[py];
+     const gloss=macro?(level[detail[4*((py>>1)*scanWidth+(px>>1))+1]]-shade):0;
+     const l=profile[across]*rolling*fiber+noise[(at>>2)&32767];
+     const glint=(white?4:14)*light[across]*rolling;
+     const tone=gloss*82;
+     dst[at++]=(r+tone)*l+glint;dst[at++]=(green+tone*.91)*l+glint;dst[at++]=(b+tone*.32)*l+glint;dst[at++]=255
+    }
    }
   }
  }
- g.putImageData(image,0,0);atlas=cloth
+ }
+ let limit=performance.now()+9;
+ for(let y=0;y<rows;y+=8){
+  paintRows(y,Math.min(rows,y+8));
+  if(performance.now()>limit){
+   if(globalThis.scheduler?.yield)await scheduler.yield();
+   else await new Promise(resolve=>setTimeout(resolve,0));
+   limit=performance.now()+8
+  }
+ }
+ g.putImageData(pixels,0,0);
+ return cloth
 }
 ;(()=>{
 function paintedPosters(g,w,h,t){
@@ -2921,26 +2981,90 @@ let active=0,painted=false,closeBy=false,flight=0,magnification=0,lensMotion=0;
 function eyeLine(t) {
   return mix(0.5, 0.426, t)
 }
+let previewCloth,lensRequest=0;
+async function requestZoom(){
+ const ticket=++lensRequest;
+ if(zoom.getAttribute('aria-busy')==='true'){
+  zoom.removeAttribute('aria-busy');zoom.querySelector('span').textContent='Magnify';
+  zoom.setAttribute('aria-label','Magnify the weave');return
+ }
+ const opening=zoom.getAttribute('aria-pressed')!=='true';
+ if(opening&&!studyFrames[1].silk){
+  zoom.setAttribute('aria-busy','true');
+  zoom.setAttribute('aria-label','Cancel loading the detail');
+  zoom.querySelector('span').textContent='Loading…';
+  await prepareStudy(1);
+  if(ticket!==lensRequest)return;
+  zoom.removeAttribute('aria-busy');
+  if(!studyFrames[1].silk){
+   zoom.querySelector('span').textContent='Retry';
+   zoom.setAttribute('aria-label','Retry loading the detail');return
+  }
+ }
+ zoom.setAttribute('aria-label',opening?'Reset the zoom':'Magnify the weave');
+ changeZoom()
+}
+function prepareStudy(i){
+ const layer=studyFrames[i];
+ if(layer.loading)return layer.loading;
+ const image=new Image();
+ image.decoding='async';
+ image.fetchPriority='auto';
+ image.src=layer.url;
+ layer.loading=decoded(image).then(async()=>{
+  if(!image.naturalWidth){layer.loading=null;return}
+  layer.photo=image;
+  queuePaint();
+  layer.silk=await weavePrint(image,i===1);
+  queuePaint()
+ }).catch(()=>{layer.loading=null});
+ return layer.loading
+}
+function nearStudy(){
+ closeBy=true;
+ prepareStudy(0);prepareStudy(1);queuePaint()
+}
 function canvasPage(canvas,draw,f){
  const cw=canvas.clientWidth,ch=canvas.clientHeight;
  if(!cw||!ch)return;
- const d=Math.min(2.35,devicePixelRatio||1.5,2050/cw);
+ const comparison=draw===window15;
+ const d=comparison?Math.min(3,Math.max(1.25,devicePixelRatio||1),3150/cw,2600/ch):
+                   Math.min(2.35,devicePixelRatio||1.5,2050/cw);
  const w=Math.round(d*cw),h=Math.round(d*ch);
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  const g=canvas.getContext('2d',{alpha:false});
- g.imageSmoothingQuality='high';draw(g,w,h,f)
+ g.imageSmoothingEnabled=true;
+ g.imageSmoothingQuality=comparison&&lensMotion?'medium':'high';draw(g,w,h,f)
 }
-// Both images are registered to the same part of the 730 x 1000 archive scan.
+// Both sides use exactly the same camera. Crossfade between registered
+// source regions once the entire viewport fits inside the face scan.
 function window15(g,w,h,isSilk){
- if(isSilk&&!atlas)jacquard();
- const src=isSilk&&atlas?atlas:bitmaps['bp-jacquard'];if(!src?.width)return;
- const fraction=Math.pow(.119,magnification);
- const cutW=Math.min(510,340*w/h)*fraction,cutH=cutW*h/w;
- const x=255-9*magnification-cutW/2,y=170-9*magnification-cutH/2;
- if(isSilk&&atlas){
-  const kx=atlas.width/510,ky=atlas.height/340;
-  g.drawImage(atlas,x*kx,y*ky,cutW*kx,cutH*ky,0,0,w,h)
- }else g.drawImage(src,110+x,103+y,cutW,cutH,0,0,w,h)
+ const field=studyFrames[0],detail=studyFrames[1],key=isSilk?'silk':'photo';
+ const t=magnification,z=Math.pow(6.6,t);
+ const cx=mix(5235,5150,t),cy=mix(3914,3790,t);
+ const width=Math.min(field.w,field.h*w/h)/z,height=width*h/w;
+ const x=cx-width/2,y=cy-height/2;
+ function print(layer,img){
+  const kx=img.width/layer.w,ky=img.height/layer.h;
+  g.drawImage(img,(x-layer.x)*kx,(y-layer.y)*ky,width*kx,height*ky,0,0,w,h)
+ }
+ const fine=detail[key];
+ const blend=fine?band(z,4.32,5.72):0;
+ if(blend<1){
+  if(field[key])print(field,field[key]);
+  else{
+   const thumb=bitmaps['bp-jacquard'];
+   if(isSilk&&!previewCloth){
+    previewCloth=textileCanvas(730,1000);
+    const c=previewCloth.getContext('2d');
+    c.drawImage(thumb,0,0);
+    c.globalCompositeOperation='color';
+    c.fillStyle='#153eda';c.fillRect(0,0,730,1000)
+   }
+   print({x:0,y:0,w:10470,h:14334},isSilk?previewCloth:thumb)
+  }
+ }
+ if(blend>0){g.globalAlpha=blend;print(detail,fine);g.globalAlpha=1}
 }
 function seekFilm(){
  if(!Number.isFinite(film.duration)||!film.duration)return;
@@ -2959,7 +3083,7 @@ film.addEventListener('error',()=>{
 });
 function picture(){
  flight=0;
- if(active===0&&bitmaps['bp-jacquard'].naturalWidth&&closeBy){
+ if(active===0&&closeBy&&(bitmaps['bp-jacquard'].naturalWidth||studyFrames[0].silk)){
   canvasPage($('scan15'),window15,false);canvasPage($('weave15'),window15,true)
  }
  if(active===1&&pairs[1].getAttribute('aria-expanded')==='true'){
@@ -2997,12 +3121,13 @@ function changeZoom(){
   if(start==null)start=now;
   const p=calm()?1:clamp((now-start)/820);
   magnification=mix(from,target,ease(p));
+  if(p===1)lensMotion=0;
   if(active===0)picture();
   if(p<1)lensMotion=requestAnimationFrame(frame)
  }
  lensMotion=requestAnimationFrame(frame)
 }
-zoom.addEventListener('click',changeZoom);
+zoom.addEventListener('click',requestZoom);
 function flip(i,expanded){
  const button=pairs[i],stage=layers[i],outer=stage.closest('figure');
  outer.classList.toggle('is-back',expanded);
@@ -3133,10 +3258,10 @@ ready.then(()=>{painted=true;queuePaint()});
 if('IntersectionObserver'in window){
  const near=new IntersectionObserver(entries=>{
   if(!entries.some(i=>i.isIntersecting))return;
-  near.disconnect();closeBy=true;queuePaint()
+  near.disconnect();nearStudy()
  },{rootMargin:'660px 0px'});
  near.observe(book)
-}else closeBy=true
+}else nearStudy()
 })();
 
 const footerHand=document.querySelector('#contact .hand');
