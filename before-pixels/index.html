@@ -1542,6 +1542,83 @@ dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4
  #show #noteLayout:not(.editing) #adaToggle{margin-top:0}
  #show #studio .actions button#new{font-size:13px}
 }
+
+/* Extend the current hall beneath translucent browser controls. */
+html,body{background-color:var(--browser-bg,var(--paper))}
+@media(max-width:760px),(max-height:500px) and (orientation:landscape){
+ #show #skyline,#show #pathbar{position:fixed}
+}
+#studioTip{display:none}
+@supports (container-type:size){
+/* Leave the full-height right margin free for the red thread. */
+@media(max-width:760px) and (orientation:portrait){
+ #show #studio .work{
+  display:grid;grid-template-columns:100%;justify-items:center;align-content:center;
+  grid-template-rows:auto auto minmax(min(56vw,34dvh),1fr) auto auto auto;
+  min-height:100dvh;padding:calc(var(--navTop) + 4px) 0 calc(var(--navBtm) + 8px);
+ }
+ #show #studio #studioHeading{font-size:clamp(26px,min(8.7vw,4.35dvh),41px);margin:0;line-height:1.04}
+ #show #studio #edgeActions{margin:0 0 7px;max-width:96vw}
+ #show #studio #edgeActions button{min-height:34px}
+ #show #studio .rightcol{
+  display:grid;order:1;place-items:center;grid-template:100% / 100%;
+  width:100%;height:100%;container-type:size
+ }
+ #show #studio :is(#loom,.tools){
+  --H:min(calc((100cqw - 106px) / .78),calc(100cqh / 1.05),535px);
+  grid-area:1/1
+ }
+ #show #studio #loom{margin-bottom:calc(var(--H) * .05)}
+ #show #studio .tools{
+  flex-direction:column;justify-self:start;gap:clamp(1px,1.3dvh,15px);
+  margin:0 0 0 max(4px,calc((100cqw - .78 * var(--H)) / 4 - 22px));padding:0
+ }
+ #show #studio .tools :is(button,#save){
+  min-width:44px;width:44px;min-height:44px;height:44px;justify-content:center;align-items:center;
+  border-radius:50%;background:#1011120b;gap:0
+ }
+ #show #studio .tools button:active{background:#e5e8fb;color:var(--lead)}
+ #show #studio .tools button::before{content:none}
+ #show #studio .tools button svg{width:20px;height:20px}
+ #show #studio .tools button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #show #studio .sample{width:min(77vw,326px);margin:clamp(9px,1.65dvh,18px) 0 0}
+ #show #studio .foot{margin-top:5px}
+ #show #studio #studioTip{display:inline}
+ #show #studio #studioLong{display:none}
+ #show #studio .intro{text-wrap:balance;min-height:2.5em;margin:6px auto 10px;line-height:1.25;font-size:clamp(13px,3.55vw,15px);width:min(91%,402px)}
+ #show #studio .actions{max-width:100%;padding-inline:7px}
+ #show #studio .actions:has(#reset:not([hidden])){gap:4px 12px}
+ #show #studio .actions:has(#reset:not([hidden])) #new{padding-inline:12px;gap:8px}
+ #show #studio #reset{min-height:43px}
+ @media(max-width:375px){
+  #show #studio .actions:has(#reset:not([hidden])) #new svg{display:none}
+  #show #studio .actions:has(#reset:not([hidden])){gap:4px 9px}
+  #show #studio .actions:has(#reset:not([hidden])) :is(#new,#spool,#reset){font-size:13px}
+ }
+ @media(max-height:705px){
+  #show #studio #edgeActions{margin:0 0 4px}
+  #show #studio .sample{width:min(72vw,275px);margin-top:9px}
+  #show #studio .intro{margin:5px auto 7px}
+ }
+}
+
+}
+@media(max-width:700px) and (orientation:portrait){
+ #poster .printFolio{padding:16px 38px}
+ #posterPrint{width:min(100%,40dvh,calc((100dvh - var(--safeT) - var(--safeB) - 330px) * .8));min-width:min(100%,31dvh)}
+ #poster .folioCopy{padding:18px 20px 10px}
+ #poster .printSpec{display:flex;justify-content:space-between;margin:14px 0 16px;gap:6px}
+ #poster .printSpec div{flex-direction:column;gap:2px;white-space:nowrap;font-size:clamp(12px,3.55vw,15px)}
+ #poster .printSpec dd{margin:0}
+ #poster .close{top:7px;right:5px;width:30px;height:30px}
+ #poster .close::before{inset:-7px -5px -7px -9px}
+ @media(max-height:675px){
+  #poster .folioCopy{padding:13px 15px 7px}
+  #poster .printSpec{margin-block:10px}
+  #poster .printFolio{padding-block:12px}
+ }
+}
+
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2013%2013%22%20aria-hidden%3D%22true%22%20fill%3D%22%23203ad7%22%3E%3Cpath%20d%3D%22M6%200h1v1h-1Z%22%2F%3E%3Cpath%20d%3D%22M6%2012h1v1h-1Z%22%2F%3E%3Cpath%20d%3D%22M2%201h1v1h-1ZM5%201h1v1h-1ZM6%201h1v1h-1ZM7%201h1v1h-1ZM10%201h1v1h-1Z%22%2F%3E%3Cpath%20d%3D%22M2%2011h1v1h-1ZM5%2011h1v1h-1ZM6%2011h1v1h-1ZM7%2011h1v1h-1ZM10%2011h1v1h-1Z%22%2F%3E%3Cpath%20d%3D%22M1%202h1v1h-1ZM2%202h1v1h-1ZM3%202h1v1h-1ZM5%202h1v1h-1ZM7%202h1v1h-1ZM9%202h1v1h-1ZM10%202h1v1h-1ZM11%202h1v1h-1Z%22%2F%3E%3Cpath%20d%3D%22M1%2010h1v1h-1ZM2%2010h1v1h-1ZM3%2010h1v1h-1ZM5%2010h1v1h-1ZM7%2010h1v1h-1ZM9%2010h1v1h-1ZM10%2010h1v1h-1ZM11%2010h1v1h-1Z%22%2F%3E%3Cpath%20d%3D%22M2%203h1v1h-1ZM3%203h1v1h-1ZM4%203h1v1h-1ZM6%203h1v1h-1ZM8%203h1v1h-1ZM9%203h1v1h-1ZM10%203h1v1h-1Z%22%2F%3E%3Cpath%20d%3D%22M2%209h1v1h-1ZM3%209h1v1h-1ZM4%209h1v1h-1ZM6%209h1v1h-1ZM8%209h1v1h-1ZM9%209h1v1h-1ZM10%209h1v1h-1Z%22%2F%3E%3Cpath%20d%3D%22M3%204h1v1h-1ZM5%204h1v1h-1ZM6%204h1v1h-1ZM7%204h1v1h-1ZM9%204h1v1h-1Z%22%2F%3E%3Cpath%20d%3D%22M3%208h1v1h-1ZM5%208h1v1h-1ZM6%208h1v1h-1ZM7%208h1v1h-1ZM9%208h1v1h-1Z%22%2F%3E%3Cpath%20d%3D%22M1%205h1v1h-1ZM2%205h1v1h-1ZM4%205h1v1h-1ZM5%205h1v1h-1ZM7%205h1v1h-1ZM8%205h1v1h-1ZM10%205h1v1h-1ZM11%205h1v1h-1Z%22%2F%3E%3Cpath%20d%3D%22M1%207h1v1h-1ZM2%207h1v1h-1ZM4%207h1v1h-1ZM5%207h1v1h-1ZM7%207h1v1h-1ZM8%207h1v1h-1ZM10%207h1v1h-1ZM11%207h1v1h-1Z%22%2F%3E%3Cpath%20d%3D%22M0%206h1v1h-1ZM1%206h1v1h-1ZM3%206h1v1h-1ZM4%206h1v1h-1ZM6%206h1v1h-1ZM8%206h1v1h-1ZM9%206h1v1h-1ZM11%206h1v1h-1ZM12%206h1v1h-1Z%22%2F%3E%3C%2Fsvg%3E"></head><body><div id="show" data-hall="0">
 <div id="skyline"><div id="brandGroup"><button id="wordmark" data-go="0" aria-label="Before Pixels"><canvas id="monogram" width="132" height="87" aria-hidden="true"></canvas><svg class="sigil" viewBox="0 0 13 13" aria-hidden="true" fill="currentColor"><path d="M6 0h1v1h-1Z"/><path d="M6 12h1v1h-1Z"/><path d="M2 1h1v1h-1ZM5 1h1v1h-1ZM6 1h1v1h-1ZM7 1h1v1h-1ZM10 1h1v1h-1Z"/><path d="M2 11h1v1h-1ZM5 11h1v1h-1ZM6 11h1v1h-1ZM7 11h1v1h-1ZM10 11h1v1h-1Z"/><path d="M1 2h1v1h-1ZM2 2h1v1h-1ZM3 2h1v1h-1ZM5 2h1v1h-1ZM7 2h1v1h-1ZM9 2h1v1h-1ZM10 2h1v1h-1ZM11 2h1v1h-1Z"/><path d="M1 10h1v1h-1ZM2 10h1v1h-1ZM3 10h1v1h-1ZM5 10h1v1h-1ZM7 10h1v1h-1ZM9 10h1v1h-1ZM10 10h1v1h-1ZM11 10h1v1h-1Z"/><path d="M2 3h1v1h-1ZM3 3h1v1h-1ZM4 3h1v1h-1ZM6 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM10 3h1v1h-1Z"/><path d="M2 9h1v1h-1ZM3 9h1v1h-1ZM4 9h1v1h-1ZM6 9h1v1h-1ZM8 9h1v1h-1ZM9 9h1v1h-1ZM10 9h1v1h-1Z"/><path d="M3 4h1v1h-1ZM5 4h1v1h-1ZM6 4h1v1h-1ZM7 4h1v1h-1ZM9 4h1v1h-1Z"/><path d="M3 8h1v1h-1ZM5 8h1v1h-1ZM6 8h1v1h-1ZM7 8h1v1h-1ZM9 8h1v1h-1Z"/><path d="M1 5h1v1h-1ZM2 5h1v1h-1ZM4 5h1v1h-1ZM5 5h1v1h-1ZM7 5h1v1h-1ZM8 5h1v1h-1ZM10 5h1v1h-1ZM11 5h1v1h-1Z"/><path d="M1 7h1v1h-1ZM2 7h1v1h-1ZM4 7h1v1h-1ZM5 7h1v1h-1ZM7 7h1v1h-1ZM8 7h1v1h-1ZM10 7h1v1h-1ZM11 7h1v1h-1Z"/><path d="M0 6h1v1h-1ZM1 6h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1ZM6 6h1v1h-1ZM8 6h1v1h-1ZM9 6h1v1h-1ZM11 6h1v1h-1ZM12 6h1v1h-1Z"/></svg><span id="brand">Before Pixels</span><span id="kicker" data-i="coverTitle"></span></button><button id="byAnna" data-artist><span data-x="onCover"></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg></button></div>
 <div class="rightNav">
@@ -1604,7 +1681,7 @@ dialog .paperBtn small{font-size:11px;font-weight:500;opacity:.65;margin-left:-4
 <div class="work">
 <div class="leftcol">
 <h1 id="studioHeading"></h1>
-<p id="intro" class="intro"></p>
+<p id="intro" class="intro"><span id="studioLong"></span><span id="studioTip"></span></p>
 <div class="sample">
 <button class="punch" id="punch" data-a="inspect"><canvas width="1440" height="302" id="card"></canvas><span id="eyelet"></span></button>
 <div class="foot"><span class="num" id="rowNum"></span>
@@ -2477,13 +2554,22 @@ for(const dialog of document.querySelectorAll('dialog')){
  b.innerHTML='<svg class="drawnIcon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg>';
  b.onclick=()=>dialog.close();dialog.append(b);dialog.onclick=e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
 }
+const studioTips={
+ en:['Drag the red thread to choose which card appears on your poster.','On the reverse, light and dark threads switch places.'],
+ ru:['Потяните красную нить. Карта выбранного ряда появится на афише.','На изнанке светлые и тёмные нити меняются местами.'],
+ de:['Ziehen Sie den roten Faden, um die Lochkarte für Ihr Plakat zu wählen.','Auf der Rückseite tauschen helle und dunkle Fäden die Plätze.'],
+ fr:['Tirez le fil rouge pour choisir la carte qui figurera sur votre affiche.','Au revers, les fils clairs et foncés échangent leur place.'],
+ es:['Arrastra el hilo rojo para elegir la tarjeta que aparecerá en tu cartel.','En el reverso, los hilos claros y oscuros intercambian sus posiciones.']
+};
 function content(){
  borderLabel();
- $('intro').textContent=t(back?'reverse':custom?'mine':'intro');
+ $('studioLong').textContent=t(back?'reverse':custom?'mine':'intro');
+ $('studioTip').textContent=studioTips[lang][back?1:0];
  $('uploadText').textContent=t(custom?'replace':'upload');$('reset').hidden=!custom;
  $('flipText').textContent=t(back?'front':'flip');$('piece').setAttribute('aria-label',$('flipText').textContent);
  $('replay').lastElementChild.textContent=t(running?'wait':'replay');
- $('piece').title=t(back?'front':'flip');
+ $('flip').title=$('piece').title=t(back?'front':'flip');
+ $('replay').title=t(running?'wait':'replay');
 }
 function translate(l){
  lang=l;document.documentElement.lang=l;
@@ -2750,7 +2836,9 @@ function drawLine(){
  const R=l+w;
  let segment='M'+l+' '+b+'H'+(R+8);
  const dx=l-x,dy=b-y;
- let d=mobile?'M'+x+' '+y+' C'+(x+29)+' '+(y+15)+' '+(w+l*2-14)+' '+(y-27)+' '+(w+l*2-14)+' '+(y-73)+' S'+(R+60)+' '+(b+8)+' '+(R+34)+' '+b+' M'+(R+5)+' '+b+' H'+l:
+ // Centre the bend between card and shuttle, even at the last pick.
+ const edge=w+2*l-12,rise=y-b;
+ let d=mobile?'M'+x+' '+y+' C'+(x+(edge-x)*.66)+' '+(y+Math.min(11,rise*.14))+' '+edge+' '+(y-rise*.18)+' '+edge+' '+(y-rise*.5)+' S'+edge+' '+b+' '+(R+32)+' '+b+' M'+(R+5)+' '+b+' H'+l:
  'M'+x+' '+y+' C'+(x+dx*.33)+' '+(y+Math.max(33,dy*.58))+' '+(l-dx*.29)+' '+(b+58+Math.max(0,-dy*.20))+' '+l+' '+b+' H'+(R+8);
  for(let id of ['shadow','yarn','glint'])$(id).setAttribute('d',d);
  $('strand').setAttribute('d',segment);
@@ -3084,6 +3172,7 @@ cp.addEventListener('wheel',e=>{e.preventDefault();scalePhoto(+$('zoom').value*M
 $('crop').onclose=()=>{touches4.clear();cp.classList.remove('moving');photo=null;ctx('cropPreview').clearRect(0,0,W,H)};
 $('start').onclick=()=>{loadPattern(cp,false);$('crop').close();custom=true;back=false;textile();punch();content();lay();runWeave()};
 let resizeFrame;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{fitCloth();lay()})});new ResizeObserver(lay).observe($('page'));
+new ResizeObserver(()=>{if(drawn&&$('studio').classList.contains('active')){fitCloth();lay()}}).observe($('loom'));
 translate(startLang());
 // The 2000 × 2688 weave and punched card belong to the editor and final room.
 function ensureStudio(){
@@ -3097,6 +3186,17 @@ function ensureStudio(){
 const one=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)],mm=matchMedia('(max-width:760px)');
 const tr=key=>locales[lang].exhibition[key],rooms=many('.room'),show=$('show'),keys=['start','portrait','loom','silk','code','studio'],caption=['Library of Congress, PGA 05948','The Met  /  38.170','Jacquard  /  3D','The Met  /  X.266','Note F  /  720','480 × 624'],thumbs=['arch','atelier','atelier','eyes','memoir','arch'];
 let at=0,port=1,detailLevel=2,reverse=false,program=false,open=false,mutating=false,visited=false;
+// Safari can sample the background at the viewport edges. Other browsers
+// also use the theme colour hint. Keep both in sync with the gallery palette.
+const themeHint=document.querySelector('meta[name="theme-color"]');
+function syncBrowserColour(){
+ const colour=getComputedStyle(show).getPropertyValue('--back').trim();
+ if(!colour||colour===themeHint.content)return;
+ document.documentElement.style.setProperty('--browser-bg',colour);
+ themeHint.content=colour
+}
+new MutationObserver(syncBrowserColour).observe(show,{attributes:true,attributeFilter:['class','data-hall']});
+syncBrowserColour();
 // Measure with the current language, URL bar and safe area. Only the image yields space.
 // Very small landscape windows keep their own native scrolling.
 function fitHandheld(which){
@@ -3106,7 +3206,7 @@ function fitHandheld(which){
   ['silkRoom','enlarge','height',1,178],
   ['ada',program?'program':'scan','width',program?.744:.587,program?76:78],
   ['studio','loom','cloth',1,119]
- ].filter(([room])=>!which||which===room);
+ ].filter(([room])=>(!which||which===room)&&!(room==='studio'&&CSS.supports('container-type','size')&&matchMedia('(max-width:760px) and (orientation:portrait)').matches));
  for(const [id,n,prop] of choices){
     if(prop==='cloth')one('#studio .work').style.removeProperty('--H');
     else $(n).style.removeProperty('max-'+prop)
