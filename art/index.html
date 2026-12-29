@@ -527,112 +527,159 @@ nav.colophon{--unit:min(8.7cqw,calc(var(--room)*.322),160px);display:grid;left:5
  .introduction span{display:inline}
 }
 
-/* Studio notes — paired working materials */
-#process{min-height:0}
-#process .notes-intro{margin-bottom:clamp(20px,3vw,60px)}
-.notebook{--gap:1.55vw;--small:clamp(15px,1.21vw,26px);font:400 var(--copy)/1.34 var(--body);letter-spacing:-.013em}
-.booknav,.booknav [role=tablist],.worklink,.notebook figcaption,.notebook label,.notebook figcaption a,.folio13,.codeleaf div{display:flex;align-items:center}
-.booknav,.notebook figcaption,.folio13,.codeleaf div{justify-content:space-between}
-.booknav{margin-bottom:clamp(8px,1vw,18px);font:400 clamp(18px,1.75vw,39px)/1.2 var(--body);letter-spacing:-.025em}
-.booknav [role=tablist]{gap:clamp(20px,2.4vw,48px)}
-.booknav [role=tab]{min-height:44px;position:relative;transition:color .25s}
-.booknav [role=tab]:after{content:'';position:absolute;left:0;right:0;bottom:calc(50% - .8em);height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .36s var(--ease)}
-.booknav [aria-selected=true]:after{transform:scaleX(1)}
-.notebook [aria-selected=true],.notebook button:hover,.notebook a:not(.leaf):hover,.notebook label{color:var(--spot)}
-.worklink,.notebook figcaption a{gap:.4em;min-height:44px}
-.notebook .icon{width:.82em;height:.82em;stroke-width:1.8}
-.notebook a:hover .icon{transform:translate(12%,-12%)}
-.leaves{display:grid;isolation:isolate}
-.leaves [role=tabpanel]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start;min-width:0}
-.leaves [role=tabpanel]{grid-area:1/1;align-content:start;opacity:1;visibility:visible;transition:opacity .32s ease,visibility 0s}
-.leaves [role=tabpanel][aria-hidden=true]{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .28s ease,visibility 0s .32s}
-.leaves figure{min-width:0}
-.leaf{position:relative;display:block;aspect-ratio:1400/850;overflow:hidden;container-type:inline-size;isolation:isolate}
-.leaf :is(canvas,img,video,input){position:absolute;margin:0;width:100%;height:100%;inset:0;object-fit:cover}
-.leaf.drag13{background:#e8e8ed}
-.leaf input{z-index:5;opacity:0;cursor:ew-resize;touch-action:pan-y pinch-zoom;appearance:none;-webkit-appearance:none;border:0;padding:0}
-.leaf input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:1px}
-.leaf input::-moz-range-thumb{width:1px;height:1px;border:0}
-.leaf:has(:focus-visible){outline:2px solid var(--spot);outline-offset:4px}
-.drag13:not(#organza):after{position:absolute;content:'';bottom:0;left:0;width:var(--amount,10%);height:3px;background:var(--spot);box-shadow:0 0 0 1px #ffffff38;pointer-events:none}
-#organza{--amount:36%;background:#102336}
-#light13{clip-path:inset(0 0 0 var(--amount))}
-.seam{position:absolute;top:0;bottom:0;left:var(--amount);width:1px;background:white;pointer-events:none}
-.seam:before,.seam:after{content:'';position:absolute;top:calc(50% - 6px);width:10px;height:10px;border:solid #fff;border-width:2px 2px 0 0;right:9px;transform:rotate(-135deg)}
-.seam:after{right:auto;left:9px;transform:rotate(45deg)}
-#sequence13{visibility:hidden}
-#sequence13.visible13{visibility:visible}
-.notebook figcaption{font-size:var(--small);line-height:1.3;letter-spacing:-.012em;padding-top:.45vw;gap:8px;min-height:44px}
-.notebook figcaption label{gap:.52em;cursor:ew-resize;min-height:44px}
-.notebook label .icon{width:1.6em;height:.92em;stroke-width:1.7}
-#time13{font:400 .85em/1.2 PlexM,monospace}
-.excerpt,.codeleaf{display:flex;flex-direction:column;justify-content:space-between;background:#f2efe7;color:#332c25}
-.folio13,.codeleaf div{font:400 2.08cqw/1.25 PlexM,monospace;letter-spacing:.015em;margin:4.15cqw 5.3cqw 0}
-.folio13:last-child{margin:0 5.3cqw 4.1cqw}
-.excerpt q{font:400 5.84cqw/1.104 Ortica,Georgia,serif;letter-spacing:-.027em;margin:auto 7cqw;text-align:center;text-wrap:balance;quotes:'“' '”'}
-.excerpt q span{white-space:nowrap;position:relative}
-.excerpt q svg{width:114%;height:124%;top:-9%;left:-7%;color:var(--spot);position:absolute;transform:rotate(-1.5deg);transition:transform .6s var(--ease)}
-.excerpt:hover q svg{transform:rotate(0deg) scale(1.015)}
-.codeleaf{background:var(--spot);color:white}
-.codeleaf output{font:400 20.5cqw/.96 var(--body);font-variant-numeric:tabular-nums;letter-spacing:-.065em;margin:auto 5cqw}
-.codeleaf pre{margin:0 5.3cqw 4.1cqw}
-.codeleaf code{font:400 3cqw/1.26 PlexM,monospace;letter-spacing:0}
-@media(max-width:850px) and (orientation:portrait),(max-width:695px){
- .notebook{--gap:3vw;--small:clamp(14px,3.8vw,22px)}
- .booknav{display:block;font-size:clamp(18px,5.1vw,28px);margin-bottom:5px}
- .booknav [role=tablist]{gap:0;justify-content:space-between}
- .booknav .worklink{width:fit-content;font-size:.88em}
- .leaves [role=tabpanel]{grid-template-columns:minmax(0,1fr)}
- .notebook figcaption{padding:0}
- .folio13,.codeleaf div{font-size:max(2.4cqw,10px)}
- .excerpt q{font-size:6.16cqw}
- .codeleaf code{font-size:3.52cqw}
-}
-
-/* Each caption travels with its own artefact. */
-.notebook{--gap:1.55vw;--small:clamp(15px,1.21vw,26px)}
-.notebook figcaption{font-size:var(--small);padding-top:0;min-height:44px;line-height:1.15;letter-spacing:-.012em;gap:.45em;margin-top:clamp(1px,.5vw,9px)}
-.notebook figcaption :is(a,label){display:inline-flex;align-items:center;min-height:44px;gap:.41em;white-space:nowrap}
-.notebook figcaption label{color:var(--spot);cursor:ew-resize}
-.notebook figcaption .icon{flex:none}
-.notebook label .icon{width:1.55em;height:.94em;stroke-width:1.7}
-.notebook figcaption a:hover{color:var(--spot)}
-.notebook .source14{color:inherit;text-decoration-line:underline;text-decoration-color:#999a9d;text-decoration-thickness:1px;text-underline-offset:.14em}
-.notebook .source14:hover{color:var(--spot);text-decoration-color:currentColor}
-.notebook figure{display:flex;flex-direction:column;align-self:start}
-.notebook .leaf{width:100%;flex:none}
-.note14{font:400 clamp(17px,1.48vw,30px)/1.34 var(--body);letter-spacing:-.012em;max-width:28em;margin-top:clamp(10px,1.28vw,28px);text-wrap:pretty}
-#time13{font:400 .88em/1.2 PlexM,monospace;letter-spacing:0}
-#code .codeleaf output{font-variant-numeric:tabular-nums}
-#blender .seam:before{border-color:var(--spot)}
-#process .booknav [role=tab]{padding-block:.15em}
-#process .booknav a{min-width:0}
-#process .booknav a .icon{flex:none}
-#process .practice{max-width:27em}
-#process .excerpt q svg{width:113%;left:-6%}
-#process .excerpt q span{padding-right:.02em}
 #about .look14{position:relative;white-space:nowrap}
 .look14 svg{position:absolute;height:.36em;width:103%;left:-1%;bottom:-.18em;overflow:visible;color:var(--spot)}
-@media(max-width:850px) and (orientation:portrait),(max-width:695px){
- .notebook{--gap:clamp(25px,8vw,60px);--small:clamp(14px,3.8vw,22px)}
- .booknav{font-size:clamp(16px,4.89vw,26px)}
- .notebook .leaf{width:100%}
- .notebook figcaption{margin-top:0}
- .notebook .note14{font-size:var(--copy);margin:1.7vw 0 0 0;max-width:30em}
- #process .practice{max-width:28em}
-}
-@media(max-width:360px){.notebook figcaption{font-size:13px}.notebook label .icon{width:1.3em}.notebook figcaption :is(a,label){gap:.34em}}
-@media(min-width:696px) and (max-width:850px) and (orientation:landscape){
- .notebook figcaption{font-size:14px}
- .booknav{font-size:17px}
-}
-@media(max-width:850px) and (orientation:portrait),(max-width:695px){
- @supports (grid-template-rows:subgrid){
-  .leaves{grid-template-rows:auto auto;row-gap:var(--gap)}
-  .leaves [role=tabpanel]{grid-row:1/3;grid-template-rows:subgrid;row-gap:inherit}
- }
-}
 .phone:not(.compact) .blue img{object-position:center 14%;transform:scale(3.75)}
+/* Studio notes. A study with a working face and a reference on its reverse. */
+#process{min-height:0;font:400 var(--copy)/1.32 var(--body);--sm:clamp(15px,1.26vw,25px);--noteT:clamp(17px,1.49vw,30px);--gutter:clamp(26px,4.25vw,104px)}
+#process .notes-intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(28px,3.55vw,78px)}
+#process-title{width:min(31vw,685px);margin:0 0 0 -.3vw}
+.subjects,.subjects button,.studies figcaption,.studies figcaption :is(div,button),.gesture,.open15,.archives,.archives a,.bibliography{display:flex;align-items:center}
+.subjects{gap:clamp(26px,3.35vw,76px);align-self:center}
+.subjects button{min-height:44px;min-width:0;position:relative;justify-content:center;letter-spacing:-.03em;white-space:nowrap;font-size:clamp(19px,1.79vw,42px);line-height:1.16}
+.subjects sup{position:static;align-self:center;font:400 .49em/1 PlexM,monospace;letter-spacing:-.05em;transform:translateY(-.51em);margin-right:.48em}
+.subjects .pencil15{position:absolute;left:8%;top:calc(50% + .61em);width:96%;height:.3em;overflow:visible}
+.pencil15 path{stroke-dasharray:1.05;stroke-dashoffset:1.05;transition:stroke-dashoffset .23s var(--ease)}
+.subjects [aria-selected=true] path{stroke-dashoffset:0;transition-duration:.54s}
+.subjects [aria-selected=true],.open15,.turn15,.subjects button:hover,.studies .lens:hover,.archives a:hover{color:var(--spot)}
+.studies{display:grid;isolation:isolate;position:relative}
+.studies [role=tabpanel]{
+ display:grid;grid-area:1/1;grid-template-columns: minmax(0,1.55fr) minmax(0,1fr);
+ grid-template-areas:'print headline' 'print body' 'print credits' 'print work';
+ grid-template-rows:auto 1fr auto auto;column-gap:var(--gutter);align-content:start;
+ opacity:1;visibility:visible;min-width:0;transition:opacity .42s ease .13s,visibility 0s
+}
+.studies [role=tabpanel][aria-hidden=true]{visibility:hidden;opacity:0;pointer-events:none;transition:opacity .24s ease,visibility 0s .25s}
+.studies h3{grid-area:headline;align-self:start;margin:-.058em 0 0;font:400 min(3.68vw,80px)/1.013 Apfel,Arial,sans-serif;letter-spacing:-.041em;max-width:12em;text-wrap:pretty}
+.studies h3 em{font:400 1.046em/1.055 var(--serif);display:block;letter-spacing:-.055em;word-spacing:.015em}
+.decision{grid-area:body;margin:clamp(19px,1.94vw,51px) 0 clamp(22px,2.1vw,60px);font-size:var(--noteT);letter-spacing:-.015em;line-height:1.34;max-width:25em;text-wrap:pretty}
+.studies dl{grid-area:credits;display:grid;grid-template-columns:max-content auto;gap:.45em 1.65em;margin:0 0 clamp(15px,1.6vw,36px);font-size:var(--sm);letter-spacing:-.012em;align-self:end}
+.studies dt{color:#626261}
+.studies dd{margin:0}
+.open15{grid-area:work;min-height:44px;width:fit-content;font-size:clamp(18px,1.66vw,36px);gap:.5em;letter-spacing:-.026em}
+.studies .icon{height:.84em;width:.84em;flex:none;stroke-width:1.72}
+.studies a:hover .icon{transform:translate(11%,-11%)}
+.studies figure{grid-area:print;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0}
+.stage15{
+ --cut:44%;position:relative;isolation:isolate;overflow:hidden;
+ width:100%;aspect-ratio:1400/850;flex:1 0 auto;container-type:inline-size;background:#efefeb;
+}
+.stage15 .recto,.stage15 .verso,.stage15 :is(canvas,video,img,input){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage15 .recto,.stage15 .verso{transition:opacity .4s ease,visibility 0s,transform .52s var(--ease)}
+.stage15 [aria-hidden=true]:is(.recto,.verso){opacity:0;transform:scale(1.015);pointer-events:none;visibility:hidden;transition:opacity .32s ease,visibility 0s .37s,transform .54s var(--ease)}
+.stage15 input{z-index:4;cursor:ew-resize;opacity:0;margin:0;border:0;padding:0;appearance:none;-webkit-appearance:none;touch-action:pan-y pinch-zoom}
+.stage15 input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:1px}
+.stage15 input::-moz-range-thumb{width:1px;height:1px;border:0}
+.stage15:has(input:focus-visible){outline:2px solid var(--spot);outline-offset:5px}
+.stage15:has(input:active){user-select:none;-webkit-user-select:none}
+#weave15,.finished15{clip-path:inset(0 0 0 var(--cut))}
+#meshStage{--cut:36%}
+.seam15{pointer-events:none;position:absolute;top:0;bottom:0;left:var(--cut);width:1px;background:white;z-index:2;filter:drop-shadow(0 0 1.5px #0008)}
+.seam15 svg{position:absolute;top:50%;left:.5px;transform:translate(-50%,-50%);width:clamp(38px,7cqw,62px);stroke-width:2.1;transition:width .34s var(--ease);overflow:visible}
+#meshStage .seam15 path:first-child{stroke:var(--spot)}
+.stage15:has(input:active) .seam15 svg{width:clamp(40px,7.6cqw,70px)}
+.studies figcaption{justify-content:space-between;min-height:44px;gap:8px;font-size:var(--sm);letter-spacing:-.018em;line-height:1.13;margin-top:clamp(9px,1.2vw,24px)}
+.studies figcaption div{gap:clamp(25px,2.65vw,60px)}
+.studies figcaption :is(button,.gesture){min-height:44px;gap:.52em;white-space:nowrap;font-size:inherit}
+.studies figcaption button{font:inherit}
+.studies .gesture .icon{width:1.6em;height:.97em}
+.studies .lens .icon{width:1.06em;height:1.06em}
+.studies .lens[aria-pressed=true] .vertical{display:none}
+.studies .turn15 .icon{height:.98em;width:1.28em}
+.turn15:hover svg{transform:translateX(10%)}
+.turn15[aria-expanded=true] .icon{transform:scaleX(-1)}
+.turn15[aria-expanded=true]:hover svg{transform:translateX(-10%) scaleX(-1)}
+.studies figure:not(.is-back) .altAction,.studies figure.is-back .mainAction{display:none}
+.studies .altAction,.studies .mainAction,.studies .sharedAction{animation:capIn .3s ease both}
+@keyframes capIn{from{opacity:0}to{opacity:1}}
+.studies output,.meshSize{font:400 .88em/1.25 PlexM,monospace;letter-spacing:-.035em;color:#545553}
+#weaveStage{background:#f4f1e9}
+#weaveSide .underprint{object-position:center 15%;transform:scale(1.43);transform-origin:50% 20%}
+#meshStage .seam15{background:#fefefe}
+@media(max-width:376px){.meshSize{display:none}}
+
+.verso.document15,.verso.code15{display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box}
+.document15{background:#f4f1e9;color:#282321}
+.bibliography,.archives{justify-content:space-between;gap:1em;font:400 clamp(10px,1.98cqw,22px)/1.25 PlexM,monospace;padding:4.7cqw 5.3cqw 0}
+.archives{font:400 max(12px,2.6cqw)/1.2 var(--body);padding:0 5.3cqw max(1.3cqw,5px);letter-spacing:-.02em;color:var(--spot);gap:.6em}
+.archives a{min-height:44px;gap:.28em}
+.document15 q{display:block;max-width:17em;font:400 5.72cqw/1.11 Ortica,Georgia,serif;letter-spacing:-.027em;margin:auto 7cqw;text-align:center;text-wrap:balance;quotes:'“' '”'}
+.document15 q span{white-space:nowrap;position:relative}
+.document15 q svg{width:113%;height:122%;top:-9%;left:-6%;color:var(--spot);position:absolute;transform:rotate(-1.6deg)}
+.document15 q path{stroke-dasharray:1.05;stroke-dashoffset:1.05}
+.is-back .document15 q path{stroke-dashoffset:0;transition:stroke-dashoffset .72s .21s var(--ease)}
+#sequence15{visibility:hidden}
+#sequence15.frameReady{visibility:inherit}
+#reel15:after,#gazeStage:after{content:'';position:absolute;bottom:0;left:0;pointer-events:none;width:var(--amount,0%);height:3px;background:var(--spot)}
+#reel15:after,.is-back #gazeStage:after{background:white}
+.code15{background:var(--spot);color:white;pointer-events:none}
+#live15{font:400 18.5cqw/1 var(--body);letter-spacing:-.067em;margin:auto 5.3cqw}
+.code15 pre{margin:0 5.3cqw 4.7cqw;line-height:1.15}
+.code15 code{font:400 3.18cqw/1.24 PlexM,monospace}
+.eyeGuide{pointer-events:none;position:absolute;left:0;top:var(--eye,42.6%);width:100%;height:1px;background:repeating-linear-gradient(90deg,white 0 6px,transparent 6px 12px);box-shadow:0 1px 2px #1112;opacity:.38;transition:opacity .34s}
+.eyeGuide:before,.eyeGuide:after{content:'';position:absolute;height:3px;width:3.3cqw;top:-1px;background:#fff}
+.eyeGuide:after{right:0}
+#gazeStage:has(input:is(:active,:focus-visible,:hover)) .eyeGuide{opacity:.94}
+@media(min-width:851px) and (max-width:1040px){
+ #process{--gutter:3.4vw;--sm:15px;--noteT:16px}
+ .studies dl{gap:.42em .98em;font-size:14px}
+ .studies h3{font-size:3.56vw}
+ .studies figcaption div{gap:1.6vw}
+ .open15{font-size:17px}
+}
+@media(max-width:850px){
+ #process{--sm:clamp(14px,3.65vw,21px);--noteT:clamp(16px,4.33vw,24px);padding-top:max(36px,7vw)}
+ #process .notes-intro{display:block;margin:0 0 clamp(21px,5.6vw,42px)}
+ #process-title{width:min(62vw,392px);margin-left:-.29vw}
+ .subjects{justify-content:space-between;width:100%;gap:0;margin-top:clamp(14px,3.8vw,22px)}
+ .subjects button{font-size:clamp(16px,4.42vw,26px)}
+ .subjects sup{font-size:.54em}
+ .studies [role=tabpanel]{grid-template-columns:100%;grid-template-areas:'headline' 'print' 'body' 'credits' 'work';grid-template-rows:auto auto 1fr auto auto;align-content:stretch}
+ .studies h3{font-size:clamp(31px,8.48vw,59px);max-width:100%;line-height:1.025;margin:0 0 clamp(20px,5.4vw,36px)}
+ .studies h3 em{display:block}
+ .stage15{flex:none}
+ .studies figcaption{margin-top:3px}
+ .studies figcaption div{gap:clamp(15px,4vw,34px)}
+ .studies .decision{letter-spacing:-.013em;margin:clamp(13px,3.3vw,26px) 0 clamp(22px,5.8vw,40px);max-width:32em}
+ .studies dl{gap:.51em 1.7em;margin:0 0 clamp(12px,3.3vw,25px)}
+ .open15{font-size:clamp(18px,5vw,26px)}
+ .archives{font-size:max(12px,3.53cqw);padding:0 4cqw 1cqw}
+ .document15 q{font-size:5.82cqw}
+}
+@media(max-width:368px){
+ .subjects button{font-size:4.55vw}
+ .studies figcaption{font-size:clamp(13px,3.98vw,14px)}
+ .studies figcaption :is(button,.gesture){gap:.38em}
+ .studies h3{font-size:8.55vw}
+ .studies dl{font-size:13px}
+ .archives{font-size:3.91cqw}
+}
+@media(min-width:540px) and (max-width:850px){
+ #process{--noteT:clamp(18px,3.26vw,23px);--sm:clamp(16px,2.83vw,20px)}
+ .studies h3{font-size:min(7vw,52px)}
+}
+@media(max-height:500px) and (min-width:570px) and (max-width:850px){
+ #process{--noteT:16px;--sm:14px}
+ .studies .stage15{max-height:74svh;min-height:265px}
+ .code15 #live15{font-size:min(17cqw,24svh)}
+ .code15 code{font-size:min(3.18cqw,4.3svh)}
+ .studies .archives{font-size:15px}
+ .studies .document15 q{font-size:min(5.45cqw,7.3svh);margin:auto;max-width:84cqw}
+ .bibliography{padding-top:2cqw}
+}
+@media(max-width:376px){
+ .studies .dragWords{display:none}
+}
+@media(min-width:570px) and (max-width:850px) and (max-height:500px){
+ #process{padding-top:25px}
+ #process .notes-intro{display:flex;margin-bottom:3vw}
+ #process-title{width:34vw}
+ .subjects{width:54vw;margin:0}
+ .subjects button{font-size:clamp(15px,2.4vw,20px)}
+ .studies h3{margin-bottom:3vw;font-size:5.15vw}
+ .studies h3 em{display:inline}
+}
+@media(max-width:376px){.gesture span:has(.dragWords){text-transform:capitalize}}
 
 /* A folded blue note under the hand-lettered contact link. */
 html{scrollbar-gutter:stable}
@@ -692,6 +739,36 @@ html.has-letter{overflow:hidden}
  #email14{font-size:5.8cqw}
  #copied14{font-size:.77em}
 }
+/* Quieter backdrop so the visitor keeps their place in the poem. */
+#invitation{width:min(420px,calc(100% - var(--inset) * 2));--cap:max(14px,2.4svh,env(safe-area-inset-top))}
+#invitation::backdrop{background:rgba(255,255,255,.72);backdrop-filter:blur(1.7px);-webkit-backdrop-filter:blur(1.7px)}
+#invitation .paper14{padding:5.7cqw 7.3cqw 4cqw}
+#invitationHeading{width:34cqw}
+#invitationText{font:400 7.12cqw/1.065 Apfel,Arial,sans-serif;letter-spacing:-.031em;margin:8cqw 0 9.3cqw;max-width:100%}
+#invitationText span{font:400 1.078em/1.055 var(--serif);display:block;letter-spacing:-.053em}
+#invitationText span:last-child{display:block}
+#invitation .direct14{position:relative;gap:.22em}
+#email14{font-size:5.79cqw;letter-spacing:-.033em}
+#invitation .elsewhere14{font-size:clamp(15px,4.27cqw,20px)}
+#invitation #copied14{position:absolute;right:0;top:-.88em;font-size:clamp(12px,3.55cqw,16px);letter-spacing:0}
+#invitation #copied14:not(:empty){animation:capIn .2s ease both}
+#invitation .check14{stroke-width:2}
+#invitation[open]{animation-duration:.36s}
+#invitation[open].depart{animation:closeLetter .19s ease both}
+@media(max-width:415px){
+ #invitation .paper14{padding-inline:6.25cqw}
+ #invitationHeading{width:38cqw}
+ #invitationText{font-size:7.45cqw}
+}
+@media(max-height:465px){
+ #invitation{--cap:8px}
+ #invitation .paper14{padding-block:2.4cqw 1cqw}
+ #invitationText{font-size:min(6cqw,7.15svh);margin:2.1svh 0 4.7svh}
+ #invitationText span,#invitationText span:last-child{display:inline}
+ #invitationHeading{width:30cqw}
+}
+
+#invitation:focus{outline:none}
 
 </style><script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.ink='hold';
@@ -1014,81 +1091,98 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      </g>
     </svg>
    </h2>
-   <p class="practice">I use AI to trace references and build prototypes. I check each claim against original texts and museum records, then test how the story feels on screen.</p>
-  </div>
-  <div class="notebook">
-   <div class="booknav">
-    <div role="tablist" aria-label="Studio notes">
-     <button id="tab-research" type="button" aria-selected="true" aria-controls="research" role="tab">Research</button>
-     <button id="tab-blender" type="button" aria-selected="false" aria-controls="blender" tabindex="-1" role="tab">3D studies</button>
-     <button id="tab-code" type="button" aria-selected="false" aria-controls="code" tabindex="-1" role="tab">Interaction</button>
-    </div>
-    <a class="worklink" id="noteLink" href="https://annademeshko.com/before-pixels/" target="_blank" rel="noopener"><span>Before Pixels</span><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
+   <div role="tablist" aria-label="Studio notes" class="subjects">
+     <button type="button" id="tab-research" aria-controls="research" aria-selected="true" role="tab"><sup aria-hidden="true">01</sup>Research<svg class="pencil15" aria-hidden="true" viewBox="0 0 200 11" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M2 8C50 1 124 1 189 4C206 6 191 6 153 8" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></button>
+     <button type="button" id="tab-blender" aria-controls="blender" tabindex="-1" aria-selected="false" role="tab"><sup aria-hidden="true">02</sup>3D studies<svg class="pencil15" aria-hidden="true" viewBox="0 0 200 11" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M2 8C50 1 124 1 189 4C206 6 191 6 153 8" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></button>
+     <button type="button" id="tab-code" aria-controls="code" tabindex="-1" aria-selected="false" role="tab"><sup aria-hidden="true">03</sup>Interaction<svg class="pencil15" aria-hidden="true" viewBox="0 0 200 11" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M2 8C50 1 124 1 189 4C206 6 191 6 153 8" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></button>
    </div>
-   <div class="leaves">
-    <div id="research" role="tabpanel" aria-labelledby="tab-research">
-     <figure>
-      <div class="leaf drag13">
-       <canvas id="silk13" role="img" aria-label="Detail of the woven portrait of Joseph Marie Jacquard, reconstructed in blue and white thread"></canvas>
-       <input id="zoom13" type="range" min="0" max="100" value="10" aria-label="Zoom into the simulated weave">
+  </div>
+  <div class="studies">
+   <div id="research" role="tabpanel" aria-labelledby="tab-research">
+    <h3>How many cards to <em>weave a face?</em></h3>
+    <figure>
+     <div class="stage15" id="weaveStage">
+      <div class="recto" id="weaveSide">
+       <img class="underprint" data-piece="bp-jacquard" alt="">
+       <canvas id="scan15" role="img" aria-label="The Library of Congress scan of the Jacquard portrait"></canvas>
+       <canvas id="weave15" role="img" aria-label="My reconstruction in blue and white threads"></canvas>
+       <span class="seam15" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 20" fill="none" stroke="#fff" stroke-width="1.75"><path d="M14 3 7 10l7 7"/><path d="M34 3l7 7-7 7"/></svg></span>
+       <input id="weaveSplit" type="range" min="0" max="100" step="1" value="44" aria-label="Compare the original silk portrait and the digital weave">
       </div>
-      <figcaption><label for="zoom13"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Magnify silk</label>
-       <a href="https://www.loc.gov/item/2002737214/" target="_blank" rel="noopener noreferrer" aria-label="The Jacquard portrait at the Library of Congress">Library of Congress <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
-      </figcaption>
-      <p class="note14">I compared the Library’s scan with <a class="source14" href="https://www.metmuseum.org/art/collection/search/222531" target="_blank" rel="noopener noreferrer">The Met’s record</a>. Both date the silk portrait to 1839. The blue weave here is my reconstruction in code.</p>
-     </figure>
-     <figure>
-      <a class="leaf excerpt" href="https://www.hist-math.fr/textes/Lovelace1843_SketchAnalytical.pdf#page=55" target="_blank" rel="noopener noreferrer" aria-describedby="ref13">
-       <span class="folio13"><span>720</span><span>Sketch of the Analytical Engine</span><span>F</span></span>
+      <div class="verso document15" id="sources15" aria-hidden="true" inert>
+       <div class="bibliography"><span>Note F, p. 720</span><span>Ada Lovelace, 1843</span></div>
        <q>There is in existence a beautiful woven portrait of Jacquard, in the fabrication of which <span>24,000 cards<svg aria-hidden="true" viewBox="0 0 202 63" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M170 8C119 1 11 8 5 35C0 59 103 58 146 53C205 47 217 20 164 12C139 8 111 8 86 13" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span> were required.</q>
-       <span class="folio13"><span>Ada Lovelace</span><span>1843</span></span>
-      </a>
-      <figcaption id="ref13"><span>Ada Lovelace, 1843</span><a target="_blank" rel="noopener noreferrer" href="https://www.hist-math.fr/textes/Lovelace1843_SketchAnalytical.pdf#page=55">Note F, p. 720 <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a></figcaption>
-      <p class="note14">I traced the figure of 24,000 cards to a note by Ada Lovelace. She doesn’t say which copy of the portrait she means, so I attribute the number to her account.</p>
-     </figure>
-    </div>
-    <div id="blender" role="tabpanel" aria-labelledby="tab-blender" aria-hidden="true" inert>
-     <figure>
-      <div class="leaf drag13" id="organza">
-       <img id="mesh13" src="./mesh.webp" width="1400" height="850" loading="lazy" decoding="async" alt="Wireframe of an undulating sheet in Blender">
-       <img id="light13" src="./silk.webp" width="1400" height="850" loading="lazy" decoding="async" alt="The same folds rendered in translucent blue against a dark background">
-       <span class="seam" aria-hidden="true"></span>
-       <input id="compare13" type="range" min="0" max="100" value="36" aria-label="Compare the Blender mesh with the finished render">
+       <div class="archives">
+        <a target="_blank" rel="noopener noreferrer" href="https://www.loc.gov/item/2002737214/">Library of Congress <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.metmuseum.org/art/collection/search/222531" aria-label="The Met, object 31.124">The Met <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.hist-math.fr/textes/Lovelace1843_SketchAnalytical.pdf#page=55" aria-label="Open the 1843 text of Note F at page 720">Note F <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
+       </div>
       </div>
-      <figcaption><label for="compare13"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Compare layers</label><span>Blender · Cycles</span></figcaption>
-      <p class="note14">I wrote a Blender script with AI to build this sheet from 2,880 quads. I locked the camera to see how light shapes the folds without changing the geometry.</p>
-     </figure>
-     <figure>
-      <div class="leaf drag13">
-       <img data-piece="nave" alt="" class="poster13">
-       <video muted playsinline disablepictureinpicture preload="none" id="sequence13" aria-label="Film excerpt from The Things We Never Said"></video>
-       <input id="scrub13" type="range" min="0" max="100" value="45" aria-label="Scrub through the film">
+     </div>
+     <figcaption>
+      <div class="mainAction">
+       <span class="gesture"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> <span><span class="dragWords">Drag to </span>compare</span></span>
+       <button class="lens" aria-pressed="false" aria-label="Magnify the weave" id="lens15"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5 22 22M7 10h6"/><path class="vertical" d="M10 7v6"/></svg><span>Magnify</span></button>
       </div>
-      <figcaption><label for="scrub13"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Scrub the film</label><output id="time13" aria-label="Seconds and frames" for="scrub13">00:00</output></figcaption>
-      <p class="note14">This shot made me curious about the instant a fold catches the light. I went back through the film frame by frame, then made the study to isolate that glint.</p>
-     </figure>
-    </div>
-    <div id="code" role="tabpanel" aria-labelledby="tab-code" aria-hidden="true" inert>
-     <figure>
-      <div class="leaf drag13">
-       <canvas id="faces13" role="img" aria-label="Three portraits on a common eye line"></canvas>
-       <input id="align13" type="range" min="0" max="100" value="100" aria-label="Change the crop to align the eyes of the sitters">
+      <span class="altAction">Three sources</span>
+      <button class="turn15" aria-controls="sources15" aria-expanded="false" data-text="Sources"><span>Sources</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10H22M14 2l8 8-8 8"/></svg></button>
+     </figcaption>
+    </figure>
+    <p class="decision">With help from ChatGPT, I traced the figure of 24,000 punched cards to Ada Lovelace. I checked her note against two collection records. She doesn’t identify a particular copy, so I credit the figure to her.</p>
+    <dl><dt>My role</dt><dd>Archival research, art direction</dd><dt>Tools</dt><dd>ChatGPT, JavaScript, Canvas</dd></dl>
+    <a class="open15" target="_blank" rel="noopener" href="https://annademeshko.com/before-pixels/">Before Pixels <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
+   </div>
+   <div id="blender" role="tabpanel" aria-labelledby="tab-blender" aria-hidden="true" inert>
+    <h3>What makes a fold <em>catch the light?</em></h3>
+    <figure>
+     <div class="stage15" id="meshStage">
+      <div class="recto">
+       <img src="./mesh.webp" alt="The curved surface as a mesh in Blender" loading="lazy" decoding="async" width="1400" height="850">
+       <img class="finished15" src="./silk.webp" alt="A translucent material rendered on the same surface" loading="lazy" decoding="async" width="1400" height="850">
+       <span class="seam15" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 20" fill="none" stroke="#fff" stroke-width="1.75"><path d="M14 3 7 10l7 7"/><path d="M34 3l7 7-7 7"/></svg></span>
+       <input id="meshSplit" type="range" min="0" max="100" step="1" value="36" aria-label="Compare the wireframe and the finished render">
       </div>
-      <figcaption><label for="align13"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Align the eyes</label><span>Crop study</span></figcaption>
-      <p class="note14">I wanted to move between centuries without losing anyone’s gaze. I marked the eyes in each painting and used AI to try different crops in the browser.</p>
-     </figure>
-     <figure>
-      <div class="leaf codeleaf">
-       <div><span>Eye line</span><span>y / height</span></div>
-       <output id="eye13" aria-label="Eye line as a percentage of image height" for="align13">42.6%</output>
+      <div class="verso" id="reel15" aria-hidden="true" inert>
+       <img data-piece="nave" alt="">
+       <video muted playsinline disablepictureinpicture preload="none" id="sequence15" aria-label="A silent excerpt from The Things We Never Said"></video>
+       <input id="scrub15" type="range" min="0" max="100" step=".1" value="45" aria-label="Scrub through the film">
+      </div>
+     </div>
+     <figcaption>
+      <div class="mainAction"><span class="gesture"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Mesh to render</span><span class="meshSize">2,880 quads</span></div>
+      <div class="altAction"><span id="scrubLabel" class="gesture"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Drag to scrub</span><output id="time15" for="scrub15">00:00</output></div>
+      <button class="turn15" aria-controls="reel15" aria-expanded="false" data-text="View film"><span>View film</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10H22M14 2l8 8-8 8"/></svg></button>
+     </figcaption>
+    </figure>
+    <p class="decision">I wanted to know why a fold in the film looked almost weightless. With AI, I wrote a Python script to model a single sheet in Blender. I fixed the camera and the shape, then varied the light in Cycles.</p>
+    <dl><dt>My role</dt><dd>3D modelling, material studies</dd><dt>Tools</dt><dd>Blender, Python, Cycles</dd></dl>
+    <a class="open15" target="_blank" rel="noopener" href="https://annademeshko.com/thethingsweneversaid/">The Things We Never Said <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
+   </div>
+   <div id="code" role="tabpanel" aria-labelledby="tab-code" aria-hidden="true" inert>
+    <h3>Can you hold a gaze <em>across centuries?</em></h3>
+    <figure>
+     <div class="stage15" id="gazeStage">
+      <div class="recto">
+       <canvas id="faces15" role="img" aria-label="Three portraits with different crops and a shared guide for the eyes"></canvas>
+       <span class="eyeGuide" aria-hidden="true"></span>
+      </div>
+      <div class="verso code15" id="math15" aria-hidden="true" inert>
+       <div class="bibliography"><span>Target eye line</span><span>JavaScript</span></div>
+       <span id="live15" aria-hidden="true">42.6%</span>
        <pre><code>function eyeLine(t) {
   return mix(0.5, 0.426, t)
 }</code></pre>
       </div>
-      <figcaption><span>Eye line</span><span>JavaScript</span></figcaption>
-      <p class="note14">I settled on an eye line just above centre. Move the slider to see how a shift of a few percentage points changes where your own eyes come to rest.</p>
-     </figure>
-    </div>
+      <input id="align15" type="range" min="0" max="100" step="1" value="100" aria-label="Adjust the crop towards a shared eye line">
+     </div>
+     <figcaption>
+      <div class="sharedAction"><span class="gesture"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Drag to align</span><output id="value15" for="align15">42.6%</output></div>
+      <button class="turn15" aria-controls="math15" aria-expanded="false" data-text="View code"><span>View code</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10H22M14 2l8 8-8 8"/></svg></button>
+     </figcaption>
+    </figure>
+    <p class="decision">My eyes kept jumping as the portraits changed. I marked each sitter’s eyes and used Codex to test different crops in the browser. At 42.6% from the top, the faces change while your gaze stays still.</p>
+    <dl><dt>My role</dt><dd>Interaction design, prototyping</dd><dt>Tools</dt><dd>Codex, JavaScript, Canvas</dd></dl>
+    <a class="open15" target="_blank" rel="noopener" href="https://annademeshko.com/athousandyearsoffaces/">A Thousand Years of Faces <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
    </div>
   </div>
  </section>
@@ -1116,7 +1210,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </footer>
 </div>
 </main>
-<dialog id="invitation" aria-labelledby="invitationHeading" aria-describedby="invitationText">
+<dialog autofocus id="invitation" aria-labelledby="invitationHeading" aria-describedby="invitationText">
  <div class="paper14">
   <div class="corner14">
    <h2 id="invitationHeading" aria-label="Contact"><svg class="hand" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 270 94" fill="none" stroke="currentColor" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round">
@@ -1130,11 +1224,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <path stroke-width="2.06" d="M209 40Q232 36 262 35"/>
  </g>
 </svg></h2>
-   <button id="leave14" aria-label="Close contact details" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button>
+   <button id="leave14" aria-label="Close contact details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button>
   </div>
-  <p id="invitationText">Let’s make an exhibition people can visit from anywhere.</p>
+  <p id="invitationText">Let’s make an exhibition <span>people can visit</span> <span>from anywhere.</span></p>
   <div class="direct14">
    <a id="email14" href="mailto:annademeshko.v@gmail.com">annademeshko.v@gmail.com</a>
+   <span role="status" id="copied14"></span>
    <button id="copy14" aria-label="Copy email address" title="Copy email address">
     <svg viewBox="0 0 24 24" aria-hidden="true"><g><rect x="8" y="8" width="12" height="13" rx="1.5"/><path d="M15.5 5.2V4A1.5 1.5 0 0 0 14 2.5H5A1.5 1.5 0 0 0 3.5 4v10A1.5 1.5 0 0 0 5 15.5h.2"/></g><path class="check14" pathLength="1" d="M3 12.5 9 18 21 5"/></svg>
    </button>
@@ -1142,7 +1237,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="elsewhere14">
    <a href="https://www.linkedin.com/in/anna-demeshko-534755238/" target="_blank" rel="noopener">LinkedIn <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.9H16.1V15.4"/></svg></a>
      <a href="https://t.me/annademeshko" target="_blank" rel="noopener">Telegram <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.9H16.1V15.4"/></svg></a>
-   <span role="status" id="copied14"></span>
   </div>
  </div>
 </dialog>
@@ -2596,17 +2690,9 @@ function jacquard(){
  }
  g.putImageData(image,0,0);atlas=cloth
 }
-function silkStudy(g,w,h,t){
- if(!atlas)jacquard();
- if(!atlas){fragment(g,bitmaps['bp-jacquard'],.496,.269,.56*Math.pow(.25,t),w,h);return}
- const a=t*t*(1.68-.68*t);
- const sw=atlas.width*Math.pow(.075,a),sh=Math.min(atlas.height,sw*h/w);
- const sx=atlas.width*(.5-.018*band(t,.07,.74))-sw/2,sy=atlas.height*(.5-.036*band(t,.18,.74))-sh/2;
- g.drawImage(atlas,Math.max(0,sx),Math.max(0,sy),sw,sh,0,0,w,h)
-}
 ;(()=>{
 function paintedPosters(g,w,h,t){
- const n=w/h<2?3:5;
+ const n=3;
  const ids=n===3?[0,2,4]:[0,1,2,3,4];
  const gap=Math.max(2,Math.round(w*.0034)),size=(w+gap)/n;
  g.fillStyle='white';g.fillRect(0,0,w,h);
@@ -2639,97 +2725,158 @@ if(!calm()&&'IntersectionObserver'in window){
  },{threshold:.12});
  for(const el of document.querySelectorAll('.written'))watchPages.observe(el)
 }
-const book=document.querySelector('.notebook'), tabs=[...book.querySelectorAll('[role=tab]')], leaves=tabs.map(b=>$(b.getAttribute('aria-controls')));
-const link=$('noteLink'),film=$('sequence13'),time=$('time13'),zoom=$('zoom13'),compare=$('compare13'),align=$('align13'),seek=$('scrub13');
-let active=0,painted=false,closeBy=false,flight=0;
+const book=$('process'),tabs=[...book.querySelectorAll('[role=tab]')],panes=tabs.map(b=>$(b.getAttribute('aria-controls')));
+const pairs=[...book.querySelectorAll('.turn15')],weave=$('weaveSplit'),mesh=$('meshSplit'),zoom=$('lens15'),film=$('sequence15'),seek=$('scrub15'),align=$('align15');
+const layers=[$('weaveStage'),$('meshStage'),$('gazeStage')];
+let active=0,painted=false,closeBy=false,flight=0,magnification=0,lensMotion=0;
 function eyeLine(t) {
   return mix(0.5, 0.426, t)
 }
 function canvasPage(canvas,draw,f){
  const cw=canvas.clientWidth,ch=canvas.clientHeight;
  if(!cw||!ch)return;
- const d=Math.min(2.5,devicePixelRatio||1.5,2100/cw);
+ const d=Math.min(2.35,devicePixelRatio||1.5,2050/cw);
  const w=Math.round(d*cw),h=Math.round(d*ch);
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  const g=canvas.getContext('2d',{alpha:false});
  g.imageSmoothingQuality='high';draw(g,w,h,f)
 }
-function frameCount(){
- const length=film.duration;
- if(!length||!Number.isFinite(length))return;
- const t=.04+(length-.12)*seek.valueAsNumber/100;
+// Both images are registered to the same part of the 730 x 1000 archive scan.
+function window15(g,w,h,isSilk){
+ if(isSilk&&!atlas)jacquard();
+ const src=isSilk&&atlas?atlas:bitmaps['bp-jacquard'];if(!src?.width)return;
+ const fraction=Math.pow(.119,magnification);
+ const cutW=Math.min(510,340*w/h)*fraction,cutH=cutW*h/w;
+ const x=255-9*magnification-cutW/2,y=170-9*magnification-cutH/2;
+ if(isSilk&&atlas){
+  const kx=atlas.width/510,ky=atlas.height/340;
+  g.drawImage(atlas,x*kx,y*ky,cutW*kx,cutH*ky,0,0,w,h)
+ }else g.drawImage(src,110+x,103+y,cutW,cutH,0,0,w,h)
+}
+function seekFilm(){
+ if(!Number.isFinite(film.duration)||!film.duration)return;
+ const t=.04+(film.duration-.12)*seek.valueAsNumber/100;
  const stamp=n=>String(Math.floor(n)).padStart(2,'0');
- time.textContent=stamp(t)+':'+stamp((t%1)*24);
+ $('time15').textContent=stamp(t)+' s '+stamp(t%1*24)+' f';
  seek.setAttribute('aria-valuetext',t.toFixed(1)+' seconds');
  if(!film.seeking&&Math.abs(film.currentTime-t)>.021)film.currentTime=t
 }
-film.addEventListener('loadedmetadata',frameCount);
-film.addEventListener('loadeddata',()=>film.classList.add('visible13'));
-film.addEventListener('seeked',frameCount);
+film.addEventListener('loadedmetadata',seekFilm);
+film.addEventListener('loadeddata',()=>film.classList.add('frameReady'));
+film.addEventListener('seeked',seekFilm);
 film.addEventListener('error',()=>{
- film.classList.remove('visible13');
- seek.hidden=true;seek.disabled=true;time.hidden=true;
- const label=book.querySelector('[for="scrub13"]');label.textContent='Still from the film';label.style.cursor='auto'
+ film.classList.remove('frameReady');seek.disabled=true;seek.hidden=true;
+ $('time15').hidden=true;$('scrubLabel').textContent='Still from the film'
 });
 function picture(){
  flight=0;
- if(active===0&&painted&&closeBy)canvasPage($('silk13'),silkStudy,zoom.valueAsNumber/100);
- else if(active===1){
-  if(!film.getAttribute('src')){film.preload='auto';film.src=view('.ls-scene').getAttribute('src')}
-  frameCount()
- }else if(active===2&&painted){
-  const t=align.valueAsNumber/100;
-  canvasPage($('faces13'),paintedPosters,t);
-  $('eye13').textContent=(100*eyeLine(t)).toFixed(1)+'%'
+ if(active===0&&bitmaps['bp-jacquard'].naturalWidth&&closeBy){
+  canvasPage($('scan15'),window15,false);canvasPage($('weave15'),window15,true)
+ }
+ if(active===1&&pairs[1].getAttribute('aria-expanded')==='true'){
+  if(!film.hasAttribute('src')){film.preload='auto';film.src=view('.ls-scene').getAttribute('src')}
+  seekFilm()
+ }
+ if(active===2&&painted){
+  const t=align.valueAsNumber/100,v=(eyeLine(t)*100).toFixed(1)+'%';
+  canvasPage($('faces15'),paintedPosters,t);
+  layers[2].style.setProperty('--eye',v);
+  $('live15').textContent=$('value15').textContent=v;
+  align.setAttribute('aria-valuetext','Target eye line '+v+' from the top')
  }
 }
 function queuePaint(){if(!flight)flight=requestAnimationFrame(picture)}
-function inputPaint(s){
- s.parentElement.style.setProperty('--amount',s.value+'%');
- if(s===compare)s.setAttribute('aria-valuetext',s.value+'% mesh, '+(100-s.valueAsNumber)+'% render');
- if(s===align)s.setAttribute('aria-valuetext',s.value+'% aligned');
- queuePaint()
+function track(s){
+ const cut=s.value+'%';
+ if(s===weave||s===mesh){
+  s.closest('.stage15').style.setProperty('--cut',cut);
+  s.setAttribute('aria-valuetext',cut+(s===weave?' original scan':' mesh')+', '+(100-s.valueAsNumber)+(s===weave?'% digital weave':'% render'))
+ }else{
+  s.closest('.stage15').style.setProperty('--amount',cut);
+  queuePaint()
+ }
 }
-for(const s of [zoom,compare,align,seek]){
- inputPaint(s);
- s.addEventListener('input',()=>inputPaint(s));s.addEventListener('change',()=>inputPaint(s))
+for(const s of [weave,mesh,seek,align]){
+ track(s);s.addEventListener('input',()=>track(s));s.addEventListener('change',()=>track(s))
 }
-function changePage(n){
- const work=[0,2,3][n];if(work===undefined)return;
- active=n;
- tabs.forEach((tab,i)=>{
-   const here=n===i;
-   tab.setAttribute('aria-selected',here);tab.tabIndex=here?0:-1;
-   leaves[i].inert=!here;
-   if(here)leaves[i].removeAttribute('aria-hidden');
-   else{
-     leaves[i].setAttribute('aria-hidden','true');
-   }
+function changeZoom(){
+ const target=Number(zoom.getAttribute('aria-pressed')!=='true');
+ zoom.setAttribute('aria-pressed',String(!!target));zoom.querySelector('span').textContent=target?'Reset':'Magnify';
+ const from=magnification;let start;
+ cancelAnimationFrame(lensMotion);
+ function frame(now){
+  if(start==null)start=now;
+  const p=calm()?1:clamp((now-start)/820);
+  magnification=mix(from,target,ease(p));
+  if(active===0)picture();
+  if(p<1)lensMotion=requestAnimationFrame(frame)
+ }
+ lensMotion=requestAnimationFrame(frame)
+}
+zoom.addEventListener('click',changeZoom);
+function flip(i,expanded){
+ const button=pairs[i],stage=layers[i],outer=stage.closest('figure');
+ outer.classList.toggle('is-back',expanded);
+ [stage.querySelector('.recto'),stage.querySelector('.verso')].forEach((side,k)=>{
+  const hide=k===0?expanded:!expanded;
+  side.inert=hide;if(hide)side.setAttribute('aria-hidden','true');else side.removeAttribute('aria-hidden')
  });
- link.href=visits[work].href;link.firstElementChild.textContent=tags[work];
- if(!calm())link.animate([{opacity:.48},{opacity:1}],{duration:280,easing:'ease-out'});
+ button.setAttribute('aria-expanded',String(expanded));
+ button.firstElementChild.textContent=expanded?'Back to study':button.dataset.text;
+ if(i===1&&expanded)queuePaint()
+}
+pairs.forEach((b,i)=>b.addEventListener('click',e=>{
+ const open=b.getAttribute('aria-expanded')!=='true';
+ flip(i,open);
+ if(e.detail===0&&open){
+  const first=layers[i].querySelector('.verso a,.verso input:not(:disabled),#align15');
+  first?.focus({preventScroll:true})
+ }
+}));
+function changePage(i){
+ if(!tabs[i]||i===active)return;
+ active=i;
+ tabs.forEach((tab,k)=>{
+   const here=k===i;
+   tab.setAttribute('aria-selected',here);tab.tabIndex=here?0:-1;
+   panes[k].inert=!here;
+   if(here)panes[k].removeAttribute('aria-hidden');
+   else panes[k].setAttribute('aria-hidden','true')
+ });
+ if(pairs[i].getAttribute('aria-expanded')==='true')flip(i,false);
+ if(!calm()){
+   const node=panes[i].querySelector('h3');
+   node.getAnimations().forEach(a=>a.cancel());
+   node.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:480,delay:135,easing:'cubic-bezier(.2,.7,.25,1)',fill:'backwards'})
+ }
  queuePaint()
 }
 tabs.forEach((b,i)=>{
- b.addEventListener('click',()=>{if(active!==i)changePage(i)});
+ b.addEventListener('click',()=>changePage(i));
  b.addEventListener('keydown',e=>{
    const n={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];
    if(n===undefined)return;
    e.preventDefault();changePage(n);tabs[n].focus({preventScroll:true})
  })
 });
-window.setStudy=changePage;
-if('ResizeObserver'in window)new ResizeObserver(queuePaint).observe(book);
+book.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&pairs[active].getAttribute('aria-expanded')==='true'){
+  e.preventDefault();flip(active,false);pairs[active].focus({preventScroll:true})
+ }
+});
+if('ResizeObserver'in window){const obs=new ResizeObserver(queuePaint);layers.forEach(el=>obs.observe(el))}
 else window.addEventListener('resize',queuePaint);
+decoded(bitmaps['bp-jacquard']).then(queuePaint);
 ready.then(()=>{painted=true;queuePaint()});
 if('IntersectionObserver'in window){
  const near=new IntersectionObserver(entries=>{
   if(!entries.some(i=>i.isIntersecting))return;
   near.disconnect();closeBy=true;queuePaint()
- },{rootMargin:'500px 0px'});
+ },{rootMargin:'660px 0px'});
  near.observe(book)
 }else closeBy=true
 })();
+
 const footerHand=document.querySelector('#contact .hand');
 const penStrokes=[...footerHand.querySelectorAll('path')];
 for(const p of penStrokes)p.setAttribute('pathLength',1);
@@ -2779,7 +2926,6 @@ if(!calm()&&'IntersectionObserver' in window){
    launch.setAttribute('aria-expanded','true');
    root.classList.add('has-letter');
    card.showModal();
-   dismiss.focus({preventScroll:true});
    if(!calm())for(const path of $('invitationHeading').querySelectorAll('path')){
      const length=path.getTotalLength()+2;
      const i=[...$('invitationHeading').querySelectorAll('path')].indexOf(path);
@@ -2793,7 +2939,7 @@ if(!calm()&&'IntersectionObserver' in window){
  card.addEventListener('keydown',e=>{
    if(e.key!=='Tab')return;
    const last=card.querySelector('.elsewhere14 a:last-of-type');
-   if(e.shiftKey&&document.activeElement===dismiss){e.preventDefault();last.focus()}
+   if(e.shiftKey&&(document.activeElement===dismiss||document.activeElement===card)){e.preventDefault();last.focus()}
    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();dismiss.focus()}
  });
  copy.addEventListener('click',async()=>{
