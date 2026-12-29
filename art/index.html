@@ -13,14 +13,14 @@
 <link rel="preload" href="./ortical.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./apfel.woff2" as="font" type="font/woff2" crossorigin>
 <title>Anna Demeshko — Interactive exhibitions</title>
-<meta name="description" content="Anna Demeshko makes interactive exhibitions about art and history. Explore a woven portrait, a rose window, an unsent letter and a thousand years of faces.">
+<meta name="description" content="Anna Demeshko is a creative technologist who makes interactive exhibitions about art and history. Explore a woven portrait, a rose window, an unsent letter and a thousand years of faces.">
 <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="./art-a-32.png" sizes="32x32" type="image/png">
 <link rel="icon" type="image/svg+xml" href="./art-a.svg" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <style>@font-face{font-family:Suite;src:url(./suite.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Stamp;src:url(./stamp.woff2) format('woff2');font-display:swap}
-:root{--stage:#f9f7f0;--print:#26211c;--red:#b33221;--thread:#ff4d31;--flight:cubic-bezier(.16,.8,.24,1)}
+:root{--stage:#fff;--print:#1a1918;--red:#b33221;--thread:#ff4d31;--flight:cubic-bezier(.16,.8,.24,1)}
 *{box-sizing:border-box}
 html{background:var(--stage);color:var(--print);-webkit-font-smoothing:antialiased;font-family:Suite,Arial,sans-serif;-webkit-text-size-adjust:100%}
 body,h1,h2,p,figure{margin:0}
@@ -31,7 +31,7 @@ img{display:block}
 ::selection{background:#1937cb;color:#fff}
 .up{width:.9em;height:.9em;flex-shrink:0;transition:transform .32s var(--flight)}
 :root{--ease:cubic-bezier(.22,.74,.18,1);--reveal:cubic-bezier(.73,0,.14,1);--edge:3.26vw}
-body{overflow-x:hidden}
+body{overflow-x:clip}
 img,canvas,svg{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 button{color:inherit;text-align:inherit}
 .projection{overflow:visible;pointer-events:none}
@@ -95,7 +95,7 @@ button{color:inherit;text-align:inherit}
 .ch-panel time{font-variant-numeric:tabular-nums}
 
 
-.bp-scene{position:absolute;inset:0;background:#f8f8f5;color:#121313;font:400 2.15cqw/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.043em;white-space:nowrap;overflow:hidden;text-align:left}
+.bp-scene{position:absolute;inset:0;background:#fff;color:#121313;font:400 2.15cqw/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.043em;white-space:nowrap;overflow:hidden;text-align:left}
 .bp-nav,.bp-bottom{display:flex;align-items:center;position:absolute;left:3.2%;right:3.2%}
 .bp-nav{top:0;height:13.6%;gap:1.15cqw;font-size:1.99cqw;letter-spacing:-.03em}
 .bp-mark{width:3.8cqw;height:3.8cqw}
@@ -207,7 +207,7 @@ button{color:inherit;text-align:inherit}
 .sample :is(img,canvas){display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .line .blue{width:1.9em}
 .blue img{object-position:center 17.1%;transform:scale(3.2);filter:grayscale(1) contrast(1.25)}
-.blue{background:#f8f8fc}
+.blue{background:#fff}
 .line .arc{width:1.56em;background:#383442}
 .arc img{object-position:center 64%;transform:scale(2.4)}
 .line .gaze{width:1.9em;margin-left:.085em}
@@ -225,7 +225,7 @@ button{color:inherit;text-align:inherit}
 #display .film{grid-template-rows:100%}
 #display .visit,#display .screen{height:100%;aspect-ratio:auto}
 #display .screen{container-type:size}
-:root{--stage:#fff;--print:#1a1918;--spot:#193cce;--ease:cubic-bezier(.205,.75,.22,1);--side:3.55vw;--page:clamp(16px,1.43vw,30px);--serif:OrticaL,"Times New Roman",serif}
+:root{--spot:#193cce;--ease:cubic-bezier(.205,.75,.22,1);--side:3.55vw;--page:clamp(16px,1.43vw,30px);--serif:OrticaL,"Times New Roman",serif}
 html{scroll-behavior:smooth;scroll-padding-top:2vh}
 body{margin:0;color:var(--print);font:400 16px/1.125 Apfel,Arial,sans-serif;background:#fff}
 h1,h2,p,figure{margin:0;font-weight:400}
@@ -392,7 +392,7 @@ nav.colophon{--unit:min(8.7cqw,calc(var(--room)*.322),160px);display:grid;left:5
 .portrait{aspect-ratio:4/5;position:relative;pointer-events:none;z-index:2;min-width:0;width:90%;justify-self:center;align-self:center;transition:opacity .3s ease .13s}
 #framing{position:absolute;inset:0;transform-origin:50% 42%;overflow:hidden}
 #framing img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;user-select:none;transform-origin:50% 42%;transform:scale(var(--zoom,1));transition:transform .47s var(--ease)}
-#framing.approach img{animation:focus .77s .25s backwards ease-out}
+#framing.approach img{animation:focus .77s .8s backwards ease-out}
 @keyframes focus{from{opacity:0;clip-path:inset(40% 14% 55%)}to{opacity:1;clip-path:inset(0)}}
 .portrait.fade{opacity:0;transition:opacity .16s ease}
 @media(prefers-reduced-motion:no-preference){.portrait.inset.look #framing img{transform:scale(1.48)}}
@@ -562,7 +562,7 @@ nav.colophon{--unit:min(8.7cqw,calc(var(--room)*.322),160px);display:grid;left:5
 .studies figure{grid-area:print;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0}
 .stage15{
  --cut:44%;position:relative;isolation:isolate;overflow:hidden;
- width:100%;aspect-ratio:1400/850;flex:1 0 auto;container-type:inline-size;background:#efefeb;
+ width:100%;aspect-ratio:1400/850;flex:1 0 auto;container-type:inline-size;background:#fff;
 }
 .stage15 .recto,.stage15 .verso,.stage15 :is(canvas,video,img,input){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .stage15 .recto,.stage15 .verso{transition:opacity .4s ease,visibility 0s,transform .52s var(--ease)}
@@ -593,13 +593,13 @@ nav.colophon{--unit:min(8.7cqw,calc(var(--room)*.322),160px);display:grid;left:5
 .studies .altAction,.studies .mainAction,.studies .sharedAction{animation:capIn .3s ease both}
 @keyframes capIn{from{opacity:0}to{opacity:1}}
 .studies output,.meshSize{font:400 .88em/1.25 PlexM,monospace;letter-spacing:-.035em;color:#545553}
-#weaveStage{background:#f4f1e9}
+#weaveStage{background:#fff}
 #weaveSide .underprint{object-position:center 15%;transform:scale(1.43);transform-origin:50% 20%}
-#meshStage .seam15{background:#fefefe}
+#meshStage .seam15{background:#fff}
 @media(max-width:376px){.meshSize{display:none}}
 
 .verso.document15,.verso.code15{display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box}
-.document15{background:#f4f1e9;color:#282321}
+.document15{background:#fff;color:var(--print)}
 .bibliography,.archives{justify-content:space-between;gap:1em;font:400 clamp(10px,1.98cqw,22px)/1.25 PlexM,monospace;padding:4.7cqw 5.3cqw 0}
 .archives{font:400 max(12px,2.6cqw)/1.2 var(--body);padding:0 5.3cqw max(1.3cqw,5px);letter-spacing:-.02em;color:var(--spot);gap:.6em}
 .archives a{min-height:44px;gap:.28em}
@@ -770,6 +770,102 @@ html.has-letter{overflow:hidden}
 
 #invitation:focus{outline:none}
 
+/* A short list of featured works, with a separate index as the collection grows. */
+:root{color-scheme:only light}
+html,body,#art,.below{background:#fff}
+#about .introduction{letter-spacing:-.048em}
+#about .introduction span:first-child{white-space:nowrap}
+@media(min-width:851px),(min-width:696px) and (orientation:landscape){
+ #about .introduction{font-size:min(4.23vw,94px);line-height:1.04}
+}
+@media(max-width:850px) and (orientation:portrait),(max-width:695px){
+ #about .introduction{font-size:clamp(23px,7.77vw,56px);text-wrap:balance}
+ #about .introduction span:first-child{white-space:normal}
+}
+#process .notes-intro{display:grid;grid-template-columns:1fr auto auto;gap:3.35vw;align-items:center}
+#process-title{grid-column:1;width:min(28vw,630px)}
+#process [hidden],#art [hidden]{display:none!important}
+#process .note-nav{display:flex;align-items:center;gap:clamp(4px,.9vw,22px);min-width:0}
+#process .note-move{display:grid;width:44px;height:44px;place-items:center}
+.note-move svg{width:1.22em;height:auto;stroke-width:1.4}
+#earlierNote svg{transform:rotate(180deg)}
+.index-toggle,.index-end{display:inline-flex;align-items:center;min-height:44px;gap:.45em;color:var(--spot);font:400 clamp(16px,1.52vw,34px)/1.2 var(--body);letter-spacing:-.025em;white-space:nowrap}
+.index-toggle .icon{width:1.05em;height:1.05em}
+.index-toggle[aria-expanded=true] .icon{transform:rotate(180deg)}
+.index-toggle .count,.entry-no,.entry-medium{font:400 clamp(11px,.95vw,21px)/1.2 PlexM,monospace;letter-spacing:-.04em}
+.index-toggle .count{font-size:.6em;align-self:center;transform:translate(-.28em,-.43em)}
+.index-toggle[aria-expanded=true] .count{display:none}
+#process.indexing .notes-intro{grid-template-columns:1fr auto}
+#process.indexing .note-nav{display:none}
+#process.indexing{overflow:visible}
+#process .note-move{flex-shrink:0}
+#process.indexing .notes-intro{position:sticky;top:0;z-index:3;background:white;padding-block:.48em;margin-top:-.48em}
+#indexNotes .entry{scroll-margin-block-start:clamp(82px,10vw,190px)}
+#process .studies h3:focus{outline:none}
+.directory .entry:focus-visible{outline:none}
+.directory .entry:focus-visible .entry-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+#closeWorks .icon{transform:rotate(180deg)}
+@media(max-width:560px){
+ nav.colophon{gap:min(3.65vw,20px);font-size:clamp(14px,4.07vw,19px)}
+ nav.colophon .mini{width:calc(var(--unit)*1.46)}
+}
+#process .many .subjects button{cursor:default;color:var(--print)}
+#process .many .subjects button sup{font-size:.58em;color:var(--spot)}
+#process .many .pencil15{display:none}
+#process .many .subjects{justify-content:center}
+#process .many .subjects button{white-space:normal;text-align:center;line-height:1.13}
+#process .studies.extended [role=tabpanel][aria-hidden=true]{display:none}
+#process .studies.extended [role=tabpanel]:not([aria-hidden]){animation:capIn .35s ease}
+.directory{list-style:none;padding:0;margin:0}
+.directory li{margin:0;padding:0}
+.directory .entry{display:grid;grid-template-columns:2.4em minmax(0,1.9fr) minmax(0,1fr) minmax(0,.52fr) 1.15em;align-items:center;width:100%;column-gap:2vw;min-height:64px;padding:clamp(15px,1.76vw,38px) 0;font:400 clamp(17px,1.58vw,35px)/1.2 Absans,Apfel,Arial,sans-serif;letter-spacing:-.024em;text-align:left}
+.entry-no{color:var(--spot);display:flex;align-items:center;gap:.45em;justify-content:flex-end}
+.entry[aria-current] .entry-no:before{content:'';flex:none;width:.54em;aspect-ratio:1;border-radius:50%;background:var(--spot)}
+.entry-title{font:400 clamp(24px,2.38vw,54px)/1.09 var(--serif);letter-spacing:-.042em;text-wrap:pretty}
+.entry-work{font-size:.97em;text-wrap:pretty}
+.entry-medium{color:#5c5c60;font-size:.72em;letter-spacing:-.035em}
+.entry .icon{width:1.06em;height:auto;color:var(--spot);justify-self:end}
+.entry:is(:hover,:focus-visible,[aria-current]){color:var(--spot)}
+.entry:is(:hover,:focus-visible) .icon{transform:translateX(.14em)}
+#indexNotes li,#worksList li{animation:showEntry .4s var(--ease) backwards;animation-delay:calc(min(var(--i),6) * 32ms)}
+@keyframes showEntry{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#allWorks{position:absolute;left:var(--side);bottom:max(2.4cqh,env(safe-area-inset-bottom));z-index:1;transition:opacity .25s ease;color:var(--spot);font-size:clamp(16px,1.4vw,27px);gap:.32em;min-height:44px;display:inline-flex;align-items:center}
+#art.open #allWorks{opacity:0;pointer-events:none}
+#workDirectory{border:0;max-width:none;max-height:none;width:100%;height:100dvh;color:var(--print);background:#fff;overscroll-behavior:contain;padding:0 var(--side) 8vh;margin:0}
+#workDirectory[open]{animation:capIn .24s ease}
+#workDirectory::backdrop{background:#fff}
+html:has(#workDirectory[open]){overflow:hidden}
+.works-head{display:flex;align-items:center;justify-content:space-between;position:sticky;z-index:1;top:0;background:#fff;padding:3.5vh 0}
+.works-head h2{font:400 clamp(42px,5.5vw,120px)/1 var(--serif);letter-spacing:-.056em}
+#closeWorks{--body:Absans,Arial,sans-serif}
+#worksList .entry{grid-template-columns:2.4em 1fr 1.2em}
+#worksList .entry-title{font-size:clamp(30px,3.8vw,82px)}
+@media(max-width:850px){
+ #process .notes-intro,#process.indexing .notes-intro{grid-template-columns:1fr auto;gap:clamp(14px,3.8vw,22px) 2vw}
+ #process-title{width:min(52vw,365px);margin-bottom:0}
+ #process .note-nav{grid-row:2;grid-column:1/-1;justify-content:space-between}
+ #process .subjects{margin:0;width:100%}
+ #process .many .subjects{flex:1}
+ #process .index-toggle{font-size:clamp(15px,4.2vw,24px)}
+ .directory .entry{grid-template-columns:1.74em minmax(0,1fr) 1.1em;gap:.52em 3.25vw;padding:clamp(14px,4vw,23px) 0}
+ .entry-title{font-size:clamp(22px,6.1vw,38px);grid-column:2}
+ .entry-work{grid-column:2;grid-row:2;font-size:clamp(14px,3.7vw,21px);line-height:1.23}
+ .entry-medium{display:none}
+ .entry .icon{grid-row:1;grid-column:3}
+ #worksList .entry{grid-template-columns:1.74em minmax(0,1fr) 1.1em}
+ #allWorks{font-size:15px;bottom:max(1.45cqh,env(safe-area-inset-bottom))}
+}
+@media(min-width:570px) and (max-width:850px) and (max-height:500px){
+ #process .notes-intro{grid-template-columns:1fr auto auto;gap:2.8vw}
+ #process .note-nav{grid-area:auto}
+ #process .subjects{gap:2vw;width:auto}
+ #process .subjects button,#process .index-toggle{font-size:clamp(14px,2.1vw,18px)}
+ #process-title{width:27vw}
+}
+@media(max-height:520px) and (min-aspect-ratio:6/5){
+ #allWorks{bottom:1.2cqh;left:auto;right:var(--side)}
+}
+@media(prefers-reduced-motion:reduce){.directory li{animation:none!important}}
 </style><script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.ink='hold';
 </script>
@@ -917,11 +1013,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button data-idx="2" aria-label="Preview The Things We Never Said" aria-expanded="false" aria-controls="film3"><span class="line"><span class="part"><em>The Things</em><span class="sample arc"><img data-piece="nave" alt=""><canvas aria-hidden="true"></canvas></span></span><span class="part"><b>We Never Said</b></span></span></button>
 <button data-idx="3" aria-label="Preview A Thousand Years of Faces" aria-expanded="false" aria-controls="film4"><span class="line"><span class="part"><b>A Thousand</b></span><span class="part"><em>Years of</em><span class="sample gaze"><img data-piece="christus" alt=""><canvas aria-hidden="true"></canvas></span><b>Faces</b></span></span></button>
 </section>
+<button type="button" id="allWorks" aria-haspopup="dialog" aria-controls="workDirectory" hidden><span>All works</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V21M3.5 12.5 12 21l8.5-8.5"/></svg></button>
 <div class="shelf">
 <nav class="colophon" aria-label="Portfolio">
 <a class="about-anchor" href="#about" aria-label="About"><span>About</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V21M3.5 12.5 12 21l8.5-8.5"/></svg></a>
 <a class="mini" href="#about" aria-label="More about Anna" tabindex="-1"></a>
-<a class="process-anchor" href="#process"><span>Process</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V21M3.5 12.5 12 21l8.5-8.5"/></svg></a>
+<a class="process-anchor" href="#process"><span>Studio notes</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V21M3.5 12.5 12 21l8.5-8.5"/></svg></a>
 </nav>
 </div>
 <div id="player" inert>
@@ -1068,7 +1165,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    </svg>
   </h2>
   <figure class="portrait" id="portrait"><div id="framing"><img data-piece="anna" alt="Anna Demeshko" width="600" height="600"></div></figure>
-  <p class="introduction"><span>I’m Anna, a product designer.</span> <span>I make interactive exhibitions</span> <span>about art and history.</span></p>
+  <p class="introduction"><span>I’m Anna, a creative technologist.</span> <span>I make interactive exhibitions</span> <span>about art and history.</span></p>
   <div class="biography">
    <p>I studied linguistics in St&nbsp;Petersburg. These days I’m trying to translate a gesture. How do you lean in to look at a painting on a screen?</p>
    <p>I love that moment in a museum when you turn to a friend and say, <span class="look14">“Look at this.”<svg viewBox="0 0 132 10" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.32" stroke-linecap="round" aria-hidden="true"><path d="M1 7Q63 -1 129 3Q137 4 99 6"/></svg></span> Maybe it’s a tiny face in the margin of a medieval book. I make these exhibitions so anyone can get that close to art, even from half a world away.</p>
@@ -1091,12 +1188,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      </g>
     </svg>
    </h2>
-   <div role="tablist" aria-label="Studio notes" class="subjects">
+   <div class="note-nav" id="browseNotes">
+    <button id="earlierNote" type="button" class="note-move" aria-label="Previous note" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12H22M14 4l8 8-8 8"/></svg></button>
+    <div role="tablist" aria-label="Studio notes" class="subjects">
      <button type="button" id="tab-research" aria-controls="research" aria-selected="true" role="tab"><sup aria-hidden="true">01</sup>Research<svg class="pencil15" aria-hidden="true" viewBox="0 0 200 11" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M2 8C50 1 124 1 189 4C206 6 191 6 153 8" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></button>
      <button type="button" id="tab-blender" aria-controls="blender" tabindex="-1" aria-selected="false" role="tab"><sup aria-hidden="true">02</sup>3D studies<svg class="pencil15" aria-hidden="true" viewBox="0 0 200 11" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M2 8C50 1 124 1 189 4C206 6 191 6 153 8" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></button>
      <button type="button" id="tab-code" aria-controls="code" tabindex="-1" aria-selected="false" role="tab"><sup aria-hidden="true">03</sup>Interaction<svg class="pencil15" aria-hidden="true" viewBox="0 0 200 11" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M2 8C50 1 124 1 189 4C206 6 191 6 153 8" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></button>
+    </div>
+    <button id="laterNote" type="button" class="note-move" aria-label="Next note" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12H22M14 4l8 8-8 8"/></svg></button>
    </div>
+   <button id="toggleIndex" type="button" class="index-toggle" aria-expanded="false" aria-controls="indexNotes"><span>All notes</span> <span class="count" id="noteCount"></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V21M3.5 12.5 12 21l8.5-8.5"/></svg></button>
   </div>
+  <ol class="directory" id="indexNotes" aria-label="All studio notes" hidden></ol>
+  <span id="noteStatus" class="sr" role="status"></span>
   <div class="studies">
    <div id="research" role="tabpanel" aria-labelledby="tab-research">
     <h3>How many cards to <em>weave a face?</em></h3>
@@ -1241,6 +1345,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </div>
 </dialog>
 
+<!-- Additional works go here as anchors. The four live previews are included automatically. -->
+<template id="moreWorks"></template>
+<dialog id="workDirectory" aria-labelledby="worksHeading">
+ <div class="works-head"><h2 id="worksHeading">All works</h2><button type="button" id="closeWorks" class="index-end" autofocus>Close <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V21M3.5 12.5 12 21l8.5-8.5"/></svg></button></div>
+ <ol class="directory" id="worksList"></ol>
+</dialog>
 <noscript><style>#art{display:none}</style><p>Anna Demeshko</p><p><a href="https://annademeshko.com/before-pixels/">Before Pixels</a><br><a href="https://annademeshko.com/chartres/">The Geometry of Faith</a><br><a href="https://annademeshko.com/thethingsweneversaid/">The Things We Never Said</a><br><a href="https://annademeshko.com/athousandyearsoffaces/">A Thousand Years of Faces</a></p></noscript>
 <script>
 'use strict';
@@ -1248,7 +1358,7 @@ const assets={"1936":"./1936.webp","anna":"./anna.webp","christus":"./christus.w
 const $=id=>document.getElementById(id);
 const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
-const ta=Math.PI*2,pi=Math.PI,ink='#16161a',paper='#f7f8f6',red='#a43018',blue='#1638c4';
+const ta=Math.PI*2,pi=Math.PI,ink='#16161a',paper='#fff',red='#a43018',blue='#1638c4';
 const clamp=v=>Math.min(1,Math.max(0,v)),mix=(a,b,t)=>a+(b-a)*t;
 const ease=n=>n*n*(3-2*n),band=(v,a,b)=>ease(clamp((v-a)/(b-a)));
 function seed(n){return ()=>((n=(Math.imul(n,1664525)+1013904223)|0)>>>0)/4294967296}
@@ -2331,9 +2441,55 @@ function arrange(){
  if(loom)loom.resize();
  resizeSamples();placeCurrent()
 }
+// Reveal each title around the object embedded in the type. The original
+// line boxes and the hit targets never move, even on a two-line title.
+let overture=[];
+function endIntro(){
+ for(const effect of overture)effect.cancel();
+ overture=[];
+}
 function intro(){
- if(calm())return;
- buttons.forEach((b,i)=>b.querySelector('.line').animate([{opacity:0},{opacity:1}],{duration:480,delay:i*65,easing:'ease-out',fill:'backwards'}));
+ if(calm()||scrollY>4||location.hash||chosen>=0||!Element.prototype.animate)return;
+ const play=(el,keyframes,duration,delay,easing)=>{
+  const effect=el.animate(keyframes,{duration,delay,easing,fill:'backwards'});
+  overture.push(effect)
+ };
+ const unfold='cubic-bezier(.58,.02,.14,1)',cut='cubic-bezier(.19,.85,.25,1)';
+ for(const [i,button] of buttons.entries()){
+  const line=button.querySelector('.line'),tile=swatches[i],box=rect(tile);
+  const twoLines=art.classList.contains('phone')&&line.children.length>1;
+  const strip=twoLines?tile.closest('.part'):line,r=rect(strip);
+  const left=(box.left-r.left)/r.width*100,right=(r.right-box.right)/r.width*100;
+  const start=65+i*108;
+  // Clip the lettering at the image edges. Keep the circular window intact.
+  play(strip,[{clipPath:'inset(-18% '+right+'% -18% '+left+'%)'},
+              {clipPath:'inset(-18% -3% -18% -3%)'}],860,start+245,unfold);
+  if(i===1){
+   play(tile,[{transform:'scale(.16) rotate(-32deg)',opacity:0},{transform:'scale(1) rotate(0deg)',opacity:1}],635,start,cut)
+  }else{
+   play(tile,[{clipPath:'inset(49.8% 0)',opacity:0},{clipPath:'inset(0% 0)',opacity:1}],520,start,cut)
+  }
+  if(twoLines){
+   const other=[...line.children].find(el=>el!==strip);
+   const upper=other===line.firstElementChild;
+   play(other,[{clipPath:upper?'inset(105% -5% -5%)':'inset(-5% -5% 105%)',transform:'translateY('+(upper?'.18em':'-.18em')+')'},
+               {clipPath:'inset(-15% -5% -15%)',transform:'translateY(0)'}],660,start+495,unfold)
+  }
+ }
+ for(const a of [note.firstElementChild,note.lastElementChild]){
+  play(a,[{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],540,945,cut)
+ }
+ // Ignore synthetic pointerentry over a stationary cursor on page load.
+ quiet=true;
+ const events=['pointerdown','keydown','scroll','resize','pagehide'];
+ const done=()=>{
+  events.forEach(name=>window.removeEventListener(name,done,true));
+  reduce.removeEventListener('change',done);
+  endIntro();
+ };
+ events.forEach(name=>window.addEventListener(name,done,{capture:true,passive:true}));
+ reduce.addEventListener('change',done);
+ Promise.allSettled(overture.map(a=>a.finished)).then(done)
 }
 // The first and last frame use the miniature's actual pixels, including its current crop.
 const sheets=films.map((film,i)=>{
@@ -2437,9 +2593,8 @@ function show(i,method=''){
   tileSerial++;shine.pause();settleAll()
  }
  if(prev===3)thumbnail(3);
- if(prev<0&&opening){
-  for(const button of buttons)button.querySelector('.line').getAnimations().forEach(x=>{if(x.constructor.name==='Animation')x.cancel()})
- }
+ if(prev<0&&opening)endIntro();
+ $('allWorks').inert=opening;
  art.classList.toggle('open',opening);
  art.classList.toggle('switching',opening&&prev>=0);
  art.classList.toggle('keep',art.classList.contains('folio')||art.classList.contains('phone'));
@@ -2621,6 +2776,40 @@ if(window.self!==window.top||document.URL.startsWith('about:srcdoc')){
   });
 }
 
+// The four live previews are the selection. Add simple project links inside
+// #moreWorks for the rest. No new films, layouts or hover handlers required.
+function catalogEntry(list,tag,i,title){
+ const li=document.createElement('li'),entry=document.createElement(tag);
+ li.style.setProperty('--i',i);
+ entry.className='entry';
+ if(tag==='button')entry.type='button';
+ const no=document.createElement('span'),label=document.createElement('span');
+ no.className='entry-no';no.textContent=String(i+1).padStart(2,'0');no.setAttribute('aria-hidden','true');
+ label.className='entry-title';label.textContent=title;
+ entry.append(no,label);
+ li.append(entry);list.append(li);
+ return entry
+}
+function workIndex(){
+ const more=[...$('moreWorks').content.querySelectorAll('a[href]')];
+ if(!more.length)return;
+ const all=visits.map((a,i)=>[tags[i],a.href]);
+ for(const a of more){
+  if(!all.some(([,url])=>url===a.href))all.push([a.textContent.trim(),a.href])
+ }
+ if(all.length===visits.length)return;
+ const launch=$('allWorks'),dialog=$('workDirectory'),list=$('worksList');
+ launch.hidden=false;launch.querySelector('span').textContent='All works ('+all.length+')';
+ all.forEach(([title,url],i)=>{
+  const el=catalogEntry(list,'a',i,title);
+  el.href=url;el.target='_blank';el.rel='noopener';
+  el.insertAdjacentHTML('beforeend',northEast.replace('class="corner"','class="icon"'))
+ });
+ launch.addEventListener('click',()=>{closePreview();dialog.showModal();dialog.scrollTop=0});
+ $('closeWorks').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>launch.focus({preventScroll:true}))
+}
+workIndex();
 const first=fonts.then(()=>{arrange();intro()});
 // Let the type settle before the first stroke. Only sign once, even
 // when the phone rotates or a preview closes during the inscription.
@@ -2725,7 +2914,7 @@ if(!calm()&&'IntersectionObserver'in window){
  },{threshold:.12});
  for(const el of document.querySelectorAll('.written'))watchPages.observe(el)
 }
-const book=$('process'),tabs=[...book.querySelectorAll('[role=tab]')],panes=tabs.map(b=>$(b.getAttribute('aria-controls')));
+const book=$('process');
 const pairs=[...book.querySelectorAll('.turn15')],weave=$('weaveSplit'),mesh=$('meshSplit'),zoom=$('lens15'),film=$('sequence15'),seek=$('scrub15'),align=$('align15');
 const layers=[$('weaveStage'),$('meshStage'),$('gazeStage')];
 let active=0,painted=false,closeBy=false,flight=0,magnification=0,lensMotion=0;
@@ -2833,34 +3022,107 @@ pairs.forEach((b,i)=>b.addEventListener('click',e=>{
   first?.focus({preventScroll:true})
  }
 }));
+// The headings, categories and project credits are the index. To add a note,
+// give its panel a unique id and a data-subject. The tab is created for it.
+const directory=$('indexNotes'),toggle=$('toggleIndex'),browsing=$('browseNotes'),studies=book.querySelector('.studies');
+const panes=[...studies.querySelectorAll(':scope > [role=tabpanel]')];
+const subjects=book.querySelector('.subjects');
+const tabs=panes.map((pane,i)=>{
+ let tab=$(pane.getAttribute('aria-labelledby'));
+ if(!tab){
+   tab=tabsTemplate();
+   tab.id='tab-'+pane.id;
+   tab.setAttribute('aria-controls',pane.id);
+   tab.childNodes[1].textContent=pane.dataset.subject||'Study';
+   pane.setAttribute('aria-labelledby',tab.id);subjects.append(tab)
+ }
+ tab.querySelector('sup').textContent=String(i+1).padStart(2,'0');
+ return tab
+});
+function tabsTemplate(){return subjects.querySelector('button').cloneNode(true)}
+const many=tabs.length>3;
+browsing.classList.toggle('many',many);
+studies.classList.toggle('extended',many);
+$('earlierNote').hidden=$('laterNote').hidden=!many;
+$('noteCount').textContent=String(panes.length).padStart(2,'0');
+const entries=panes.map((pane,i)=>{
+ const btn=catalogEntry(directory,'button',i,pane.querySelector('h3').textContent.trim());
+ const credit=document.createElement('span'),medium=document.createElement('span');
+ credit.className='entry-work';credit.textContent=pane.querySelector('.open15')?.textContent.trim()||'';
+ medium.className='entry-medium';medium.textContent=tabs[i].childNodes[1].textContent.trim();
+ btn.append(credit,medium,$('laterNote').firstElementChild.cloneNode(true));
+ btn.addEventListener('click',()=>{
+  changePage(i);
+  if(pairs[i]?.getAttribute('aria-expanded')==='true')flip(i,false);
+  indexState(false);
+  const title=panes[i].querySelector('h3');
+  title.tabIndex=-1;title.focus({preventScroll:true});
+  book.scrollIntoView({behavior:'instant'})
+ });
+ return btn
+});
+function indexState(open){
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.firstElementChild.textContent=open?'Close index':'All notes';
+ book.classList.toggle('indexing',open);
+ directory.hidden=!open;studies.hidden=open;
+ if(open){
+  entries[active].focus({preventScroll:true});
+  if(rect(entries[active]).bottom>innerHeight-12)entries[active].scrollIntoView({block:'center',behavior:'instant'})
+ }else{
+  queuePaint();
+  toggle.focus({preventScroll:true});
+  if(rect(toggle).top<0)book.scrollIntoView({behavior:'instant'})
+ }
+}
+toggle.addEventListener('click',()=>indexState(directory.hidden));
+directory.addEventListener('keydown',e=>{
+ const i=entries.indexOf(e.target),last=entries.length-1;
+ const next={ArrowDown:Math.min(i+1,last),ArrowUp:Math.max(i-1,0),Home:0,End:last}[e.key];
+ if(next===undefined)return;
+ e.preventDefault();entries[next].focus()
+});
+function selectTab(i){
+ tabs.forEach((tab,k)=>{
+   const here=k===i;
+   tab.hidden=many&&!here;
+   tab.setAttribute('aria-selected',here);tab.tabIndex=here?0:-1;
+   panes[k].inert=!here;
+   if(here){panes[k].removeAttribute('aria-hidden');entries[k].setAttribute('aria-current','true')}
+   else{panes[k].setAttribute('aria-hidden','true');entries[k].removeAttribute('aria-current')}
+ });
+}
 function changePage(i){
  if(!tabs[i]||i===active)return;
  active=i;
- tabs.forEach((tab,k)=>{
-   const here=k===i;
-   tab.setAttribute('aria-selected',here);tab.tabIndex=here?0:-1;
-   panes[k].inert=!here;
-   if(here)panes[k].removeAttribute('aria-hidden');
-   else panes[k].setAttribute('aria-hidden','true')
- });
- if(pairs[i].getAttribute('aria-expanded')==='true')flip(i,false);
- if(!calm()){
+ selectTab(i);
+ if(pairs[i]?.getAttribute('aria-expanded')==='true')flip(i,false);
+ if(!calm()&&directory.hidden){
    const node=panes[i].querySelector('h3');
    node.getAnimations().forEach(a=>a.cancel());
-   node.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:480,delay:135,easing:'cubic-bezier(.2,.7,.25,1)',fill:'backwards'})
+   node.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:480,delay:many?0:135,easing:'cubic-bezier(.2,.7,.25,1)',fill:'backwards'})
  }
+ $('noteStatus').textContent='Note '+(i+1)+' of '+panes.length+'. '+panes[i].querySelector('h3').textContent;
  queuePaint()
 }
+selectTab(active);
+const step=(i,d)=>(i+tabs.length+d)%tabs.length;
+$('earlierNote').addEventListener('click',()=>changePage(step(active,-1)));
+$('laterNote').addEventListener('click',()=>changePage(step(active,1)));
 tabs.forEach((b,i)=>{
  b.addEventListener('click',()=>changePage(i));
  b.addEventListener('keydown',e=>{
-   const n={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];
+   const n={ArrowLeft:step(i,-1),ArrowRight:step(i,1),Home:0,End:tabs.length-1}[e.key];
    if(n===undefined)return;
    e.preventDefault();changePage(n);tabs[n].focus({preventScroll:true})
  })
 });
 book.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&pairs[active].getAttribute('aria-expanded')==='true'){
+ if(e.key!=='Escape')return;
+ if(!directory.hidden){
+  e.preventDefault();indexState(false);
+
+ }else if(pairs[active]?.getAttribute('aria-expanded')==='true'){
   e.preventDefault();flip(active,false);pairs[active].focus({preventScroll:true})
  }
 });
