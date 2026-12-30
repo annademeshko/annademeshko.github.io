@@ -3781,7 +3781,7 @@ html.vitrail body #mast,html.vitrail body #mast #contents,html.vitrail body #fol
 html.vitrail body #folio footer,html.vitrail body #folio #viewer,html.vitrail body #folio #orbitZoom,
 html.vitrail body #sanctuary.chronicle #annals,html.vitrail body #sanctuary.chronicle #annals #scale{color:var(--milk);text-shadow:none;--mark:#f3f5fc}
 html.vitrail body #mast :is(#routes,#tools),html.vitrail body #folio :is(footer,#viewer):before,
-html.vitrail body #sanctuary.chronicle #scale:before,html.vitrail body #sanctuary.chronicle .flightControls,html.vitrail body #folio #orbitZoom{
+html.vitrail body #sanctuary.chronicle #annals #scale:before,html.vitrail body #sanctuary.chronicle .flightControls,html.vitrail body #folio #orbitZoom{
  background:var(--night-glass);box-shadow:var(--night-rim);border:0;
  -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)
 }
@@ -3820,6 +3820,7 @@ html.vitrail body #mast.dark #contents{text-shadow:0 1px 6px #0009}
 @media(max-height:630px) and (orientation:landscape){html.vitrail body #frontispiece .lead{bottom:5vh}}
 /* Keep bottom controls clear of the safe-area fade and bright roofs. */
 html.vitrail body #folio:not(.explore)>footer{z-index:2}
+html.vitrail body #sanctuary.chronicle.magnified #annals #scale:before{background:var(--veil)}
 html.vitrail body #folio.explore #orbitZoom,
 html.vitrail body #folio.explore #viewer:before,
 html.vitrail body:has(#folio.explore[aria-hidden="false"]) #mast :is(#routes,#tools){
