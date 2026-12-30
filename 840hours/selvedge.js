@@ -6,7 +6,7 @@ window.weaveCover=async(printed,heightMap)=>{
  let renderer;
  try{renderer=new T.WebGLRenderer({canvas:can,alpha:true,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true})}catch{return}
  const scene=new T.Scene(),eye=new T.OrthographicCamera(0,1.6,1,0,.01,25);eye.position.z=6;
- const tex=(im)=>{const a=new T.Texture(im);a.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());a.needsUpdate=true;return a};
+ const tex=(im)=>{const a=new T.Texture(im);a.anisotropy=Math.min(pocket?6:16,renderer.capabilities.getMaxAnisotropy());a.needsUpdate=true;return a};
  const warp=tex(printed),bump=tex(heightMap||printed);
  const uniforms={dye:{value:warp},bump:{value:bump},now:{value:0},cursor:{value:new T.Vector2(.7,.47)},day:{value:1}};
  const fabric=new T.ShaderMaterial({side:T.DoubleSide,uniforms,
@@ -91,11 +91,11 @@ window.weaveCover=async(printed,heightMap)=>{
    dy*=.72+.28*smoothstep(0.,.0028,min(v.y,selvage));
    gl_FragColor=vec4(dy,1.);
   }`});
- const nx=212,ny=138,g=new T.PlaneGeometry(1,1,nx,ny),pos=g.attributes.position;
+ const nx=pocket?144:212,ny=pocket?96:138,g=new T.PlaneGeometry(1,1,nx,ny),pos=g.attributes.position;
  const sh=new T.BufferAttribute(new Float32Array(pos.count),1);g.setAttribute('shelter',sh);
  const textile=new T.Mesh(g,fabric);textile.frustumCulled=false;scene.add(textile);
  let rand=261;const rng=()=>((rand=(Math.imul(rand,1664525)+1013904223)>>>0)/4294967296);
- const fp=[],fi=[],fc=[],frays=[],samples=8;
+ const fp=[],fi=[],fc=[],frays=[],samples=pocket?6:8;
  for(let block=0;block<92;block++){
   const h=.042+.01*rng(),drift=(rng()-.5)*.021;
   for(let f=0;f<11;f++){
@@ -117,16 +117,16 @@ window.weaveCover=async(printed,heightMap)=>{
  let reflow=true,focus=-1,flight=0,A,compact=false,variant=0,st=0,alive=true,prev=0,px=0,py=0,dx=0,dy=0,ratio=1,id=0,turn=0;
  function arrange(){
   const W=can.clientWidth,H=can.clientHeight;
-  if(!W||!H)return;A=W/H;compact=A<.98||W<641;variant=document.body.classList.contains('negative')?1:0;
-  reflow=true;focus=-1;eye.right=A;eye.updateProjectionMatrix();ratio=Math.min(Math.max(1.42,devicePixelRatio),2.6,3520/Math.max(W,H),Math.sqrt(7660000/(W*H)));
+  if(!W||!H)return;A=W/H;compact=A<.98||W<641&&A<1.2;variant=document.body.classList.contains('negative')?1:0;
+  reflow=true;focus=-1;eye.right=A;eye.updateProjectionMatrix();ratio=Math.min(Math.max(1.42,devicePixelRatio),pocket?2:2.6,3520/Math.max(W,H),Math.sqrt(7660000/(W*H)));
   renderer.setPixelRatio(ratio);renderer.setSize(W,H,false);schedule()
  }
  function material(t){
   const turn=(compact?-1.125:-.39)+.036*sin(t*.71)+px*.048;
   const ct=cos(turn),sn=sin(turn),move=0;
-  const W=compact?.84:Math.max(1.29,.926*A),L=W*1.57;
-  const baseX=(compact?-.12:.466)*A+px*.022+move*.115;
-  const baseY=(compact?.355-.32*Math.max(0,A-.49):.216)+.013*sin(t*.51)+py*.018+move*.27;
+  const W=compact?Math.max(.84,A*1.04):Math.max(1.29,.926*A),L=W*1.57;
+  const baseX=(compact?-.295:.466)*A+px*.022+move*.115;
+  const baseY=(compact?.214-.35*(A-.46):.216)+.013*sin(t*.51)+py*.018+move*.27;
   // Match the flat catalogue silhouette, then progressively release
   // cross-sections into the existing articulated cover cloth.
   const link=closing,blend=link?link.p:1;
@@ -217,11 +217,16 @@ window.weaveCover=async(printed,heightMap)=>{
   if(id)cancelAnimationFrame(id);id=0;material(st);advance();renderer.render(scene,eye);
   entry.classList.add('woven')
  };
- function schedule(){if(!id&&!closing&&alive&&!document.hidden)id=requestAnimationFrame(frame)}
+ const blocked=()=>document.hidden||bar.classList.contains('open')||!!document.querySelector('dialog[open]');
+ function schedule(){if(!id&&!closing&&alive&&!blocked())id=requestAnimationFrame(frame)}
+ const resume=new MutationObserver(schedule);
+ resume.observe(bar,{attributes:true,attributeFilter:['class']});
+ for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',schedule);
+ can.addEventListener('webglcontextrestored',arrange);
  function frame(ms){
-  id=0;if(closing||!alive||document.hidden)return;
-  if(flight===0&&!quiet.matches&&prev>0&&ms-prev<20){schedule();return}
-  if(!quiet.matches&&flight===0){st+=Math.min(.066,(ms-prev)/1000)*(1-flight*.83);px+=(dx-px)*.066;py+=(dy-py)*.055}
+  id=0;if(closing||!alive||blocked())return;
+  if(flight===0&&!reflow&&!quiet.matches&&prev>0&&ms-prev<(pocket?31:20)){schedule();return}
+  if(!quiet.matches&&flight===0&&prev>0){st+=Math.min(.066,(ms-prev)/1000)*(1-flight*.83);px+=(dx-px)*.066;py+=(dy-py)*.055}
   prev=ms;if(flight===0||reflow){material(st);reflow=false}advance();renderer.render(scene,eye);entry.classList.add('woven');
   if(!quiet.matches&&flight===0)schedule()
  }

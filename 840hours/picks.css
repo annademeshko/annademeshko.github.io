@@ -77,9 +77,9 @@
 #apparatus.screening .views button,#apparatus.screening #sequence{pointer-events:none}
 #entry #fibreGate{height:100%;object-fit:fill}
 #entry{margin-bottom:0}
-#action{object-fit:fill;background-image:url(assets/close.jpg?v=warp)}
+#action{object-fit:fill;background-image:none}
 #entry:not(.woven) #cover{background-image:url(assets/drape-wide.webp?v=warp)}
-@media(max-aspect-ratio:98/100),(max-width:640px){#entry:not(.woven) #cover{background-image:url(assets/drape-tall.webp?v=warp)}}
+@media(max-aspect-ratio:98/100),(max-width:640px){#entry:not(.woven) #cover{background-image:url(assets/drape-tall.webp)}}
 #apparatus.finished .loft:before{opacity:0}
 #apparatus.film.videoEnded video{object-fit:contain}
 

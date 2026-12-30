@@ -23,7 +23,7 @@
   z*=k;drawPhoto()
  }
  const reset=()=>{x=y=0;z=1;size()};
- $('#fibreLook').onclick=()=>{modal.showModal();reset();foley()};
+ $('#fibreLook').onclick=()=>{if(!photo.hasAttribute('src'))photo.src=photo.dataset.src;modal.showModal();reset()};
  zoomIn.onclick=()=>move(1.38);zoomOut.onclick=()=>move(1/1.38);$('#woolFit').onclick=reset;
  new ResizeObserver(size).observe(surface);
  photo.onload=size;

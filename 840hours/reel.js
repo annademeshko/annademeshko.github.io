@@ -8,8 +8,9 @@ function createReel({rooms,render,reduce}){
  const natural=[.045,5.45,1.98,2.14,.69,.66,0],between=[3.36,2.68,1.12,1.18,1.87,1.96];
  const pad=[0,.02,.04,.025,.16,.17,0];
  let position={room:0,p:0,seg:-1,scroll:0};
+ let viewWidth=innerWidth,viewHeight=innerHeight,baseHeight=innerHeight,resizeTimer=0;
  function layout(){
-  const h=innerHeight,unit=Math.max(575,Math.min(1060,h)),small=innerWidth<700;
+  const h=innerHeight,unit=Math.max(575,Math.min(1060,baseHeight)),small=innerWidth<700;
   list=[];sum=0;
   for(let i=0;i<rooms.length;i++){
    const content=Math.max(0,Array.from(rooms[i].children).reduce((h,el)=>h+el.offsetHeight,0)-rooms[i].clientHeight);
@@ -36,7 +37,7 @@ function createReel({rooms,render,reduce}){
  }
  function offset(pos){
   if(pos.seg>=0){const z=list[pos.seg];return z.end+z.span*pos.p}
-  return at(pos.room,pos.p)+pos.scroll
+  return at(pos.room,pos.p)+Math.min(list[pos.room].content,pos.scroll)
  }
  function paint(){
   let y=value;
@@ -104,18 +105,45 @@ function createReel({rooms,render,reduce}){
   if(!immediate&&!reduce.matches&&from!==k&&far)
    rooms[k].animate([{opacity:.63,translate:'0 5px'},{opacity:1,translate:'none'}],{duration:420,easing:'cubic-bezier(.18,.57,.23,1)'})
  }
+ // Safari changes available height while a swipe is in flight. Keep a stable
+ // timeline and remap both the visible frame and the native destination.
  function resize(){
+  clearTimeout(resizeTimer);
   if(!started)return;
-  const saved=position,s=stretch;
+  const s=stretch,old=position,oldWidth=viewWidth;
+  const end=Math.abs(target-sum)<1&&target>0;
+  const dest=s?null:unpack(target);
+  viewWidth=innerWidth;viewHeight=innerHeight;
+  if(oldWidth!==viewWidth||Math.abs(baseHeight-viewHeight)>200||!pocket)baseHeight=viewHeight;
   if(s)stretch=null;
   layout();
-  if(s){s.base=at(1,s.at);stretch=s;layout();jump(s.base+s.size*saved.local,true)}
-  else jump(offset(saved),true)
+  if(s){
+   const delta=s.base;
+   s.base=at(1,s.at);stretch=s;layout();
+   const shift=s.base-delta;value+=shift;inner+=shift;target+=shift
+  }else{
+   const next=end&&Math.abs(value-target)<.55?sum:offset(old);
+   inner=clamp(inner+next-value,0,sum);value=next;
+   target=end?sum:offset(dest);
+   if(Math.abs(target-next)<.55)inner=target=value
+  }
+  if(Math.abs(scrollY-target)>.75)native(target);
+  paint();
+  if((value!==target||inner!==target)&&!id)aim(target)
  }
+ function settle(){
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{if(viewHeight!==innerHeight)resize()},175)
+ }
+ window.addEventListener('scroll',()=>{if(viewHeight!==innerHeight)settle()},{passive:true});
  window.addEventListener('scroll',follow,{passive:true});
  window.addEventListener('touchstart',()=>{touch=true},{passive:true});
  window.addEventListener('wheel',()=>{touch=false},{passive:true});
- window.addEventListener('resize',()=>{if(started)resize()});
+ window.addEventListener('resize',()=>{
+  if(!started)return;
+  if(viewWidth!==innerWidth||!pocket)resize();
+  else if(viewHeight!==innerHeight)settle()
+ });
  reduce.addEventListener('change',resize);
  function resume(){if(started&&!document.hidden)aim(target)}
  function lock(){

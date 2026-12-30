@@ -6,12 +6,12 @@ viewer=(()=>{
  let W=0,H=0,ratio=1,unit=1,scale=1,zoom=1,x=0,y=0,side=0,rot=0,entry=0,tab=-1,anim=0,turning=0,raf=0,wasFront=true;
  const points=new Map();
  art.classList.add('busy');frame.id='glass';frame.setAttribute('aria-hidden','true');
- const pic=src=>new Promise((resolve,reject)=>{const a=new Image();a.onload=()=>resolve(a);a.onerror=reject;a.src=src});
+ const pic=src=>new Promise((resolve,reject)=>{const a=new Image();a.decoding='async';a.fetchPriority='high';a.onload=()=>resolve(a);a.onerror=()=>{if(src.startsWith('mobile/')){a.onerror=reject;a.src='assets/'+src.slice(7)}else reject()};a.src=src});
  async function init(){
   if(location.protocol==='file:')await new Promise(ok=>{const s=document.createElement('script');s.src='lib/file-textures.js';s.onload=s.onerror=ok;document.head.appendChild(s)});
-  const source=k=>window.embeddedCloth?.[k]||'assets/'+k;
+  const source=k=>window.embeddedCloth?.[k]||asset(k);
   [image,relief]=await Promise.all([pic(source('carpet.webp')),pic(source('relief.webp')).catch(()=>null)]);
-  if(window.weaveCover)window.weaveCover(image,relief).catch(e=>console.warn(e));
+  if(window.weaveCover)window.weaveCover(image,relief).then(()=>requestDraw()).catch(e=>console.warn(e));
   try{
    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
    canvas=renderer.domElement;scene=new THREE.Scene();cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,10);cam.position.z=4;
@@ -59,7 +59,7 @@ viewer=(()=>{
   }catch(e){renderer=null;canvas=document.createElement('canvas');ctx=canvas.getContext('2d')}
   art.prepend(canvas);art.append(frame);art.classList.remove('busy');ready=true;
   if(pageNo===6&&reel.state.seg<0)dock(true);
-  canvas.setAttribute('role','img');events();setLang();size();dirty()
+  canvas.setAttribute('role','img');events();setLang();size();dirty();requestDraw()
  }
  function wave(a,b){return .004*Math.cos(9*a+3*b)+.0023*Math.sin(18*a+2*b)+.0045*a*Math.sin(5*b)+.012*Math.pow(a/.71,8)*Math.cos(6*b)}
  // Each bundle exits the woven edge, gathers at a knot, then separates into split wool ends.

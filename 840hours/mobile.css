@@ -1,0 +1,231 @@
+/* One colour for the document, overscroll and browser chrome. */
+:root{
+ --rim:var(--scarlet);
+ --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+ --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+ --sides:max(var(--sal),var(--sar));
+ -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+html:root,html:root body{background-color:var(--rim)}
+#show.dark:is([data-hall="5"],[data-moving="4"],[data-moving="5"]):not(.open){--back:#201c18}
+#show.dark.evening:is([data-hall="5"],[data-moving="4"],[data-moving="5"]):not(.open){--back:#15100f}
+#show[data-moving="3"]:not(.dark):not(.open){--back:#fff}
+#show[data-moving="0"]:not(.dark):not(.open){--back:var(--scarlet)}
+#show[data-moving="4"]:not(.dark):not(.open){--back:#fff}
+#show.open.authored{--back:#fff}
+#show::before,#show::after{
+ content:"";position:absolute;inset:0 0 auto;height:var(--sat);
+ background:var(--rim);pointer-events:none;z-index:20
+}
+#show::after{inset:auto 0 0;height:var(--sab)}
+/* The cloth extends through the bottom inset on the cover. */
+#show[data-hall="0"]:not(.open):not([data-moving])::after{display:none}
+#skyline{height:calc(var(--bar) + var(--sat));padding-top:var(--sat)}
+#pathbar{height:calc(var(--bar) + var(--sab));padding-bottom:var(--sab)}
+#show :is(#skyline,#pathbar){padding-inline:max(var(--grid),var(--sides) + 8px)}
+#show #languages{max-height:calc(100dvh - var(--bar) - var(--sat) - var(--sab) - 16px)}
+#show #creatorSpread,#show #insideMenu{padding-top:calc(var(--bar) + var(--sat) + 2dvh)}
+#show #menuFoot,#show #creatorSpread{padding-bottom:max(3dvh,var(--sab) + 8px)}
+#study .close,#fibre .close{top:max(var(--edge),var(--sat) + 6px);right:max(var(--m),var(--sar) + 10px)}
+#fibre .toolbelt{bottom:max(var(--edge),var(--sab) + 8px)}
+#about.exhibitNotes,#letter{max-height:min(91dvh,100dvh - var(--sat) - var(--sab) - 16px)}
+#show #flightMeter[role=slider]{touch-action:pan-y}
+#room.dusk{background-color:#15100f}
+img[data-src]:not([src]){visibility:hidden}
+@media (max-width:800px),(max-aspect-ratio:1.051),(max-height:540px) and (orientation:landscape){
+ :root{
+  --barSize:clamp(54px,7.85dvh,69px);
+  --head:calc(var(--barSize) + var(--sat) + 5px);
+  --rail:calc(var(--barSize) + var(--sab) + 5px);
+  --pad:max(clamp(16px,5vw,36px),var(--sides) + 10px)
+ }
+ #show{--bar:var(--barSize);--grid:var(--pad)}
+ .leafFrame #apparatus,#story .stage,.leafFrame #entry{min-height:0}
+ #show:not(.open).dark :is(#skyline,#pathbar){text-shadow:0 1px 5px #090706aa}
+ #show:not(.open).dark #skyline{background:linear-gradient(to bottom,var(--rim) var(--sat),transparent 100%)}
+ #show:not(.open).dark #pathbar{background:linear-gradient(to top,var(--rim) var(--sab),transparent 100%)}
+ #show #language,#show #openIndex,#show #sound{min-width:42px}
+ #show #language{justify-content:center}
+ #show #openIndex{justify-content:flex-end}
+ .leafFrame #kilim .gallery{min-height:100dvh;padding-top:var(--head);padding-bottom:var(--rail);gap:clamp(5px,1.05dvh,13px)}
+ #kilim .gallery #pedestal{min-height:155px;height:auto;flex:1 1 0}
+ #kilim .gallery .description h2{margin:0}
+ #kilim .gallery .description p{margin:0}
+ #kilim .gallery .rules{margin:0}
+ #kilim .gallery .choices{margin:0}
+ #room{padding-top:var(--head)}
+ #object{padding-top:calc(var(--head) + 4px);padding-bottom:calc(var(--rail) + 12px)}
+ #object .portrait{flex-shrink:0}
+}
+@media (max-aspect-ratio:.98),(max-width:640px) and (orientation:portrait){
+ #entry{padding-top:calc(var(--head) + 1.2svh)}
+ #entry .bottom{inset:auto;margin-top:clamp(6px,1.1svh,12px)}
+ #entry .opening p{max-width:min(78vw,15em);text-wrap:balance}
+ #entry h1{font-size:min(54.5vw,25.25svh)}
+ #entry h1 em{font-size:min(15.27vw,7.05svh)}
+ #entry #watch{min-height:40px}
+ #entry:not(.woven) #cover{background-position:center bottom}
+ #show #nextLabel{line-height:1.06}
+ #show #bars button{min-height:44px}
+ #show #bars button:before{display:none}
+ #show #pathbar button{touch-action:pan-y}
+ #apparatus .console,#apparatus.focus .console{gap:4px}
+ #apparatus .loft .processText,#apparatus:not(.focus) .loft .processText{bottom:calc(var(--rail) + 94px)}
+ #apparatus.focus .loft .processText{bottom:calc(var(--rail) + 53px)}
+ #apparatus #playfield{bottom:calc(var(--rail) + 203px)}
+ #apparatus.focus #playfield{bottom:calc(var(--rail) + 160px)}
+ #story .copyBlock{bottom:calc(var(--rail) + 51px)}
+ #room{gap:2.4svh}
+ #room .roomPhoto{max-height:calc(100dvh - var(--rail) - var(--head) - 226px)}
+ #room .lighting{bottom:var(--rail)}
+}
+@media (max-height:740px) and (orientation:portrait){
+ :root{--barSize:50px;--key:37px;--display:clamp(28px,8.35vw,38px)}
+ #entry{padding-top:calc(var(--head) + .5svh)}
+ #entry h1{font-size:min(54.5vw,23.2svh)}
+ #entry h1 em{font-size:min(15.27vw,6.45svh)}
+ #entry .opening p{font-size:clamp(16px,2.77svh,19px)}
+ #entry .bottom{margin-top:4px}
+ #apparatus .loft .views button{min-height:45px;font-size:12px;gap:4px}
+ #apparatus .views button svg{width:21px;height:21px}
+ #loomTitle{font-size:23px}
+ #loomExplain{font-size:14px;line-height:1.22;margin:.35em 0 0}
+ #apparatus .loft .processText #sequence{margin:.12em 0 0;font-size:14px;min-height:32px}
+ #apparatus .loft .processText,#apparatus:not(.focus) .loft .processText{bottom:calc(var(--rail) + 81px)}
+ #apparatus.focus .loft .processText{bottom:calc(var(--rail) + 42px)}
+ #apparatus #playfield{top:calc(var(--head) + 42px);bottom:calc(var(--rail) + 176px)}
+ #apparatus.focus #playfield{bottom:calc(var(--rail) + 145px)}
+ #apparatus .console,#apparatus.focus .console{gap:0}
+ #kilim .gallery .choices button,#kilim .gallery .rules button{min-height:38px}
+ #kilim .description h2,#kilim .description h2:lang(ru){font-size:min(8vw,5dvh)}
+ #kilim .description p{font-size:14px}
+ #show.open #contents{gap:clamp(10px,2.3dvh,17px)}
+}
+
+@media (orientation:portrait) and (max-width:800px){
+ #entry:not(.woven) #cover{background-image:url(mobile/cover.webp)}
+ #show[data-hall="0"]:not(.open) .rightNav:before{display:none}
+}
+@media (orientation:portrait) and (max-width:800px) and (min-aspect-ratio:.52){
+ #entry:not(.woven) #cover{background-image:url(mobile/cover-short.webp)}
+}
+@media (orientation:landscape) and (max-height:540px){
+ :root{--barSize:45px;--pad:max(4vw,var(--sides) + 10px);--key:35px;--copy:14px;--display:clamp(23px,7dvh,34px)}
+ #show #skyline,.rightNav{font-size:14px}
+ #show #byAnna,#show[data-hall="0"]:not(.open) #byAnna,#show #sndLabel,#show #indexLabel,#show #previous{display:none}
+ #show #bars{gap:0}
+ #show #bars button{width:44px;min-width:0;height:44px}
+ #show #bars button svg{width:20px;height:20px}
+ #show #pathbar,#show:not([data-moving]) #pathbar{display:flex;justify-content:space-between}
+ #show:not([data-moving]) #pathbar #track{position:absolute;left:50%;transform:translateX(-50%);width:auto}
+ #show #next{width:auto;min-width:38px;font-size:13px}
+ #show #nextLabel{max-width:17vw}
+ #show #track{left:50%}
+ #show #flightLabel{font-size:12px;bottom:calc(50% + 6px)}
+ #show #flightMeter{align-content:end;padding-bottom:13px}
+ #show #insideMenu,#show #listing #menuFoot,#show #creatorSpread{padding-inline:var(--pad)}
+ #show #listing #menuFoot{padding-bottom:max(12px,var(--sab));padding-top:2px;gap:22px}
+ #show.open #contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6dvh 4vw;width:100%;grid-auto-flow:column;grid-template-rows:repeat(4,1fr)}
+ #show.open #contents button{font-size:clamp(17px,5.5dvh,27px);gap:10px;align-items:center;margin:0;min-height:36px;transform:none}
+ #show.open #contents button span{font-size:12px;margin:0}
+ #show #creatorSpread{display:grid;grid-template-columns:35% 58%;gap:3%;align-items:start}
+ #show #creator .portraitStudy{position:sticky;top:var(--head)}
+ #show #creator .artistText{margin:0;padding:0}
+ #show #creatorTitle{font-size:36px}
+ #entry{display:block;padding:0}
+ #entry .opening{position:absolute;top:46%;left:var(--pad);width:39vw;transform:translateY(-50%)!important}
+ #entry h1{font-size:min(22vw,38svh);gap:1.75vw}
+ #entry h1 em{font-size:min(6.1vw,10.5svh)}
+ #entry .opening p{font-size:clamp(15px,4.7svh,21px);margin-top:3svh;max-width:34vw}
+ #entry .bottom{position:absolute;inset:auto var(--pad) calc(var(--sab) + 5px);margin:0}
+ #entry #watch{font-size:14px;min-height:39px}
+ #entry:not(.woven) #cover{background-image:url(assets/drape-wide.webp?v=warp)}
+ #apparatus .loft .views{flex-direction:column;align-items:flex-end;left:auto;top:var(--head);right:var(--pad);gap:0;margin:0}
+ #apparatus .loft .views button{flex-direction:row;align-items:center;min-height:clamp(30px,9.3dvh,42px);font-size:14px;gap:.45em}
+ #apparatus .views button svg{width:19px;height:19px}
+ #apparatus .loft .processText,#apparatus:not(.focus) .loft .processText,#apparatus.focus .loft .processText{top:var(--head);bottom:auto;left:var(--pad);width:27vw;right:auto}
+ #apparatus .loft .processText:before{display:none}
+ #loomTitle{font-size:clamp(22px,6.6dvh,31px)}
+ #loomExplain{font-size:clamp(13px,3.8dvh,16px);line-height:1.17;margin-top:.4em}
+ #apparatus .loft .processText #sequence{margin:.28em 0 0;min-height:30px;font-size:14px}
+ #apparatus .loft #playfield,#apparatus.focus .loft #playfield{inset:calc(var(--head) - 12px) 0 calc(var(--rail) + 29px)}
+ #apparatus:not(.film) #playfield:after,#apparatus.focus #playfield:after{background:none}
+ #apparatus .console,#apparatus.focus .console{bottom:var(--rail);display:flex;width:auto;left:50%;transform:translateX(-50%);gap:15px}
+ #apparatus:not(.focus) .console #currentPick{display:none}
+ #apparatus .loft .console #hours{width:clamp(120px,24vw,260px)}
+ #apparatus .loft .console #rigZoom{gap:5px}
+ #story .copyBlock{inset:var(--head) auto auto var(--pad);width:49vw}
+ #story .copyBlock p{margin-top:.55em;line-height:1.22}
+ #story .copyBlock button{margin-top:.4em}
+ #story .media{bottom:var(--rail);left:50%;width:44vw;transform:translateX(-50%)}
+ #story .screen:after{background:linear-gradient(90deg,#0f0705cc,transparent 85%),linear-gradient(0deg,#0e0b0ad4,transparent 42%)}
+ .leafFrame #kilim .gallery{height:100dvh;display:grid;grid-template-columns:31% 36% 29%;grid-template-rows:minmax(0,1fr);justify-content:space-between;align-items:center;gap:0}
+ #kilim .gallery .description{display:block;width:100%}
+ #kilim .gallery .description :is(h2,h2:lang(ru),p){text-align:left}
+ #kilim .gallery .description h2,#kilim .gallery .description h2:lang(ru){font-size:clamp(21px,6.5dvh,32px);line-height:.98}
+ #kilim .gallery .description p{margin-top:7px;line-height:1.17;font-size:clamp(13px,3.7dvh,16px)}
+ #kilim .gallery .rules{flex-direction:column;align-items:flex-start;gap:0;margin-top:5px}
+ #kilim .gallery .rules button{min-height:30px;padding:0;font-size:14px}
+ #kilim .gallery #pedestal{height:100%;min-height:0;max-height:none;align-self:stretch;order:0}
+ #kilim .gallery .motifs{width:auto;justify-self:end}
+ #kilim .gallery .choices{flex-direction:column;gap:3px;align-items:flex-start}
+ #kilim .gallery .choices button{min-height:38px;font-size:15px}
+ #kilim .gallery :is(.side,.measures,.label){display:none}
+ .leafFrame #room{min-height:0;height:100dvh;display:block;padding:0}
+ #room .roomPhoto{position:absolute;inset:0 0 0 auto;height:100%;width:67%;max-height:none;aspect-ratio:auto}
+ #room .roomPhoto:after{background:linear-gradient(90deg,var(--house,#201c18),transparent 21%)}
+ #room.dusk{--house:#15100f}
+ #room .caption{position:absolute;inset:var(--head) auto auto var(--pad);padding:0;width:28vw}
+ #room .caption p{margin-top:.55em;line-height:1.22}
+ #room .lighting{bottom:var(--rail)}
+ .leafFrame #object{display:grid;grid-template-columns:39% 54%;align-items:start;gap:5%;padding-inline:var(--pad)}
+ #object .portrait{height:calc(100dvh - var(--rail) - var(--head) - 10px);max-height:none;position:sticky;top:var(--head)}
+ #object .portrait img{max-height:100%}
+ #object .colophon h2{font-size:clamp(24px,7.3dvh,36px)}
+ #object .colophon p{line-height:1.22}
+}
+
+@media (orientation:landscape) and (max-height:540px){
+ #show:not([data-moving]) #pathbar #next{width:auto;margin-left:auto;max-width:23vw}
+ #show:not([data-moving]) #pathbar #nextLabel{max-width:none;white-space:nowrap}
+ #show #pathbar #bars button{flex:0 0 clamp(34px,6.2vw,44px)}
+ #show #pathbar #bars{width:auto}
+ #show #pathbar #prev{justify-content:flex-start}
+ #show[data-hall="0"]:not(.open) #skyline{background:var(--rim)}
+ #show[data-hall="0"]:not(.open) .rightNav:before{display:none}
+ #show[data-hall="5"]:not(.open):not([data-moving]) #pathbar{background:linear-gradient(to top,var(--rim) var(--sab),rgba(17,10,4,.65) 55%,transparent)}
+ #room .roomPhoto{bottom:var(--sab);height:auto;aspect-ratio:auto}
+ #show #creator .artistLinks{flex-wrap:wrap}
+}
+@media (orientation:portrait) and (max-width:760px){
+ #show #pathbar #next{height:auto;min-height:44px}
+ #show #pathbar #prev{min-width:34px}
+ #show #nextLabel{max-height:2.5em}
+ #show #flightLabel{bottom:calc(50% + 10px)}
+ #show[data-moving] #pathbar #nextLabel{display:none}
+ #show[data-moving] #pathbar #next{min-width:44px;justify-content:flex-end}
+ #show[data-moving] #pathbar #track{left:50%}
+ #show[data-moving] #flightMeter{width:48vw}
+ #show #pathbar #bars button{flex:1}
+ #show #pathbar #bars button:after{bottom:4px}
+ #show #pathbar #bars button svg{height:auto}
+ #show #pathbar #next .thinArrow{width:clamp(14px,4.6vw,22px)}
+}
+@media (orientation:portrait) and (max-width:355px){
+ #show:not([data-moving]) #pathbar{grid-template-columns:34px minmax(0,1fr) 34px}
+ #show:not([data-moving]) #pathbar #nextLabel{display:none}
+ #show #pathbar #bars button svg{width:19px}
+}
+
+@media (orientation:landscape) and (max-width:610px) and (max-height:540px){
+ #show #pathbar #nextLabel{display:none}
+ #show #pathbar #bars button{flex-basis:34px}
+ #show #pathbar #next{min-width:34px}
+ #apparatus .loft .processText,#apparatus:not(.focus) .loft .processText,#apparatus.focus .loft .processText{width:29vw}
+ #loomTitle{font-size:19px}
+ #loomExplain{font-size:12.5px}
+ #apparatus .loft .processText #sequence{font-size:13px}
+}
+#object .colophon{overflow-wrap:anywhere}
+#object .colophon dd{min-width:0}
+#show[data-hall="5"]:not(.open).dark #pathbar{background:linear-gradient(to top,var(--rim) var(--sab),color-mix(in srgb,var(--rim) 72%,transparent) 53%,transparent)}

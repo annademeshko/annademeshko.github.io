@@ -1,6 +1,19 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b)), smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a));return u*u*(3-2*u)};
+// Keep one asset size across rotation. The zoom dialog always uses the source photograph.
+const pocket=matchMedia('(max-width:760px), (pointer:coarse) and (max-width:1100px)').matches;
+const asset=name=>pocket?'mobile/'+name.replace(/\.jpg$/,'.webp'):'assets/'+name;
+function revealImages(group){
+ for(const im of group.querySelectorAll('img[data-src]:not([src])')){
+  const src=im.dataset.src;
+  const local=pocket&&!src.endsWith('loom-menu.jpg')&&src!=='assets/cover.jpg';
+  im.loading='eager';im.decoding='async';
+  im.onload=()=>{if(group===room||group===obj)requestDraw()};
+  if(local)im.onerror=()=>{im.onerror=null;im.src=src};
+  im.src=local?asset(src.slice(7)):src
+ }
+}
 const quiet=matchMedia('(prefers-reduced-motion: reduce)'),url=new URL(location.href);
 let lang=Object.hasOwn(words,url.searchParams.get('lang'))?url.searchParams.get('lang'):'en',T=words[lang];
 const story=$('#story'),kilim=$('#kilim'),room=$('#room'),obj=$('#object'),stage=$('.stage'),bar=$('#show'),intro=$('.opening'),cover=$('#cover'),cloth=$('#cloth'),rail=$('#pathbar');
@@ -60,7 +73,7 @@ function returnHome(){
  reel.go(0,true);viewer.dock(true);
  root.setAttribute('data-homecoming','');
  panel.classList.add('isHere');panel.scrollTop=scroll;panel.inert=first.inert=true;
- homecoming={id:0};
+ homecoming={id:0,width:innerWidth};
  if(live)score.resolve();
  const epoch=performance.now();
  function travel(ms){
@@ -76,7 +89,7 @@ function returnHome(){
  travel(epoch)
 }
 function interruptHome(){if(homecoming)finishHome()}
-for(const event of ['wheel','touchstart','resize','hashchange'])window.addEventListener(event,interruptHome,{passive:true});
+for(const event of ['wheel','touchstart','hashchange'])window.addEventListener(event,interruptHome,{passive:true});
 document.addEventListener('keydown',interruptHome,true);
 document.addEventListener('pointerdown',interruptHome,true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptHome()});
@@ -109,7 +122,7 @@ $$('dialog').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close();d
 const draft=$('#msg'),drafts={};function updateLetter(){drafts[lang]=draft.value;$('#mail').href='mailto:hello@kilim.rs?subject='+encodeURIComponent('Pirotski ćilim • Kuveri, Damsko srce, sovre i bombe (2021)')+'&body='+encodeURIComponent(draft.value);$('#copy').textContent=T.copy}
 $('#write').onclick=()=>{draft.value=drafts[lang]??T.letter;updateLetter();$('#letter').showModal()};draft.oninput=updateLetter;
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(draft.value)}catch{draft.select();if(!document.execCommand('copy'))return}$('#copy').textContent=T.copied};
-$$('[data-light]').forEach(b=>b.onclick=()=>{room.classList.toggle('dusk',b.dataset.light==='1');$$('[data-light]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+$$('[data-light]').forEach(b=>b.onclick=()=>{room.classList.toggle('dusk',b.dataset.light==='1');bar.classList.toggle('evening',room.classList.contains('dusk'));catalogue.theme();$$('[data-light]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
 // Field recordings are triggered by the gestures visible on screen.
 // The strings answer the shapes: a return, nested steps and a pair.
 // Original chamber miniature in seven. The same clock continues under
@@ -475,16 +488,31 @@ const action=$('#action'),pat=$('#pattern'),ca=action.getContext('2d'),cp=pat.ge
 // near the current pick are retained at full resolution, including offline.
 const shots=[],best=new Image(),bare=new Image(),woven=new Image();
 let lastFrame=-1,lastMask=-1,lastNeed=21,lastStory=-1;
-function loadImg(im,src){im.addEventListener('load',()=>{lastFrame=-1;lastMask=-1;requestDraw()});im.src=src}
-loadImg(best,'assets/close.jpg?v=warp');loadImg(bare,'assets/field.jpg?v=warp');loadImg(woven,'assets/pattern.jpg?v=warp')
+function loadImg(im,name){
+ if(im.hasAttribute('src'))return;
+ im.decoding='async';
+ im.onload=()=>{lastFrame=-1;lastMask=-1;requestDraw()};
+ if(pocket)im.onerror=()=>{im.onerror=null;im.src='assets/'+name};
+ im.src=asset(name)
+}
+function primeScene(i,s){
+ if(s===0||s===1||s<0&&i===1){
+  if(!depthTried){depthTried=true;dive=fibreDepth($('#warpDive'))}
+  loadImg(best,'close.jpg')
+ }
+ if(i===2||s===1||s===2)loadImg(best,'close.jpg');
+ if(s===2||s===3||i===3||s<0&&i===2){loadImg(bare,'field.jpg');loadImg(woven,'pattern.jpg')}
+ if(s>=3||i===4||i===5)revealImages(room);
+ if(s>=4||i>=5)revealImages(obj)
+}
 function loaded(im){return !!(im&&im.complete&&im.naturalWidth>0)}
-const lookAhead=innerWidth<700?3:5,cacheLimit=lookAhead+3;
+const lookAhead=pocket?3:5,cacheLimit=lookAhead+3;
 function stock(n){
  if(n<0||n>47||shots[n])return;
  const im=shots[n]=new Image();im.decoding='async';
  im.onload=()=>{if(shots[n]===im&&Math.abs(n-lastNeed)<2){lastFrame=-1;requestDraw()}};
  im.onerror=()=>{im.onerror=null;im.src='threads/'+String(n+1).padStart(2,'0')+'.jpg'};
- im.src='threads/'+String(n+1).padStart(2,'0')+'.jpg?v=warp'
+ im.src=pocket?'mobile/'+String(n+1).padStart(2,'0')+'.webp':'threads/'+String(n+1).padStart(2,'0')+'.jpg?v=warp'
 }
 function takeFrame(n){
  if(n!==lastNeed||!shots[n]){
@@ -508,7 +536,7 @@ function takeFrame(n){
 }
 function sizePlate(canvas,ctx){
  const W=Math.max(2,canvas.clientWidth),H=Math.max(2,canvas.clientHeight);
- const ratio=Math.min(Math.max(1.6,devicePixelRatio),3,3456/Math.max(W,H),Math.sqrt(7700000/(W*H)));
+ const ratio=Math.min(Math.max(1.6,devicePixelRatio),pocket?2.25:3,3456/Math.max(W,H),Math.sqrt(7700000/(W*H)));
  const w=Math.round(W*ratio),h=Math.round(H*ratio);
  if(canvas.width!==w||canvas.height!==h){
   canvas.width=w;canvas.height=h;
@@ -610,7 +638,7 @@ const stageNames={
  en:['Wool fibres','Between the threads','Warp and weft','The pattern','The kilim at home','Details'],
  sr:['Vlakna vune','Između niti','Osnova i potka','Šara','Ćilim u domu','O ćilimu']
 };
-let dive,sceneKey='',pendingScroll=0,readyToWrite=false;
+let dive,depthTried=false,sceneKey='',pendingScroll=0,readyToWrite=false;
 const reel=createReel({rooms,render:renderStory,reduce:quiet});
 const catalogue=createCatalogue();
 function mark(i,dark){
@@ -643,11 +671,27 @@ function scrub(e){
  const r=meter.getBoundingClientRect();
  reel.seekBetween(s,clamp((e.clientX-r.left)/r.width,.001,.999))
 }
+let scrubStart=null;
 meter.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return;
- meter.setPointerCapture(e.pointerId);scrub(e)
+ scrubStart={x:e.clientX,y:e.clientY,id:e.pointerId,drag:e.pointerType==='mouse'};
+ meter.setPointerCapture(e.pointerId);if(scrubStart.drag)scrub(e)
 };
-meter.onpointermove=e=>{if(meter.hasPointerCapture(e.pointerId))scrub(e)};
+meter.onpointermove=e=>{
+ const g=scrubStart;if(g?.id!==e.pointerId)return;
+ if(!g.drag){
+  const x=Math.abs(e.clientX-g.x),y=Math.abs(e.clientY-g.y);
+  if(Math.max(x,y)<7)return;
+  if(x<=y){scrubStart=null;return}
+  g.drag=true
+ }
+ scrub(e)
+};
+meter.onpointerup=e=>{
+ const g=scrubStart;scrubStart=null;
+ if(g?.id===e.pointerId&&(g.drag||Math.hypot(e.clientX-g.x,e.clientY-g.y)<7))scrub(e)
+};
+meter.onpointercancel=meter.onlostpointercapture=()=>{scrubStart=null};
 meter.onkeydown=e=>{
  const s=reel.state.seg;if(s<0)return;
  if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(e.key)){
@@ -661,7 +705,7 @@ function coverPose(p){
  intro.style.opacity=1-home;intro.style.transform='translateY('+(-50-14*home)+'%)';
  if(window.aimCover)aimCover(clamp(p/.356));
  entry.style.setProperty('--zoom',1+smooth(0,.35,p)*7);
- lensImage.style.opacity=smooth(dive?.358:.25,dive?.455:.39,p);
+ lensImage.style.opacity=loaded(best)?smooth(dive?.358:.25,dive?.455:.39,p):0;
  if(p>(dive?.349:.246)&&p<.80){
   const up=smooth(.53,.755,p);
   sizePlate(lensImage,lensPaint);
@@ -676,7 +720,6 @@ function pose(s,p,i,mount){
   root.dataset.moving=bar.dataset.moving=s;showFrames(s,s+1);setMeter(s);rail.hidden=false;
   if(s===0)a.style.zIndex=2;
   if(s===1){b.style.zIndex=2;stock(0);stock(1)}
-  if(s>=3)for(const im of $$((s===5?'#object':'#room')+' img'))im.loading='eager';
   if(s>1)workshop?.see(false,1,0,false,1)
  }
  const carrying=s===4&&!quiet.matches&&viewer?.canLand();
@@ -692,6 +735,7 @@ function pose(s,p,i,mount){
  if(label.textContent!==name||mount||i!==pendingScroll){
   $('#previous').textContent=guide.pages[s];
   $('#nextLabel').textContent=guide.pages[s+1];pendingScroll=i;
+  $('#prev').setAttribute('aria-label',guide.pages[s]);$('#next').setAttribute('aria-label',guide.pages[s+1]);
   label.textContent=name;meter.setAttribute('aria-label',name)
  }
  meter.style.setProperty('--depth',(p*100).toFixed(3)+'%');
@@ -749,7 +793,7 @@ function renderStory(pos){
  if(mount){
   if(sceneKey==='travel4'||sceneKey==='travel5'){viewer?.restore();root.removeAttribute('data-lifting');room.style.removeProperty('--room-shade')}
   if(sceneKey==='page6')viewer?.dock(false);
-  sceneKey=key;
+  sceneKey=key;primeScene(i,s);
   if(document.activeElement.closest('.leafFrame'))document.activeElement.blur();
   for(let k=0;k<rooms.length;k++)rooms[k].scrollTop=k===s?pos.scroll:0;
   if(s<0){
@@ -771,6 +815,7 @@ function renderStory(pos){
 }
 function requestDraw(){if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;if(readyToWrite)reel.paint()})}}
 function refresh(){
+ if(homecoming&&homecoming.width!==innerWidth)finishHome();
  lastFrame=lastMask=-1;
  for(let i=0;i<2;i++)caption($('#seek'+i),guide.pages[i+2]);
  requestDraw()
@@ -788,8 +833,15 @@ history.scrollRestoration='manual';
 showFrames(0);mark(0,false);rail.hidden=true;choose(lang);
 window.addEventListener('hashchange',()=>{if(location.hash==='#author')catalogue.showAuthor(true,true);else{catalogue.close(true);restorePage()}});
 document.addEventListener('DOMContentLoaded',()=>{
- dive=fibreDepth($('#warpDive'));
  reel.start();restorePage();readyToWrite=true;
+ // Warm the next step only after the cover can actually be seen.
+ if(!navigator.connection?.saveData&&reel.state.room===0){
+  const next=()=>{if(pageNo!==0||document.hidden||catalogue.open)return;
+   if(!entry.classList.contains('woven'))return;
+   workshop?.warm();loadImg(best,'close.jpg')
+  };
+  setTimeout(next,2400);
+ }
  if(location.hash==='#author')catalogue.showAuthor(true,true);
  document.fonts.ready.then(()=>{reel.resize();refresh()})
 },{once:true});

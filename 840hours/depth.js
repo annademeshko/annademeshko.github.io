@@ -60,7 +60,7 @@ function fibreDepth(canvas){
   const pitch=warp?.70:.35,margin=(k+.5)*pitch;
   const seed=rand(),radius=warp?.149+seed*.018:.154+seed*.012;
   const sign=(k&1)?1:-1,length=warp?9.2:17;
-  const segments=warp?166:210,sides=23;
+  const segments=pocket?(warp?112:144):(warp?166:210),sides=pocket?16:23;
   function spine(s){
    const along=sin(s*(warp?PI/.35:PI/.70));
    const z=(warp?-.138:.144)*sign*along+.012*sin(6.7*s+18*seed);
@@ -82,7 +82,7 @@ function fibreDepth(canvas){
     if(i&&j){const t=id-stride;if(!warp)ix.push(t-1,t,id,id,id-1,t-1);else ix.push(t-1,id-1,id,id,t,t-1)}
    }
   }
-  const count=(Math.abs(k+.5)<3?240:58);
+  const count=Math.round((Math.abs(k+.5)<3?240:58)*(pocket?.75:1));
   for(let j=0;j<count;j++){
    const at=(rand()-.5)*Math.min(length,Math.abs(k+.5)<3?4.7:8);
    const a=PI*rand(),width=.09+rand()*.63,peak=rand()**4*.059+.007;
@@ -113,7 +113,7 @@ function fibreDepth(canvas){
   if(t===previous&&W===w&&H===h)return;
   previous=t;
   if(w!==W||h!==H){
-   w=W;h=H;gl.setPixelRatio(Math.min(2.2,Math.max(1.32,devicePixelRatio),Math.sqrt(4.2e6/(W*H))));gl.setSize(W,H,false);
+   w=W;h=H;gl.setPixelRatio(Math.min(pocket?1.9:2.2,Math.max(1.32,devicePixelRatio),Math.sqrt(4.2e6/(W*H))));gl.setSize(W,H,false);
    camera.aspect=W/H;camera.updateProjectionMatrix()
   }
   const z=7.15*Math.exp(-4.42*t)-.026-.70*smooth(.635,.988,t);

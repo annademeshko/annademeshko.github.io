@@ -51,7 +51,7 @@ h1{font-family:Cut,serif;letter-spacing:-.035em;line-height:.98;font-size:min(13
 .scale:after{content:"";position:absolute;inset:0 auto 0 var(--at,0);background:currentColor;width:1.5px}
 #spool,#field{opacity:0;background:#100b07}
 #spool:after,#field:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080300af,transparent 46%,transparent 81%,#080400a6),radial-gradient(ellipse 52% 56% at 2% 83%,#100402b5,transparent 100%)}
-#action,#pattern{object-fit:cover}#action{background:url(assets/close.jpg) 50% 50%/cover}
+#action,#pattern{object-fit:cover}
 .text{position:absolute;left:var(--m);bottom:calc(var(--edge) + 4.7rem);opacity:0;pointer-events:none;width:min(39vw,650px);filter:drop-shadow(0 1px 12px #130a0580)}
 .text h2,.caption h2{font-size:clamp(68px,7vw,166px);margin:.21em 0}.text p,.caption p{max-width:29em;font-size:1.09rem}
 #kilim{height:166svh;background:var(--paper);color:var(--ink)}.gallery{display:grid;align-items:center;grid-template-columns:28% 42% 23%;justify-content:space-between;padding:var(--head) var(--m) calc(var(--edge) + 1.8rem);background:radial-gradient(ellipse at 56% 30%,#faf6ee,#e9e3d8 94%)}

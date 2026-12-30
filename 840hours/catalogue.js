@@ -37,7 +37,11 @@ function createCatalogue(){
   const panel=$('dialog[open]');
   const palette=getComputedStyle(show);
   const colour=panel?(panel.id==='fibre'?'#160804':palette.getPropertyValue('--paper')):palette.getPropertyValue('--back');
-  if(colour&&browserColour.content!==colour.trim())browserColour.content=colour.trim()
+  const next=colour.trim();
+  if(!next)return;
+  if(browserColour.content!==next)browserColour.content=next;
+  const css=document.documentElement.style;
+  if(css.getPropertyValue('--rim')!==next)css.setProperty('--rim',next)
  }
  const dialogColour=new MutationObserver(theme);
  for(const d of $$('dialog'))dialogColour.observe(d,{attributes:true,attributeFilter:['open']});
@@ -104,6 +108,7 @@ function createCatalogue(){
   $('#counter').textContent='0'+i;
   $('#previous').textContent=travel!=null?guide.pages[+travel]:guide.pages[i-1]||guide.back;
   $('#nextLabel').textContent=travel!=null?guide.pages[+travel+1]:guide.pages[i+1]||guide.back;
+  for(const [id,btn] of [['#prev','#previous'],['#next','#nextLabel']])$(id).setAttribute('aria-label',$(btn).textContent);
   document.title=authorView?copy.authorName+' · 840 Hours':i?name(i)+' · 840 Hours':'840 Hours · '+copy.coverTitle;
   theme()
  }
@@ -158,7 +163,7 @@ function createCatalogue(){
  function close(direct=false){
   languages(false,false);if(authorView)showAuthor(false,direct,true);else menu(false,false)
  }
- function sources(){notes.showModal();notes.scrollTop=0;notes.querySelector('article').scrollTop=0}
+ function sources(){revealImages(notes);notes.showModal();notes.scrollTop=0;notes.querySelector('article').scrollTop=0}
  $('#creditsBtn').onclick=sources;
  document.addEventListener('pointerdown',()=>{keyboard=false},true);
  $$('[data-artist]').forEach(b=>b.onclick=()=>showAuthor(true));

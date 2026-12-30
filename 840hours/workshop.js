@@ -71,7 +71,7 @@ workshop=(()=>{
   return [bridge(alpha,.016,lifted),bridge(elevation,.017,lifted),moveD,
     x, targetY-.055*lifted,bridge(aimZ,.4,lifted)]
  }
- const mobile=()=>innerWidth<=800||innerWidth/innerHeight<=1.05;
+ const mobile=()=>pocket||innerWidth<=800||innerWidth/innerHeight<=1.05;
  const pose0=()=>[.36+.043*sin(now*.62),.1+.018*cos(now*.33),mobile()?Math.max(3.21,2.78/cam.aspect):Math.max(3.59,3.98/cam.aspect),0,1.023,-.03];
  // Settle on a return of red weft with a little room on every side.
  // Use the chart itself so the centre of the lens stays on dyed yarn.
@@ -263,7 +263,7 @@ workshop=(()=>{
   canvas.style.height=open?height+'px':'';
   canvas.style.top=open?-margin+'px':'';
   canvas.classList.toggle('uncropped',open);
-  render.setPixelRatio(Math.min(2.5,Math.max(1.5,devicePixelRatio),3120/Math.max(w,height),Math.sqrt(6760000/(w*height))));
+  render.setPixelRatio(Math.min(pocket?2:2.5,Math.max(1.5,devicePixelRatio),3120/Math.max(w,height),Math.sqrt(6760000/(w*height))));
   render.setSize(w,height,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()
  }
  const script=f=>new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=f;s.onload=resolve;s.onerror=reject;document.head.appendChild(s)});
@@ -276,7 +276,8 @@ workshop=(()=>{
    await script('lib/file-wood.js')
   }
   await Promise.all(['wood.jpg','wood-n.jpg','carpet.webp','relief.webp'].map(async name=>{
-   const im=new Image();im.src=window.embeddedCloth?.[name]||window.oak?.[name]||'assets/'+name;await im.decode();images[name]=im
+   const im=new Image();im.src=window.embeddedCloth?.[name]||window.oak?.[name]||asset(name);
+   try{await im.decode()}catch(e){if(!pocket)throw e;im.src='assets/'+name;await im.decode()}images[name]=im
   }));
   render=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
   scene=new T.Scene();cam=new T.PerspectiveCamera(29,1,.028,24);
@@ -310,7 +311,7 @@ workshop=(()=>{
   inview=exposed;travelling=busy;entryProgress=entry;
   if(held!==busy&&mobile()&&render)size();
   arrival=smooth(.595,.988,entry);approach=zoom;
-  if(!initDone)create().catch(()=>{fail=true;recorded()});
+  if(!initDone&&(exposed||busy))create().catch(()=>{fail=true;recorded()});
   progress=q;localAt=local;
   if(video){if(inview)seekVideo();return}
   if(!inview){previous=-1;return}
@@ -336,5 +337,5 @@ workshop=(()=>{
  for(let d of $$('dialog'))d.addEventListener('close',()=>{previous=-1;draw()});
  quiet.addEventListener('change',()=>{state();draw()});
  translate();requestDraw();
- return {see,translate,detail,release(){hold=null}}
+ return {see,translate,detail,warm(){if(!initDone&&T&&window.WebGL2RenderingContext)create().catch(()=>{if(inview||travelling){fail=true;recorded()}else initDone=false})},release(){hold=null}}
 })();
