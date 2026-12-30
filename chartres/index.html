@@ -7807,18 +7807,19 @@ const churchShaders=(()=>{
  `;
  const stained=`
  uniform highp sampler2D lancets,rose;
- uniform highp sampler2D fineGlass;
+ uniform highp sampler2D fineGlass,extraGlass;
+ uniform int detailPart,detailMask;
  uniform ivec2 fineRange;
  in vec3 P,N;in vec2 uv;flat in int tile;flat in int kind;in float oc;
- vec3 inFocus(vec2 p) {
-   vec2 dims=vec2(textureSize(fineGlass,0));
+ vec3 inFocus(highp sampler2D sourceMap,vec2 p) {
+   vec2 dims=vec2(textureSize(sourceMap,0));
    vec2 grad=max(abs(dFdx(p)),abs(dFdy(p)))*dims;
    float lod=log2(max(1.,max(grad.x,grad.y)));
    // Sample at the physical footprint between two levels. Preserve fine leading.
-   vec3 c=texture(fineGlass,p,-.42).rgb;
+   vec3 c=texture(sourceMap,p,-.42).rgb;
    vec2 step0=exp2(lod)*.87/dims;
    vec2 a=vec2(step0.x,0.),b=vec2(0.,step0.y);
-   vec3 low=.25*(textureLod(fineGlass,p+a,lod).rgb+textureLod(fineGlass,p-a,lod).rgb+textureLod(fineGlass,p+b,lod).rgb+textureLod(fineGlass,p-b,lod).rgb);
+   vec3 low=.25*(textureLod(sourceMap,p+a,lod).rgb+textureLod(sourceMap,p-a,lod).rgb+textureLod(sourceMap,p+b,lod).rgb+textureLod(sourceMap,p-b,lod).rgb);
    float dl=dot(c-low,vec3(.245,.665,.09));
    return clamp(c+clamp(dl*.36,-.036,.032),0.,1.);
  }
@@ -7826,18 +7827,23 @@ const churchShaders=(()=>{
   if(kind<50||(kind>=60&&kind<200)){
    float x=abs(2.*uv.x-1.);
    if(uv.y<oc*(1.-sqrt(max(0.,kind>=39&&kind<=41?1.-x*x:1.-.36*x-.64*x*x))))discard;
-   if(kind==133&&fineRange.x==313&&uv.y>.716){
-    return inFocus(vec2(uv.x,clamp((uv.y-.716)/.284,.0005,.9995)));
+   if(detailPart==146&&kind>=146&&kind<=153){
+    vec2 p=clamp(uv,vec2(.003,.001),vec2(.997,.999));
+    return inFocus(extraGlass,vec2((p.x+float(kind-146))/8.,p.y));
    }
-   if(kind>=fineRange.x&&kind<fineRange.x+fineRange.y){
+   if(kind==133&&detailPart==313&&uv.y>.716){
+    return inFocus(extraGlass,vec2(uv.x,clamp((uv.y-.716)/.284,.0005,.9995)));
+   }
+   if(kind>=fineRange.x&&kind<fineRange.x+fineRange.y&&(detailMask & (1 << (kind-fineRange.x)))!=0){
     vec2 p=clamp(uv,vec2(.001,.0005),vec2(.999,.9995));
-    return inFocus(vec2((p.x+float(kind-fineRange.x))/float(fineRange.y),p.y));
+    return inFocus(fineGlass,vec2((p.x+float(kind-fineRange.x))/float(fineRange.y),p.y));
    }
    int slot=tile;
    return texture(lancets,(vec2(slot%16,slot/16)+clamp(uv,vec2(.007,.005),vec2(.993,.995)))/vec2(16.,10.),-.21).rgb;
   }
   if(length(uv-.5)>.5)discard;
-  if(kind==fineRange.x)return inFocus(uv);
+  if(kind==detailPart)return inFocus(extraGlass,uv);
+  if(kind==fineRange.x)return inFocus(fineGlass,uv);
   int i=tile;
   return texture(rose,(vec2(i%7,i/7)+clamp(uv,.003,.997))/vec2(7.,7.),-.22).rgb;
  }
@@ -8569,6 +8575,7 @@ function churchGL(el){
   G.useProgram(program);
   const u={};
   for(let [i,k] of ['lancets','rose','surface','maze','sceneTex','depthTex','stencil','sourceDepth','obstacle','finished','shaftsTex','underprint','fineGlass'].entries())G.uniform1i(G.getUniformLocation(program,k),i);
+  G.uniform1i(G.getUniformLocation(program,'extraGlass'),15);
   for(let name of ['eye','forward','up','rightV','angle','hour','steps','solar','across','skyUp','phase','winter','micro','hoist','glint','ink','exterior','px','epoch','plateShift','june','payout','glassLight','inkJoin','passage'])u[name]=G.getUniformLocation(program,name);
   return u
  }
@@ -8576,7 +8583,7 @@ function churchGL(el){
  G.useProgram(geometry);G.uniform1i(G.getUniformLocation(geometry,'relief'),14);
  const crew=mountMasons(G,pipeline,setup);let workTime=0,operators=false,micro=0;
  const paintGlass=setup(through),paintStone=setup(blocker);
- // Only a single selected window or the adjoining lancets occupy the inspection texture.
+ // Keep only the selected bay and its companion rose in the inspection textures.
  const field21=tex(13),skyLoc21=G.getUniformLocation(skyShader,'firmament');
  let uploadedField21=null;
  function syncSky21(){
@@ -8594,42 +8601,90 @@ function churchGL(el){
  G.texParameteri(T,G.TEXTURE_MAG_FILTER,G.LINEAR);
  G.texParameteri(T,G.TEXTURE_MIN_FILTER,G.LINEAR_MIPMAP_LINEAR);refine();
  const detailedFiles=new Set([128,129,132,133,211,213,313]);
- let request=0,detailId=0,detailCount=0;
- render.detail=async(kind,done)=>{
-  const epoch=++request;
-  let keys;
-  const bay=GLASS.atlas[kind]?.[0],parts=GLASS.table[bay]||[];
-  if(parts.length===3&&bay!==30)keys=kind===parts[2]?[kind]:parts.slice(0,2);
-  else if(kind>=29&&kind<=38){let i=kind<34?29:34;keys=[i,i+1,i+2,i+3,i+4]}
-  else keys=[kind];
-  if(keys[0]===detailId)return;
-  if(!kind){detailId=detailCount=0;return}
+ const masters=new Set([21,22,23,24,25,26,53,54,55,60,61,62,65,66,67,68,76,77,79,80,81,84,85,86,87,88,89,90,91,96,97,98,99,100,101,102,104,106,107,108,109,110,111,115,116,117,122,123,124,125,130,131,142,143,145,148,149,152,153,154,155,157,159,160,161,162,163,164,165,166,167,168,169,170,171,172,174,175,176,177,178,179,180,181,182,183,184,185,201,203,205,206,208,209,218,219,221,222,223,224,225,226,227,228,230,231,232,233,234,235,236]);
+ const auxSlot=15,auxTexture=tex(auxSlot),detailPart=G.getUniformLocation(geometry,'detailPart');
+ G.texImage2D(T,0,G.RGBA,1,1,0,G.RGBA,G.UNSIGNED_BYTE,new Uint8Array(4));
+ G.texParameteri(T,G.TEXTURE_MAG_FILTER,G.LINEAR);
+ G.texParameteri(T,G.TEXTURE_MIN_FILTER,G.LINEAR_MIPMAP_LINEAR);refine();
+ const cap=Math.min(8192,G.getParameter(G.MAX_TEXTURE_SIZE));
+ let request=0,detailId=0,detailCount=0,auxId=0,requested='';
+ function releaseDetail(slot,texture){
+  G.activeTexture(G.TEXTURE0+slot);G.bindTexture(T,texture);
+  G.texImage2D(T,0,G.RGBA,1,1,0,G.RGBA,G.UNSIGNED_BYTE,new Uint8Array(4));G.generateMipmap(T)
+ }
+ function photo(id){
+  const paths=[];
+  if(masters.has(id))paths.push('assets/glass-hd/'+id+'.webp');
+  if(detailedFiles.has(id))paths.push('assets/close34/'+id+'.webp');
+  if(closeups[id])paths.push(closeups[id]);
+  return new Promise(resolve=>{
+   const im=new Image();im.decoding='async';
+   function next(){if(paths.length)im.src=paths.shift();else resolve(null)}
+   im.onload=()=>resolve(im);im.onerror=next;next()
+  })
+ }
+ function bindDetail(images,slot,texture){
+  const count=images.length,first=images.find(Boolean);
+  if(!first)return false;
+  const maxArea=(w<800?8000000:11800000)*(slot===auxSlot?.57:1);
+  // Fit every light to its own cell, including mismatched source sizes.
+  const sw=Math.max(...images.map(im=>im?.naturalWidth||0)),sh=Math.max(...images.map(im=>im?.naturalHeight||0));
+  const scale=Math.min(1,cap/(count*sw),cap/sh,Math.sqrt(maxArea/(count*sw*sh)));
+  const tw=Math.max(1,Math.floor(sw*scale)),th=Math.max(1,Math.floor(sh*scale));
+  let src=first,sheet=null;
+  if(count!==1||scale<1){
+   sheet=document.createElement('canvas');sheet.width=tw*count;sheet.height=th;
+   const c=sheet.getContext('2d',{alpha:false});
+   if(!c){sheet.width=sheet.height=1;return false}
+   c.imageSmoothingQuality='high';
+   images.forEach((im,i)=>{if(im)c.drawImage(im,i*tw,0,tw,th)});src=sheet
+  }
   try{
-   const images=await Promise.all(keys.map(id=>new Promise((resolve,reject)=>{
-    const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>{
-     if(detailedFiles.has(id)&&closeups[id]){im.onerror=reject;im.src=closeups[id]}else reject()
-    };
-    im.src=detailedFiles.has(id)?'assets/close34/'+id+'.webp':closeups[id]
-   })));
-   if(request!==epoch||G.isContextLost())return;
-   let src=images[0];
-   if(images.length>1){
-    const sheet=document.createElement('canvas'),sw=src.naturalWidth;
-    sheet.width=sw*images.length;sheet.height=src.naturalHeight;
-    const c=sheet.getContext('2d',{alpha:false});
-    images.forEach((im,i)=>c.drawImage(im,i*sw,0));src=sheet;
-   }
-   const cap=G.getParameter(G.MAX_TEXTURE_SIZE);
-   if(Math.max(src.width,src.height)>cap){
-    const small=document.createElement('canvas'),ratio=cap/Math.max(src.width,src.height);
-    small.width=Math.floor(src.width*ratio);small.height=Math.floor(src.height*ratio);
-    const brush=small.getContext('2d');brush.imageSmoothingQuality='high';brush.drawImage(src,0,0,small.width,small.height);src=small
-   }
-   G.activeTexture(G.TEXTURE0+detailSlot);G.bindTexture(T,inspection);
-   G.texImage2D(T,0,G.RGBA,G.RGBA,G.UNSIGNED_BYTE,src);G.generateMipmap(T);
-   if(images.length>1)src.width=1;
-   detailId=keys[0];detailCount=keys.length;done()
-  }catch(e){if(epoch===request)console.warn('Оставлен общий вид витража',kind)}
+   G.activeTexture(G.TEXTURE0+slot);G.bindTexture(T,texture);
+   G.texImage2D(T,0,G.RGBA,G.RGBA,G.UNSIGNED_BYTE,src);G.generateMipmap(T)
+  }finally{if(sheet)sheet.width=sheet.height=1}
+  return true
+ }
+ let fineMask=0;
+ const maskLoc=G.getUniformLocation(geometry,'detailMask');
+ render.detail=(kind,done)=>{
+  if(!kind){
+   ++request;requested='';detailId=detailCount=fineMask=auxId=0;
+   if(!G.isContextLost()){releaseDetail(detailSlot,inspection);releaseDetail(auxSlot,auxTexture)}
+   return
+  }
+  const bay=GLASS.atlas[kind===313?133:kind]?.[0],parts=GLASS.table[bay]||[];
+  let ids=[kind],extra=0;
+  if(parts.length===3){
+   ids=parts.slice(0,2);extra=kind===313?313:parts[2]
+  }else if(kind>=29&&kind<=38){
+   const start=kind<34?29:34;ids=[start,start+1,start+2,start+3,start+4]
+  }
+  // The north transept also has eight narrow panes flanking its main lancets.
+  if(bay===121)extra=146;
+  const key=ids[0]+'/'+extra;
+  if(requested===key)return;
+  requested=key;
+  const epoch=++request,valid=()=>epoch===request&&!G.isContextLost();
+  const fail=()=>{if(valid())requested=''};
+  if(detailId!==ids[0]){
+   detailId=detailCount=fineMask=0;
+   Promise.all(ids.map(photo)).then(images=>{
+    if(!valid())return;
+    if(!bindDetail(images,detailSlot,inspection)){fail();return}
+    fineMask=images.reduce((m,im,i)=>im?m|(1<<i):m,0);
+    detailId=ids[0];detailCount=ids.length;done()
+   }).catch(fail)
+  }
+  if(extra!==auxId){
+   auxId=0;
+   if(extra)Promise.all((extra===146?parts.slice(6):[extra]).map(photo)).then(images=>{
+    if(!valid())return;
+    if(!images.every(Boolean)||!bindDetail(images,auxSlot,auxTexture)){fail();return}
+    auxId=extra;done()
+   }).catch(fail);
+   else releaseDetail(auxSlot,auxTexture)
+  }
  };
  const res=2048,pattern=tex(6),front=tex(7),stop=tex(8);
  function shadowFrame(z,i,colour){
@@ -8788,7 +8843,7 @@ function churchGL(el){
    G.bindVertexArray(null);G.useProgram(skyShader);syncSky21();set(horizon);G.disable(G.DEPTH_TEST);G.drawArrays(G.TRIANGLES,0,3);
    G.bindVertexArray(body);G.useProgram(wallShader);set(shell);G.enable(G.DEPTH_TEST);G.drawElements(G.TRIANGLES,bodyCount,G.UNSIGNED_INT,0);if(operators)crew.draw(set)
   }else{
-   G.disable(G.DITHER);G.useProgram(geometry);set(main);G.uniform2i(fine,detailId,detailCount);G.enable(G.DEPTH_TEST);drawNave(cam,v,shiftX,shiftY);G.enable(G.DITHER);
+   G.disable(G.DITHER);G.useProgram(geometry);set(main);G.uniform2i(fine,detailId,detailCount);G.uniform1i(detailPart,auxId);G.uniform1i(maskLoc,fineMask);G.enable(G.DEPTH_TEST);drawNave(cam,v,shiftX,shiftY);G.enable(G.DITHER);
    G.bindVertexArray(candle);G.useProgram(wickShader);set(lamp);
    G.enable(G.BLEND);G.blendFunc(G.ONE,G.ONE);G.depthMask(false);G.depthFunc(G.LEQUAL);
    G.drawArrays(G.POINTS,0,wickCount);
@@ -9627,9 +9682,23 @@ const tour=(()=>{
   if(url.includes('ressources-centre'))return ['Центр витража','Stained glass centre','Centre du vitrail','fr'];
   return ['Публикация','Publication','Publication','fr'];
  }
+ const glassOriginals={"0":["Vitrail_Chartres-000.JPG"],"1":["Chartres-001_rectifié.jpg"],"2":["Chartres_Notre-Dame_Windows002_018_3001.jpg"],"3":["Baie_n°3_chapelle_des_apôtres_cathédrale_Notre-Dame_de_Chartres_Eure-et-Loir_France.jpg"],"4":["Chartres_04_-006.jpg","Chartres_04_-005.jpg","Chartres_04_-004.jpg","Chartres_04_-003.jpg","Chartres_04_-002.jpg","Chartres_04_-001.jpg"],"5":["Chartres-005_rectifié.jpg"],"6":["Chartres_06.jpg"],"7":["Chartres-007_rectifié.jpg"],"8":["Chartres-008_rectifié.JPG"],"9":["Baie_009_de_la_chapelle_des_martyrs_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"10":["Baie_10_chapelle_des_confesseurs_cathédrale_de_Chartres_Eure-et-Loir_France.jpg"],"11":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Choeur_-_Vitraux_15,_13,_11_(de_gauche_à_droite)_(46906805915).jpg"],"12":["Chartres_12_-_Color_adjusted.jpg"],"13":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Choeur_-_Vitraux_15,_13,_11_(de_gauche_à_droite)_(46906805915).jpg"],"14":["Chartres_14_-color_ajusted.jpg"],"15":["Baie_015_chapelle_des_martyrs_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"16":["Chartres_16_-Color_adjusted.jpg"],"17":["Baie_017_chapelle_des_Martyrs_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"18":["Chartres_18_-Corrected.JPG"],"19":["Cathedrale_nd_chartres_vitraux145.jpg"],"20":["Chartres_20_-Corrected.jpg"],"21":["Vitrail_Chartres-019_à_023.jpg"],"22":["Vitrail_Chartres-020_à_024.jpg"],"23":["PM_138474_F_Chartres.jpg"],"24":["Vitrail_Chartres-020_à_024.jpg"],"25":["Chartres_baie_025_cathédrale_Notre-Dame_Eure-et-Loir_France.jpg"],"26":["Chartres-026_corrigée.JPG"],"27":["Baie_27_déambulatoire_nord_cathédrale_de_Chartres_Eure-et-Loir_France.jpg"],"28":["Vitrail_Chartres-028.jpg"],"29":["Vitrail_Chartres-029.jpg","Chartres29_g_-001.jpg","Chartres_29_d_-002.jpg","Chartres_29_d_-001.jpg"],"30":["Chartres_-_cathédrale_-_ND_de_la_belle_verrière.JPG","Vitrail_Chartres-030.jpg"],"31":["Baie_031_Amis_allemands_1971_réconciliation_Dieu_et_hommes_cathédrale_Chartres_Eure-et-Loir_(France).jpg"],"32":["Baie_032_Architectes_américains_François_Lorin_1954_cathédrale_Chartres_Eure-et-Loir_(France).jpg"],"33":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Transept_-_Décor_végétal_(33)_(46892711855).jpg"],"34":["Baie_034_grisaille_Charles_Lorin_1924_fragments_Lazare_cathédrale_Chartres_Eure-et-Loir_(France).jpg"],"35":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Transept_-_Parabole_du_fils_prodigue_(35)_(32865508217).jpg"],"36":["Chartres_36_-Corrected.jpg"],"37":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Nef_-_Passion_typologique_(37)_(40835858543).jpg"],"38":["Vitrail_Chartres-038_rectifié.jpg"],"39":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Nef_-_Vie_de_Saint_Nicolas_(39)_(47012841574).jpg"],"40":["Vitrail_Chartres-040_rectifié.jpg"],"41":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Nef_-_Vie_de_Joseph_(41)_(47012842834).jpg"],"42":["Vitrail_Chartres-042_rectifié.JPG"],"43":["Baie_43_collatéral_nord_cathédrale_de_Chartres_Eure-et-Loir_France.jpg"],"44":["Vitrail_Chartres-044_rectifié.JPG"],"45":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Nef_-_Vie_de_Saint_Lubin_(45)_(47005277984).jpg"],"46":["Vitrail_Chartres-46_rectifié.JPG"],"47":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Nef_-_Vie_de_Noé_(47)_(46878110075).jpg"],"48":["Vitrail_Chartres-048_rectifié.JPG"],"49":["Vitrail_Chartres-049_rectifié.jpg"],"50":["Vitrail_Chartres-050_rectifié.jpg"],"51":["Vitrail_Chartres-051_rectifié.JPG"],"100":["Vitrail_Chartres-100_rectifié.jpg"],"101":["Vitrail_Chartres-101_rectifié.jpg"],"102":["Vitrail_Chartres-102_rectifié.jpg"],"103":["Vitrail_Chartres-103_rectifié.jpg"],"104":["Vitrail_Chartres-104_rectifié.jpg"],"105":["Vitrail_Chartres-105_rectifié.jpg"],"106":["Vitrail_Chartres-106_rectifié.jpg"],"107":["Baies_107_109_111_et_113_choeur_nord_cathédrale_Notre-Dame_de_Chartres,_Eure-et-Loir,_France.jpg","Chartres_107_O.jpg"],"108":["Baies_108_110_112_114_cathédrale_notre-Dame_de_Chartres_Eure-et-Loir_France.jpg","Chartres_108_O.jpg"],"109":["Vitrail_Chartres-109-g.jpg","Vitrail_Chartres-109-d.jpg","Chartres_109_O.jpg"],"110":["Vitrail_Chartres-110g.jpg","Vitrail_Chartres-110d.jpg","Chartres_110_O.jpg"],"111":["Baies_107_109_111_et_113_choeur_nord_cathédrale_Notre-Dame_de_Chartres,_Eure-et-Loir,_France.jpg","Chartres_111_o.jpg"],"113":["Vitrail_Chartres-113-g.jpg","Vitrail_Chartres-113-d.jpg","Chartres_113_O.jpg"],"115":["Baie_115_transept_nord_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"116":["Chartres_Bay_116_Clerestory_Window.jpg"],"117":["Baie_117_transept_nord_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"118":["Baie_118_transept_sud_mur_est_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"119":["Baie_119_transept_nord_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"120":["Baie_120_transept_sud_mur_est_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"121":["Vitrail_Chartres-121.jpg"],"122":["Vitrail_Chartres-122.jpg"],"123":["Baie_123_verrière_haute_transept_nord_partie_ouest_cathédrale_Chartres_(Eure-et-Loir,_France).jpg"],"124":["Vitrail_du_transept_sud_n°124_(ouest),_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"125":["Baie_125_verrière_haute_transept_nord_partie_ouest_cathédrale_Chartres_(Eure-et-Loir,_France).jpg"],"126":["Vitrail_du_transept_sud_n°_126_(ouest),_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"127":["Baie_127_verrière_haute_transept_nord_partie_ouest_cathédrale_Chartres_(Eure-et-Loir,_France).jpg"],"128":["Vitrail_du_transept_sud_n°_128_(ouest),_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"129":["Vitrail_Chartres-129.jpg"],"130":["Chartres_(28)_Cathédrale_Notre-Dame_-_Intérieur_-_Baie_130_-_01.jpg","Vitrail_Chartres-130.jpg","Vitrail_Chartres-130-o.jpg"],"131":["Vitrail_Chartres-131.jpg"],"132":["Chartres_Cathédrale_Notre-Dame_de_Chartres_Innen_Langhaus_Orgel_3.jpg"],"133":["Vitrail_Chartres-133.jpg"],"134":["Vitrail_Chartres-134.jpg","Chartres_(28)_Cathédrale_Notre-Dame_-_Intérieur_-_Baie_134.jpg","Vitrail_Chartres-134-o.jpg"],"135":["Vitrail_Chartres-135.jpg"],"136":["Vitrail_Chartres-136.jpg"],"137":["Vitrail_Chartres-137.jpg"],"138":["Vitrail_Chartres-138.jpg"],"139":["Vitrail_Chartres-139.jpg"],"140":["Vitrail_Chartres-140.jpg"],"141":["Vitrail_Chartres-141.jpg"],"142":["Vitrail_Chartres-142.jpg"],"143":["Rose_Chartres_210209_03.jpg"]};
  function photoSources(item){
   article.querySelector('.photoByline')?.remove();
-  if(item.bay!==112&&item.bay!==114)return;
+  if(item.bay!==112&&item.bay!==114){
+   const files=glassOriginals[item.bay];
+   if(!files?.length)return;
+   const line=create('div','photoByline',article);
+   files.forEach((file,i)=>{
+    const n=files.length===1?'':' '+(i+1);
+    const label='Оригинал фото'+n;
+    english[label]='Original photo'+n;french[label]='Photo originale'+n;
+    const link=create('a','',line);link.textContent=label;
+    link.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file);
+    link.target='_blank';link.rel='noopener noreferrer'
+   });
+   return
+  }
   const line=create('div','photoByline',article);
   const links=item.bay===114?[
    ['Игроки','Players','Joueurs','Chartres_114_D_-001.jpg'],
@@ -9686,7 +9755,7 @@ const tour=(()=>{
   if(m>=29&&m<=33){x=64;wide=10.12;high=7.85}
   if(m>=34&&m<=38){x=64;wide=11.63;high=8.1}
   if(bay>=25&&bay<=29){x=8*Math.floor(x/8)+4;z=8.15;high=11.9;wide=5.8}
-  if(bay===132){z=30.43;wide=high=7.56}
+  if(bay===132){z=g.p[2];wide=2*g.r;high=g.h}
   let axis=side(),space=axis?clamp(w*.389,320,603):clamp(h*.455,218,460);
   if(w<790&&axis)space=Math.min(space,.465*w);
   const edges=getComputedStyle(layer.querySelector('.edgeWash'));
@@ -9914,7 +9983,7 @@ const tour=(()=>{
  const details={"b114":[[133,0.5,0.907,0.16,"доской из 64 синих и белых клеток","board of 64 blue and white squares","plateau de 64 cases bleues et blanches"],[133,0.485,0.56,0.365,"Рождества","the Nativity","la Nativité"],[133,0.505,0.188,0.35,"бегства в Египет","the Flight into Egypt","la Fuite en Égypte"],[132,0.5,0.882,0.26,"Бушар де Марли","Bouchard de Marly","Bouchard de Marly"],[133,0.501,0.841,0.172,"По надписи","An inscription","Une inscription"]],"north":[[51,0.4,0.124,0.234,"Золотые лилии на синем фоне","Gold fleurs-de-lis on blue","Les fleurs de lys d’or sur fond bleu"],[51,0.5,0.497,0.26,"Марию с Иисусом","Mary and Jesus","Marie et Jésus"],[51,0.5,0.188,0.29,"цари Иудеи","Kings of Judah","Les rois de Juda"],[51,0.273,0.099,0.206,"пророки","prophets","Les prophètes"]],"south":[[52,0.36,0.755,0.265,"музыкальный инструмент","a musical instrument","un instrument"],[52,0.504,0.493,0.54,"четыре крылатых существа","the winged creatures","les quatre êtres ailés"],[52,0.411,0.12,0.197,"синие и золотые клетки","gold and blue checks","Le damier d’or et d’azur"]],"west":[[50,0.5,0.5,0.295,"Христа в центре","Christ in the centre","Christ au centre"],[50,0.5,0.733,0.258,"архангел Михаил взвешивает души","Michael weighing souls","Michel qui pèse les âmes"]],"anne":[[31,0.516,0.314,0.44,"Анна держит на руках дочь Марию","Anne holds her daughter Mary","Anne porte sa fille Marie"],[29,0.5,0.385,0.572,"Мелхиседека","Melchizedek","Melchisédech"],[33,0.5,0.385,0.572,"Аарона","Aaron","Aaron"],[30,0.5,0.39,0.56,"Давида","David","David"],[32,0.5,0.39,0.56,"Соломона","Solomon","Salomon"]],"giants":[[34,0.5,0.29,0.444,"Лука на плечах Иеремии","Luke rides on Jeremiah","Luc est porté par Jérémie"],[35,0.5,0.29,0.444,"Матфей на Исайе","Matthew on Isaiah","Matthieu par Isaïe"],[37,0.5,0.29,0.444,"Иоанн на Иезекииле","John on Ezekiel","Jean par Ézéchiel"],[38,0.5,0.29,0.444,"Марк на Данииле","Mark on Daniel","Marc par Daniel"],[37,0.5,0.877,0.274,"Пьер де Дрё","Pierre de Dreux","Pierre de Dreux"],[36,0.5,0.287,0.46,"Мария с Младенцем","Mary and her child","la Vierge à l’Enfant"]],"b0":[[60,0.5,0.931,0.23,"пекари Шартра","bakers of Chartres","boulangers de Chartres"],[60,0.635,0.605,0.245,"сети с чудесным уловом","miraculous catch","pêche miraculeuse"],[60,0.5,0.278,0.19,"Тайной вечере","Last Supper","la Cène"]],"b1":[[61,0.5,0.922,0.28,"каноник Анри Нобле","Canon Henri Noblet","chanoine Henri Noblet"],[61,0.493,0.146,0.29,"солнцем и луной","sun and moon","soleil et de la lune"],[61,0.5,0.075,0.23,"два ангела","two angels","deux anges"]],"b2":[[62,0.487,0.212,0.2,"крестом","the cross","la croix"],[62,0.49,0.122,0.18,"душа Андрея","Andrew’s soul","l’âme d’André"],[62,0.487,0.046,0.205,"Христа на престоле","Christ in Majesty","Christ en majesté"]],"b3":[[63,0.507,0.762,0.22,"полоски свинца","Thick lead strips","Les plombs"],[63,0.214,0.871,0.19,"Тонкие штрихи","fine strokes","lignes fines"]],"b4":[[64,0.247,0.137,0.2,"Плавтилла","Plautilla","Plautille"],[64,0.539,0.136,0.2,"Павла казнят","The execution","l’exécution"],[64,0.701,0.139,0.181,"Павел возвращает покрывало","Paul is giving the veil back","Paul rend le voile"]],"b5":[[65,0.49,0.944,0.315,"меховщики и торговцы сукном","furriers and cloth merchants","fourreurs et les drapiers"],[65,0.31,0.858,0.19,"посох паломника","pilgrim’s staff","bâton de pèlerin"]],"b6":[[66,0.487,0.505,0.42,"святой Пиат с книгой","Piat stands on a pedestal, book in hand","Piat se tient sur un socle, un livre à la main"],[66,0.487,0.254,0.35,"резной балдахин","A canopy","Un dais"]],"b7":[[67,0.78,0.652,0.225,"во сне императору явился апостол Иаков","St James appears to the emperor","saint Jacques apparaît à l’empereur"],[67,0.49,0.222,0.23,"Роланд ударяет мечом о скалу","Roland strikes the rock with his sword","Roland frappe le rocher de son épée"]],"b8":[[68,0.18,0.96,0.16,"рабочие несут каменную глыбу","men carrying a stone","des hommes transportent une pierre"],[68,0.802,0.958,0.155,"их инструменты","their tools","leurs outils"],[68,0.497,0.335,0.21,"сцену крещения","the baptism","la scène du baptême"]],"b9":[[69,0.617,0.952,0.18,"Феодором вниз, к огню","Theodore down towards the flames","Théodore jusqu’aux flammes"],[69,0.531,0.149,0.22,"ангелы","angels","anges"]],"b10":[[70,0.513,0.777,0.24,"светлый узор","pale pattern","décor clair"],[70,0.516,0.622,0.3,"панель с изображением святого","panel with the saint","panneau du saint"],[70,0.23,0.662,0.2,"троих детей","three children","trois enfants"]],"b11":[[71,0.273,0.904,0.24,"урока медицины","a medical lesson","une leçon de médecine"],[71,0.559,0.825,0.22,"Ермолай крестит юного врача","Hermolaus baptises him","Hermolaüs le baptise"]],"b12":[[72,0.316,0.248,0.21,"крещения Хлодвига","baptism of Clovis","baptême de Clovis"],[72,0.5,0.324,0.27,"Королева Клотильда и Ремигий молятся","Queen Clotilde and Remigius are praying","La reine Clotilde et Rémi sont en prière"],[72,0.322,0.414,0.21,"Ремигий сидит за столом","Remigius shares a meal","Remi partage un repas"]],"b13":[[73,0.487,0.444,0.22,"два гроба","Two coffins","Deux cercueils"],[73,0.201,0.185,0.21,"путь корабля","the ship","le navire"]],"b14":[[74,0.493,0.866,0.36,"Пять нижних панелей","five panels at the foot of the window","cinq panneaux du bas"],[74,0.487,0.542,0.35,"ромба в центре","central diamond","losange central"],[74,0.289,0.1,0.2,"ребёнка, упавшего в море","a child falls into the sea","un enfant tombe à la mer"]],"b15":[[75,0.717,0.902,0.26,"статуи двух королей","statues of two kings","statues des deux rois"],[75,0.503,0.557,0.33,"маленькие арки","Small arches","des arcatures"],[75,0.72,0.767,0.24,"школьного урока чтения","first reading lesson","leçon de lecture"]],"b16":[[76,0.306,0.935,0.23,"Маргарита де Лев","Marguerite de Lèves","Marguerite de Lèves"],[76,0.492,0.84,0.22,"дракону","a dragon","un dragon"],[76,0.705,0.578,0.22,"к ней склоняется ангел","An angel leans towards her","Un ange se penche vers elle"]],"b17":[[77,0.242,0.663,0.208,"маленький крест","a small cross","une petite croix"],[77,0.636,0.3,0.21,"Ткачей","the weavers","les tisserands"],[77,0.326,0.22,0.23,"Модеста несёт еду троим узникам","Modesta takes food to three prisoners","Modeste apporte à manger à trois prisonniers"]],"b18":[[78,0.493,0.773,0.235,"кожевники Шартра","tanners of Chartres","tanneurs de Chartres"],[78,0.484,0.072,0.28,"вокруг тела Томаса уже собираются больные","the sick already gather around Thomas’s body","des malades se pressent déjà autour du corps de Thomas"],[78,0.303,0.687,0.24,"посвящают Томаса в епископы","Thomas is consecrated bishop","Thomas reçoit la consécration épiscopale"]],"b19":[[79,0.513,0.735,0.245,"центр розетки","little centres","petits motifs centraux"],[79,0.727,0.849,0.205,"веерообразные листья","fan-shaped leaves","les palmettes"]],"b20":[[80,0.224,0.946,0.195,"разрезает свой плащ надвое","cuts his cloak in two","partage son manteau"],[80,0.776,0.947,0.195,"он спит","he is asleep","il dort"],[80,0.503,0.878,0.2,"крещение Мартина","Martin baptised","baptême de Martin"]],"b21":[[81,0.291,0.122,0.215,"женщина держит светильник","a woman holds a lamp","une femme tient une lampe"],[81,0.688,0.118,0.22,"Юлиан перевозит путника","Julian ferries a traveller","Julien conduit un voyageur"],[81,0.599,0.918,0.28,"плотники и колёсники","carpenters and wheelwrights","charpentiers et des charrons"]],"b22":[[82,0.516,0.438,0.265,"Свинец точно очерчивает границы каждого кусочка","The lead outlines each piece of glass","Le plomb dessine le contour de chaque verre"]],"b23":[[83,0.743,0.847,0.22,"апостол плывёт в Индию","the apostle sails to India","l’apôtre embarque pour l’Inde"],[83,0.517,0.467,0.218,"ангел показывает ему дворец","an angel shows him the palace","un ange lui montre au ciel le palais"]],"b24":[[84,0.549,0.41,0.25,"более поздний узор","later design","composition plus tardive"],[84,0.079,0.638,0.27,"кайму по краям","narrow borders","les bordures"]],"b25":[[86,0.52,0.961,0.205,"цветной медальон","painted roundel","médaillon de Laurent"],[86,0.507,0.568,0.28,"светлых стёкол","field of pale glass","verres clairs"]],"b26":[[88,0.133,0.615,0.17,"кудрям Гавриила","Gabriel’s curls","les boucles de Gabriel"],[88,0.775,0.622,0.17,"волосам Марии","Mary’s hair","la chevelure de Marie"],[88,0.142,0.72,0.15,"ноги ангела","the angel’s feet","les pieds de Gabriel"]],"b27":[[89,0.506,0.569,0.28,"светлым узором","pale ornament","ornements clairs"],[202,0.509,0.509,0.61,"Христос на престоле","Christ sits on a throne","Le Christ en majesté"]],"b28":[[91,0.778,0.775,0.18,"знаками зодиака","the signs of the zodiac","les signes du zodiaque"],[91,0.228,0.763,0.19,"сельские работы","the work of the year","les travaux des mois"],[203,0.497,0.544,0.7,"маленькое Распятие","small Crucifixion","petite Crucifixion"]],"b29":[[93,0.675,0.932,0.18,"каноник Жоффруа Шардонель","Canon Geoffroy Chardonel","le chanoine Geoffroy Chardonel"],[94,0.5,0.456,0.34,"четырёхлистники","Four-lobed frames","Des quadrilobes"],[204,0.519,0.497,0.65,"изображением Христа","with Christ","avec le Christ"]],"blue":[[26,0.492,0.374,0.39,"Синие складки одеяния Марии","The blue folds of Mary’s robe","Les plis bleus du manteau de Marie"],[26,0.497,0.828,0.23,"пир в Кане","the wedding in Cana","aux noces de Cana"],[26,0.497,0.936,0.19,"дьявол искушает Христа","the devil tempts Christ","le diable tente le Christ"]],"desert":[[27,0.195,0.315,0.16,"два отшельника делят трапезу","two hermits share a meal","deux ermites partagent un repas"],[27,0.515,0.178,0.16,"два льва","two lions","Deux lions"],[27,0.362,0.137,0.149,"Антоний отдаёт плащ ученику","Anthony gives his cloak to a disciple","Antoine donne son manteau à un disciple"]],"b31":[[95,0.786,0.442,0.165,"виноградными гроздьями","bunches of grapes","grappes de raisin"],[95,0.192,0.436,0.17,"колосьями пшеницы","ears of wheat","épis de blé"]],"b32":[[96,0.272,0.242,0.17,"надпись FULBERTUS","the name FULBERTUS","le nom FULBERTUS"],[96,0.739,0.585,0.22,"сцен стройки","the building scenes","les scènes de chantier"]],"b33":[[97,0.596,0.219,0.198,"От листка к листку","The leaves","Les feuilles"],[97,0.364,0.902,0.18,"первой панели слева","The first panel on the left","Le premier panneau à gauche"]],"b34":[[98,0.506,0.861,0.21,"сцена воскрешения Лазаря","the raising of Lazarus","la résurrection de Lazare"],[98,0.083,0.689,0.18,"короны и геральдические лилии","Crowns and fleurs-de-lis","couronnes et des fleurs de lys"]],"b35":[[99,0.508,0.925,0.175,"сосуд с золотом","a vessel of gold","un vase rempli d’or"],[99,0.503,0.206,0.225,"за праздничным столом","a table","la table"]],"sun":[[43,0.508,0.875,0.225,"Христом и ангельскими чинами","Christ and the orders of angels","le Christ et les ordres des anges"],[43,0.919,0.515,0.115,"в правую кайму","the right border","la bordure droite"]],"b37":[[100,0.489,0.862,0.22,"погребением Христа","the burial of Christ","la mise au tombeau"]],"b38":[[101,0.497,0.925,0.18,"мясники","butchers","bouchers"],[101,0.5,0.841,0.21,"изображению Богоматери","an image of the Virgin","une image de la Vierge"],[101,0.864,0.252,0.136,"рогатым дьяволом","the horned devil","le diable cornu"]],"b39":[[102,0.497,0.915,0.21,"торговцы и аптекари","merchants and apothecaries","merciers et des apothicaires"],[102,0.494,0.698,0.175,"сидит в школе","shown at school","sur les bancs de l’école"],[102,0.753,0.862,0.18,"новорождённого купают","first bath","son premier bain"]],"b40":[[103,0.375,0.739,0.26,"членов графской семьи","members of the family","les membres de la famille"],[103,0.503,0.238,0.198,"Распятие","the Crucifixion","la Crucifixion"]],"b41":[[104,0.5,0.919,0.2,"первым сном Иосифа","Joseph’s first dream","le premier rêve de Joseph"],[104,0.492,0.794,0.2,"бросают Иосифа в яму","Joseph is thrown into a pit","Jeté dans une fosse"],[104,0.508,0.325,0.165,"общей трапезы","their shared meal","du repas"]],"shoes":[[28,0.497,0.949,0.18,"сапожную лавку","a shoemaker’s shop","une échoppe de cordonnier"],[28,0.5,0.75,0.19,"Христос принимает её душу","Christ receives her soul","le Christ recueille son âme"],[28,0.489,0.074,0.16,"корона","a crown","la couronne"]],"b43":[[105,0.503,0.877,0.21,"охоты","A hunt","Une chasse"],[105,0.686,0.572,0.178,"лодку","the boat","le bateau"]],"b44":[[106,0.489,0.802,0.21,"Разбойники","Robbers","Des brigands"],[106,0.231,0.648,0.172,"Самарянин перевязывает ему раны","A Samaritan dresses his wounds","Un Samaritain panse ses plaies"],[106,0.742,0.152,0.19,"Каин убивает Авеля","Cain kills Abel","Caïn tue Abel"]],"b45":[[107,0.503,0.738,0.215,"везут вино","A load of wine","on transporte du vin"],[107,0.489,0.532,0.19,"хранят в погребе","to the cellar","au cellier"],[107,0.492,0.308,0.21,"к алтарю для мессы","the altar for Mass","l’autel pour la messe"]],"b46":[[108,0.189,0.342,0.158,"берег Прованса","lands in Provence","débarque en Provence"],[108,0.5,0.072,0.15,"ангел раскачивает кадило","an angel swings a censer","un ange balance un encensoir"]],"b47":[[109,0.5,0.724,0.15,"ковчег обретает форму","the ark takes shape","l’arche prend forme"],[109,0.492,0.388,0.155,"Ной выпускает голубя","Noah releases a dove","Noé lâche une colombe"]],"b48":[[110,0.656,0.738,0.19,"Иоанн сидит за письмом","John sits writing","Jean écrit"],[110,0.483,0.497,0.18,"Иоанн поднимает чашу","John lifts a cup","Jean lève une coupe"],[110,0.319,0.416,0.18,"разбивают драгоценные камни","smash precious stones","brisent des pierres précieuses"]],"tree":[[41,0.494,0.898,0.23,"спящего человека","a sleeping man","un homme endormi"],[41,0.489,0.532,0.245,"сидящих царей","the seated kings","des rois assis"],[41,0.506,0.158,0.3,"Семь голубей","The seven doves","Les sept colombes"]],"life":[[40,0.222,0.918,0.18,"Ангел приходит к Марии","The angel comes to Mary","L’ange vient trouver Marie"],[40,0.508,0.232,0.217,"Въезд Христа в Иерусалим","Christ rides into Jerusalem","l’entrée du Christ à Jérusalem"],[40,0.492,0.112,0.235,"Богоматери с Младенцем","the Virgin and Child","la Vierge à l’Enfant"]],"emmaus":[[39,0.256,0.381,0.21,"тело Христа кладут в гробницу","the body of Christ is placed in the tomb","on dépose le corps du Christ au tombeau"],[39,0.756,0.106,0.205,"преломляет хлеб","breaks the bread","rompt le pain"],[39,0.25,0.648,0.2,"Иуда целует Христа","Judas kisses him","Judas embrasse Jésus"]],"b100":[[111,0.5,0.922,0.19,"корзину с хлебом","a basket of loaves","une corbeille de pains"],[111,0.51,0.493,0.215,"закрытая книга","a closed book","un livre fermé"]],"b101":[[112,0.49,0.79,0.18,"Надпись GAUFRIDVS","The letters GAUFRIDVS","L’inscription GAUFRIDVS"],[112,0.51,0.243,0.29,"ангел раскачивает точно такое же кадило","an angel swings a much larger censer","un ange balance un immense encensoir"]],"b102":[[113,0.398,0.737,0.245,"горящим кустом","the burning bush","le Buisson ardent"],[113,0.49,0.957,0.165,"благословлённый хлеб","blessed bread","le pain bénit"]],"b103":[[114,0.494,0.944,0.175,"Телёнку завязали глаза","a blindfolded calf","un veau aux yeux bandés"],[114,0.492,0.446,0.238,"царь Давид с цветущим скипетром","King David carries a sceptre in bloom","le roi David tient un sceptre fleuri"]],"b104":[[115,0.63,0.94,0.158,"скорняк","A furrier","un fourreur"],[115,0.5,0.668,0.194,"остроконечная шапочка","a pointed cap","un bonnet pointu"]],"b105":[[116,0.409,0.674,0.218,"ключи от Царства Небесного","the keys of heaven","les clés du ciel"],[116,0.495,0.14,0.269,"Камо грядеши?","Quo vadis","Quo vadis"]],"b106":[[117,0.5,0.437,0.21,"Иоанн показывает агнца","John holds a lamb","Jean présente l’agneau"],[117,0.496,0.143,0.24,"крестит Иисуса в Иордане","baptises Jesus in the Jordan","baptise Jésus dans le Jourdain"]],"b107":[[206,0.496,0.48,0.81,"будущего Людовика VIII","the future Louis VIII","le futur Louis VIII"]],"b108":[[207,0.51,0.556,0.71,"конь белый","a white horse","un cheval blanc"]],"b109":[[123,0.466,0.519,0.314,"Мартин разрезает плащ надвое","Martin cuts his cloak in two","Martin coupe son manteau en deux"],[208,0.54,0.498,0.84,"граф Шартрский Тибо VI","Count Thibault VI of Chartres","Thibault VI, comte de Chartres"]],"b110":[[124,0.55,0.853,0.25,"каноник Пьер Байяр","Canon Pierre Baillart","le chanoine Pierre Baillart"],[125,0.513,0.334,0.328,"апостола Павла","Saint Paul","saint Paul"]],"b111":[[210,0.531,0.48,0.85,"Всадника с гербом Кастилии","The knight in the rose","Le cavalier de la rose"]],"b112":[[211,0.509,0.502,0.685,"рыцарь из рода Куртене","A knight of the Courtenay family","Un chevalier de la maison de Courtenay"]],"b113":[[131,0.498,0.136,0.274,"два паломника","Two pilgrims","Deux pèlerins"],[212,0.5,0.454,0.79,"Христос поднимает руку для благословения","Christ raises his hand in blessing","le Christ lève la main pour bénir"]],"b115":[[134,0.494,0.344,0.244,"крещение Евстафия","his baptism","son baptême"],[135,0.49,0.136,0.248,"Волхвы преклоняют колени","The Magi kneel","Les mages plient le genou"]],"b116":[[137,0.563,0.128,0.249,"орифламму","the oriflamme","l’oriflamme"],[137,0.49,0.888,0.205,"родовой герб","His family arms","Ses armoiries"]],"b117":[[216,0.501,0.491,0.69,"священнику","a priest","un prêtre"],[138,0.712,0.804,0.19,"золотой чашей","a golden chalice","un calice doré"]],"b118":[[140,0.499,0.303,0.374,"Протасий и Гервасий","Protase and Gervase","Protais et Gervais"],[141,0.505,0.343,0.377,"Косма и Дамиан","Cosmas and Damian","Côme et Damien"]],"b119":[[142,0.284,0.875,0.225,"клирики","clerics","clercs"],[218,0.499,0.498,1.03,"восемь лепестков","Eight lobes","Huit lobes"]],"b120":[[144,0.508,0.907,0.205,"Пьер де Дрё","Pierre de Dreux","Pierre de Dreux"],[145,0.495,0.891,0.188,"родовой герб","His coat of arms","Ses armes"]],"b123":[[154,0.069,0.461,0.224,"На кайме","in the borders","Les bordures des deux lancettes"],[220,0.499,0.49,1.04,"маленькой розе","the little rose","la petite rose"]],"b124":[[221,0.486,0.498,0.708,"Пьер Моклерк","Pierre Mauclerc","Pierre Mauclerc"],[157,0.491,0.895,0.204,"Алиса де Туар","Alix de Thouars","Alix de Thouars"]],"b125":[[159,0.499,0.217,0.284,"Супруги обнимаются","They embrace","Ils s’embrassent"],[158,0.481,0.21,0.293,"навещает Елизавету","goes to visit Elizabeth","se rend chez Élisabeth"]],"b126":[[160,0.499,0.298,0.368,"святой Павлы и святой Моники","Paula and Monica","sainte Paule et de sainte Monique"],[223,0.507,0.488,0.72,"епископ","a bishop","l’évêque"]],"b127":[[163,0.499,0.349,0.251,"в Иерусалимский храм","the Temple in Jerusalem","au Temple de Jérusalem"],[162,0.518,0.885,0.224,"щитов с гербом Булони","The shields bearing the arms of Boulogne","Les écus aux armes de Boulogne"]],"b128":[[164,0.494,0.466,0.39,"Павла","Paul","Paul"],[165,0.49,0.439,0.392,"В руках Петра","Peter holds","Pierre tient"]],"b129":[[167,0.474,0.788,0.328,"Воин разрезает плащ надвое","A soldier cuts his cloak in two","Un soldat coupe son manteau en deux"],[226,0.499,0.503,0.77,"два дарителя из Тура","Two donors from Tours","Deux donateurs de Tours"]],"b130":[[168,0.518,0.859,0.232,"сценой мученичества","the scene of his martyrdom","son martyre"],[227,0.519,0.537,0.65,"святой Иларий","Saint Hilary","saint Hilaire"]],"b131":[[171,0.533,0.616,0.415,"Авраама","Abraham","Abraham"],[228,0.51,0.5,0.715,"пахарей из Ножана","the farmers of Nogent","les laboureurs de Nogent"]],"b132":[[229,0.496,0.478,1.174,"папа Григорий Великий","Pope Gregory the Great","le pape Grégoire le Grand"]],"george":[[24,0.501,0.797,0.289,"ангел спускается с посланием","An angel brings a message","Un ange apporte un message"],[25,0.49,0.309,0.33,"святой Георгий","George","saint Georges"]],"b134":[[173,0.497,0.315,0.388,"Епископ справа","The bishop on the right","L’évêque de droite"],[230,0.523,0.48,0.732,"святого Августина","Saint Augustine","saint Augustin"]],"b135":[[175,0.516,0.79,0.235,"менялы","the money changers","les changeurs"],[231,0.518,0.55,0.708,"Богоматерь семи даров","the Virgin of the Seven Gifts","la Vierge aux sept dons"]],"philip":[[22,0.514,0.687,0.25,"длинный свиток","A long scroll","Un long rouleau"],[23,0.527,0.807,0.277,"семья мастера","the family of Gaufridus","la famille du chaussetier Gaufridus"]],"b137":[[232,0.51,0.562,0.746,"Томаса Бекета","Thomas Becket","Thomas Becket"],[177,0.504,0.326,0.376,"святым Николаем","Saint Nicholas","saint Nicolas"]],"b138":[[179,0.501,0.279,0.271,"Мария прижимает сына к груди","Mary holds her son to her breast","Marie serre son fils contre elle"],[179,0.475,0.807,0.277,"Мария Магдалина","Mary Magdalene","Marie Madeleine"]],"b139":[[180,0.494,0.778,0.177,"железная решётка","the iron grating","le gril à gauche"],[181,0.477,0.895,0.159,"шартрским ткачам","The weavers of Chartres","Les tisserands de Chartres"]],"bakers":[[21,0.524,0.43,0.22,"узор на синем плаще","The pattern on the blue cloak","Le motif du manteau bleu"],[20,0.49,0.851,0.205,"круглые хлебы","round loaves","des pains ronds"]],"b141":[[182,0.509,0.479,0.278,"На крыше храма","On the Temple roof","Au sommet du Temple"],[183,0.472,0.786,0.293,"пророка Ионы","Jonah","prophète Jonas"]],"b142":[[185,0.5,0.317,0.353,"Марии в синем","Mary in blue","Marie vêtue de bleu"],[184,0.498,0.822,0.237,"епископа Шартра","the bishop of Chartres","l’évêque de Chartres"]]};
  let chosen=null,mag=1,gaze=[0,0];
  const contacts=new Map();
- function clearTouch(){drag=null;contacts.clear()}
+ function clearTouch(){drag=null;contacts.clear();gestureScale=0}
  function markDetail(pin){
   chosen=pin;
   for(const node of article.querySelectorAll('.glassDetail'))node.setAttribute('aria-pressed',String(node.pin===pin))
@@ -9998,8 +10067,49 @@ const tour=(()=>{
   gaze=!miniZoom?[0,0]:point?[clamp((point[0]-cx)/view.width,-.49,.49),clamp((point[1]-cy)/view.height,-.49,.49)]
    :[0,entry.key==='blue'?-.265:focus.mat<29?-.14:entry.bay===130?-.18:0];
   const {p,shifts}=closeView();flightTo(p,[],shifts,490);
-  if(!miniZoom)draw.detail(focus.mat,update)
+  draw.detail(focus.mat,update)
  }
+ function constrainGaze(){
+  // Retain a small framing margin without letting the subject escape the frame.
+  const lx=Math.max(0,.52-.44*view.frameW/(view.width*mag));
+  const ly=Math.max(0,.52-.44*view.frameH/(view.height*mag));
+  gaze=[clamp(gaze[0],-lx,lx),clamp(gaze[1],-ly,ly)]
+ }
+ function takeControl(){
+  if(!read||closing||!leaf.classList.contains('landed'))return false;
+  if(motion){
+   mag=clamp(Math.tan(view.dest[5]*.5)/Math.tan(cam[5]*.5),1,26);
+   gaze=[(view.shifts[0]-ox)*w/(2*view.width*mag),(oy-view.shifts[1])*h/(2*view.height*mag)];
+   motion=null;goals=cam.slice();miniZoom=mag>1.001;zoomLabel()
+  }
+  return true
+ }
+ function moveGlass(){
+  if(chosen)markDetail(null);
+  if(mag<=1.001){mag=1;gaze=[0,0]}else constrainGaze();
+  if(miniZoom!==(mag>1)){miniZoom=mag>1;zoomLabel()}
+  if(focus.mat===132||focus.mat===133)draw.detail(focus.mat,update);
+  const frame=closeView();cam=frame.p;goals=cam.slice();[ox,oy]=frame.shifts;changed=true;update()
+ }
+ function manualZoom(factor,x,y){
+  if(!takeControl())return;
+  const [cx,cy]=centre(),start=mag;
+  mag=clamp(start*factor,1,26);
+  if(start===mag)return;
+  const delta=1/start-1/mag;
+  gaze[0]+=((x??cx)-cx)*delta/view.width;
+  gaze[1]+=((y??cy)-cy)*delta/view.height;
+  moveGlass()
+ }
+ let gestureScale=0;
+ function safariGesture(e){
+  if(!read||closing||contacts.size>=2)return;
+  e.preventDefault();
+  if(e.type==='gesturestart'){gestureScale=e.scale||1;return}
+  if(e.type==='gestureend'){gestureScale=0;return}
+  if(gestureScale>0&&e.scale>0){manualZoom(e.scale/gestureScale,e.clientX,e.clientY);gestureScale=e.scale}
+ }
+ for(const evt of ['gesturestart','gesturechange','gestureend'])screen.addEventListener(evt,safariGesture,{passive:false});
  function touchStart(allow){
   const [a,b]=contacts.values();
   if(!a){drag=null;return}
@@ -10017,12 +10127,12 @@ const tour=(()=>{
   if(chosen)markDetail(null);
   gaze=mag<=1?[0,0]:[clamp(drag.g[0]+((drag.x-cx)/drag.mag-(x-cx)/mag)/view.width,-.51,.51),
    clamp(drag.g[1]+((drag.y-cy)/drag.mag-(y-cy)/mag)/view.height,-.51,.51)];
-  if(miniZoom!==(mag>1)){miniZoom=mag>1;zoomLabel();if(!miniZoom)draw.detail(focus.mat,update)}
-  const frame=closeView();cam=frame.p;goals=cam.slice();[ox,oy]=frame.shifts;changed=true;update()
+  moveGlass()
  }
  function resized(){
   hide();
   if(!read||closing||view.viewport===w+'x'+h)return;
+  if(contacts.size&&view.viewport.split("x")[0]===String(w))return;
   const wasZoom=miniZoom;
   orient();motion=null;clearTouch();miniZoom=wasZoom;if(chosen){locate(chosen);keepInView()}zoomLabel();
   const {p,shifts}=closeView();cam=p;goals=cam.slice();[ox,oy]=shifts;leaf.classList.add('landed')
@@ -10041,11 +10151,15 @@ const tour=(()=>{
  function pointer(e){
   if(!read)return false;
   if(e.type==='wheel'){
-   if(!e.target.closest('article')){e.preventDefault();if(!motion&&Math.abs(e.deltaY)>3)zoomIn(e.deltaY<0,[e.clientX,e.clientY])}
+   if(!e.target.closest('article,button,a')){
+    e.preventDefault();
+    const dy=e.deltaY*(e.deltaMode===1?17:e.deltaMode===2?h:1);
+    if(Math.abs(dy)>.025&&!gestureScale)manualZoom(Math.exp(clamp(-dy*(e.ctrlKey?.009:.0024),-.62,.62)),e.clientX,e.clientY)
+   }
    return true
   }
   if(e.type==='pointerdown'){
-   if(!motion&&contacts.size<2&&e.button===0){
+   if(contacts.size<2&&e.button===0&&takeControl()){
     screen.setPointerCapture(e.pointerId);contacts.set(e.pointerId,[e.clientX,e.clientY]);touchStart(true)
    }
   }else if(drag&&contacts.has(e.pointerId)){
@@ -10054,7 +10168,8 @@ const tour=(()=>{
    }else{
     const click=e.type==='pointerup'&&!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7;
     contacts.delete(e.pointerId);touchStart(false);
-    if(click)zoomIn(undefined,[e.clientX,e.clientY])
+    if(click)zoomIn(undefined,[e.clientX,e.clientY]);
+     if(!contacts.size&&view&&view.viewport!==w+"x"+h)resized()
    }
   }
   return true
