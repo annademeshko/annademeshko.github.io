@@ -124,6 +124,9 @@ button{color:inherit;text-align:inherit}
 @font-face{font-family:PlexM;src:url(./plexm.woff2) format('woff2');font-display:swap}
 .fc-room,.fc-sun,.fc-info,.fc-light,.fc-head{position:absolute;inset:0}
 .fc-room{isolation:isolate;overflow:hidden;background:#1a1814;color:#fff4db;font:400 2.03cqw/1.1 Absans,Arial,sans-serif;letter-spacing:-.025em;text-shadow:0 .2cqw .65cqw #110e07b8}
+@media(pointer:coarse){
+ .fc-sun,.fc-light,.fc-rim{transform:translateZ(0)}
+}
 .fc-room img{display:block;position:absolute;max-width:none;pointer-events:none}
 .fc-room .fc-wall{width:136%;height:163.2%;top:46.5%;left:50%;transform:translate(-50%,-50%);filter:brightness(.85) saturate(.9) sepia(.24)}
 .fc-light{background:linear-gradient(180deg,#0b0a0873,transparent 19%,transparent 69%,#090a09bd),linear-gradient(90deg,#0e0e0d61,transparent 28%,transparent 68%,#0e0e0d67),radial-gradient(ellipse 32% 57% at 50% 12%,#ffedbc2a,transparent 100%)}
@@ -135,7 +138,9 @@ button{color:inherit;text-align:inherit}
 .fc-well img{inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .fc-well img:first-child{opacity:1}
 .fc-well:after{content:'';position:absolute;inset:0;box-shadow:inset .15cqw .45cqw .55cqw #160f0680,inset 0 0 .45cqw #100a07b0;z-index:5}
-.fc-sun{background:radial-gradient(ellipse 42% 76% at 73% 37%,transparent 8%,rgba(9,10,9,.16) 47%,rgba(6,7,6,.69) 100%),linear-gradient(88deg,#0809066e,transparent 58%)}
+.fc-sun:before,.fc-sun:after{content:"";position:absolute;inset:0}
+.fc-sun:before{background:#060705;opacity:var(--shade,0)}
+.fc-sun:after{background:radial-gradient(ellipse 42% 76% at 73% 37%,transparent 8%,rgba(9,10,9,.16) 47%,rgba(6,7,6,.69) 100%),linear-gradient(88deg,#0809066e,transparent 58%)}
 .fc-question{position:absolute;left:7.25%;top:48.6%;transform:translateY(-50%);color:#f6efdb;font:400 5.65cqw/.965 OrticaL,serif;letter-spacing:-.052em;text-shadow:0 .25cqw 2cqw #0f0c0833}
 .fc-question>*{display:block;white-space:nowrap}
 .fc-question i{color:#e1c59a;font-style:normal;transform-origin:20% center;transform:skewX(-11deg);letter-spacing:-.043em;font-size:1.015em;line-height:1.06}
@@ -1856,6 +1861,9 @@ function mountLoom(canvas){
  const original=bitmaps['bp-jacquard'];
  const gc=canvas.getContext('2d');
  let fabric=null,rows=[],stitch=2;
+ // WebKit can copy the source canvas on every narrow drawImage. On touch
+ // screens assemble the rows in a reusable buffer and upload it once per frame.
+ let sourcePixels=null,outputPixels=null,composite=null;
  let inkStart=null,previous=null,awake=true,still=reduce.matches;
  let down=false,aimX=.5,aimY=.5,ax=.5,ay=.5,pull=0,move=0,touched=0;
 
@@ -1915,6 +1923,11 @@ function mountLoom(canvas){
    }
   }
   g.putImageData(image,0,0);
+  if(matchMedia('(pointer:coarse)').matches){
+   sourcePixels=new Uint32Array(image.data.buffer);
+   composite=gc.createImageData(w,h);
+   outputPixels=new Uint32Array(composite.data.buffer);
+  }else sourcePixels=outputPixels=composite=null;
   return cloth;
  }
  function resize(){
@@ -1957,7 +1970,8 @@ function mountLoom(canvas){
   const progress=clamp((now-inkStart)/860);
   ax+=(aimX-ax)*.15;ay+=(aimY-ay)*.19;
   pull+=((down?1:0)-pull)*.14;move*=.925;
-  gc.clearRect(0,0,w,h);
+  if(outputPixels)outputPixels.fill(0);
+  else gc.clearRect(0,0,w,h);
   for(let n=0;n<rows.length;n++){
    const row=rows[n],top=n*stitch,off=top/h-ay;
    const reach=Math.exp(-off*off*67),v=.22*row.phase+.25*top/h;
@@ -1967,8 +1981,18 @@ function mountLoom(canvas){
    if(length<1)continue;
    const shift=pull*reach*((ax-.5)*.079+move*.062+row.delta*.052+.025*Math.sin(n*.134+ax*8));
    const dx=Math.round(w*(shift+(n%2?-1:1)*.16*(1-p)));
-   gc.drawImage(fabric,sx,top,length,stitch,sx+dx,top,length,stitch);
+   if(!outputPixels){
+    gc.drawImage(fabric,sx,top,length,stitch,sx+dx,top,length,stitch);
+    continue
+   }
+   const lo=Math.max(sx,-dx,0),hi=Math.min(sx+length,w-dx,w);
+   if(hi<=lo)continue;
+   for(let y=top;y<Math.min(top+stitch,h);y++){
+    const start=y*w+lo;
+    outputPixels.set(sourcePixels.subarray(start,y*w+hi),start+dx)
+   }
   }
+  if(composite)gc.putImageData(composite,0,0);
   awake=progress<1||(!down&&pull>.002)||(down&&(now-touched<1000||Math.abs(aimX-ax)>.001));
  }
  resize();
@@ -2189,9 +2213,9 @@ function mountGallery(){
   const intro=band(entry,680,3850)*(1-band(s,8.42,8.92));
   const size=mix(.861+.042*intro,1,pan);
   frame.style.transform='translate3d('+(21.4*off)+'cqw,'+(1.67*off)+'cqw,0) scale('+size+')';
-  wall.style.transform='translate('+(-50+5.25*off)+'%,-50%) scale('+(1-.093*off)+')';
+  wall.style.transform='translate3d('+(-50+5.25*off)+'%,-50%,0) scale('+(1-.093*off)+')';
   sun.style.opacity=off;
-  sun.style.backgroundColor='rgba(6,7,5,'+(off*(1-intro)*.21)+')';
+  sun.style.setProperty('--shade',off*(1-intro)*.21);
   skip.style.opacity=.84*(1-pan);
   line.forEach((el,k)=>{
    const a=band(1320+introTime*600,340+k*280,1030+k*375);
@@ -2630,8 +2654,12 @@ function prepareChapel(){
 }
 let sx=.5,sy=.5,overSite=false;
 for(const el of visits){
+ // A swipe stays on the same panel until pointerup. Read its box once per gesture.
+ let touchBox=null;
+ el.addEventListener('pointerdown',()=>{touchBox=null});
  el.addEventListener('pointermove',ev=>{
-   const rect=el.getBoundingClientRect();overSite=true;pos={x:clamp((ev.clientX-rect.left)/rect.width),y:clamp((ev.clientY-rect.top)/rect.height)};
+   const rect=ev.pointerType==='touch'?(touchBox??=el.getBoundingClientRect()):el.getBoundingClientRect();
+   overSite=true;pos={x:clamp((ev.clientX-rect.left)/rect.width),y:clamp((ev.clientY-rect.top)/rect.height)};
    runProject()
  });
  el.addEventListener('pointerleave',()=>{pos=null;overSite=false;runProject()})
@@ -2650,18 +2678,34 @@ function pirotBase(){
  pirotDye??=pirotPhoto('./pirot-cloth.webp').catch(e=>{pirotDye=null;throw e});
  return Promise.all([pirotRuntime,pirotDye]).then(([,image])=>image)
 }
-function showPirot(){
+function canWarmCloth(){
+ const link=navigator.connection;
+ return !document.hidden&&!suspended&&!calm()&&chosen<0&&scrollY<5&&
+  art.classList.contains('phone')&&matchMedia('(pointer:coarse)').matches&&
+  !link?.saveData&&!/2g|3g/.test(link?.effectiveType||'')
+}
+function onClothIdle(fn){
+ const idle=()=>{if(canWarmCloth())fn()};
+ if(window.requestIdleCallback)requestIdleCallback(idle);
+ else setTimeout(idle,180)
+}
+function showPirot(warm=false){
  const still=$('pirotDrape');
  if(!still.hasAttribute('src'))still.src='./pirot-drape.webp';
  if(calm()||drawPirot||pirotResources)return;
- pirotResources=Promise.all([pirotBase(),pirotPhoto('./pirot-grain.webp').catch(()=>null),pirotScript('./pirot-cover.js')]);
+ pirotResources=Promise.all([pirotBase(),pirotPhoto('./pirot-grain.webp').catch(()=>null),pirotScript('./pirot-cover.js?v=2')]);
  pirotResources.then(([image,height])=>{
   let render;
   drawPirot=(ms,x,y)=>{
    render??=window.createPirotCover($('pirotCloth'),image,height);
    render(ms,x,y)
   };
-  if(chosen===4)runProject()
+  if(chosen===4)runProject();
+  else if(warm)onClothIdle(()=>{
+   // Prime WebKit with just one frame. The animation clock runs only while open.
+   if(render||!drawPirot)return;
+   try{drawPirot(performance.now(),.5,.5)}catch{drawPirot=null;$('pirotCloth').classList.remove('woven')}
+  })
  }).catch(()=>{pirotResources=null})
 }
 reduce.addEventListener('change',()=>{if(chosen===4&&!calm())showPirot()});
@@ -2688,7 +2732,7 @@ function projectFrame(ms){
  }else if(chosen===1){
   if(chapel)chapel(t,fixed)
  }else if(chosen===3){
-  gallery(t,fixed);changePortrait(t)
+  gallery(t,fixed);if(!art.classList.contains('phone'))changePortrait(t)
  }else if(chosen===2){
   light.draw(t,fixed)
  }else if(chosen===4&&!fixed&&drawPirot){
@@ -3055,7 +3099,8 @@ function movePrint(i,prev){
   item.film.style.zIndex=n===i?'3':n===prev?'2':'1';
   if(n===i){
    const fresh=item.alpha<=.001;
-   if(fresh)takePrint(n);
+   // Once unfolded, the transition is a crossfade and never exposes the thumbnail.
+   if(fresh&&(!swap||sheets[prev].p<.84))takePrint(n);
    if(swap){
     const from=sheets[prev];
     if(fresh)item.p=Math.max(.01,from.p);
@@ -3095,7 +3140,7 @@ function show(i,method=''){
  if(prev===-1&&opening){
   tileSerial++;shine.pause();settleAll()
  }
- if(prev===3)thumbnail(3);
+ if(prev===3&&eyeFrame>=0)thumbnail(3);
  if(prev<0&&opening)endIntro();
  $('allWorks').inert=opening;
  art.classList.toggle('open',opening);
@@ -3349,9 +3394,10 @@ first.then(()=>{
  if(document.hidden)document.addEventListener('visibilitychange',begin);else begin();
 });
 Promise.all([first,ready]).then(()=>{
- loaded=true;loadSamples();loom=mountLoom($('pieces'));epoch=performance.now();
+ loaded=true;loadSamples();loom=mountLoom($('pieces'));if(chosen<=0)epoch=performance.now();
  if(chosen===1)prepareChapel();
  else Promise.allSettled(overture.map(a=>a.finished)).then(()=>{
+  if(canWarmCloth())onClothIdle(()=>showPirot(true));
   // Let the titles finish before preparing the compass drawing.
   if(window.requestIdleCallback)requestIdleCallback(prepareChapel,{timeout:2100});
   else setTimeout(prepareChapel,250)

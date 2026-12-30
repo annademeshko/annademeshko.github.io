@@ -31,6 +31,7 @@ window.createPirotCover=function(can,printed,heightMap){
    float mid=1.-smoothstep(.38,1.35,px);
    float small=1.-smoothstep(.33,1.1,py);
    float twist=1.-smoothstep(.13,.5,py);
+   if(mid==0.)return 1.;
    float x=p.x+.13*h+.092*sin(p.x*1.72+p.y*.028)+.096*sin(.68*p.x+.041*p.y);
    float y=p.y+.17*sin(x*3.141592+.057*p.y)+.11*sin(x*.93+.36*p.y)+.19*h;
    float coverage=1.+mid*(.134*cos(3.141592*x+.2)+.066*cos(6.283185*x-.78)+.17*h);
@@ -44,6 +45,7 @@ window.createPirotCover=function(can,printed,heightMap){
     float over=cos(3.14159265*(x+floor(y)));
     float roll=.14*volume+.18*high-.39*pow(q,4.)-.06;
     coverage+=small*(roll*1.16+.174*over+.105*(cells-.5));
+    if(twist==0.)return coverage+mid*.13*(valueNoise(vec2(x*14.,p.y*.9))-.5);
     float spin=x*15.3-y*5.7+.8*sin(x*4.2+y*.64)+.95*over+.29*sin(x*17.+y*4.1);
     float curls=valueNoise(vec2(x*48.,y*3.3+2.55*sin(x*3.8))+cells);
     float wool=valueNoise(vec2(x*11.,y*14.+sin(x*4.8)*1.6)+curls*1.3);
@@ -113,6 +115,23 @@ window.createPirotCover=function(can,printed,heightMap){
  edge.setAttribute('position',points);edge.setAttribute('color',new T.Float32BufferAttribute(fc,3));edge.setIndex(fi);
  const ends=new T.Mesh(edge,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true}));ends.frustumCulled=false;scene.add(ends);
  const cross=new Float32Array((nx+1)*3);
+ for(const a of [pos,g.attributes.normal,sh,points])a.setUsage(T.DynamicDrawUsage);
+ // Each tassel keeps its own twist. Only its anchor, lean and width change.
+ const thread=new Float32Array(fp.length/6*5);
+ for(const f of frays){
+  const u=f.x*nx;
+  f.knot=Math.floor(u)*3;f.blend=u-Math.floor(u);
+  for(let j=0;j<=samples;j++){
+   const k=(f.ix/2+j)*5,q=j/samples,off=j>0&&j<3?f.u*.19:f.u;
+   thread[k]=(q-.014)*f.k;
+   thread[k+1]=off+q*f.d+.0016*q*sin(f.a+q*7);
+   thread[k+2]=off;
+   thread[k+3]=q*f.z+.0031*cos(f.a+4*q)+.006*q*q;
+   thread[k+4]=f.r*(1-.46*q)
+  }
+ }
+ const falloff=Float32Array.from({length:nx+1},(_,i)=>Math.exp(-12*i/nx));
+ const edgeRipple=new Float32Array(nx+1),weave=new Float32Array(nx+1);
  let A=1.6,px=0,py=0;
  function material(t){
   const turn=-.39+.036*sin(t*.71)+px*.048;
@@ -120,19 +139,26 @@ window.createPirotCover=function(can,printed,heightMap){
   const W=Math.max(1.29,.926*A),L=W*1.57;
   const baseX=.466*A+px*.022;
   const baseY=.216+.013*sin(t*.51)+py*.018;
+  const pulse=.42*sin(t+.3);
+  for(let i=0;i<=nx;i++){
+   const u=i/nx;
+   weave[i]=.0033*cos(32*u+t*.55);edgeRipple[i]=.006*sin(63*u+t*.24)
+  }
   for(let j=ny;j>=0;j--){
    const v=1-j/ny,V=v*L;
    let hx=0,hz=0;
    const sway=.136*sin(3.64*V+t*.54)+.077*sin(6.9*V-1.6-t*.28)+px*.23*cos(2*V);
    const shift=.033*sin(V*4+t*.61)+.068*(1-cos(V*2.85));
+   const ripple=(1-v)**12,flutterAmp=.12*Math.exp(-V*1.3);
+   const shiftAmp=.0022*cos(44*V+1.5*t);
    for(let i=0;i<=nx;i++){
     const u=i/nx,ix=j*(nx+1)+i;
     const wave=u*13.47+V*1.16+.38*sin(V*3.4+u*5+t*.48)+sway;
-    const flutter=.12*sin(u*6.28-t*.82+V*3.8)*Math.exp(-V*1.3);
+    const flutter=flutterAmp*sin(u*6.28-t*.82+V*3.8);
     const bend=.96*sin(wave-.94)+.36*cos(wave*2.12+.6+V*3)+.19*sin(wave*3.7+.23*t)+.18+flutter;
     if(i>0){hx+=W/nx*cos(bend);hz+=W/nx*sin(bend)}
-    const Y=V+.072*cos(u*9.15+.42*sin(t+.3)+V*3)+.022*sin(wave+.4)+.0033*cos(32*u+t*.55)+.006*sin(63*u+t*.24)*(1-v)**12;
-    const X=hx+shift+.0022*cos(44*V+1.5*t)*Math.exp(-u*12)-.028*sin(V*4-u*6+py);
+    const Y=V+.072*cos(u*9.15+pulse+V*3)+.022*sin(wave+.4)+weave[i]+edgeRipple[i]*ripple;
+    const X=hx+shift+shiftAmp*falloff[i]-.028*sin(V*4-u*6+py);
     const x=baseX+X*ct-Y*sn,y=baseY+X*sn+Y*ct,z=hz+.052*sin(V*5+u*5+t*.4)+.009*cos(wave*3.28+V*.66);
     pos.setXYZ(ix,x,y,z);sh.setX(ix,.842+.14*cos(wave-3.71)+.055*cos(wave*2.19+.44));
     if(j===ny){cross[i*3]=x;cross[i*3+1]=y;cross[i*3+2]=z}
@@ -140,19 +166,20 @@ window.createPirotCover=function(can,printed,heightMap){
   }
   pos.needsUpdate=sh.needsUpdate=true;g.computeVertexNormals();
   for(const f of frays){
-   let u=f.x*nx,k=Math.floor(u)*3,h=u-Math.floor(u),x=cross[k]*(1-h)+cross[k+3]*h,y=cross[k+1]*(1-h)+cross[k+4]*h,z=cross[k+2]*(1-h)+cross[k+5]*h;
+   const k=f.knot,h=f.blend,x=cross[k]*(1-h)+cross[k+3]*h,y=cross[k+1]*(1-h)+cross[k+4]*h,z=cross[k+2]*(1-h)+cross[k+5]*h;
    const lean=(sn*.69+.089*sin(16*f.x+t*.72)+px*.1);
    for(let j=0;j<=samples;j++){
-    let q=j/samples,d=(q-.014)*f.k*W,off=j>0&&j<3?f.u*.19:f.u;
-    const xx=x+d*lean+(off+q*f.d+.0016*q*sin(f.a+q*7))*W;
-    const yy=y-d*.93+off*sn*W,zz=z+q*f.z+.0031*cos(f.a+4*q)+.006*q*q;
-    let r=f.r*W*(1-.46*q),a=f.ix+j*2;points.setXYZ(a,xx-r,yy,zz);points.setXYZ(a+1,xx+r,yy,zz)
+    const a=f.ix+j*2,b=a/2*5,d=thread[b]*W;
+    const xx=x+d*lean+thread[b+1]*W;
+    const yy=y-d*.93+thread[b+2]*sn*W,zz=z+thread[b+3];
+    const r=thread[b+4]*W;points.setXYZ(a,xx-r,yy,zz);points.setXYZ(a+1,xx+r,yy,zz)
    }
   }
   points.needsUpdate=true
  }
  let width=0,height=0,prev=0,st=0;
- const fpsStep=pocket?31:20;
+ // Follow Safari's 60 Hz callbacks. Skip only the closer ticks on ProMotion.
+ const fpsStep=pocket?14:20;
  const resize=()=>{
   width=can.clientWidth;height=can.clientHeight;
   if(!width||!height)return;
