@@ -801,6 +801,7 @@ function pose(s,p,i,mount){
 function renderStory(pos){
  if(homecoming&&(pos.room!==0||pos.seg>=0))finishHome();
  if(live)score.motion(pos);
+ if(viewer)pos=viewer.galleryPosition(pos);
  const {seg:s,p,room:i}=pos;
  if(i===0&&(s<0||s===0&&p<=.14)&&pocket){
   const origin=Math.max(0,scrollY)+'px';

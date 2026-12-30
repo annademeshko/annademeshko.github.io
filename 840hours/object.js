@@ -1,7 +1,7 @@
 'use strict';
 viewer=(()=>{
  const art=$('#art'),base=$('#pedestal'),detail=$('#study'),surface=$('#stage3'),frame=document.createElement('div'),label=$('.side');
- const width=1.42,length=2.23,marks=[[.5,.173],[.501,.442],[.66,.837]],names=['Kuveri','Sovra','Bombe'];
+ const width=1.42,length=2.23,marks=[[.5,.173],[.498,.438],[.657,.835]],names=['Kuveri','Sovra','Bombe'];
  let image,relief,renderer,ctx,canvas,scene,group,cam,ready=false,near=false,shown=false;
  let W=0,H=0,ratio=1,unit=1,scale=1,zoom=1,x=0,y=0,side=0,rot=0,entry=0,tab=-1,anim=0,turning=0,raf=0,wasFront=true;
  const points=new Map();
@@ -269,6 +269,7 @@ viewer=(()=>{
   W=art.clientWidth;H=art.clientHeight;if(!W||!H)return;
   ratio=Math.min(2.5,devicePixelRatio,3200/Math.max(W,H));
   unit=Math.min(W/1.49,H/2.54);
+  if(!shown&&!journey&&(selected>=0||view!==rest)){still();view=framing(selected)}
   if(renderer){renderer.setPixelRatio(ratio);renderer.setSize(W,H,false)}
   else{canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)}
   dirty()
@@ -276,9 +277,91 @@ viewer=(()=>{
  const ring=document.createElement('span');
  ring.className='locate';ring.ariaHidden='true';base.append(ring);
  let located=-1;
+ // Keep the gallery camera separate from the free pan/zoom in the study.
+ const wide=matchMedia('(min-width:801px) and (min-aspect-ratio:1.051) and (min-height:541px)');
+ const choices=$$('#kilim [data-m]'),whole=$('#wholeKilim');
+ let selected=-1,flight=null,journey=null;
+ const rest={u:0,v:0,log:0,crop:0,trim:0};
+ let view=rest;
+ function framing(n){
+  if(n<0||!unit)return rest;
+  const [u,v]=marks[n],span=Math.min(W,H*(n===0?1.32:1));
+  // A chest spans both rows. A table and a bomb each occupy one cell.
+  const extent=[1.035,.436,.256][n];
+  const z=Math.min(9,Math.max(1.48,span/extent/unit));
+  const aperture=span*(n===0?.73:1);
+  return {u:(u-.5)*width,v:(v-.5)*length,log:Math.log(z),crop:Math.max(0,(H-aperture)/2),trim:Math.max(0,(W-span)/2)}
+ }
+ function moveView(a,b,t){
+  if(t===1)return b;
+  const mix=k=>a[k]+(b[k]-a[k])*t;
+  // Pull back a little on long moves across the field.
+  const easeOut=Math.min(a.log,b.log,Math.hypot(a.v-b.v,a.u-b.u)*1.12);
+  return {u:mix('u'),v:mix('v'),log:mix('log')-easeOut*16*t*t*(1-t)*(1-t),crop:mix('crop'),trim:mix('trim')}
+ }
+ function showChoice(n){
+  selected=n;
+  choices.forEach((b,i)=>{
+   if(wide.matches)b.setAttribute('aria-pressed',String(n===i));
+   else b.removeAttribute('aria-pressed')
+  });
+  whole.hidden=n<0;
+  base.classList.toggle('magnified',n>=0);
+  located=-1;traceMotif()
+ }
+ function still(){
+  if(flight)flight();
+  flight=null
+ }
+ function select(n,instant=false){
+  still();journey=null;
+  const start=view,end=framing(n);
+  showChoice(n);
+  if(instant||quiet.matches||!ready){view=end;dirty();return}
+  flight=tween(n<0?480:start===rest?670:710,t=>{
+   view=moveView(start,end,t);
+   if(t===1)flight=null
+  },true)
+ }
+ function resetView(){
+  if(selected<0)return;
+  const prev=choices[selected];
+  if(document.activeElement===whole)prev.focus({preventScroll:true});
+  select(-1)
+ }
+ whole.onclick=resetView;
+ wide.addEventListener('change',()=>select(-1,true));
+ quiet.addEventListener('change',()=>select(selected,true));
+ // Spend the first part of the existing scroll on the return to full size.
+ // Join the normal flight with the same timing once the rug starts bending.
+ function galleryPosition(pos){
+  const {room,seg,p}=pos;
+  if(seg<0&&room===4){
+   if(journey)select(journey.index,true);
+   return pos
+  }
+  if((seg!==3&&seg!==4)||quiet.matches||journey&&journey.seg!==seg){
+   if(selected>=0||view!==rest||journey)select(-1,true);
+   return pos
+  }
+  if(!journey&&(selected>=0||view!==rest)){
+   still();journey={seg,start:view,index:selected};showChoice(-1)
+  }
+  if(!journey)return pos;
+  const d=seg===4?p:1-p;
+  if(d<.15){
+   view=moveView(journey.start,rest,smooth(0,.15,d));dirty();
+   return {room:4,seg:-1,p:seg===4?1:0,scroll:0}
+  }
+  if(view!==rest){view=rest;dirty()}
+  if(d>=.36){journey=null;return pos}
+  const travel=d*smooth(.15,.36,d);
+  return {...pos,p:seg===4?travel:1-travel}
+ }
+ showChoice(-1);
  function traceMotif(){
   const where=marks[located];
-  if(!where||shown){ring.classList.remove('active');return}
+  if(!where||shown||selected>=0||view!==rest||flying||journey){ring.classList.remove('active');return}
   const angle=rot*Math.PI+entry*.51;
   const px=(where[0]-.5)*width*unit*Math.cos(angle);
   const py=(where[1]-.5)*length*unit;
@@ -299,10 +382,15 @@ viewer=(()=>{
  function dirty(){if(!raf)raf=requestAnimationFrame(paint)}
  function paint(){
   raf=0;if(!ready||!W||!H||(!near&&!shown&&!flying&&!docked))return;
-  traceMotif();scale=unit*(shown?zoom:1);const angle=rot*Math.PI+(shown?0:entry*.51);
+  traceMotif();
+  const inline=!shown&&!docked&&!flying&&view!==rest;
+  const crop=inline?view.crop:0,trim=inline?view.trim:0;
+  const clip=crop>.1||trim>.1?'inset('+crop.toFixed(2)+'px '+trim.toFixed(2)+'px)':'';
+  if(clip||canvas.style.clipPath)canvas.style.clipPath=clip;
+  scale=unit*(shown?zoom:inline?Math.exp(view.log):1);const angle=rot*Math.PI+(shown?0:entry*.51);
   const face=Math.cos(angle)>=0,back=face?1:-1;
   if(face!==wasFront){wasFront=face;label.textContent=face?T.face:T.back;kilim.classList.toggle('reverse',!face)}
-  let u=shown?x:0,v=shown?y:0;
+  const u=shown?x:inline?view.u:0,v=shown?y:inline?view.v:0;
   if(renderer){
    cam.left=-W/2/scale;cam.right=-cam.left;cam.top=H/2/scale;cam.bottom=-cam.top;cam.updateProjectionMatrix();
    group.rotation.y=angle;group.rotation.z=shown?0:.015*Math.sin(angle);
@@ -311,7 +399,7 @@ viewer=(()=>{
    const a=Math.cos(angle);
    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
    ctx.setTransform(scale*ratio*a,0,0,scale*ratio,W*ratio/2,H*ratio/2);
-   ctx.translate(-u,v);ctx.drawImage(image,-width/2,-length/2,width,length);
+   ctx.translate(-u,-v);ctx.drawImage(image,-width/2,-length/2,width,length);
    for(let i=-425;i<426;i++){ctx.strokeStyle=i%3?'#dac9ad':'#ae9778';ctx.lineWidth=.00128;ctx.beginPath();
     for(let s of [-1,1]){ctx.moveTo(i/600,s*length/2);ctx.lineTo(i/600+(i%12-6)*-.0014,s*1.133);ctx.lineTo(i/600+.005*Math.cos(i*.5),s*(1.206+.012*Math.sin(123*i)))}
     ctx.stroke()
@@ -335,8 +423,11 @@ viewer=(()=>{
   detail.querySelector('.read').scrollTop=0;
   $$('[data-tab]').forEach(n=>n.setAttribute('aria-pressed',Number(n.dataset.tab)===tab))
  }
- function tween(ms,fn){
-  let id,start=performance.now();const run=t=>{const k=quiet.matches?1:clamp((t-start)/ms);fn(k*k*(3-2*k));dirty();if(k<1)id=requestAnimationFrame(run)};run(start);return ()=>cancelAnimationFrame(id)
+ function tween(ms,fn,immediatePaint=false){
+  let id,start=performance.now();const run=t=>{const k=quiet.matches?1:clamp((t-start)/ms);fn(k*k*(3-2*k));
+   if(immediatePaint&&k>0){if(raf)cancelAnimationFrame(raf);paint()}
+   else dirty();
+   if(k<1)id=requestAnimationFrame(run)};run(start);return ()=>cancelAnimationFrame(id)
  }
  function turn(){
   if(turning)turning();const r=rot;side=1-side;turning=tween(880,t=>rot=r+(side-r)*t)
@@ -357,12 +448,22 @@ viewer=(()=>{
   if(immediate){zoom=z;x=a;y=b;confine();dirty()}else focusTo(z,a,b)
  }
  function open(n=-1){
-  if(shown)return;
-  shown=true;surface.append(art);detail.showModal();size();pick(n,true);
+  if(shown||!ready)return;
+  still();shown=true;surface.append(art);detail.showModal();size();pick(n,true);
  }
  detail.addEventListener('close',()=>{shown=false;points.clear();stop();x=y=0;zoom=1;(docked?exhibition:base).prepend(art);if(docked)entry=0;size();setLang()});
- $('#flip').onclick=$('#turn').onclick=turn;$('#details').onclick=$('[data-detail]').onclick=()=>open();
- $$('[data-m]').forEach(b=>b.onclick=()=>open(+b.dataset.m));$$('[data-tab]').forEach(b=>b.onclick=()=>pick(+b.dataset.tab));
+ $('#flip').onclick=$('#turn').onclick=turn;
+ $('#details').onclick=()=>open(selected);
+ $('[data-detail]').onclick=()=>open();
+ choices.forEach((b,i)=>b.onclick=()=>{
+  if(wide.matches)select(selected===i?-1:i);
+  else open(i)
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||e.defaultPrevented||selected<0||catalogue.open||$('dialog[open]'))return;
+  e.preventDefault();resetView()
+ });
+ $$('[data-tab]').forEach(b=>b.onclick=()=>pick(+b.dataset.tab));
  $('#out').onclick=()=>focusTo(clamp(zoom/1.4,1,9),x,y,260);
  $('#in').onclick=()=>focusTo(clamp(zoom*1.4,1,9),x,y,260);
  $('#fit').onclick=()=>focusTo(1,0,0,420);
@@ -384,7 +485,7 @@ viewer=(()=>{
    change(d&&h?h/d:1,a,b,a-u,b-v)
   });
   canvas.onpointerup=e=>{
-   if(!shown&&points.has(e.pointerId)){const [u,v]=local(e);if(Math.hypot(down[0]-u,down[1]-v)<9)open()}
+   if(!shown&&points.has(e.pointerId)){const [u,v]=local(e);if(Math.hypot(down[0]-u,down[1]-v)<9){if(selected>=0)resetView();else open()}}
    points.delete(e.pointerId)
   };
   canvas.onpointercancel=canvas.onlostpointercapture=e=>points.delete(e.pointerId);
@@ -400,7 +501,7 @@ viewer=(()=>{
   if(dirs[e.key]){e.preventDefault();change(1,W/2,H/2,...dirs[e.key])}
  });
  init().catch(()=>{art.classList.remove('busy');art.style.background='center / contain no-repeat url(assets/full.jpg)'});
- return{canLand,land,dock,restore,update(k,r,h){
+ return{canLand,land,dock,restore,galleryPosition,update(k,r,h){
   const was=near;near=k<1.24*h&&r>-h*.2;
   const e=quiet.matches?0:smooth(0,h,k);
   if(near&&(!was||entry!==e)){entry=e;dirty()}

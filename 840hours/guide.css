@@ -376,3 +376,15 @@ html[data-moving] #reading #flightLabel{font-weight:500;letter-spacing:-.006em}
 #story .media input,#flightMeter[role=slider],#hours{touch-action:pan-y}
 #kilim .gallery #pedestal canvas{touch-action:pan-y}
 html:root #study canvas{touch-action:none}
+
+#wholeKilim[hidden]{display:none}
+#kilim .choices button[aria-pressed=true]{color:var(--red)}
+#kilim .choices button[aria-pressed=true] span{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1.5px}
+#kilim .gallery #pedestal.magnified canvas{cursor:zoom-out;filter:none}
+@media(min-width:801px) and (min-aspect-ratio:1.051) and (min-height:541px){
+ #kilim .motifs{position:relative}
+}
+#wholeKilim{position:absolute;left:0;top:calc(100% + .75rem);min-height:44px;white-space:nowrap;gap:.52em;font:535 clamp(14px,1.08vw,21px)/1.16 var(--sans);letter-spacing:-.018em}
+#wholeKilim svg{color:var(--red);width:1.38em;height:1.38em}
+#wholeKilim:hover{color:var(--red)}
+#wholeKilim::before{inset:0}
