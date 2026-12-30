@@ -19,7 +19,43 @@ html:root,html:root body{background-color:var(--rim)}
 }
 #show::after{inset:auto 0 0;height:var(--sab)}
 /* The cloth extends through the bottom inset on the cover. */
-#show[data-hall="0"]:not(.open):not([data-moving])::after{display:none}
+#show:is([data-hall="0"],[data-moving="0"]):not(.open):not(.dark)::after{display:none}
+#show[data-moving="0"]:not(.open):not(.dark) #pathbar{background:none}
+/* Let the lens see below the live viewport while browser controls slide away.
+   The title, flight origin and native scroll distance use the visible height. */
+#start{background-color:var(--rim)}
+@media (pointer:coarse),(max-width:800px){
+ #start{--bleed:max(var(--sab),100lvh - 100dvh,2px)}
+ #start:has(.isHere>#entry){bottom:calc(-1 * var(--bleed))}
+ #start:has(.isHere>#entry) .leafFrame{bottom:var(--bleed)}
+ #start .leafFrame.isHere:has(>#entry),#start .leafFrame #entry{overflow:visible}
+ #entry #cover{bottom:calc(-1 * var(--bleed))}
+ #entry:not(.woven) #cover{background-size:100% 100%}
+}
+#apparatus .loft .console{z-index:6}
+#apparatus .loft #rigZoom{flex:none;align-items:center;overflow:visible}
+#apparatus .loft #rigZoom button{display:grid;place-items:center;flex:none;box-sizing:border-box;touch-action:manipulation;padding:0;border:0;background:#292521db;box-shadow:inset 0 0 0 1px #fff2}
+#apparatus .loft #rigZoom button:hover{background:#463f36ec}
+#apparatus .loft #rigZoom button:active{background:#655446}
+#apparatus .loft #rigZoom button:disabled{opacity:.57}
+#apparatus .loft #rigZoom button svg{display:block;width:22px;height:22px;pointer-events:none;overflow:visible}
+@media (max-width:800px),(max-aspect-ratio:1.051){
+ #apparatus .loft .console{width:min(540px,100% - var(--pad) * 2);grid-template-columns:minmax(0,1fr) max-content;gap:0;bottom:calc(var(--rail) + 3px)}
+ #apparatus .loft .console #currentPick{grid-area:1 / 1}
+ #apparatus .loft .console #rigZoom{grid-area:1 / 2;justify-self:end;gap:6px}
+ #apparatus.focus .loft .console #rigZoom{grid-area:1 / 1 / 2 / -1;justify-self:center}
+ #apparatus .loft .console .reel{grid-area:2 / 1 / 3 / -1;height:42px}
+ #apparatus .loft #rigZoom button{width:44px;height:44px}
+ #apparatus .loft .processText #sequence{margin-bottom:0}
+ #start #apparatus:not(.focus) .loft .processText{bottom:calc(var(--rail) + 96px)}
+ #start #apparatus.focus .loft .processText{bottom:calc(var(--rail) + 54px)}
+}
+@media (max-height:540px) and (orientation:landscape){
+ #start #apparatus .loft .console{width:max-content;max-width:calc(100% - 2 * var(--pad));bottom:calc(var(--rail) + 1px)}
+ #start #apparatus .loft .console .reel{height:auto}
+ #start #apparatus .loft #rigZoom button{width:42px;height:42px}
+ #start #apparatus:is(.focus,:not(.focus)) .loft .processText{bottom:auto}
+}
 #skyline{height:calc(var(--bar) + var(--sat));padding-top:var(--sat)}
 #pathbar{height:calc(var(--bar) + var(--sab));padding-bottom:var(--sab)}
 #show :is(#skyline,#pathbar){padding-inline:max(var(--grid),var(--sides) + 8px)}
@@ -229,3 +265,27 @@ img[data-src]:not([src]){visibility:hidden}
 #object .colophon{overflow-wrap:anywhere}
 #object .colophon dd{min-width:0}
 #show[data-hall="5"]:not(.open).dark #pathbar{background:linear-gradient(to top,var(--rim) var(--sab),color-mix(in srgb,var(--rim) 72%,transparent) 53%,transparent)}
+
+/* Safari samples fixed surfaces at the viewport edges. It clips a fixed
+   canvas at the toolbar even when its backing store reaches further. */
+@supports (-webkit-touch-callout:none){
+ @media (pointer:coarse){
+  :root{--sat:max(6px,env(safe-area-inset-top,0px));--sab:max(7px,env(safe-area-inset-bottom,0px))}
+  #lowEdge,#topEdge{position:fixed;inset:auto 0 -7px;height:14px;background-color:var(--rim);pointer-events:none;z-index:24}
+  #topEdge{inset:-7px 0 auto}
+  #start{--bleed:max(128px,var(--sab),100lvh - 100dvh)}
+  html[data-moving="0"] #show:not(.open):not(.dark) #pathbar{position:fixed}
+  html[data-page="0"]:has(#show:not(.dark)) #start{
+   position:absolute;top:var(--origin,0px);height:calc(100dvh + var(--bleed))
+  }
+  html[data-page="0"]:has(#show:not(.dark)) #show:not(.open){position:absolute;top:var(--origin,0px)}
+  html[data-page="0"]:has(#show:not(.dark)) #show:not(.open) #skyline{position:fixed}
+ }
+}
+@media (max-height:540px) and (orientation:landscape){
+ #start #apparatus .loft #playfield{inset:calc(var(--head) + 1px) 0 calc(var(--rail) + 43px)}
+ #start #apparatus .loft #playfield:after{background:linear-gradient(90deg,#181412ba,transparent 37%,transparent 67%,#181412c9)}
+ #start #apparatus .loft .console{flex-direction:row-reverse}
+ #start #apparatus .loft .console .reel{order:3}
+ #start #apparatus .loft #rigZoom{order:2}
+}

@@ -19,12 +19,12 @@ let lang=Object.hasOwn(words,url.searchParams.get('lang'))?url.searchParams.get(
 const story=$('#story'),kilim=$('#kilim'),room=$('#room'),obj=$('#object'),stage=$('.stage'),bar=$('#show'),intro=$('.opening'),cover=$('#cover'),cloth=$('#cloth'),rail=$('#pathbar');
 let workshop=null,viewer=null,position=0,prev=-10,ticking=false,span=1,ac,live=false;
 const bookText={
- en:{pages:['Cover','Loom','Thread','Pattern','Kilim','At home','Details'],nav:'Index',sound:['Sound off','Sound on'],back:'Start',pause:'Pause',play:'Play',again:'Replay',parts:'Parts of the loom',move:'Drag to rotate',tour:['Follow a thread','Watch the weft','See the comb','See the roller','Return to the loom'],picks:'One pass',pace:'Time-lapse',slow:'Slow down',sample:'Study',start:'Watch the weaving'},
- ru:{pages:['Начало','Станок','Нить','Узор','Килим','Дома','Об изделии'],nav:'Главы',sound:['Звук выкл.','Звук вкл.'],back:'В начало',pause:'Пауза',play:'Смотреть',again:'Повторить',parts:'Детали станка',move:'Потяни, чтобы повернуть',tour:['Проследить путь нити','Как проходит уток','Как работает гребень','Как движется вал','Вернуться к станку'],picks:'Один проход',pace:'Ускорить',slow:'Замедлить',sample:'Разбор',start:'Как ткут килим'},
- sr:{pages:['Početak','Razboj','Nit','Šara','Ćilim','Kod kuće','O ćilimu'],nav:'Poglavlja',sound:['Bez zvuka','Sa zvukom'],back:'Na početak',pause:'Pauza',play:'Pokreni',again:'Ponovi',parts:'Delovi razboja',move:'Prevuci za okretanje',tour:['Prati nit','Prati potku','Kako radi tupica','Kako radi valjak','Vrati se na razboj'],picks:'Jedan prolaz',pace:'Ubrzaj',slow:'Uspori',sample:'Detalj',start:'Pogledaj tkanje'}
+ en:{pages:['Cover','Loom','Thread','Pattern','Kilim','At home','Details','History'],nav:'Index',sound:['Sound off','Sound on'],back:'Start',pause:'Pause',play:'Play',again:'Replay',parts:'Parts of the loom',move:'Drag to rotate',tour:['Follow a thread','Watch the weft','See the comb','See the roller','Return to the loom'],picks:'One pass',pace:'Time-lapse',slow:'Slow down',sample:'Study',start:'Watch the weaving'},
+ ru:{pages:['Начало','Станок','Нить','Узор','Килим','Дома','Об изделии','История'],nav:'Главы',sound:['Звук выкл.','Звук вкл.'],back:'В начало',pause:'Пауза',play:'Смотреть',again:'Повторить',parts:'Детали станка',move:'Потяни, чтобы повернуть',tour:['Проследить путь нити','Как проходит уток','Как работает гребень','Как движется вал','Вернуться к станку'],picks:'Один проход',pace:'Ускорить',slow:'Замедлить',sample:'Разбор',start:'Как ткут килим'},
+ sr:{pages:['Početak','Razboj','Nit','Šara','Ćilim','Kod kuće','O ćilimu','Istorija'],nav:'Poglavlja',sound:['Bez zvuka','Sa zvukom'],back:'Na početak',pause:'Pauza',play:'Pokreni',again:'Ponovi',parts:'Delovi razboja',move:'Prevuci za okretanje',tour:['Prati nit','Prati potku','Kako radi tupica','Kako radi valjak','Vrati se na razboj'],picks:'Jedan prolaz',pace:'Ubrzaj',slow:'Uspori',sample:'Detalj',start:'Pogledaj tkanje'}
 };
-const leaves=[$('#entry'),$('#apparatus'),$('#threads'),$('#ornament'),kilim,room,obj];
-const slugs=['start','loom','threads','ornament','kilim','room','object'];
+const leaves=[$('#entry'),$('#apparatus'),$('#threads'),$('#ornament'),kilim,room,obj,$('#chronicle')];
+const slugs=['start','loom','threads','ornament','kilim','room','object','history'];
 let guide=bookText[lang],pageNo=-1;
 function caption(x,t){x.setAttribute('aria-label',t);x.title=t}
 function updateBar(){
@@ -32,6 +32,7 @@ function updateBar(){
  catalogue.sync()
 }
 function choose(l){
+ writeHistory(l);
  lang=l;T=words[l];guide=bookText[l];document.documentElement.lang=l==='sr'?'sr-Latn':l;
  $$('[data-i]').forEach(x=>{x.innerHTML=T[x.dataset.i]||''});
  $$('[data-title]').forEach(x=>{x.title=T[x.dataset.title];x.setAttribute('aria-label',x.title)});
@@ -97,11 +98,17 @@ quiet.addEventListener('change',interruptHome);
 function goPage(i,immediate=false){
  catalogue.close();
  if(document.activeElement.closest?.('.leafFrame'))document.activeElement.blur();
+ if(i===0&&reel.state.room===7&&reel.state.seg<0){
+  reel.go(0,true);
+  if(!quiet.matches)rooms[0].animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});
+  if(live)score.resolve();return
+ }
  if(i===0&&reel.state.room===6&&reel.state.seg<0){returnHome();return}
  reel.go(i,immediate===true)
 }
+$('#openHistory').onclick=()=>{$('#about').close();goPage(7,true)};
 $('#prev').onclick=()=>reel.advance(-1);
-$('#next').onclick=()=>{if(reel.state.seg<0&&pageNo===6)goPage(0,'index');else reel.advance(1)};
+$('#next').onclick=()=>{if(reel.state.seg<0&&pageNo===7)goPage(0,'index');else reel.advance(1)};
 $$('button[data-page]').forEach(x=>x.onclick=()=>goPage(+x.dataset.page));
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goPage(Math.max(0,slugs.indexOf(a.hash.slice(1))),'index')}));
 
@@ -114,8 +121,8 @@ document.addEventListener('keydown',e=>{
  }
  if(!$('#languages').hidden||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
  e.preventDefault();if(e.repeat)return;
- if(e.key==='Home'||e.key==='End')goPage(e.key==='Home'?0:6);
- else if(e.key==='ArrowRight'&&pageNo===6&&reel.state.seg<0)goPage(0);
+ if(e.key==='Home'||e.key==='End')goPage(e.key==='Home'?0:7);
+ else if(e.key==='ArrowRight'&&pageNo===7&&reel.state.seg<0)goPage(0);
  else reel.advance(e.key==='ArrowRight'?1:-1)
 });
 $$('dialog').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d&&d.id!=='study'){let b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}})});
@@ -234,7 +241,7 @@ function threadMusic(c,bus,string){
   if(cycle%2===1&&!line.length&&j===6)write(2,67,at(2),.034,.09,3.16,2)
  }
  function update(pos,force=false){
-  const s=pos.seg<0?pos.room:pos.seg+smooth(.058,.962,pos.p);
+  const s=Math.min(6,pos.seg<0?pos.room:pos.seg+smooth(.058,.962,pos.p));
   const night=room.classList.contains('dusk');
   const mode=catalogue.open?'menu':$('dialog[open]')?'read':'play';
   if(force||mode!==previousMode){
@@ -502,8 +509,8 @@ function primeScene(i,s){
  }
  if(i===2||s===1||s===2)loadImg(best,'close.jpg');
  if(s===2||s===3||i===3||s<0&&i===2){loadImg(bare,'field.jpg');loadImg(woven,'pattern.jpg')}
- if(s>=3||i===4||i===5)revealImages(room);
- if(s>=4||i>=5)revealImages(obj)
+ if(s>=3&&s<6||i===4||i===5)revealImages(room);
+ if(s>=4||i===5||i===6)revealImages(obj)
 }
 function loaded(im){return !!(im&&im.complete&&im.naturalWidth>0)}
 const lookAhead=pocket?3:5,cacheLimit=lookAhead+3;
@@ -634,9 +641,9 @@ const rooms=leaves.map((leaf,i)=>{
  return sheet
 });
 const stageNames={
- ru:['Волокна шерсти','Между нитями','Основа и уток','Орнамент','Килим в доме','Об изделии'],
- en:['Wool fibres','Between the threads','Warp and weft','The pattern','The kilim at home','Details'],
- sr:['Vlakna vune','Između niti','Osnova i potka','Šara','Ćilim u domu','O ćilimu']
+ ru:['Волокна шерсти','Между нитями','Основа и уток','Орнамент','Килим в доме','Об изделии','Ткачихи Пирота'],
+ en:['Wool fibres','Between the threads','Warp and weft','The pattern','The kilim at home','Details','Pirot’s weavers'],
+ sr:['Vlakna vune','Između niti','Osnova i potka','Šara','Ćilim u domu','O ćilimu','Pirotske ćilimarke']
 };
 let dive,depthTried=false,sceneKey='',pendingScroll=0,readyToWrite=false;
 const reel=createReel({rooms,render:renderStory,reduce:quiet});
@@ -755,6 +762,12 @@ function pose(s,p,i,mount){
   b.style.transform='scale('+(1+.31*(1-smooth(.63,.995,p)))+')';
   if(p>.15)thread(0);
   dive?.(clamp((p-.267)/.625))
+ }else if(s===6){
+  if(mount)dive?.(0);
+  const t=quiet.matches?p:smooth(0,1,p);
+  a.style.transform='translateY('+(-t*18)+'%)';
+  b.style.transform=quiet.matches?'none':'translateY('+((1-t)*100)+'%)';
+  b.style.opacity=quiet.matches?t:1
  }else if(carrying){
   if(mount)dive?.(0);
   a.style.transform=b.style.transform='none';
@@ -789,6 +802,10 @@ function renderStory(pos){
  if(homecoming&&(pos.room!==0||pos.seg>=0))finishHome();
  if(live)score.motion(pos);
  const {seg:s,p,room:i}=pos;
+ if(i===0&&(s<0||s===0&&p<=.14)&&pocket){
+  const origin=Math.max(0,scrollY)+'px';
+  if(root.style.getPropertyValue('--origin')!==origin)root.style.setProperty('--origin',origin)
+ }
  const key=s>=0?'travel'+s:'page'+i,mount=key!==sceneKey;
  if(mount){
   if(sceneKey==='travel4'||sceneKey==='travel5'){viewer?.restore();root.removeAttribute('data-lifting');room.style.removeProperty('--room-shade')}
@@ -798,7 +815,7 @@ function renderStory(pos){
   for(let k=0;k<rooms.length;k++)rooms[k].scrollTop=k===s?pos.scroll:0;
   if(s<0){
    delete root.dataset.moving;delete bar.dataset.moving;
-   dive?.(0);setMeter(-1);showFrames(i);mark(i,i>0&&i!==4&&i!==6);
+   dive?.(0);setMeter(-1);showFrames(i);mark(i,i>0&&i!==4&&i!==6&&i!==7);
    rail.hidden=!i;rail.style.opacity=1;rail.inert=catalogue.open;updateBar();
    if(i===0)coverPose(0);
    if(i===6)viewer?.dock(true);

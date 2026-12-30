@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#dd0826">
 <title>840 Hours — A Pirot kilim</title>
 <meta name="description" content="A close look at a Serbian kilim, from its first thread to its 840th hour. An independent interactive study by Anna Demeshko.">
@@ -15,26 +15,28 @@
 <link rel="icon" href="assets/pirot.svg" type="image/svg+xml">
 <link rel="stylesheet" href="type/fonts.css">
 <link rel="stylesheet" href="atelier.css?v=hem">
-<script defer src="words.js?v=hem"></script>
-<script defer src="reel.js?v=hem"></script>
+<script defer src="words.js?v=selvage15"></script>
+<script defer src="reel.js?v=selvage15"></script>
 <script defer src="depth.js?v=hem"></script>
 <script defer src="portrait.js?v=gallery"></script>
-<script defer src="catalogue.js?v=hem"></script>
+<script defer src="catalogue.js?v=selvage15"></script>
 <script defer src="assets/loom-cuts.js?v=frula"></script>
-<script defer src="atelier.js?v=hem"></script>
+<script defer src="history.js?v=selvage15"></script>
+<script defer src="atelier.js?v=selvage15"></script>
 <script defer src="lib/three.min.js"></script>
-<script defer src="selvedge.js?v=hem"></script>
+<script defer src="selvedge.js?v=selvage15"></script>
 <script defer src="object.js?v=hem"></script>
 <script defer src="wool.js?v=hem"></script>
 
 <script defer src="chart.js?v=gallery"></script>
-<script defer src="razboj.js?v=gallery"></script>
-<script defer src="workshop.js?v=hem"></script>
+<script defer src="razboj.js?v=selvage15"></script>
+<script defer src="workshop.js?v=selvage15"></script>
 <link rel="stylesheet" href="edition.css?v=hem">
 <link rel="stylesheet" href="picks.css?v=hem">
 <link rel="stylesheet" href="guide.css?v=gallery">
 <link rel="stylesheet" href="catalogue.css?v=frula">
-<link rel="stylesheet" href="mobile.css?v=hem">
+<link rel="stylesheet" href="mobile.css?v=selvage15">
+<link rel="stylesheet" href="history.css?v=selvage15">
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -69,7 +71,7 @@
 <button id="openIndex" aria-controls="listing" aria-expanded="false"><span id="indexLabel"></span><svg class="catalog" width="27" height="22" viewBox="0 0 27 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 4h6m3 0h18"/><path d="M0 11h18m3 0h6"/><path d="M0 18h6m3 0h18"/></svg></button></div></div>
 <div id="pathbar" role="navigation" hidden>
 <button id="prev" class="way"><span class="thinArrow prevArrow"></span><span id="previous"></span></button>
-<div id="track"><span id="counter"></span><div id="flightMeter" hidden aria-hidden="true"><div id="flightLabel"></div><div class="travelTrack"><b id="travelFill"></b></div></div><nav id="bars" aria-label="Gallery"><button data-go="1"><svg aria-hidden="true"><use href="#i-loom"/></svg></button><button data-go="2"><svg aria-hidden="true"><use href="#i-fibres"/></svg></button><button data-go="3"><svg aria-hidden="true"><use href="#i-motif"/></svg></button><button data-go="4"><svg aria-hidden="true"><use href="#i-kilim"/></svg></button><button data-go="5"><svg aria-hidden="true"><use href="#i-home"/></svg></button><button data-go="6"><svg aria-hidden="true"><use href="#i-notes"/></svg></button></nav><span>06</span></div>
+<div id="track"><span id="counter"></span><div id="flightMeter" hidden aria-hidden="true"><div id="flightLabel"></div><div class="travelTrack"><b id="travelFill"></b></div></div><nav id="bars" aria-label="Gallery"><button data-go="1"><svg aria-hidden="true"><use href="#i-loom"/></svg></button><button data-go="2"><svg aria-hidden="true"><use href="#i-fibres"/></svg></button><button data-go="3"><svg aria-hidden="true"><use href="#i-motif"/></svg></button><button data-go="4"><svg aria-hidden="true"><use href="#i-kilim"/></svg></button><button data-go="5"><svg aria-hidden="true"><use href="#i-home"/></svg></button><button data-go="6"><svg aria-hidden="true"><use href="#i-notes"/></svg></button><button data-go="7"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8Q10 4 2.5 6v20Q10 24 16 28q6-4 13.5-2V6Q22 4 16 8v20M6 11l6 1m-6 4 6 1m8-5 6-1m-6 6 6-1"/></svg></button></nav><span>07</span></div>
 <button id="next" class="way"><span id="nextLabel"></span><span class="thinArrow"></span></button>
 </div>
 <div id="listing" role="navigation" inert><div id="insideMenu"><div id="contents"></div>
@@ -121,8 +123,8 @@
 <button data-camera="3" aria-pressed="false"><span></span><svg aria-hidden="true"><use href="#i-comb"/></svg></button>
 <button data-camera="4" aria-pressed="false"><span></span><svg aria-hidden="true"><use href="#i-roll"/></svg></button></div>
    <div class="console"><div id="rigZoom">
-    <button id="pullBack" data-title="out"><svg><use href="#minus"/></svg></button>
-    <button id="nearer" data-title="in"><svg><use href="#plus"/></svg></button>
+    <button id="pullBack" data-title="out"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#minus"/></svg></button>
+    <button id="nearer" data-title="in"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></button>
     <button id="zeroView"><svg viewBox="0 0 24 24"><path d="M5 5v5h5M5 10a7.5 7.5 0 1 1 .6 6"/></svg></button>
    </div>
    <output id="currentPick" aria-live="off"></output>
@@ -179,6 +181,12 @@
   <button id="write" class="under" data-i="write"></button>
  </div>
 </section>
+<section id="chronicle" aria-labelledby="chronicleTitle">
+ <header><div class="historyHeading"><h2 id="chronicleTitle"></h2><p></p></div>
+ <svg id="stepBand" aria-hidden="true" viewBox="0 0 420 140" fill="currentColor" stroke="none"></svg></header>
+ <div id="years"></div>
+ <button id="weaveAgain" data-page="1"><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ar"/></svg></button>
+</section>
 </main>
 <canvas id="warpDive" hidden aria-hidden="true"></canvas>
 
@@ -188,12 +196,12 @@
  <button class="close" data-close data-title="close"><svg><use href="#cross"/></svg></button>
  <div class="read"><span class="label" id="insLabel"></span><h2 id="insHead"></h2><p id="insDesc" aria-live="polite" aria-atomic="true"></p></div>
  <div class="picker"><button data-tab="-1" data-i="timeLabel"></button><button data-tab="0">Kuveri</button><button data-tab="1">Sovra</button><button data-tab="2">Bombe</button></div>
- <div class="toolbelt"><button id="out" data-title="out"><svg><use href="#minus"/></svg></button><button id="fit" data-title="fit"><svg><use href="#icon-fit"/></svg></button><button id="in" data-title="in"><svg><use href="#plus"/></svg></button><button id="turn" data-title="flip"><svg><use href="#icon-turn"/></svg></button></div>
+ <div class="toolbelt"><button id="out" data-title="out"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#minus"/></svg></button><button id="fit" data-title="fit"><svg><use href="#icon-fit"/></svg></button><button id="in" data-title="in"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></button><button id="turn" data-title="flip"><svg><use href="#icon-turn"/></svg></button></div>
 </dialog>
 <dialog id="about" class="exhibitNotes" aria-labelledby="aTit"><article>
 <button id="dismiss" data-close data-title="close"><svg aria-hidden="true"><use href="#cross"/></svg></button>
 <div class="overline">840 Hours</div><h2 id="aTit" data-x="source"></h2>
-<h3 data-i="historyHead"></h3><p data-i="about1"></p><p data-i="heritage"></p>
+<h3 data-i="historyHead"></h3><p data-i="about1"></p><p data-i="heritage"></p><button id="openHistory"><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ar"/></svg></button>
 <h3 data-i="studyHead"></h3><p data-i="about2"></p>
 <h3 data-i="visualHead"></h3><p data-i="about3"></p>
 <h3 data-i="refsHead"></h3>
@@ -213,6 +221,7 @@
 <dialog id="fibre" aria-label="Pirotski ćilim">
  <div id="macroSurface"><img id="woolPhoto" draggable="false" alt="" data-src="assets/close.jpg"></div>
  <button class="close" data-close data-title="close"><svg><use href="#cross"/></svg></button>
- <div class="toolbelt"><button id="woolOut" data-title="out"><svg><use href="#minus"/></svg></button><button id="woolFit" data-title="fit"><svg><use href="#icon-fit"/></svg></button><button id="woolIn" data-title="in"><svg><use href="#plus"/></svg></button></div>
+ <div class="toolbelt"><button id="woolOut" data-title="out"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#minus"/></svg></button><button id="woolFit" data-title="fit"><svg><use href="#icon-fit"/></svg></button><button id="woolIn" data-title="in"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></button></div>
 </dialog>
+<div id="topEdge" aria-hidden="true"></div>
 </body></html>

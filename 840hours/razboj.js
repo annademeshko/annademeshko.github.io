@@ -30,13 +30,18 @@ window.pirotFrame=function(T,images){
   let xyz=vec(),N=vec();
   for(let i=0;i<att.position.count;i++){
    xyz.fromBufferAttribute(att.position,i);N.fromBufferAttribute(att.normal,i);
-   if(uv==='round')b.u.push(att.uv.getX(i)*.67+randX,xyz.y*1.35+randY);
+   if(uv==='round'&&Math.abs(N.y)<.94)b.u.push(att.uv.getX(i)*.67+randX,xyz.y*1.35+randY);
    else if(Math.abs(N.y)>.94)b.u.push(xyz.x*2.7+randX,xyz.z*2+randY);
    else b.u.push((xyz.x+xyz.z)*1.6+randX,xyz.y*1.6+randY);
+   const worn=mat===hardwood&&uv!=='round'?Math.max(0,1-Math.max(Math.abs(N.x),Math.abs(N.y),Math.abs(N.z))):0;
    if(q){xyz.applyQuaternion(q);N.applyQuaternion(q)}
    b.p.push(xyz.x+pt[0],xyz.y+pt[1],xyz.z+pt[2]);b.n.push(N.x,N.y,N.z);
    const dark=block.obj===root?(.63+.37*smooth(.0,.32,xyz.y+pt[1])):1;
-   b.c.push(color.r*dark,color.g*dark,color.b*dark);
+   const ax=Math.abs(xyz.x+pt[0]),ay=xyz.y+pt[1];
+   const recess=block.obj===root&&mat===hardwood&&ax>.795?
+    .22*(1-smooth(.067,.135,Math.min(Math.abs(ay-lo),Math.abs(ay-hi)))):0;
+   const shadeAt=dark*(1-recess);
+   b.c.push(color.r*shadeAt*(1+.87*worn),color.g*shadeAt*(1+.62*worn),color.b*shadeAt*(1+.41*worn));
   }
   if(geom.index){for(let i of geom.index.array)b.i.push(i+off)}
   else for(let i=0;i<att.position.count;i++)b.i.push(i+off);
@@ -94,6 +99,16 @@ window.pirotFrame=function(T,images){
   plank([X,rod-.287,-.045],[X,rod-.055,.153],.037,.033,2.41,.003);
   bolt(X,rod-.047,.221);
   for(let i=0;i<6;i++)loop(X+dir*(.034+.004*i),rod,.149,.025,.002,0xb6a284,'x',wool);
+  // Twisted figure-eight lashings between each support and heddle rod.
+  for(let turn=0;turn<3;turn++){
+   const way=[];
+   for(let j=0;j<=32;j++){
+    const a=j*PI/16,rad=.029+.0011*sin(a*7);
+    way.push([X+dir*(.041+turn*.005+.013*cos(a)),rod-.018+rad*cos(2*a)*1.59,.171+.052*sin(a)])
+   }
+   cord(way,.0024,0xe4c89e,.95,wool,36,5)
+  }
+  cord([[X+dir*.049,rod+.011,.17],[X+dir*.058,rod-.027,.20],[X+dir*.062,rod-.083,.19],[X+dir*.077,rod-.123,.192]],.0026,0xc8ad7b,1,wool,14);
   stick([X,1.618,-.112],[X,1.618,.05],.015,hardwood,2.4);
   for(const z of [-.409,.346]) {
    stick([X,.048-z*.066,z],[X,.059-z*.066,z],.017,nail,.9,0x594637,.015,8)
@@ -125,6 +140,10 @@ window.pirotFrame=function(T,images){
   for(let d of [-1,1]){
    stick([d*.794,0,0],[d*.827,0,0],radius+.002,nail,1,0x524033,radius+.002,32);
    for(let j of [0,.032])loop(d*(.794+j),0,0,.103,.0029,0xb2945d,'x');
+   for(let k=0;k<12;k++){
+    const theta=k*tau/12;
+    stick([d*.811,.101*cos(theta),.101*sin(theta)],[d*.811,.105*cos(theta),.105*sin(theta)],.0046,nail,.95,0xbca077,.0038,8)
+   }
    for(let j=0;j<5;j++)loop(d*(.726+.004*j),0,0,.102,.0023,0xe9d2a9,'x',wool)
   }
   bake()
@@ -145,6 +164,7 @@ window.pirotFrame=function(T,images){
  }
  const handle=new T.LatheGeometry([[0,.088],[.023,.089],[.021,.106],[.013,.126],[.012,.186],[.016,.214],[.016,.226],[.012,.231],[0,.232]].map(q=>new T.Vector2(...q)),24);
  part(handle,[0,0,0],null,hardwood,3.4,0xffdda7,'round');loop(0,.11,0,.017,.0026,0xad814b,'y');
+ for(let n=0;n<3;n++)loop(0,.199+n*.0035,0,.0145+n*.00052,.00078,0x966138,'y',hardwood,2.4);
  for(let i=-5;i<=5;i++){
   stick([i*.013,0,-.013],[i*.013,.043,-.004],.00145,nail,1,0x908675,.004,9)
  }
@@ -175,7 +195,8 @@ window.pirotFrame=function(T,images){
    float t=sin(yarnP.x*.42+yarnP.z*.14);
    float crinkle=sin((yarnP.y+.136*yarnP.x+.35*t)*12.+.31*yarnP.z);
    float pile=sin(yarnP.x*1.35+yarnP.y*26.+t*9.);
-   diffuseColor.rgb*=max(.15,1.+.44*n+.22*crinkle+.13*pile);
+   float detail=1.-smoothstep(.06,.68,length(fwidth(yarnP)));
+   diffuseColor.rgb*=max(.18,1.+detail*(.44*n+.22*crinkle+.13*pile));
   `)
  };
  wind(bundle,0xffffff,.82);bundle.traverse(p=>{if(p.isMesh)p.material=yarnMaterial});
@@ -203,7 +224,7 @@ window.pirotFrame=function(T,images){
   const knot=new T.Group(),ball=new T.Group();knot.add(ball);root.add(knot);
   const reach=.043+.056*rnd(),k=.50+.24*rnd();wind(ball,0xffffff,k);ball.position.set(.007,-reach,.03);ball.rotation.z=1.33+rnd()*.53;
   batch(knot);cord([[0,.001,0],[-.005,-.014,.017],[.003,-reach*.57,.025],[.009,-reach,.03]],.0015,0xffffff,1);bake();
-  const mat=wool.clone();knot.traverse(p=>{if(p.isMesh)p.material=mat});
+  const mat=wool.clone();mat.onBeforeCompile=yarnMaterial.onBeforeCompile;knot.traverse(p=>{if(p.isMesh)p.material=mat});
   hanks.push({knot,mat})
  }
  const clothMap=map('carpet.webp'),reliefMap=map('relief.webp',true);
@@ -287,9 +308,10 @@ window.pirotFrame=function(T,images){
  const flying=new T.Group();root.add(flying);
  const traces=[];
  for(let j=0;j<7;j++){
-  const strandGeo=new T.BufferGeometry(),path=new Float32Array(3*121*5),colors=[],idx=[];
-  for(let i=0;i<=120;i++)for(let m=0;m<5;m++){
-   const k=i*5+m,b=m===4?k-4:k+1;if(i<120)idx.push(k,b,k+5,b,b+5,k+5);
+  const steps=j===0?threads*2:120;
+  const strandGeo=new T.BufferGeometry(),path=new Float32Array(3*(steps+1)*5),colors=[],idx=[];
+  for(let i=0;i<=steps;i++)for(let m=0;m<5;m++){
+   const k=i*5+m,b=m===4?k-4:k+1;if(i<steps)idx.push(k,b,k+5,b,b+5,k+5);
    const v=.84+.16*rnd();colors.push(v,v,v)
   }
   strandGeo.setAttribute('position',new T.BufferAttribute(path,3).setUsage(T.DynamicDrawUsage));strandGeo.setAttribute('color',new T.Float32BufferAttribute(colors,3));strandGeo.setIndex(idx);
@@ -349,6 +371,7 @@ window.pirotFrame=function(T,images){
    const peel=smooth(0,.35,lift),free=smooth(.72,1,lift);
    const div=36,forward=.50*peel,base=.5*free;
    const slope=(forward-base)/Math.max(.55,held);
+   const tension=smooth(0,.04,held);
    const effective=held/Math.sqrt(1+slope*slope);
    const lead=lo+effective;
    for(let j=0;j<=R;j++){
@@ -360,15 +383,15 @@ window.pirotFrame=function(T,images){
      const k=j*(N+1)+i,x=(i/N-.5)*W,heat=straight?(j===0?.97:j===div?.86+.14*peel:1):.76+.06*cos(angle);
      const bend=peel*(.016*sin(8*x+v*1.52-2.5*lift)+.012*sin(16*x-v*5.2+lift));
      const arc=peel*(1-free)*sin(v*PI)*(.041+.034*cos(x*3.1+lift*6));
-     const az=straight?.00065*sin(x*68)*sin(j*.46):0;
-     gp.setXYZ(k,x+.0004*sin(j*.46+x*3)*sin(j*.36),py+.0038*peel*sin(9*x+v*4.44),pz+az+bend+arc);
+     const az=straight?tension*.00065*sin(x*68)*sin(j*.46):0;
+     gp.setXYZ(k,x+tension*.0004*sin(j*.46+x*3)*sin(j*.36),py+.0038*peel*sin(9*x+v*4.44),pz+az+bend+arc);
      gu.setXY(k,i/N,clamp(wovenDistance/L));
      gc.setXYZ(k,heat,heat,heat)
     }
    }
    gp.needsUpdate=gu.needsUpdate=gc.needsUpdate=true;
    grid.computeVertexNormals();mesh.visible=row>0;
-   fringe.visible=wound<.026;fringe.position.set(0,lo+.0045*free-wound,z0+base+.015*free);
+   fringe.visible=feed>0&&wound<.026;fringe.scale.y=smooth(0,.028,feed)*(1-smooth(.004,.026,wound));fringe.position.set(0,lo+.0045*free-wound,z0+base+.015*free);
    header.visible=done&&lift>.055;header.scale.y=smooth(.055,.32,lift);
    header.position.set(0,lead-.005,z0+forward+.014*peel);
    work=edge;prevRow=row
@@ -402,7 +425,9 @@ window.pirotFrame=function(T,images){
    parked=active;lastRun=run
   }
   // Alternate warp ends move apart only across the area of the working colour.
-  if(warp.visible){
+  if(warp.visible&&(changed||ready||!fixedWarp)){
+  // The released textile comes towards us. Keep the warp on the loom.
+  const warpEdge=lo+plain;
   const limit=fixedWarp&&!ready?6:rings;
   fixedWarp=!ready;
   const p=wp.array;
@@ -414,12 +439,12 @@ window.pirotFrame=function(T,images){
    const off=i*rows;
    for(let j=0;j<limit;j++){
     let yy,zz;
-    if(j===0){yy=edge-.0001;zz=z0-.00059}
-    else if(j===1){yy=edge+.004;zz=z0+slotZ*.32}
-    else if(j===2){yy=edge+.012;zz=z0+slotZ*.74}
-    else if(j===3){yy=edge+.023;zz=z0+slotZ}
-    else if(j===4){yy=edge+.053;zz=z0+slotZ*.71}
-    else if(j===5){yy=(rod+edge+.053)/2;zz=slotZ*.37+d*.004+.009}
+    if(j===0){yy=warpEdge-.0001;zz=z0-.00059}
+    else if(j===1){yy=warpEdge+.004;zz=z0+slotZ*.32}
+    else if(j===2){yy=warpEdge+.012;zz=z0+slotZ*.74}
+    else if(j===3){yy=warpEdge+.023;zz=z0+slotZ}
+    else if(j===4){yy=warpEdge+.053;zz=z0+slotZ*.71}
+    else if(j===5){yy=(rod+warpEdge+.053)/2;zz=slotZ*.37+d*.004+.009}
     else if(j===6){yy=rod-.018;zz=d*.013+.009+pull*.003}
     else if(j===7){yy=rod+.011;zz=d*.014+.009+pull*.003}
     else if(j===8){yy=1.585;zz=d*.013}
@@ -446,13 +471,16 @@ window.pirotFrame=function(T,images){
   flying.visible=ready&&!waiting;
   if(flying.visible)for(const [j,g] of traces.entries()){
    const attr=g.attributes.position;
-   for(let i=0;i<=120;i++){
-    const q=i/120,v=sin(q*PI),x=x0+(kx-x0)*q;
+   const steps=j===0?threads*2:120;
+   flying.children[j].visible=!j||packed<.94;
+   if(!flying.children[j].visible)continue;
+   for(let i=0;i<=steps;i++){
+    const q=i/steps,v=sin(q*PI),x=x0+(kx-x0)*q;
     const wind=q*(kx-x0)*1680+j*1.047+u*.86;
     const rr=(j===0?.000176+.00042*carry:.000068+.000081*carry);
     const bend=j===0?0:.000135+.00038*carry+.000043*sin(q*30+j);
     const y=edge+q*tip+q**14*(riseBall+.012*pullout)*(1-packed)+v*(.016*(1-packed))+.00012*packed*(1-q)+cos(wind)*bend;
-    const z=z0+q**12*nose*(1-packed)+sin(wind)*bend+.00037*packed+.00025*packed*sin((x+W*.5)/W*threads*PI)*dir;
+    const z=z0+q**12*nose*(1-packed)+sin(wind)*bend+.00037*packed+(j?0:.00025)*packed*sin((x+W*.5)/W*threads*PI)*dir;
     for(let k=0;k<5;k++)attr.setXYZ(i*5+k,x,y+rr*cos(k*tau/5),z+rr*sin(k*tau/5))
    }
    attr.needsUpdate=true;g.computeVertexNormals()

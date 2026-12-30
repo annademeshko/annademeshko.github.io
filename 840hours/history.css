@@ -1,0 +1,66 @@
+/* Last leaf, set in the cover type and the same paper as the kilim study. */
+#chronicle{
+ --side:max(6.4vw,var(--sides) + 18px);--mast:calc(clamp(72px,10.5dvh,122px) + var(--sat));
+ --tail:calc(clamp(72px,10.5dvh,122px) + var(--sab));
+ --face:"Helvetica Neue",Helvetica,Arial,sans-serif;
+ background:#fff;color:#161514;font:400 clamp(18px,1.52vw,31px)/1.36 var(--face);
+ letter-spacing:-.018em;padding:calc(var(--mast) + 5dvh) var(--side) calc(var(--tail) + 6dvh);
+ min-height:100dvh;overflow-wrap:break-word
+}
+#chronicle header,#chronicle article{display:grid;grid-template-columns:42% minmax(0,1fr);column-gap:5%;align-items:start}
+#chronicle header{align-items:center;margin-bottom:clamp(64px,11dvh,170px)}
+#chronicle .historyHeading{grid-column:2;grid-row:1}
+#chronicle #stepBand{width:93%;max-width:none;height:auto;display:block;color:var(--scarlet);grid-column:1;grid-row:1;stroke:none;fill:currentColor}
+#chronicle :is(h2,h3,p){margin:0;color:inherit;text-align:left;text-wrap:pretty}
+#chronicle h2{font:500 clamp(54px,6.1vw,154px)/.98 var(--face);letter-spacing:-.061em;text-wrap:balance}
+#chronicle h3{font:500 clamp(32px,3.45vw,88px)/1.04 var(--face);letter-spacing:-.048em;text-wrap:balance}
+#chronicle p{font:inherit;max-width:39em;margin-top:.85em}
+#chronicle header p{max-width:31em;font-size:1.13em;line-height:1.22;letter-spacing:-.028em;margin-top:1.05em}
+#chronicle article+article{margin-top:clamp(72px,13dvh,180px)}
+#chronicle time{position:sticky;top:calc(var(--mast) + 3dvh);font:837 min(14.55vw,24dvh)/.84 var(--bold);letter-spacing:-.05em;margin-left:-.025em;color:var(--scarlet);width:max-content;font-variant-numeric:tabular-nums}
+#chronicle footer{display:flex;align-items:start;flex-direction:column;justify-content:flex-start;background:none;color:inherit;border:none;margin:.68em 0 0;padding:0;gap:0;font:inherit}
+#chronicle footer a,#about #openHistory,#chronicle #weaveAgain{
+ display:inline-flex;align-items:center;gap:.45em;min-height:44px;
+ font:500 clamp(15px,1.16vw,26px)/1.22 var(--face);color:#bf0620;letter-spacing:-.018em;text-align:left;
+ text-underline-offset:.2em;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#bf062065;
+}
+#chronicle footer a:hover,#about #openHistory:hover,#chronicle #weaveAgain:hover{text-decoration-color:currentColor}
+#chronicle footer a span{font-size:1.12em}
+#about #openHistory{margin-top:.4em}
+#chronicle #weaveAgain{margin:1.4em 0 0 47%;font-size:1.24em}
+#about #openHistory svg,#chronicle #weaveAgain svg{width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:1.55}
+#show[data-hall="7"]:not(.open):not([data-moving]) :is(#skyline,#pathbar){background:#fff}
+#show.open #contents{gap:min(1.7dvh,25px)}
+#show.open #contents button{font-size:min(4.38vw,6.34dvh)}
+@media(max-width:800px),(max-aspect-ratio:1.051),(max-height:540px) and (orientation:landscape){
+ #chronicle{--side:var(--pad);--mast:var(--head);--tail:var(--rail);font-size:clamp(17px,2.4vw,22px)}
+}
+@media(max-width:800px),(max-aspect-ratio:1.051){
+ #chronicle{padding-top:calc(var(--mast) + 2.5svh)}
+ #chronicle header,#chronicle article{display:flex;align-items:start;flex-direction:column}
+ #chronicle #stepBand{order:-1;width:36vw;max-width:218px;margin:0 0 3.2svh}
+ #chronicle h2{font-size:clamp(40px,11.44vw,82px);max-width:12em}
+ #chronicle h3{font-size:clamp(26px,7vw,47px)}
+ #chronicle p{max-width:34em;line-height:1.36}
+ #chronicle header p{font-size:1.06em;line-height:1.32;margin-top:1em}
+ #chronicle header{margin-bottom:7svh}
+ #chronicle article+article{margin-top:8.5svh}
+ #chronicle time{position:static;font-size:clamp(72px,23vw,160px);margin-bottom:22px}
+ #chronicle #weaveAgain{margin-left:0}
+}
+@media(max-width:760px) and (orientation:portrait){
+ #show.open #contents{gap:clamp(8px,2.15dvh,25px)}
+ #show.open #contents button{font-size:min(7.85vw,4.92dvh)}
+ #show #pathbar #bars button svg{width:min(5vw,24px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #show.open #contents{gap:1.6dvh 4vw}
+ #show.open #contents button{font-size:clamp(17px,5.5dvh,27px)}
+ #chronicle #stepBand{max-width:120px}
+ #chronicle h2{font-size:38px}
+ #chronicle header p{font-size:17px}
+}
+
+#show[data-hall="7"]:not(.open):not([data-moving]) #pathbar{box-shadow:0 -8px 11px #fff}
+#show[data-hall="7"]:not(.open):not([data-moving]) #skyline{box-shadow:0 8px 11px #fff}
+#show #aside[data-position="7"] #thumbnail{object-fit:cover;height:min(49dvh,29.4vw)}

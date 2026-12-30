@@ -72,7 +72,7 @@ workshop=(()=>{
     x, targetY-.055*lifted,bridge(aimZ,.4,lifted)]
  }
  const mobile=()=>pocket||innerWidth<=800||innerWidth/innerHeight<=1.05;
- const pose0=()=>[.36+.043*sin(now*.62),.1+.018*cos(now*.33),mobile()?Math.max(3.21,2.78/cam.aspect):Math.max(3.59,3.98/cam.aspect),0,1.023,-.03];
+ const pose0=()=>[.36+.043*sin(now*.62),.1+.018*cos(now*.33),mobile()?Math.max(3.13,2.72/cam.aspect):Math.max(3.59,3.98/cam.aspect),0,1.023,-.03];
  // Settle on a return of red weft with a little room on every side.
  // Use the chart itself so the centre of the lens stays on dyed yarn.
  let landing;
@@ -263,7 +263,7 @@ workshop=(()=>{
   canvas.style.height=open?height+'px':'';
   canvas.style.top=open?-margin+'px':'';
   canvas.classList.toggle('uncropped',open);
-  render.setPixelRatio(Math.min(pocket?2:2.5,Math.max(1.5,devicePixelRatio),3120/Math.max(w,height),Math.sqrt(6760000/(w*height))));
+  render.setPixelRatio(Math.min(pocket?2.75:2.5,Math.max(1.5,devicePixelRatio),3120/Math.max(w,height),Math.sqrt((pocket?2300000:6760000)/(w*height))));
   render.setSize(w,height,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()
  }
  const script=f=>new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=f;s.onload=resolve;s.onerror=reject;document.head.appendChild(s)});
@@ -280,6 +280,7 @@ workshop=(()=>{
    try{await im.decode()}catch(e){if(!pocket)throw e;im.src='assets/'+name;await im.decode()}images[name]=im
   }));
   render=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  canvas.addEventListener('webglcontextrestored',()=>{drawn=previous=lastPass=-1;draw()});
   scene=new T.Scene();cam=new T.PerspectiveCamera(29,1,.028,24);
   scene.add(new T.HemisphereLight(0xfff7f0,0xeea46d,1.04));
   light=new T.DirectionalLight(0xffefdf,2.86);light.position.set(-2.6,4.35,3.8);scene.add(light);
@@ -316,13 +317,14 @@ workshop=(()=>{
   if(video){if(inview)seekVideo();return}
   if(!inview){previous=-1;return}
   if(view&&local>=0){
-   const lastR=row,lastU=u;
+   const lastR=row,lastU=u,wasFast=fast;
    [row,slot]=studyRun();now=local*5;
    fast=false;released=0;
    if(view===4){row+=Math.floor(local*1660);slot=0;fast=true;u=0}
    else u=view===1?.018+.337*(smooth(0,.35,local)-smooth(.66,1,local)):
        view===2?.138+.514*smooth(.018,.85,local)+.317*smooth(.87,1,local):
        .61+.372*smooth(.06,.89,local)
+   if(wasFast!==fast)state();
    if(live&&oldLocal>=0)score.pick(row,u,fast,lastR,lastU)
   }else{
    setFilm(q);

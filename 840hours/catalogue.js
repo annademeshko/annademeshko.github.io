@@ -25,16 +25,25 @@ const captions840={
  }
 };
 function createCatalogue(){
+for(const code of Object.keys(captions840)){
+ captions840[code].names.push(pirotStories[code].name);
+ captions840[code].plates.push({ru:'Фрагмент килима, Пирот, 2021',en:'Kilim detail, Pirot, 2021',sr:'Detalj ćilima, Pirot, 2021.'}[code])
+}
  const show=$('#show'),listing=$('#listing'),author=$('#creator'),toggle=$('#openIndex'),contents=$('#contents');
  const area=$('#start'),thumb=$('#thumbnail'),slot=$('#aside'),notes=$('#about');
  const langs=$('#languages'),key=$('#language'),options=$$('[data-locale]');
- const bookends=['full.jpg','loom-menu.jpg','close.jpg','pattern.jpg','carpet.webp','day.jpg','cover.jpg'];
+ const bookends=['full.jpg','loom-menu.jpg','close.jpg','pattern.jpg','carpet.webp','day.jpg','cover.jpg','pattern.jpg'];
  const narrow=matchMedia('(max-width:760px), (max-height:500px) and (orientation:landscape)');
  let open=false,authorView=false,fromIndex=false,exitElement=null,preview=-1,copy,keyboard=false,priorHash='',ticket=0;
  const name=i=>captions840[lang].names[i];
+ const lowerEdge=document.createElement('div');
+ lowerEdge.id='lowEdge';lowerEdge.setAttribute('aria-hidden','true');
  const browserColour=$('meta[name=theme-color]');
  function theme(){
   const panel=$('dialog[open]');
+  const extend=!panel&&!open&&!show.classList.contains('dark')&&show.dataset.hall==='0';
+  if(extend&&lowerEdge.isConnected)lowerEdge.remove();
+  else if(!extend&&!lowerEdge.isConnected)document.body.append(lowerEdge);
   const palette=getComputedStyle(show);
   const colour=panel?(panel.id==='fibre'?'#160804':palette.getPropertyValue('--paper')):palette.getPropertyValue('--back');
   const next=colour.trim();
@@ -44,6 +53,9 @@ function createCatalogue(){
   if(css.getPropertyValue('--rim')!==next)css.setProperty('--rim',next)
  }
  const dialogColour=new MutationObserver(theme);
+ dialogColour.observe(show,{attributes:true,attributeFilter:['class','data-hall','data-moving']});
+ window.addEventListener('pageshow',theme);
+ document.addEventListener('visibilitychange',theme);
  for(const d of $$('dialog'))dialogColour.observe(d,{attributes:true,attributeFilter:['open']});
  function hash(value){
   try{const u=new URL(location.href);u.hash=value;history.replaceState(null,'',u)}catch{}
@@ -67,7 +79,7 @@ function createCatalogue(){
   };
   if(image.complete&&image.naturalWidth)paint();else image.onload=paint
  }
- for(let i=0;i<7;i++){
+ for(let i=0;i<slugs.length;i++){
   const b=document.createElement('button');b.type='button';b.dataset.go=i;
   b.onmouseenter=b.onfocus=()=>thumbnail(i);contents.append(b)
  }
@@ -203,7 +215,7 @@ function createCatalogue(){
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(authorView)showAuthor(false);else menu(false);return}
   if(!authorView&&['ArrowUp','ArrowDown','Home','End'].includes(e.key)){
    const i=items.indexOf(document.activeElement);
-   const j=e.key==='Home'?0:e.key==='End'?6:i<0?Math.max(0,pageNo):(i+(e.key==='ArrowDown'?1:6))%7;
+   const j=e.key==='Home'?0:e.key==='End'?items.length-1:i<0?Math.max(0,pageNo):(i+(e.key==='ArrowDown'?1:items.length-1))%items.length;
    e.preventDefault();items[j].focus()
   }
   if(e.key==='Tab'){

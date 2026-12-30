@@ -5,8 +5,8 @@ function createReel({rooms,render,reduce}){
  const road=document.createElement('div');road.id='pathLength';road.setAttribute('aria-hidden','true');document.body.append(road);
  let glide=null;
  let list=[],sum=0,value=0,inner=0,target=0,prev=0,id=0,sign=0,touch=false,started=false,stretch=null;
- const natural=[.045,5.45,1.98,2.14,.69,.66,0],between=[3.36,2.68,1.12,1.18,1.87,1.96];
- const pad=[0,.02,.04,.025,.16,.17,0];
+ const natural=[.045,5.45,1.98,2.14,.69,.66,.19,0],between=[3.36,2.68,1.12,1.18,1.87,1.96,.68];
+ const pad=[0,.02,.04,.025,.16,.17,0,0];
  let position={room:0,p:0,seg:-1,scroll:0};
  let viewWidth=innerWidth,viewHeight=innerHeight,baseHeight=innerHeight,resizeTimer=0;
  function layout(){
@@ -25,7 +25,7 @@ function createReel({rooms,render,reduce}){
  function unpack(y){
   for(let i=0;i<list.length;i++){
    const z=list[i];
-   if(y<=z.end||i===6){
+   if(y<=z.end||i===list.length-1){
     const sc=clamp(y-z.pos-z.length,0,z.content);
     return {room:i,seg:-1,p:clamp((y-z.pos)/Math.max(1,z.length)),scroll:sc}
    }
@@ -133,7 +133,7 @@ function createReel({rooms,render,reduce}){
  }
  function settle(){
   clearTimeout(resizeTimer);
-  resizeTimer=setTimeout(()=>{if(viewHeight!==innerHeight)resize()},175)
+  resizeTimer=setTimeout(resize,155)
  }
  window.addEventListener('scroll',()=>{if(viewHeight!==innerHeight)settle()},{passive:true});
  window.addEventListener('scroll',follow,{passive:true});
@@ -142,8 +142,15 @@ function createReel({rooms,render,reduce}){
  window.addEventListener('resize',()=>{
   if(!started)return;
   if(viewWidth!==innerWidth||!pocket)resize();
-  else if(viewHeight!==innerHeight)settle()
+  else settle()
  });
+ // Insets can change without window.innerHeight changing, including on iOS
+ // when the browser toolbar comes back. Watch the actual reading surfaces.
+ if(window.ResizeObserver){
+  const pageSize=new ResizeObserver(settle);
+  for(const sheet of rooms)for(const leaf of sheet.children)pageSize.observe(leaf,{box:'border-box'})
+ }
+ window.addEventListener('pageshow',settle);
  reduce.addEventListener('change',resize);
  function resume(){if(started&&!document.hidden)aim(target)}
  function lock(){

@@ -115,9 +115,12 @@ window.weaveCover=async(printed,heightMap)=>{
  const cross=new Float32Array((nx+1)*3);
  let closing=null;
  let reflow=true,focus=-1,flight=0,A,compact=false,variant=0,st=0,alive=true,prev=0,px=0,py=0,dx=0,dy=0,ratio=1,id=0,turn=0;
+ let bleed=0;
  function arrange(){
   const W=can.clientWidth,H=can.clientHeight;
-  if(!W||!H)return;A=W/H;compact=A<.98||W<641&&A<1.2;variant=document.body.classList.contains('negative')?1:0;
+  const view=entry.clientHeight;
+  if(!W||!H||!view)return;
+  bleed=Math.max(0,H/view-1);A=W/view;compact=A<.98||W<641&&A<1.2;variant=document.body.classList.contains('negative')?1:0;
   reflow=true;focus=-1;eye.right=A;eye.updateProjectionMatrix();ratio=Math.min(Math.max(1.42,devicePixelRatio),pocket?2:2.6,3520/Math.max(W,H),Math.sqrt(7660000/(W*H)));
   renderer.setPixelRatio(ratio);renderer.setSize(W,H,false);schedule()
  }
@@ -200,7 +203,7 @@ window.weaveCover=async(printed,heightMap)=>{
   const f=1-Math.pow(1/zoom,1+.39*v),cx=A*.5+(pos.getX(focus)-A*.5)*f,cy=.5+(pos.getY(focus)-.5)*f;
   // Rotate about the selected stitch, so roll cannot pull it off axis.
   eye.position.x=cx;eye.position.y=cy;
-  eye.left=-ww*.5;eye.right=ww*.5;eye.top=hh*.5;eye.bottom=-hh*.5;
+  eye.left=-ww*.5;eye.right=ww*.5;eye.top=hh*.5;eye.bottom=-hh*(.5+bleed);
   eye.rotation.z=-.078*sin(PI*v);
   eye.updateProjectionMatrix()
  }
@@ -230,7 +233,7 @@ window.weaveCover=async(printed,heightMap)=>{
   prev=ms;if(flight===0||reflow){material(st);reflow=false}advance();renderer.render(scene,eye);entry.classList.add('woven');
   if(!quiet.matches&&flight===0)schedule()
  }
- new ResizeObserver(arrange).observe(entry);new IntersectionObserver(es=>{alive=es[0].isIntersecting;if(alive)schedule()}).observe(entry);
+ const sizing=new ResizeObserver(arrange);sizing.observe(entry);sizing.observe(can);new IntersectionObserver(es=>{alive=es[0].isIntersecting;if(alive)schedule()}).observe(entry);
  entry.addEventListener('pointermove',e=>{dx=e.clientX/innerWidth-.5;dy=e.clientY/innerHeight-.5});
  entry.addEventListener('pointerleave',()=>{dx=dy=0});
  document.addEventListener('visibilitychange',schedule);quiet.addEventListener('change',schedule);
