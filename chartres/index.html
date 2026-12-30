@@ -5277,14 +5277,16 @@ function buildNave(){
   put(a,n,m,0,1,oc);put(b,n,m,1,1,oc);put(d,n,m,1,0,oc);put(e,n,m,0,0,oc);idx(i,i+1,i+2,i+3)
  };
  function tube(fn,N,r,m=1,K=7,oc=1){
-  let b,prev,at=fn(0);
+  let b,prev,at=fn(0),arcDistance=0;
+  const moulding=m<=2&&N>8;
   for(let i=0;i<=N;i++){
+   if(moulding&&i)arcDistance+=Math.hypot(at[0]-prev[0],at[1]-prev[1],at[2]-prev[2]);
    let next=i<N?fn((i+1)/N):at,t=unit(sub(next,prev||at));
    let a=unit(cross(t,b||(abs(t[2])>.94?[0,1,0]:[0,0,1])));b=cross(a,t);
    let R=typeof r==="function"?r(i/N):r,j0=nv;
    for(let j=0;j<K;j++){
     let th=j*TA/K,ca=c(th),cb=s(th),n=[a[0]*ca+b[0]*cb,a[1]*ca+b[1]*cb,a[2]*ca+b[2]*cb];
-    put([at[0]+R*n[0],at[1]+R*n[1],at[2]+R*n[2]],n,m,0,0,oc);
+    put([at[0]+R*n[0],at[1]+R*n[1],at[2]+R*n[2]],n,m,0,m<=2?(moulding?-16-arcDistance:-8):0,oc);
     if(i){let l=j0+j,h=j0+(j+1)%K;idx(l-K,h-K,h,l)}
    }
    prev=at;at=next
@@ -5303,8 +5305,8 @@ function buildNave(){
    let [r,b]=levels[i-1],[R,h]=levels[i],B=nv;
    for(let j=0;j<K;j++){
     let a=TA*j/K,X=c(a),Y=s(a),n=unit([X*(h-b),Y*(h-b),r-R]);
-    put([x+X*r,y+Y*r,z+b],n,m,0,0,oc);
-    put([x+X*R,y+Y*R,z+h],n,m,0,0,oc);
+    put([x+X*r,y+Y*r,z+b],n,m,0,m<=2?-8:0,oc);
+    put([x+X*R,y+Y*R,z+h],n,m,0,m<=2?-8:0,oc);
     let u=B+j*2,v=B+(j+1)%K*2;idx(u,v,v+1,u+1)
    }
   }
@@ -5330,51 +5332,64 @@ function buildNave(){
  function shaft(x,y,wide=1,main=true){
   const startPier=nv;
   let R=wide*1.145,round=(Math.round((x+abs(y))/8)&1)===1;
-  turn(x,y,0,[[R*1.42,0],[R*1.42,.38],[R*1.31,.53],[1.16*R,.58],[R*1.16,.71],[R*.89,.84],[R*.84,10.96],[R*1.02,11.06],[R*.93,11.15],[R*1.23,11.68],[R*1.36,11.72],[R*1.36,11.91],[R*1.27,12]],0,round?24:8,.91);
+  turn(x,y,0,[[R*1.42,0],[R*1.42,.38],[R*1.31,.53],[1.16*R,.58],[R*1.16,.71],[R*.89,.84],[R*.84,10.96],[R*1.02,11.06],[R*.93,11.15],[R*1.23,11.68],[R*1.36,11.72],[R*1.4,11.77],[R*1.382,11.81],[R*1.403,11.84],[R*1.403,11.91],[R*1.27,12]],0,round?24:8,.91);
   // Layered lower moulding and two rings below the springing.
   turn(x,y,0,[[R*1.315,.517],[R*1.356,.545],[R*1.351,.571],[R*1.186,.602]],2,round?24:8,.79);
   turn(x,y,0,[[R*.887,10.775],[R*.949,10.814],[R*.948,10.878],[R*.898,10.92]],1,round?24:8,.85);
   for(let k=0;k<8;k+=2){
-   let a=k*PI/4,X=x+R*.81*c(a),Y=y+R*.81*s(a),r=R*.36;
-   pole([X,Y,.69],[X,Y,11.08],r,1,round?8:16);
-   turn(X,Y,0,[[r*1.32,.56],[r*1.32,.79],[r*1.13,.91],[r,.96]],1,7);
-   turn(X,Y,11,[[r*1.1,0],[r*1.22,.13],[r*1.09,.21],[r*1.53,.61],[r*1.55,.72]],1,7);
+   let a=k*PI/4,X=x+R*.81*c(a),Y=y+R*.81*s(a),r=R*.36,flutes=round?10:20;
+   pole([X,Y,.69],[X,Y,11.08],r,1,flutes);
+   turn(X,Y,0,[[r*1.32,.56],[r*1.32,.79],[r*1.13,.91],[r,.96]],1,flutes);
+   turn(X,Y,11,[[r*1.1,0],[r*1.22,.13],[r*1.09,.21],[r*1.53,.61],[r*1.65,.708],[r*1.69,.75],[r*1.69,.824],[r*1.5,.87]],1,flutes,.79);
    if(main){
     let u=r*1.151;
     turn(X,Y,10.866,[[r,.04],[u,.063],[1.04*u,.089],[u,.118],[r,.144]],2,12,.84);
-    // Folds of stone foliage with a recessed centre vein.
+    // Stone crochets. The leaf rolls out of the basket, then curls back
+    // under the abacus. Two cut lobes either side of the raised centre vein.
+    const leaf=(phi,t,v)=>{
+     const tip=Math.max(0,(t-.73)/.27),belly=s(PI*t);
+     const edge=.173*(1-.46*Math.pow(c((t-.17)*PI*3.1),8));
+     const theta=phi+v*(.026+.091*belly+edge*s(PI*.88*t))+.019*s(5*t+phi);
+     const pleat=.079*c(PI*2.35*v)+.072*Math.exp(-52*v*v)-.096*v*v;
+     const radius=r*(1.105+.713*t+.167*s(PI*t*.75)+pleat*belly-.086*tip*tip);
+     const h=11.17+.612*t-.182*tip*tip-.041*v*v*belly;
+     return [X+radius*c(theta),Y+radius*s(theta),h]
+    };
     for(let i=0;i<5;i++){
-     let phi=a+(i-2)*.583;
-     for(let q=0;q<7;q++){
-      let m=q/6;
-      for(let j=-2;j<=2;j++){
-       let v=.5*j,theta=phi+v*(.012+.276*s(PI*m*.896))+.037*s(6*m+i);
-       let width=.92+.572*m+.286*m*m+.1*(1-abs(v))*s(PI*m);
-       let p=[X+r*width*c(theta),Y+r*width*s(theta),11.176+.475*m+.078*s(m*PI)-.11*m**7-.036*v*v];
-       let n=unit([c(theta)+v*.42*s(theta),s(theta)-v*.42*c(theta),-.3-.93*m*m]);
-       put(p,n,j===0?2:1,0,0,.68+.31*m);
-       let b=nv-1;if(q&&j>-2)idx(b-6,b-5,b,b-1)
-      }
+     let phi=a+(i-2)*.582;
+     for(let q=0;q<=10;q++)for(let j=-4;j<=4;j++){
+      const t=q*.1,v=j*.25,p=leaf(phi,t,v),up=sub(leaf(phi,t+.003,v),leaf(phi,t-.003,v)),side=sub(leaf(phi,t,v+.003),leaf(phi,t,v-.003));
+      const n=unit(cross(side,up));
+      put(p,n,1,0,-8,.75+.168*s(PI*t)+.06*c(PI*2.35*v)-.14*v*v);
+      let b=nv-1;if(q&&j>-4)idx(b-10,b-9,b,b-1)
      }
+     tube(t=>leaf(phi,t,0),9,t=>r*(.02+.032*s(PI*t)),2,5,.88)
     }
-   }
-   for(let l=-1;l<=1;l++){
-    let A=a+l*1.07;
-    tube(t=>[X+c(A)*r*(.94+.72*s(t*1.94)),Y+s(A)*r*(.94+.72*s(t*1.94)),11.18+.45*t-.075*Math.pow(t,6)],5,t=>r*(.08+.22*s(PI*.875*t)),1,5);
-    for(let b of [-1,1])pole([X+c(A)*r*1.18,Y+s(A)*r*1.18,11.29],[X+c(A+b*.31)*r*1.57,Y+s(A+b*.31)*r*1.57,11.57],r*.136,2,5)
    }
   }
   if(main){
-   pole([x,y,11.8],[x,y,27.5],R*.71,0,12,.87);
+   pole([x,y,11.8],[x,y,27.5],R*.71,0,20,.87);
    for(let k=0;k<8;k++){
     let a=k*PI/4,X=x+R*.735*c(a),Y=y+R*.735*s(a),r=R*(k%2?.15:.235);
-    pole([X,Y,11.8],[X,Y,26.8],r,1);
-    turn(X,Y,26.5,[[r,0],[r*1.36,.1],[r*1.16,.22],[r*1.76,.66],[r*1.91,.73],[r*1.88,.89]],1,7)
+    pole([X,Y,11.8],[X,Y,26.8],r,1,18);
+    turn(X,Y,26.5,[[r,0],[r*1.36,.1],[r*1.16,.22],[r*1.76,.66],[r*1.91,.73],[r*1.88,.89 ]],1,18)
    }
    turn(x,y,27.23,[[R*.8,-.25],[R*1.12,-.05],[R*1.15,.22],[R*.84,.31]],2,12)
   }
   // Correct ellipticity introduced by the non-uniform plan grid.
-  for(let v=startPier*10;v<nv*10;v+=10){const dx=data[v]-x,dy=data[v+1]-y;data[v]=x+dx/scaleNave(x+Math.sign(dx)*.5);data[v+1]=y+dy/((nefY(y+Math.sign(dy)*.5+.01)-nefY(y+Math.sign(dy)*.5-.01))*50)}
+  for(let v=startPier*10;v<nv*10;v+=10){const dx=data[v]-x,dy=data[v+1]-y;
+   const sx=scaleNave(x+Math.sign(dx)*.5),sy=(nefY(y+Math.sign(dy)*.5+.01)-nefY(y+Math.sign(dy)*.5-.01))*50;
+   // Cancel out the survey scale in both the position and the inverse-transpose normal.
+   data[v]=x+dx/sx;data[v+1]=y+dy/sy;data[v+3]*=sx;data[v+4]*=sy;
+   // Recesses between the core and its four attached shafts receive less skylight.
+   const ax=abs(dx),ay=abs(dy),a=Math.max(ax,ay)/R,b=Math.min(ax,ay)/R,h=data[v+2];
+   if(h>.69&&h<10.96){
+    const seam=Math.min(Math.abs(Math.hypot(a-.81,b)-.36),Math.abs(Math.hypot(a,b)-(.89-.05*(h-.84)/10.12)));
+    const other=Math.max(Math.hypot(a-.81,b)-.36, Math.hypot(a,b)-(.89-.05*(h-.84)/10.12));
+    data[v+9]*=1-.32*Math.exp(-Math.abs(other-seam)*12);
+   }
+   if(data[v+8]===0&&h>=.838&&h<=10.961)data[v+6]=-8;
+  }
  }
  function cornice(P,l,r,z,d=0){
   block(P,l,r,z-.18,z+.19,d-.58,d+.58,1);
@@ -5432,9 +5447,14 @@ function buildNave(){
  }
  function vault(x,y,rx,ry,z,rise,major=true){
   const at=(u,v)=>[x+rx*u,y+ry*v,z+rise*og(Math.min(abs(u),abs(v)))];
-  let N=major?18:9;
+  let N=major?24:10;
   for(let k=0;k<4;k++){
    let flip=k%2,side=k<2?1:-1;
+   const arcLen=[0],span=flip?ry:rx;
+   for(let i=1;i<=N;i++){
+    const a=s((i-1)/N*PI*.5),b=s(i/N*PI*.5);
+    arcLen.push(arcLen[i-1]+Math.hypot(span*(b-a),rise*(og(b)-og(a))))
+   }
    for(let dir of [-1,1])for(let i=0;i<=N;i++){
     let th=i/N*PI*.5,t=s(th),slope=rise*(.18+.64*t)/Math.max(.0001,og(t));
     for(let j=0;j<=5;j++){
@@ -5442,8 +5462,12 @@ function buildNave(){
      let p=flip?at(f*dir,side*t):at(side*t,f*dir);
      p[2]+=.28*(1-t)*s(PI*j/5);
      let lift=.88*c(PI*j/5)*dir;
-     let n=unit([flip?lift/rx:-side*slope/rx,flip?-side*slope/ry:lift/ry,-1]);
-     put(p,n,3,0,0,(j===0||j===5?.59:j===1||j===4?.92:1)*(1-.19*t));
+     const bend=slope+.28*(s(PI*j/5)+PI*(1-j/5)*c(PI*j/5));
+     let n=unit([flip?lift/rx:-side*bend/rx,flip?-side*bend/ry:lift/ry,-1]);
+     // Metres across this vault web and measured from its ridge. The flag is
+     // outside the [0,1] UVs on the flat chapel infills.
+     const along=dir*f*(flip?rx:ry),baySeed=(x*.107+y*.26+k*.38);
+     put(p,n,3,along+Math.floor(baySeed)*1.72,32+arcLen[i],(j===0||j===5?.53:j===1||j===4?.945:1)*(1-.17*t));
      let a=nv-1;if(i&&j)idx(a-7,a-6,a,a-1)
     }
    }
@@ -5538,7 +5562,8 @@ function buildNave(){
   }
  }
  const floor=frame(0,0),stars=[];
- let sections=[-8.2,24,64,104,121];
+ // Use the very same bay edges in the aisles and the crossing. The apse fan starts at 104.
+ const sections=[-8.2,...Array.from({length:14},(_,i)=>i*8)];
  for(let i=1;i<sections.length;i++){
   let a=sections[i-1],b=sections[i];face([a,-16.5,0],[b,-16.5,0],[b,16.5,0],[a,16.5,0],4)
  }
@@ -5552,7 +5577,9 @@ function buildNave(){
   for(let j of [-1,1]){arch(P,j*1.95,11.4,1.94,3.98,0,.22);arch(P,j*1.95,28,1.94,4.33,0,.176)}
   pole(P(0,.1,0),P(0,11.4,0),.32)
  }
- for(let k of [-1,1])face([48,k*16.5,0],[80,k*16.5,0],[80,k*32.5,0],[48,k*32.5,0],4);
+ for(let k of [-1,1])for(let a=48;a<80;a+=8){
+  face([a,k*16.5,0],[a+8,k*16.5,0],[a+8,k*32.5,0],[a,k*32.5,0],4)
+ }
  const used=new Set();
  function pillar(x,y,main=true){
   let key=x+'/'+y;if(used.has(key))return;used.add(key);
@@ -5567,7 +5594,7 @@ function buildNave(){
    wall(frame(x+4,k*8,1,0,k),upper,lower);
    if(x>=80){
     vault(x+4,k*20,4,4,11.9,5.39,false);
-    face([x,k*16,0],[x+8,k*16,0],[x+8,k*24.6,0],[x,k*24.6,0],4);
+    face([x,k*16.5,0],[x+8,k*16.5,0],[x+8,k*24.6,0],[x,k*24.6,0],4);
     for(let a of [x,x+8])pillar(a,k*24,false);
    }
    vault(x+4,k*12,4,4,11.9,5.39,false);
@@ -5601,7 +5628,7 @@ function buildNave(){
   for(let j=-1;j<2;j++){
    let u=j*4.74;
    block(P,u-1.6,u+1.6,0,4.01,-.02,.16,12);
-   for(let l=-4;l<=4;l++)pole(P(u+l*.35,.05,-.05),P(u+l*.35,4,-.05),.022,5,4);
+   for(let l=-4;l<=4;l++)pole(P(u+l*.35,.05,-.05),P(u+l*.35,4,-.05),.022,11,6);
    for(let l=0;l<=3;l++){
     arch(P,u,3.71,1.71+.17*l,2.52+.21*l,-.14*l,.156,l%2?1:0,26,8);
     for(let d of [-1,1])pole(P(u+d*(1.71+.17*l),.03,-.14*l),P(u+d*(1.71+.17*l),3.71,-.14*l),.152,1)
@@ -5699,12 +5726,16 @@ function buildNave(){
  {
   const edges=[[104,-24.14],[106.7,-23],[110,-24.55],[114,-23.45],[116,-19.75],[117.4,-22.6],[121,-22.6],[124.1,-19.95],[124.1,-16.3],[121.55,-13],[124.8,-10.05],[124.8,-6.15],[128.4,-6.15],[131.95,-3.6],[133.2,-1.7],[133.2,1.7],[131.95,3.6],[128.4,6.15],[124.8,6.15],[124.8,10.05],[121.55,13],[124.1,16.3],[124.1,19.95],[121,22.6],[117.4,22.6],[116,19.75],[114,23.45],[110,24.55],[106.7,23],[104,24.14]];
   const numbers=[null,23,21,19,17,15,13,11,9,7,5,3,1,null,0,null,2,4,6,8,10,12,14,16,18,20,22,24,null];
+  // Inside the kernel of the concave chapel outline, even after survey scaling.
+  // Repeat the last corner to use a single triangle of each indexed quad.
+  const hub=[108,0,0],floorWedge=(a,b)=>face(hub,a,b,b,4);
+  floorWedge([...edges[edges.length-1],0],[...edges[0],0]);
   for(let i=0;i<numbers.length;i++){
     const n=numbers[i],[x,y]=edges[i],[X,Y]=edges[i+1],u=(x+X)/2,v=(y+Y)/2;
     const dx=X-x,dy=Y-y,len=Math.hypot(dx,dy),l=len/2;
     const P=frame(u,v,dx/len,dy/len,-1);
     block(P,-l-.075,l+.075,0,17.86,.11,.46,0,.8);
-    face([104,0,0],[x,y,0],[X,Y,0],[104+(X-104)*.02,Y*.02,0],4);
+    floorWedge([x,y,0],[X,Y,0]);
     let start=Math.atan2(y,x-104),end=Math.atan2(Y,X-104);
     const inner=a=>[104+15.36*c(a),15.36*s(a),17.4];
     face(inner(start),[x,y,17.4],[X,Y,17.4],inner(end),3);
@@ -7799,7 +7830,7 @@ const churchShaders=(()=>{
   if(dot(N,solar)<=.001)discard;
   vec3 col=tint();
   float luminance=max(col.r,max(col.g,col.b));
-  vec3 dye=mix(vec3(dot(col,vec3(.27,.53,.2))),col,2.36);
+  vec3 dye=mix(vec3(dot(col,vec3(.27,.53,.2))),col,1.79);
   dye*=smoothstep(.165,.61,luminance);
   if(kind>=50&&kind<=52&&col.r>col.b*1.21&&luminance<.52)dye*=.018;
   if(kind>=200||(kind>=53&&kind<60))dye*=smoothstep(.1,.27,luminance-min(col.r,min(col.g,col.b)))+.4*smoothstep(.55,.96,luminance);
@@ -7843,36 +7874,36 @@ const churchShaders=(()=>{
   return visible(q,.00026)*a;
  }
  vec3 projected(vec3 p,vec3 n){
-  vec3 q=sunCoord(p+n*.067);
+  vec3 q=sunCoord(p+n*.052);
   float occlusion=0.;
   for(int j=0;j<4;j++){
    vec2 offset=(vec2(j&1,j>>1)-.5)*.00046;
    occlusion+=visible(q+vec3(offset,0.),.00068);
   }
-  vec3 col=textureLod(stencil,q.xy,.57).rgb;
+  vec3 col=textureLod(stencil,q.xy,1.08).rgb;
   float grey=dot(col,vec3(.31,.43,.26));
-  vec3 chroma=max(vec3(.0),col*1.95-grey*.95);
+  vec3 chroma=max(vec3(.0),col*1.45-grey*.45);
   return occlusion*.25*(chroma*chroma*.63+chroma*.49+.094*textureLod(stencil,q.xy,2.35).rgb);
  }`;
  const paint=common+stained+`
  flat in float glassID;
- float masonry(vec2 v,vec2 span){
-  vec2 tile=v/span;tile.x+=.5*mod(floor(tile.y),2.);
+ uniform highp sampler2D relief;
+ // Fade subpixel mortar with its footprint, including the pale worn lip.
+ float courseEdge(vec2 v,vec2 span,float wear,float mortar){
+  float w=max(.001,length(fwidth(v))*.38);
+  vec2 tile=v/span;
+  tile.x+=.5*mod(floor(tile.y),2.);
   vec2 dd=(.5-abs(fract(tile)-.5))*span;
-  float t=min(dd.x,dd.y),w=max(.002,length(fwidth(v))*.41);
-  return (.926+hash(floor(tile))*.126)*(1.-.33*(1.-smoothstep(.009-w,.013+w,t))*min(1.,.022/w)+.078*exp(-abs(t-.022)*127.));
- }
- float joints(vec2 v,vec2 span){
-  vec2 tile=v/span;tile.x+=.5*mod(floor(tile.y),2.);
-  vec2 dd=(.5-abs(fract(tile)-.5))*span;
-  float t=min(dd.x,dd.y),w=max(.002,length(fwidth(v))*.41);
-  return (.938+hash(floor(tile))*.088)*(1.+.374*(1.-smoothstep(.007-w,.012+w,t))*min(1.,.017/w));
+  float t=min(dd.x,dd.y),a=min(1.,.013/w);
+  float joint=1.-smoothstep(.004-w,.009+w,t);
+  float rim=exp(-abs(t-.014)*232.);
+  return (.992+wear*(hash(floor(tile))-.5))*(1.+a*(mortar*joint+.087*rim));
  }
  void main(){
-  vec3 V=eye-P;float d=length(V);V/=d;vec3 n=normalize(N);if(dot(n,V)<0.)n=-n;
+  vec3 V=eye-P;float d=length(V);V/=d;vec3 n=normalize(N);if(uv.y> -4.&&dot(n,V)<0.)n=-n;
   float day=daylight(),dusk=1.-day;
   float lowSun=1.-smoothstep(.0,.54,solar.z);
-  vec3 skyCol=mix(vec3(.188,.266,.438),vec3(1.,.992,1.),day);
+  vec3 skyCol=mix(vec3(.188,.266,.438),vec3(.998,1.,1.),day);
   vec3 rgb;
   if(kind>=20){
    vec3 col=tint();
@@ -7896,21 +7927,41 @@ const churchShaders=(()=>{
   else if(kind==19){rgb=vec3(.714,.121,.046)*(1.-day*.55);}
   else{
    vec3 an=abs(n);
-   vec2 v=an.z>.72?P.xy:vec2(an.x>an.y?P.y:P.x,P.z);
+   bool web=kind==3&&uv.y>30.;
+   bool rib=kind<=2&&uv.y< -12.;
+   bool pier=kind==0&&uv.x< -4.;
+   vec2 v=web?vec2(uv.x,uv.y-32.):(an.z>.72?P.xy:vec2(an.x>an.y?P.y:P.x,P.z));
+   // On round shafts, a continuous offset from the world position replaces
+   // the axis switch at 45 degrees. The second sample breaks the symmetry.
+   if(pier||uv.y< -4.)v=vec2(dot(P.xy,vec2(.842,.539))+.24*P.z,rib?-uv.y-16.:P.z);
    vec3 gr=texture(surface,v*.184).rgb;
-   // Limestone pores, a rubbed edge and irregular ochre inclusions stay attached to the stone.
-   if(kind<=4){
-    vec2 weatherUV=vec2(P.x+.431*P.z,P.y-.385*P.z);
-    vec3 vein=texture(surface,weatherUV*.047).rgb;
-    float tooth=texture(surface,v*.73+vein.gr*.03).r;
-    vec2 slope=vec2(0.);
-    slope.x=texture(surface,v*.73+vein.gr*.03+vec2(.004,0.)).r-tooth;
-    slope.y=texture(surface,v*.73+vein.gr*.03+vec2(0.,.004)).r-tooth;
-    vec3 T=abs(n.z)>.92?vec3(1.,0.,0.):normalize(cross(n,vec3(0.,0.,1.)));
-    n=normalize(n+(.156+.25*(1.-smoothstep(3.,16.,d)))*(T*slope.x+cross(n,T)*slope.y));
-    gr.r+=.29*(tooth-.5)+.22*(vein.r-.5);
-   }
+   vec3 planeN=n;
    float mottling=.73+.52*gr.r+.18*(texture(surface,v*.045).g-.51);
+   vec2 weather=vec2(0.);
+   float polish=.5;
+   if(kind<=4){
+    // Use fixed world coordinates. In particular, changing the eye does not
+    // change the stone grain, its seams or the occlusion used for sunlight.
+    vec2 bedding=vec2(P.x+.431*P.z,P.y-.385*P.z);
+    weather=texture(surface,bedding*.052).rg-.5;
+    vec2 st=v*.625+weather*.061+gr.gr*.006;
+    vec4 rock=texture(relief,st);
+    bool roundStone=pier||(uv.y< -4.&&!rib);
+    vec2 sideST=roundStone?vec2(dot(P.xy,vec2(-.539,.842))*.625,P.z*.625)+weather.yx*.038:st;
+    vec4 fleck=texture(relief,mat2(1.32,-1.69,1.69,1.32)*sideST+gr.rg*.007);
+    if(roundStone){
+     float tangency=smoothstep(.35,.91,abs(dot(n.xy,vec2(.842,.539))));
+     rock=mix(rock,texture(relief,sideST),tangency);
+    }
+    vec2 slope=(rock.rg-.502)+.56*(fleck.rg-.502);
+    vec3 T=an.z>.72?vec3(1.,0.,0.):(an.x>an.y?vec3(0.,1.,0.):vec3(1.,0.,0.));
+    vec3 B=an.z>.72?vec3(0.,1.,0.):vec3(0.,0.,1.);
+    polish=clamp(.49+.66*weather.g+.71*(gr.g-.5)+.52*(rock.b-.5),0.,1.);
+    n=normalize(n+(T*slope.x+B*slope.y)*(kind==4?.38:.53));
+    mottling=1.+.185*(gr.r-.5)+.176*weather.g+.348*(rock.b-.5)+.235*(fleck.b-.5);
+    mottling*=1.-.34*rock.a-.18*fleck.a;
+    v+=.0037*(gr.rg-.5)+.011*weather+.0013*(rock.rg-.502);
+   }
    float high=smoothstep(1.5,27.,P.z);
    float edge=abs(P.y);
    float aisle=smoothstep(6.6,11.3,edge)*smoothstep(7.4,13.,abs(P.x-67.665));
@@ -7918,33 +7969,63 @@ const churchShaders=(()=>{
    float sunlit=max(dot(n,L),0.);
    float az=.5+.5*dot(n,normalize(vec3(.33,.86,.54)));
    float nearBase=1.-.42*exp(-P.z*1.65);
-   vec3 key=mix(vec3(.98,.78,.615),vec3(.98,.85,.67),high);
+   vec3 key=mix(vec3(.975,.916,.824),vec3(.97,.928,.858),high);
    float X=P.x<=13.295?(P.x-13.295)*8.2/13.295:P.x<32.2?(P.x-13.295)*24./18.905:P.x<60.67?24.+(P.x-32.2)*32./28.47:P.x<74.66?64.+(P.x-67.665)*16./13.99:72.+(P.x-74.66)*32./28.47;
-   float panel=.765+.235*sq(cos((X-4.)*.392699));
-   float fall=1.-.345*aisle;
-   float wash=.16+.22*high+.54*az*az;
-   vec3 light=key*(wash*fall*panel)+vec3(.097,.107,.166)*(.88+.38*n.z);
-   light+=cool*(.08+.14*high)*max(0.,dot(n,normalize(vec3(-.25,-1.,.34))))*panel;
-   light*=.92+.19*cos(P.x*.17+P.z*.16);
-   vec3 mat=vec3(.964,.919,.824);
+   float panel=.64+.36*sq(cos((X-4.)*.392699));
+   float fall=1.-.37*aisle;
+   float wash=.142+.18*high+.624*az*az;
+   vec3 light=key*(wash*fall*panel)+vec3(.073,.094,.137)*(.93+.39*n.z);
+   light+=vec3(.69,.78,1.)*(.055+.112*high)*max(0.,dot(n,normalize(vec3(-.25,-1.,.34))))*panel;
+   light*=.895+.127*cos(P.x*.17+P.z*.16);
+   vec3 mat=vec3(.964,.938,.878);
    if(kind<=3){
-    vec2 course=v*vec2(.967,2.185);
-    course.x+=.5*mod(floor(course.y),2.);
-    float tone=hash(floor(course)+vec2(21.,3.))-.5;
-    float salt=smoothstep(.525,.86,gr.g+.17*tone);
-    mat*=1.+vec3(.086,.054,.03)*tone+vec3(.038,-.007,-.082)*salt;
-    mat*=1.-.103*exp(-abs(P.z-1.11)*1.58);
+    float salt=smoothstep(.555,.89,gr.g+.36*weather.r);
+    float calcite=clamp(.53*weather.r+.43*(gr.g-.5),-.27,.27);
+    mat*=1.+vec3(.22,.146,.039)*calcite;
+    float foot=exp(-max(0.,P.z-.58)*1.22);
+    mat*=1.-vec3(.115,.148,.176)*foot*(.97+.54*weather.g);
+    mat*=1.+vec3(.065,.012,-.082)*salt+vec3(.08,.017,-.12)*weather.g;
+    mat*=1.-.092*exp(-abs(P.z-1.11)*1.58);
    }
-   if(kind==0)mat*=joints(v,vec2(1.04,.46));
-   if(kind==1||kind==2){
-    mat*=kind==2?vec3(1.16,1.064,.91):vec3(1.042,1.015,.989);
-    mat*=1.-.135*(1.-smoothstep(.0,.014,abs(mod(P.z+.34,.68)-.34)))*(1.-abs(n.z));
+   if(kind==0&&!pier&&!rib)mat*=courseEdge(v,vec2(1.04,.46),.156,-.22);
+   if(kind==1||kind==2||pier||rib){
+    mat*=pier?vec3(1.):kind==2?vec3(1.084,1.053,.987):vec3(1.042,1.029,1.);
+    float row=(rib?-uv.y-16.:P.z)+.008*(gr.r-.5);
+    float t=abs(mod(row+.34,.68)-.34);
+    float block=hash(vec2(floor(row/.68),.215));
+    mat*=1.+(block-.5)*.11;
+    float recess=1.-clamp(oc,0.,1.);
+    mat*=vec3(1.)-vec3(.31,.285,.192)*recess;
+    // The shallow stone relief is most legible in raking light.
+    light+=vec3(.078,.088,.104)*max(0.,dot(n,vec3(-.72,-.56,.36)))*(.42+.58*high);
+    light*=.95+.13*az;
+    if((uv.y< -4.&&uv.y> -12.)||pier){
+     float collar=exp(-abs(P.z-9.26)*4.2)+.55*exp(-abs(P.z-.81)*3.9);
+     light*=1.-.205*collar;
+     light*=1.-.31*exp(-abs(P.z-8.68)*6.8);
+     light+=vec3(.11,.092,.073)*exp(-abs(P.z-9.03)*6.)*max(0.,-n.z);
+    }
+    float w=max(.001,.46*fwidth(row));
+    mat*=1.+min(1.,.014/w)*(rib?.77:1.-an.z)*(.095*exp(-abs(t-.016)*190.)-.247*(1.-smoothstep(.005-w,.011+w,t)));
    }
    if(kind==3){
-    light=vec3(.643,.545,.422)*(.68+.22*n.y-.28*n.z)+vec3(.046,.063,.112);
-    mat*=joints(v,vec2(.885,.412));
+    float skySide=max(0.,dot(n,vec3(-.35,.72,-.52)));
+    float crown=1.-smoothstep(27.,35.,P.z);
+    float reflected=.61+.24*skySide+.14*crown;
+    light=(vec3(.52,.466,.39)*reflected+vec3(.042,.063,.104)*(.88+.43*skySide))*(.81+.21*panel);
+    mat*=courseEdge(v,vec2(.774,.376),.154,-.343);
+    // Limewash catches along the arrises while soot settles in the rib junctions.
+    float soot=(1.-smoothstep(.59,.994,oc))*(.82+.45*weather.g);
+    mat*=1.-vec3(.109,.13,.151)*soot;
+    light+=vec3(.102,.097,.083)*max(0.,dot(n,vec3(.4,-.78,-.31)))*panel;
    }
-   if(kind==5){mat=vec3(1.,.67,.218);light+=vec3(.295,.241,.124)+.82*pow(abs(dot(reflect(-V,n),L)),8.);}
+   if(kind==5){
+    mat=vec3(1.,.67,.218);
+    if(P.z>29.){
+     mat=vec3(.848,.683,.427)*(.84+.23*gr.r);
+     light=light*.92+vec3(.139,.118,.089)+.51*pow(max(0.,dot(reflect(-V,n),L)),12.);
+    }else light+=vec3(.295,.241,.124)+.82*pow(abs(dot(reflect(-V,n),L)),8.);
+   }
    if(kind==17||kind==18){
     mat=(kind==17?vec3(.872,.538,.359):vec3(.398,.627,.516));
     mat=mix(mat,vec3(1.,.877,.714),.56*smoothstep(.77,1.,sin(v.x*8.+v.y*7.+gr.g*24.)));
@@ -7967,28 +8048,36 @@ const churchShaders=(()=>{
     mat*=.86+gr.g*.23+.12*sin(v.y*216.+11.*gr.r);
    }
    if(kind==4){
-    vec4 lab=texture(maze,vec2(P.y,32.2-P.x)/12.984+.5);
-    float surround=1.-smoothstep(6.405,6.47,length(P.xy-vec2(32.2,0.)));
-    mat=mix(vec3(.846,.785,.719)*masonry(P.xy,vec2(1.23,.82)),lab.rgb*1.19,lab.a*surround);
+    vec2 p=P.xy-vec2(32.2,0.);
+    vec2 stone=v-vec2(32.2,0.);
+    vec4 lab=texture(maze,vec2(stone.y,-stone.x)/12.984+.5);
+    float surround=1.-smoothstep(6.405,6.47,length(p));
+    float path=smoothstep(.322,.724,lab.r);
+    vec3 inlay=mix(vec3(.227,.245,.268),vec3(.893,.847,.763),path);
+    inlay*=1.+.68*(lab.r-mix(.313,.803,path));
+    mat=mix(vec3(.786,.747,.684)*courseEdge(v,vec2(1.23,.82),.19,-.49),inlay,lab.a*surround);
     vec2 dp=vec2(mod(X+4.,8.)-4.,min(abs(edge-8.2),abs(edge-16.4)));
     float baseAO=smoothstep(.88,2.4,length(dp));
-    light=vec3(.56,.504,.494)*(.65+.35*baseAO)*(.87-.31*aisle);
+    light=vec3(.513,.498,.479)*(.51+.49*baseAO)*(.895-.36*aisle);
     float pew=smoothstep(2.4,3.8,X)*(1.-smoothstep(52.6,53.8,X))*smoothstep(6.26,7.46,abs(X-24.))*smoothstep(1.56,2.2,edge)*(1.-smoothstep(5.8,6.52,edge));
     vec2 chair=vec2(mod(X-3.55+.565,1.13)-.565,mod(edge/1.025-2.15+.2825,.565)-.2825);
     float contact=exp(-6.*length(chair));
     light*=1.-pew*(.36+.45*contact+.18*(1.-smoothstep(.195,.48,abs(chair.x))));
     nearBase=1.;
-    vec3 R=reflect(-V,n);
-    float path=exp(-sq(P.y*.48))*(.5+.47*gr.g);
-    light+=vec3(.071,.061,.042)*path;
-    float f=1.-smoothstep(.02,.48,V.z);
-    vec3 ref=P+R*((8.-P.y*sign(R.y))/max(.05,abs(R.y)));
-    float b=exp(-.04*sq(ref.z-28.))*sq(cos(ref.x*.785+gr.g));
-    light+=f*(vec3(.11,.12,.17)+vec3(.17,.24,.46)*b);
+    // A broad, low-contrast sheen from the high windows. Avoid projecting a
+    // nearly parallel reflection onto the far wall, which caused moving stripes.
+    float passageWear=exp(-sq(P.y*.48))*(.36+.48*polish);
+    light+=vec3(.074,.069,.061)*passageWear;
+    float grazing=1.-smoothstep(.015,.64,V.z);
+    float side=abs(V.y);
+    float bounce=smoothstep(.16,.76,side)*(.51+.49*panel);
+    float sheen=(.27+.73*polish)*(.92+.35*passageWear);
+    light+=grazing*sheen*(vec3(.11,.127,.148)+vec3(.15,.16,.189)*bounce);
+    light*=.99+.39*(n.x*.68+n.y*.74);
    }
-   vec3 shot=solar.z>0.?projected(P,n)*smoothstep(0.,.078,solar.z):vec3(0.);
+   vec3 shot=solar.z>0.?projected(P,planeN)*smoothstep(0.,.078,solar.z):vec3(0.);
    light*=mix(vec3(.822,.744,.712),vec3(1.144,1.147,1.137),max(0.,solar.z));
-   light+=glassLight*shot*(.052+sunlit*1.10)*mix(vec3(1.37,.834,.56),vec3(1.03,.96,1.14),solar.z);
+   light+=glassLight*shot*(.062+sunlit*1.24)*mix(vec3(1.23,.908,.703),vec3(1.03,.976,1.056),solar.z);
    float altarLight=exp(-.009*sq(P.x-102.)-.004*sq(P.z-6.));
    light+=ivory*.272*altarLight*(.57+.43*az);
    if(kind==12||kind==13)light+=vec3(.21,.158,.121)*smoothstep(3.,11.,P.z);
@@ -8010,10 +8099,10 @@ const churchShaders=(()=>{
     light+=tint*candles*(.811*dusk+.092*lowSun)*flicker*(.765+.235*az);
    }
    rgb=mat*light*mottling*oc*nearBase;
-   rgb=rgb/(.86+rgb*.42);
+   rgb=rgb/(.865+rgb*.40);
   }
   float fog=1.-exp(-d*.0054);
-  rgb=mix(rgb,mix(vec3(.086,.098,.172),vec3(.358,.36,.427),day),fog*.69);
+  rgb=mix(rgb,mix(vec3(.086,.098,.172),vec3(.32,.352,.405),day),fog*.56);
   if(kind==4&&distance(P.xy,clou)<1.45){
    vec2 r=P.xy-clou;
    vec2 taps=mat2(.722,.692,-.692,.722)*r-vec2(.274,.006);
@@ -8068,11 +8157,13 @@ const churchShaders=(()=>{
  }`;
  const air=common+`
  uniform highp sampler2D shaftsTex;
+ uniform int steps;
  vec3 gather(vec2 t,float depth){
   vec2 uv=t*vec2(textureSize(shaftsTex,0))-.5;
   ivec2 origin=ivec2(floor(uv)),end=textureSize(shaftsTex,0)-1;
   vec3 sum=vec3(.0);float w=0.,z=min(64.,depth);
-  for(int i=-1;i<=2;i++)for(int j=-1;j<=2;j++){
+  int low=steps==1?0:-1;
+  for(int i=low;i<=1-low;i++)for(int j=low;j<=1-low;j++){
    ivec2 p=origin+ivec2(i,j);
    vec2 d=vec2(p)-uv;
    vec4 L=texelFetch(shaftsTex,clamp(p,ivec2(0),end),0);
@@ -8092,15 +8183,16 @@ const churchShaders=(()=>{
  float contactShadows(vec2 uv,vec2 dx,float seed,float Z){
   float occlusion=0.;
   float radius=clamp(2.74/(angle.y*Z),.0025,.06)/dx.y;
-  for(int j=0;j<8;j++){
+  int taps=steps==1?4:8;
+  for(int j=0;j<taps;j++){
    float phi=float(j)*2.39996+.35*seed;
-   vec2 offset=vec2(cos(phi),sin(phi))*dx*(1.44+radius*(.07+.117*float(j)));
+   vec2 offset=vec2(cos(phi),sin(phi))*dx*(1.44+radius*(.07+.936*float(j)/float(taps)));
    float a=Z-linearDepth(uv+offset),b=Z-linearDepth(uv-offset);
    float fall=1.-smoothstep(4.,15.,min(abs(a),abs(b)));
    float cav=smoothstep(.04,.64,clamp(a,-4.,4.)+clamp(b,-4.,4.));
    occlusion+=cav*fall;
   }
-  return .125*occlusion;
+  return occlusion/float(taps);
  }
  float stroke(vec2 t,vec2 pixel){
   float z=texture(finished,t).r,q=max(.000035,1.000061-z);
@@ -8109,7 +8201,7 @@ const churchShaders=(()=>{
   float y=abs(texture(finished,t+dy).r+texture(finished,t-dy).r-2.*z);
   return smoothstep(.0012,.047,(x+y)/q);
  }
- uniform int steps;
+
  in vec2 st;
  void main(){
   vec2 q=st*2.-1.-plateShift;vec3 dir=forward+q.x*angle.x*rightV+q.y*angle.y*up;
@@ -8140,7 +8232,7 @@ const churchShaders=(()=>{
    vec2 dp=1./vec2(textureSize(depthTex,0));
    float ao=contactShadows(st,dp,.5,depth);
    col*=1.-vec3(.24,.253,.267)*ao;
-   col+=vec3(.019,.006,-.007)*smoothstep(.15,.83,col.r);
+   col+=vec3(.008,.003,-.002)*smoothstep(.15,.83,col.r);
   }
   if(ink>.0005){
    // Perspective depth yields silhouette lines, cornices and rib profiles without triangle diagonals.
@@ -8264,8 +8356,52 @@ function churchGL(el){
  const wallShader=pipeline(O.outer,O.stone),skyShader=pipeline(O.quad,O.sky),castShader=pipeline(O.cast,O.disappear),wickShader=pipeline(O.flame,O.glow);
  let body=G.createVertexArray(),current18=body,historic18=G.createVertexArray(),modernCount=0,base17=0,candle=G.createVertexArray(),wickCount,bodyCount,fullCount,baseLength,epoch=-1,payout=0;
  const vao=G.createVertexArray();G.bindVertexArray(vao);
+ // Keep the original index order for depth ties and pane identifiers. Only the
+ // camera's colour pass can skip these ranges. Sunlight uses every triangle.
+ let naveRanges;
+ function indexNave({data,index}){
+  const ranges=[];
+  for(let start=0;start<index.length;start+=6144){
+   const end=Math.min(start+6144,index.length);
+   let l=Infinity,r=-Infinity,b=Infinity,t=-Infinity,z0=Infinity,z1=-Infinity;
+   for(let i=start;i<end;i++){
+    const j=index[i]*10,x=data[j],y=data[j+1],z=data[j+2];
+    l=Math.min(l,x);r=Math.max(r,x);b=Math.min(b,y);t=Math.max(t,y);
+    z0=Math.min(z0,z);z1=Math.max(z1,z)
+   }
+   ranges.push({start,end,x:(l+r)*.5,y:(b+t)*.5,z:(z0+z1)*.5,dx:(r-l)*.5,dy:(t-b)*.5,dz:(z1-z0)*.5})
+  }
+  return ranges
+ }
+ function drawNave(cam,v,shiftX,shiftY){
+  const [x,y,z,a,b]=cam,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+  const X=nefX(x),Y=nefY(y),Z=z+pavement(x)*Math.max(0,1-z/18),vx=v*w/h;
+  const fx=ca*cb,fy=sa*cb,fz=sb;
+  const plane=(u,p=0,q=0,r=0)=>{
+   const i=u*fx+p,j=u*fy+q,k=u*fz+r;
+   return {i,j,k,ai:Math.abs(i),aj:Math.abs(j),ak:Math.abs(k)}
+  };
+  // Match gl_Position.xy = dot(view,axis)/angle + plateShift*depth.
+  const sides=[plane(1),plane(vx*(1+shiftX),-sa,ca),plane(vx*(1-shiftX),sa,-ca),
+    plane(v*(1+shiftY),-ca*sb,-sa*sb,cb),plane(v*(1-shiftY),ca*sb,sa*sb,-cb)];
+  let start=0,end=0;
+  outer:for(const m of naveRanges){
+   const dx=m.x-X,dy=m.y-Y,dz=m.z-Z;
+   for(let k=0;k<5;k++){
+    const n=sides[k];
+    if(n.i*dx+n.j*dy+n.k*dz+n.ai*m.dx+n.aj*m.dy+n.ak*m.dz<-.025)continue outer
+   }
+   if(end!==m.start){
+    if(end>start)G.drawElements(G.TRIANGLES,end-start,G.UNSIGNED_INT,start*4);
+    start=m.start
+   }
+   end=m.end
+  }
+  if(end>start)G.drawElements(G.TRIANGLES,end-start,G.UNSIGNED_INT,start*4)
+ }
+
  function mesh(){
-  let model=readyNave||buildNave();readyNave=null;let v=G.createBuffer(),i=G.createBuffer();
+  let model=readyNave||buildNave();naveRanges=indexNave(model);readyNave=null;let v=G.createBuffer(),i=G.createBuffer();
   G.bindBuffer(G.ARRAY_BUFFER,v);G.bufferData(G.ARRAY_BUFFER,model.data,G.STATIC_DRAW);
   G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,i);G.bufferData(G.ELEMENT_ARRAY_BUFFER,model.index,G.STATIC_DRAW);
   for(let [j,size,offset] of [[0,3,0],[1,3,12],[2,2,24],[3,2,32]]){
@@ -8331,6 +8467,51 @@ function churchGL(el){
  }
  const sheets=cathedralGlass(),glassMaps=sheets.map((img,i)=>tex(i,img));
  tex(2,grain(),true);tex(3,labyrinthTexture());
+ if(aniso)G.texParameterf(T,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,G.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+ // A seamless 1.6 m patch of limestone, generated once. RG carries signed slopes,
+ // B the mineral colour and A the depth of small cavities. Filtering acts on all four.
+ function limestone(n){
+  let seed=81421;
+  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const height=new Float32Array(n*n),pore=new Float32Array(n*n),mask=n-1;
+  for(let k=4;k<=n;k*=2){
+   const f=new Float32Array(k*k);
+   for(let j=0;j<f.length;j++)f[j]=rand()-.5;
+   const amp=k<16?.19:k<64?.128:.103;
+   for(let j=0;j<n;j++){
+    const y=j*k/n|0,y0=y*k,y1=((y+1)%k)*k,b=j*k/n-y;
+    for(let i=0;i<n;i++){
+     const x=i*k/n|0,x1=(x+1)%k,a=i*k/n-x;
+     height[j*n+i]+=amp*((1-b)*((1-a)*f[y0+x]+a*f[y0+x1])+b*((1-a)*f[y1+x]+a*f[y1+x1]))
+    }
+   }
+  }
+  // Irregular clusters of fossil cavities with a friable rim.
+  for(let j=0;j<1720;j++){
+   const x=n*rand(),y=n*rand(),r=.62+3.4*rand()**5,slant=rand()-.5;
+   const intensity=.21+.62*rand(),sy=.77+1.6*rand();
+   for(let b=Math.floor(y-1.6*r);b<=y+1.6*r;b++)for(let a=Math.floor(x-1.5*r);a<=x+1.5*r;a++){
+    let u=(a-x)/r,v=(b-y)/r*sy+u*slant,q=u*u+v*v;
+    if(q>1.55)continue;
+    const i=(b&mask)*n+(a&mask),t=Math.max(0,Math.min(1,(1-q)*1.5+rand()*.45-.18));
+    pore[i]=Math.max(pore[i],intensity*t);height[i]+=intensity*(.07-.43*t)*(1-q*.48)
+   }
+  }
+  const bytes=new Uint8ClampedArray(4*n*n);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   const i=y*n+x;
+   bytes[i*4]=128+365*(height[y*n+((x-1)&mask)]-height[y*n+((x+1)&mask)]);
+   bytes[i*4+1]=128+365*(height[((y-1)&mask)*n+x]-height[((y+1)&mask)*n+x]);
+   bytes[i*4+2]=128+375*height[i];bytes[i*4+3]=255*pore[i]
+  }
+  return new Uint8Array(bytes.buffer)
+ }
+ tex(14,null,true);
+ G.texParameteri(T,G.TEXTURE_MAG_FILTER,G.LINEAR);
+ G.texParameteri(T,G.TEXTURE_MIN_FILTER,G.LINEAR_MIPMAP_LINEAR);
+ G.texImage2D(T,0,G.RGBA8,512,512,0,G.RGBA,G.UNSIGNED_BYTE,limestone(512));
+ G.generateMipmap(T);
+
  render.sharpen=()=>{
   if(G.isContextLost())return;
   cathedralGlass().forEach((img,i)=>{
@@ -8353,6 +8534,7 @@ function churchGL(el){
   return u
  }
  const haze=setup(hazeProgram),plan=setup(blueprint),main=setup(geometry),post=setup(air),shell=setup(wallShader),horizon=setup(skyShader),cast=setup(castShader),lamp=setup(wickShader);
+ G.useProgram(geometry);G.uniform1i(G.getUniformLocation(geometry,'relief'),14);
  const crew=mountMasons(G,pipeline,setup);let workTime=0,operators=false,micro=0;
  const paintGlass=setup(through),paintStone=setup(blocker);
  // Only a single selected window or the adjoining lancets occupy the inspection texture.
@@ -8521,6 +8703,7 @@ function churchGL(el){
   if(epoch>=0){hour=14.26;o.season=1}
   let season=o.season||0,outdoor=!!o.outer,orient=sunFrame(hour,season);updateSun(epoch>=0?512+epoch+payout*21+micro*147+(operators?workTime*.037:0):hour+season*32+(outdoor?256:0),orient,outdoor);
   let ratio=Math.min(window.devicePixelRatio||1,Math.sqrt((fast?920000:3400000)/(w*h)))*(fast?.87:1);
+  if(fast&&o.tour)ratio=Math.min(window.devicePixelRatio||1,Math.sqrt(1610000/(w*h)));
   if(!fast)ratio=Math.max(ratio,Math.min(1.38,Math.sqrt(2950000/(w*h))));
   if(!fast&&epoch<0&&!outdoor&&(o.pxShift||o.pyShift)){
    ratio=Math.min(3,Math.sqrt((w<600?2650000:6320000)/(w*h)));
@@ -8534,12 +8717,13 @@ function churchGL(el){
   let width=Math.round(w*ratio),height=Math.round(h*ratio);
   if(W!==width||H!==height)resize(width,height);
   let c=Math.cos,s=Math.sin,v=Math.tan(fov*.5)*(w/h<.82?1.14:1);
+  const narrow=w/h<1.035||w<735,bias=o.bias??1;
+  const shiftX=epoch<0?(o.pxShift||0):narrow?layoutOffset23(w,h)*bias:.182*bias;
+  const shiftY=epoch<0?(o.pyShift||0):bias*(narrow?-(w<735&&h>w?.14+.092*Math.min(1,Math.max(0,(870-h)/156)):.109):.055);
   function set(u){
    orient(u);
    G.uniform1f(u.payout,payout);G.uniform1f(u.micro,micro);G.uniform1f(u.hoist,lowering(workTime));G.uniform1f(u.epoch,epoch);G.uniform1f(u.june,season===0?1:0);
-   let narrow=w/h<1.035||w<735;
-   let bias=o.bias??1;
-   G.uniform2f(u.plateShift,epoch<0?(o.pxShift||0):narrow?layoutOffset23(w,h)*bias:.182*bias,epoch<0?(o.pyShift||0):bias*(narrow?-(w<735&&h>w?.14+.092*Math.min(1,Math.max(0,(870-h)/156)):.109):.055));
+   G.uniform2f(u.plateShift,shiftX,shiftY);
    G.uniform1f(u.inkJoin,o.alt?o.join:0);
    G.uniform1f(u.passage,o.flightPass?1:0);
    G.uniform1f(u.glassLight,o.light??1);
@@ -8565,7 +8749,7 @@ function churchGL(el){
    G.bindVertexArray(null);G.useProgram(skyShader);syncSky21();set(horizon);G.disable(G.DEPTH_TEST);G.drawArrays(G.TRIANGLES,0,3);
    G.bindVertexArray(body);G.useProgram(wallShader);set(shell);G.enable(G.DEPTH_TEST);G.drawElements(G.TRIANGLES,bodyCount,G.UNSIGNED_INT,0);if(operators)crew.draw(set)
   }else{
-   G.disable(G.DITHER);G.useProgram(geometry);set(main);G.uniform2i(fine,detailId,detailCount);G.enable(G.DEPTH_TEST);G.drawElements(G.TRIANGLES,count,G.UNSIGNED_INT,0);G.enable(G.DITHER);
+   G.disable(G.DITHER);G.useProgram(geometry);set(main);G.uniform2i(fine,detailId,detailCount);G.enable(G.DEPTH_TEST);drawNave(cam,v,shiftX,shiftY);G.enable(G.DITHER);
    G.bindVertexArray(candle);G.useProgram(wickShader);set(lamp);
    G.enable(G.BLEND);G.blendFunc(G.ONE,G.ONE);G.depthMask(false);G.depthFunc(G.LEQUAL);
    G.drawArrays(G.POINTS,0,wickCount);
@@ -8592,7 +8776,7 @@ function churchGL(el){
    G.bindTexture(T,o.alt?historyImage:image)
   }
   G.activeTexture(G.TEXTURE4);G.bindTexture(T,image);G.generateMipmap(T);
-  G.bindVertexArray(null);G.useProgram(air);set(post);
+  G.bindVertexArray(null);G.useProgram(air);set(post);G.uniform1i(post.steps,fast?1:0);
   G.disable(G.DEPTH_TEST);G.drawArrays(G.TRIANGLES,0,3);
   if(!o.savePlate)hasFrame=true
  }
@@ -8888,9 +9072,10 @@ const tour=(()=>{
  }
  function intoNave(p){
   let [x,y,z,az,tilt,fov]=p;
-  let u=x<32.2?x-8.2:24+(x-32.2)*32/27.45;
-  let floor=pavement(u);
-  return [u,y/1.025,z>18?z:(z-floor)/(1-floor/18),az,tilt,fov]
+  // Invert nefX on the surveyed entry bays. The route stays inside the central 16 m.
+  let j=1;while(j<13&&x>surveyX[j+1])j++;
+  const u=8*(j-1+(x-surveyX[j])/(surveyX[j+1]-surveyX[j]));
+  return [u,y/1.0275,localEyeZ(u,z),az,tilt,fov]
  }
  function roofView(R,t){
   if(t>=4.25)return spline(t);
@@ -10080,14 +10265,16 @@ function mark(fast){
  }
  function step(now){
   raf=0;if(!live||!draw)return;
-  let elapsed=prev?clamp((now-prev)/1000,.001,.147):.016,dt=Math.min(.066,elapsed);prev=now;
+  const recent=prev!==0;
+  let elapsed=prev?clamp((now-prev)/1000,.001,.05):.016,dt=elapsed;prev=now;
   let moving=false;
   clearTimeout(loiter);
   if(route){
    moving=advancePass(elapsed);
-   paint(moving||changed);
+   const quick=moving||changed||recent;
+   paint(quick);
    changed=false;clearTimeout(refresh);
-   if(moving)update();else{prev=0;refresh=setTimeout(()=>{if(live&&draw&&!raf)paint(false)},160)}
+   if(moving)update();else{prev=0;if(quick)refresh=setTimeout(()=>{if(live&&draw&&!raf)paint(false)},180)}
    return
   }
   if(autoSun){
@@ -10102,7 +10289,8 @@ function mark(fast){
   else if(crossing&&!crossing.wait){moving=ride(now,crossing.history?elapsed:dt)||moving}
   else {
   if(flight){
-   let u=reduce?1:clamp((now-flight.start)/flight.duration,0,1);
+   flight.elapsed+=elapsed*1000;
+   let u=reduce?1:clamp(flight.elapsed/flight.duration,0,1);
    let dist=mix(smooth(u),u*u*u*(10+u*(-15+6*u)),.35),p=flight.path;
    let t=dist*flight.length,j=0;
    while(j<flight.lengths.length-1&&t>flight.lengths[j])t-=flight.lengths[j++];
@@ -10126,9 +10314,10 @@ function mark(fast){
   limit(cam);
   if(crossing?.wait&&!flight){crossing.wait=false;moving=true}
   }
-  paint(moving||changed);
+  const quick=moving||changed||recent||pointers.size>0;
+  paint(quick);
   changed=false;clearTimeout(refresh);
-  if(moving){update()}else{prev=0;refresh=setTimeout(()=>{if(live&&draw&&!raf){paint(false);if(night()&&!crossing&&!reduce&&ink<.01&&!document.hidden)loiter=setTimeout(update,197)}},137)}
+  if(moving){update()}else{prev=0;refresh=setTimeout(()=>{if(live&&draw&&!raf){if(quick)paint(false);if(night()&&!crossing&&!reduce&&ink<.01&&!document.hidden)loiter=setTimeout(update,197)}},137)}
  }
  function update(){if(live&&draw&&!raf)raf=requestAnimationFrame(step)}
  function go(i,enter=false){stopRay();
@@ -10151,7 +10340,7 @@ function mark(fast){
   }
   path.push(p);goals=p;
   let lengths=path.slice(1).map((a,j)=>Math.max(.15,Math.hypot(...a.slice(0,3).map((v,k)=>v-path[j][k])))),length=lengths.reduce((a,b)=>a+b,0);
-  flight={path,length,lengths,start:performance.now(),duration:enter?1420:Math.min(3330,990+length*40)};
+  flight={path,length,lengths,elapsed:0,duration:enter?1420:Math.min(3330,990+length*40)};
   update()
  }
  const later=ms=>new Promise(r=>setTimeout(r,ms));
