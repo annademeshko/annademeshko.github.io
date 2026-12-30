@@ -1064,17 +1064,35 @@ html:lang(ru) #invitationText{font-size:min(6.6cqw,7.15svh)}
 @font-face{font-family:PirotText;src:url(../840hours/type/inter-tight-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:PirotText;src:url(../840hours/type/inter-tight-cyrillic-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0400-052F}
 .line .pirot{width:1.915em;background:#831f19}
-#film5 .screen{background:#f3f1ea;color:#131310;text-align:left;font-family:PirotText,Arial,sans-serif}
-#pirotDrape{position:absolute;height:100%;width:100%;inset:0;object-fit:cover;object-position:55% 50%}
+#film5 .screen{--scarlet:#dd0826;background:var(--scarlet);color:#fffaf2;text-align:left;font-family:PirotText,Arial,sans-serif}
+#pirotDrape,#pirotCloth{position:absolute;height:100%;width:100%;inset:0;object-fit:cover;object-position:55% 50%}
 #pirotDrape:not([src]),#pirotDrape:not([src])~*{display:none}
-.pirot-mark,.pirot-title{position:absolute;left:4.2cqw}
-.pirot-mark{top:5cqh;display:flex;align-items:center;font:620 1.86cqw/1 PirotText,Arial,sans-serif;gap:.45em;letter-spacing:-.04em}
-.pirot-mark .sigil{width:1.46em;height:1.46em;color:#d9301e}
-.pirot-title{top:48.5%;transform:translateY(-50%)}
-.pirot-title>div{display:flex;align-items:flex-end;font:840 26.6cqw/.91 Pirot,Impact,sans-serif;letter-spacing:-.045em;margin-left:-.03em;overflow:hidden;padding:.04em}
+#pirotCloth:not(.woven),#pirotDrape:has(+.woven){visibility:hidden}
+.pirot-mark,.pirot-tools,.pirot-watch{display:flex;align-items:center;font:500 1.15cqw/1 Arial,sans-serif;letter-spacing:-.02em;gap:.62em;white-space:nowrap;position:absolute;top:5.25cqh;transform:translateY(-50%)}
+.pirot-mark,.pirot-title,.pirot-watch{position:absolute;left:3.2cqw}
+.pirot-mark svg,.pirot-tools svg,.pirot-watch svg{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.55}
+.pirot-mark .sigil{width:1.85em;height:1.85em;stroke:none;fill:currentColor;color:#fff2d8}
+.pirot-mark .pirot-by{margin-left:1.38cqw}
+.pirot-mark .pirot-by+svg{margin-left:-.29em}
+.pirot-tools{right:2.1cqw;background:var(--scarlet);padding:.93em 1em}
+.pirot-tools svg:first-child{width:2.65em;height:auto}
+.pirot-tools span+span,.pirot-tools svg+span:last-of-type{margin-left:2.82cqw}
+.pirot-tools svg:nth-of-type(2){width:.8em;height:auto}
+.pirot-tools svg:last-child{width:1.7em;height:auto;stroke-width:2}
+.pirot-watch{top:auto;bottom:5.4cqh;transform:none;font-weight:550;gap:.75em}
+.pirot-watch svg{width:1.98em;height:1.98em;stroke-width:2.25;color:#fff2d8}
+.pirot-title{top:47%;transform:translateY(-50%)}
+.pirot-title>div{display:flex;align-items:flex-end;font:840 26.875cqw/.91 Pirot,Impact,sans-serif;letter-spacing:-.043em;margin-left:-.036em;overflow:hidden;padding-right:.09em}
 .pirot-title b{font:inherit}
-.pirot-title em{font:730 7.24cqw/.95 Pirot,Impact,sans-serif;letter-spacing:-.045em;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 0 .11em .13em}
-.pirot-title p{font:490 2.58cqw/1.055 PirotText,Arial,sans-serif;text-wrap:balance;max-width:14em;letter-spacing:-.032em;margin:2.55cqh 0 0}
+.pirot-title em{font:730 7.5cqw/.95 Pirot,Impact,sans-serif;letter-spacing:-.045em;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 0 .11em 1cqw}
+.pirot-title p{font:490 2.12cqw/1.08 PirotText,Arial,sans-serif;text-wrap:balance;max-width:14em;letter-spacing:-.032em;margin:3cqh 0 0}
+@media(max-width:760px){
+ .pirot-title p{font-size:2.78cqw;width:39cqw}
+ .pirot-mark,.pirot-tools,.pirot-watch{font-size:1.65cqw}
+ .pirot-tools span+span,.pirot-tools svg+span:last-of-type{margin-left:1.4cqw}
+ .pirot-tools{right:1.6cqw}
+}
+@media(prefers-reduced-motion:reduce){#film5 .pirot-title *{animation:none!important}}
 @media (prefers-reduced-motion:no-preference){
  #film5.live .pirot-title b{animation:hoursIn .95s cubic-bezier(.16,.88,.25,1) .18s backwards}
  #film5.live .pirot-title b:nth-child(2){animation-delay:.26s}
@@ -1416,8 +1434,11 @@ html[data-ink="hold"] #art .atelier-mark path{animation-play-state:paused!import
  <a href="https://annademeshko.com/840hours/" target="_blank" rel="noopener" class="visit" tabindex="-1" aria-label="Open 840 Hours in a new tab">
   <div class="screen" aria-hidden="true">
    <img id="pirotDrape" alt="" width="1540" height="963" decoding="async">
-   <div class="pirot-mark"><svg class="sigil" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M27 1h10v7h7v7h7v7h-8v-4h-7v9h10v-4h7v5h10v8H53v5h-7v-4H36v9h7v-4h8v7h-7v7h-7v7H27v-7h-7v-7h-7v-7h8v4h7v-9H18v4h-7v-5H1v-8h10v-5h7v4h10v-9h-7v4h-8v-7h7V8h7Zm5 25-6 6 6 6 6-6Z"/></svg>840 Hours</div>
+   <canvas id="pirotCloth" aria-hidden="true"></canvas>
+   <div class="pirot-mark"><svg class="sigil" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M27 1h10v7h7v7h7v7h-8v-4h-7v9h10v-4h7v5h10v8H53v5h-7v-4H36v9h7v-4h8v7h-7v7h-7v7H27v-7h-7v-7h-7v-7h8v4h7v-9H18v4h-7v-5H1v-8h10v-5h7v4h10v-9h-7v4h-8v-7h7V8h7Zm5 25-6 6 6 6 6-6Z"/></svg><span>Digital exhibition</span><span class="pirot-by">By Anna Demeshko</span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg></div>
+   <div class="pirot-tools"><svg viewBox="0 0 46 28" width="46" height="28" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M0 14C8 14 9 2 17 2S29 26 36 26Q41 26 46 14"/><path d="M0 14C8 14 9 8 17 8S29 20 36 20Q41 20 46 14"/><path d="M0 14C9 14 9 21 17 21S29 7 36 7Q41 7 46 14"/></svg><span>Sound off</span><span>EN</span><svg width="11" height="8" viewBox="0 0 11 8" stroke="currentColor" stroke-width="1.55" fill="none" aria-hidden="true"><path d="m1 1.5 4.5 4.3L10 1.5"/></svg><span>Index</span><svg class="catalog" width="27" height="22" viewBox="0 0 27 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 4h6m3 0h18"/><path d="M0 11h18m3 0h6"/><path d="M0 18h6m3 0h18"/></svg></div>
    <div class="pirot-title"><div><b>8</b><b>4</b><b>0</b><em>HOURS</em></div><p>The time it takes to weave a piece of Serbia.</p></div>
+   <div class="pirot-watch"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3V28M7 19L16 28L25 19"/></svg><span>Scroll to weave</span></div>
   </div>
  </a>
 </article>
@@ -1685,6 +1706,8 @@ const artStrings={
  q4:[null,"Как передать|вес ковра?","D’où vient le poids|du tapis ?","Wie bekommt ein|Kelim Gewicht?","¿Cómo se siente|el peso del kilim?"],
  d4:[null,"Начала с последнего кадра. В Blender поставила у входа камеру с объективом 40 мм и дважды отрендерила комнату в Cycles — с килимом и без. В Three.js на долю секунды задержала ближний край. Дальний уже лежит у дивана, а по шерсти ещё идёт волна. Последней опускается бахрома.","J’ai commencé par la dernière image. Dans Blender, j’ai placé une caméra équipée d’un 40 mm à l’entrée et rendu la pièce deux fois avec Cycles, avec et sans le kilim. Dans Three.js, j’ai retardé la chute du bord le plus proche. L’autre touche déjà le parquet près du canapé. Une ondulation parcourt la laine, puis les franges se posent.","Angefangen habe ich mit dem letzten Bild. In Blender stand die Kamera mit einem 40-mm-Objektiv an der Tür. Mit Cycles habe ich den Raum zweimal gerendert, mit und ohne Kelim. In Three.js landet zuerst die Kante am Sofa. Die vordere schwebt noch einen Moment in der Luft. Zuletzt legen sich die Fransen aufs Parkett.","Empecé por el último fotograma. En Blender coloqué una cámara con un objetivo de 40 mm en la entrada y con Cycles rendericé la habitación dos veces, con el kilim y sin él. En Three.js hice que el borde junto al sofá tocara el suelo mientras el otro seguía en el aire. Los flecos caen al final."],
  hoursLine:["The time it takes to weave a piece of Serbia.","Столько времени нужно, чтобы соткать частицу Сербии.","Le temps qu’il faut pour tisser un morceau de Serbie.","So lange dauert es, ein Stück Serbien zu weben.","Lo que se tarda en tejer un pedacito de Serbia."],
+ hoursBy:["By Anna Demeshko","Анна Демешко","Par Anna Demeshko","Von Anna Demeshko","Por Anna Demeshko"],
+ hoursScroll:["Scroll to weave","Прокрути, чтобы ткать","Défilez pour tisser","Zum Weben scrollen","Desplázate para tejer"],
  showDusk:["Evening","Вечер","Le soir","Abends","Atardecer"],
  showDay:["Daylight","День","Le jour","Tagsüber","De día"],
  moveKilim:["Drag to scrub","Проведи по кадру","Faire glisser","Ziehen","Arrastra"],
@@ -2613,12 +2636,41 @@ for(const el of visits){
  });
  el.addEventListener('pointerleave',()=>{pos=null;overSite=false;runProject()})
 }
+// The frontispiece and Studio Notes share one Three.js request and one dye map.
+let pirotRuntime,pirotDye,pirotResources,drawPirot;
+const pirotScript=src=>new Promise((resolve,reject)=>{
+ const tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=reject;document.head.append(tag)
+});
+function pirotPhoto(src){
+ const photo=new Image();photo.decoding='async';photo.src=src;
+ return photo.decode().then(()=>photo)
+}
+function pirotBase(){
+ pirotRuntime??=window.THREE||pirotScript('../840hours/lib/three.min.js').catch(e=>{pirotRuntime=null;throw e});
+ pirotDye??=pirotPhoto('./pirot-cloth.webp').catch(e=>{pirotDye=null;throw e});
+ return Promise.all([pirotRuntime,pirotDye]).then(([,image])=>image)
+}
+function showPirot(){
+ const still=$('pirotDrape');
+ if(!still.hasAttribute('src'))still.src='./pirot-drape.webp';
+ if(calm()||drawPirot||pirotResources)return;
+ pirotResources=Promise.all([pirotBase(),pirotPhoto('./pirot-grain.webp').catch(()=>null),pirotScript('./pirot-cover.js')]);
+ pirotResources.then(([image,height])=>{
+  let render;
+  drawPirot=(ms,x,y)=>{
+   render??=window.createPirotCover($('pirotCloth'),image,height);
+   render(ms,x,y)
+  };
+  if(chosen===4)runProject()
+ }).catch(()=>{pirotResources=null})
+}
+reduce.addEventListener('change',()=>{if(chosen===4&&!calm())showPirot()});
 function project(i,previous){
  pos=null;overSite=false;epoch=performance.now();
  if(previous===2)light.stop();
  if(i===2){light.start();light.draw(0,reduce.matches)}
  if(i===3)gallery(0,reduce.matches);
- if(i===4&&!$('pirotDrape').hasAttribute('src'))$('pirotDrape').src='./pirot-drape.webp';
+ if(i===4)showPirot();
  if(i===1){prepareChapel();if(chapel)chapel(0,reduce.matches)}
  if(i===0&&loom)loom.begin();
 
@@ -2639,8 +2691,11 @@ function projectFrame(ms){
   gallery(t,fixed);changePortrait(t)
  }else if(chosen===2){
   light.draw(t,fixed)
+ }else if(chosen===4&&!fixed&&drawPirot){
+  try{drawPirot(ms,sx,sy)}
+  catch{drawPirot=null;$('pirotCloth').classList.remove('woven')}
  }
- if(!fixed&&chosen>=0&&chosen!==4&&(chosen!==0||t<3||aim||Math.abs(sx-.5)+Math.abs(sy-.5)>.002))runProject()
+ if(!fixed&&chosen>=0&&(chosen!==4||drawPirot)&&(chosen!==0||t<3||aim||Math.abs(sx-.5)+Math.abs(sy-.5)>.002))runProject()
 }
 
 
@@ -3824,12 +3879,9 @@ function cueKilim(){
 function prepareKilim(){
  if(preparing)return;
  preparing=true;
- const script=src=>new Promise((resolve,reject)=>{
-  const tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=reject;document.head.append(tag)
- });
- const photo=new Image();photo.src='./pirot-cloth.webp';
+
  for(const plate of plates)plate.src='./pirot-'+plate.dataset.plate+'.webp';
- Promise.all([window.THREE||script('../840hours/lib/three.min.js'),script('./kilim-landing.js'),photo.decode(),...plates.slice(0,2).map(p=>p.decode())]).then(()=>{
+ Promise.all([pirotBase(),pirotScript('./kilim-landing.js'),...plates.slice(0,2).map(p=>p.decode())]).then(([photo])=>{
   renderKilim=window.createKilimStudy(surface,photo);
   captionKilim();cueKilim()
  }).catch(()=>{renderKilim=null;kilimStage.classList.add('compare');captionKilim();displayKilim()})
@@ -4309,6 +4361,9 @@ function drawScript(el,word){
   first('.ch-stage span','II　'+artParts('stages')[0]);
   many('.fc-question>*').forEach((el,i)=>put(el.firstChild,artParts('question')[i]));
   first('.pirot-title p',trArt('hoursLine'));
+  first('.pirot-mark span',trArt('exhibition'));first('.pirot-by',trArt('hoursBy'));
+  first('.pirot-tools span',trArt('sound'));first('.pirot-tools span:nth-of-type(2)',code.toUpperCase());
+  first('.pirot-tools span:last-of-type',trArt('directory'));first('.pirot-watch span',trArt('hoursScroll'));
   const hoursPath='https://annademeshko.com/840hours/'+(code==='ru'?'?lang=ru':'');
   visits[4].href=hoursPath;one('#kilim-note .open15').href=hoursPath+'#kilim';
   first('.fc-skip',trArt('skip')+' ');first('.fc-about',trArt('about'));first('.fc-detail',trArt('work'));
