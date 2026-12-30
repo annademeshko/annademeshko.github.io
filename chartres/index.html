@@ -2777,7 +2777,7 @@ html body .langChoices button:focus-visible{outline:1.5px solid var(--blue-light
 @media(prefers-reduced-transparency:reduce){html body :is(.whisper21,.langChoices){background:#232630}}
 #folio #viewer :is(#moveMode,#percent),#folio:not(.explore) #orbitZoom{display:none!important}
 html body #folio:not(.explore) footer #restart{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:8px;white-space:nowrap;width:auto;padding:0 10px;height:40px;font:470 14px/1 var(--sans);letter-spacing:-.018em;border-radius:23px}
-html body #folio footer #restart:hover{background:#ffffff69}
+html body #folio footer #restart:hover{background:var(--hover-wash)}
 html body #folio footer #restart svg{flex-shrink:0;width:17px;height:17px}
 html body #folio.explore #viewer{gap:1px;height:auto;width:max-content;max-width:calc(100% - 24px);top:auto;bottom:max(4vh,env(safe-area-inset-bottom),24px);justify-content:center;align-items:center;color:var(--air-ink)}
 html body #folio.explore #viewer:before{inset:-6px;border-radius:31px}
@@ -2790,7 +2790,7 @@ html body #folio.explore #viewer button#openDetail span{margin-left:-3px}
 html body #folio.explore #viewer #guide360{color:var(--neutral-muted);font:410 13px/1.4 var(--sans);letter-spacing:-.012em;bottom:calc(100% + 24px);white-space:nowrap}
 #orbitZoom{position:absolute;z-index:5;right:max(18px,2.4vw,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;background:var(--opal);box-shadow:var(--opal-edge);padding:4px;border-radius:32px;backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost);color:var(--air-ink)}
 #orbitZoom button{display:grid;place-items:center;min-height:41px;width:41px;color:inherit;border:0;border-radius:50%;padding:0;cursor:pointer}
-#orbitZoom button:not(:disabled):hover{background:#fff8}
+#orbitZoom button:not(:disabled):hover{background:var(--hover-wash)}
 #orbitZoom button:disabled{opacity:.34}
 #orbitZoom svg,#reprise svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}
 @media(max-width:750px){
@@ -2924,7 +2924,7 @@ html body #sanctuary.chronicle #annals #leaf #lookCloser button[aria-pressed=tru
 html body #sanctuary.chronicle #annals.detail22 #leaf #lookCloser{background:#1e354a19;border-radius:15px;gap:3px;padding:3px;margin:0}
 html body #sanctuary.chronicle #annals.detail22 #leaf #lookCloser button{padding:7px 9px;min-height:38px;flex:1 1 auto;box-shadow:none}
 html body #sanctuary.chronicle #annals.detail22 #leaf #lookCloser button:not([aria-pressed=true]){background:none;color:var(--neutral-ink)}
-html body #sanctuary.chronicle #annals.detail22 #leaf #lookCloser button:not([aria-pressed=true]):hover{background:#ffffff6c}
+html body #sanctuary.chronicle #annals.detail22 #leaf #lookCloser button:not([aria-pressed=true]):hover{background:var(--hover-wash)}
 html body #sanctuary.chronicle #annals.detail22 #leaf #lookCloser button svg{display:none}
 html body #sanctuary.chronicle #annals #leaf #wide22{align-self:flex-start;min-height:34px;text-align:left;gap:7px;color:var(--neutral-muted);font-weight:450}
 html body #sanctuary.chronicle #annals #leaf #wide22:hover{color:var(--blue-ink)}
@@ -3830,6 +3830,44 @@ html.vitrail body:has(#folio.explore[aria-hidden="false"]) #mast :is(#routes,#to
  html.vitrail{--night-glass:#14171d;--veil:#101317}
  html.vitrail body #sanctuary.chronicle #annals #leaf{background:#15181d}
 }
+
+/* Make controls independent of the drawing and camera state. */
+html.vitrail body #sanctuary.chronicle{background:#040507}
+html.vitrail.close23 body #mast #contents,
+html.vitrail body #sanctuary.chronicle.magnified #annals :is(#leaf,#scale){
+ --coat:var(--veil);--rim:var(--night-rim)
+}
+html.vitrail body #sanctuary.chronicle.magnified #annals #leaf,
+html.vitrail body #sanctuary.drawing :is(.aisleBottom,.flightControls),
+html.vitrail body #sanctuary.chronicle.magnified .flightControls,
+html.vitrail body:has(#sanctuary:is(.drawing,.magnified)) #mast :is(#tools,#routes){
+ background:var(--veil);box-shadow:var(--night-rim);color:var(--snow);text-shadow:none
+}
+html.vitrail body #mast:not(.dark):has(#inkMode[aria-pressed=true]) button svg{filter:none}
+html.vitrail body #sanctuary #annals #scale #transport #playEra:before{border-color:#c5d7ed70}
+html.vitrail body #sanctuary #rule #year::-webkit-slider-thumb{box-shadow:0 0 0 2px #14191f}
+html.vitrail body #sanctuary #rule #year::-moz-range-thumb{box-shadow:0 0 0 2px #14191f;background:var(--blue-ink)}
+html.vitrail body #sanctuary #annals.detail22 #leaf #lookCloser button[aria-pressed=true]{box-shadow:var(--night-rim)}
+html.vitrail body #sanctuary.onPaper.descending #passageBar,
+html.vitrail body #sanctuary.onPaper #passageBar button{color:var(--milk);text-shadow:none}
+html.vitrail body #sanctuary.onPaper #cast small{color:var(--blue-light)}
+html.vitrail body #drawingTurn,html.vitrail body #sanctuary #drawingTurn.passView{background:radial-gradient(ellipse at 50% 45%,#151b24,#06080b 85%);color:var(--snow)}
+html.vitrail body #drawingTurn .sheetCaption{color:var(--blue-light)}
+html.vitrail body #sanctuary #drawingTurn.passView .sectionDrawing [stroke="#21394f"]{stroke:var(--snow)}
+html.vitrail body #sanctuary #drawingTurn.passView .sectionDrawing :is([stroke="#1b568b"],.axis path){stroke:var(--blue-light)}
+html.vitrail body #sanctuary #drawingTurn.passView .sectionDrawing [fill]:not([fill=none]){fill:#49515f}
+html.vitrail body #sanctuary #drawingTurn.passView .sectionDrawing [fill="#f3f6fa"]{fill:#282d37}
+html.vitrail body #sanctuary #drawingTurn.passView .sectionDrawing [fill="#21394f"]{fill:var(--snow)}
+html.vitrail body #sanctuary #drawingTurn.passView .sectionDrawing text{fill:var(--blue-light)}
+html.vitrail body #sanctuary #drawingTurn.passView .sectionDrawing text.num{fill:var(--snow)}
+html.vitrail body #sanctuary.reading .glassLeaf{--coat:var(--veil);--rim:var(--night-rim)}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ html.vitrail body #folio.explore #orbitZoom,html.vitrail body #folio.explore #viewer:before,
+ html.vitrail body:has(#folio.explore[aria-hidden="false"]) #mast :is(#routes,#tools){background:var(--night-glass)}
+}
+html.vitrail body #sanctuary .photoByline a:after{content:" ↗";font-size:.92em}
+@media(pointer:coarse){html.vitrail body #sanctuary .photoByline a{padding-block:12px}}
+
 
 @keyframes windowTravel{
  from{transform:translate3d(-1.43%,-.665%,0) rotate(-.21deg) scale(1.039)}
@@ -11573,7 +11611,7 @@ function previewSection(p,v){
     const g=c.getContext('2d',{alpha:false});g.imageSmoothingQuality='high';
     const img=cathedralGlass()[rose?1:0],q=img.naturalWidth/(rose?3584:3840);
     if(rose)g.drawImage(img,m%7*512*q,(m/7|0)*512*q,512*q,512*q,0,0,s,t);
-    else g.drawImage(img,m%16*240*q,(m/16|0)*400*q,240*q,240*q,0,0,s,t);
+    else g.drawImage(img,m%16*240*q,(m/16|0)*400*q,240*q,400*q,0,0,s,t);
     b.prepend(c);b.classList.add(rose?'roundPane':'pointedPane');
    });
    const missing=document.createElement('p');missing.className='noBay';missing.hidden=true;missing.textContent='Такого окна в каталоге нет';rows.append(missing);
