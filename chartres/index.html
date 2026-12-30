@@ -60,6 +60,25 @@ const cathedralLight=(()=>{
  request(innerWidth/innerHeight);
  return request
 })();
+// Let direct links start their shared assets while the document is still streaming.
+const directScene=new URLSearchParams(location.search).get('view'),openInside=location.hash==='#inside'||['centuries','interior','passage','masons'].includes(directScene),liveModel=location.hash==='#orbit'||directScene==='360'||openInside;
+const architecture="assets/architecture-6ed64d3677ea.d1.bin";const workshop17="assets/workshop17-dc415e3599e7.d1.bin";
+const previews={lancets:'assets/mip-lancets-78aa8ab62b94.webp',roses:'assets/mip-roses-7aeb58ac2f38.webp'};
+const storyPath='assets/stories37.json';
+if(liveModel){
+ const preload=(href,as)=>{
+  const link=document.createElement('link');
+  link.rel='preload';link.as=as;link.href=href;
+  if(as==='fetch')link.crossOrigin='anonymous';
+  link.fetchPriority='low';
+  document.head.append(link)
+ };
+ preload(architecture,'fetch');
+ if(openInside){
+  preload(workshop17,'fetch');preload(storyPath,'fetch');
+  for(const path of Object.values(previews))preload(path,'image')
+ }
+}
 </script>
 <script type="text/javascript">
 (()=>{
@@ -4005,7 +4024,7 @@ html[data-scene="centuries"] #folio[aria-hidden=true] .window-light,html[data-sc
  <div class="detailHead"><button id="mode" aria-label="Показать чертёж">Чертёж</button><button id="less" aria-label="Уменьшить">−</button><button id="ratio" aria-label="Вернуть исходный масштаб">100%</button><button id="more" aria-label="Увеличить">+</button><button class="close" aria-label="Закрыть">×</button></div>
  <canvas id="zoomPaper" aria-label="Детальный вид. Передвигай чертёж мышью или пальцем"></canvas>
 </dialog><noscript>The drawing requires JavaScript.</noscript>
-<script>const GLASS={"atlas":{"20":[140,143,"../optics16/p20.jpg"],"21":[140,144,"../optics16/p21.jpg"],"22":[136,135,"../optics16/p22.jpg"],"23":[136,136,"../optics16/p23.jpg"],"24":[133,129,"../optics16/p24.jpg"],"25":[133,130,"../optics16/p25.jpg"],"26":[30,35,"../optics16/p26.jpg"],"27":[30,36,"../optics16/p27.jpg"],"28":[42,48,"../optics16/p28.jpg"],"29":[121,93,"../optics16/p29.jpg"],"30":[121,94,"../optics16/p30.jpg"],"31":[121,95,"../optics16/p31.jpg"],"32":[121,96,"../optics16/p32.jpg"],"33":[121,97,"../optics16/p33.jpg"],"34":[122,106,"../optics16/p34.jpg"],"35":[122,107,"../optics16/p35.jpg"],"36":[122,108,"../optics16/p36.jpg"],"37":[122,109,"../optics16/p37.jpg"],"38":[122,110,"../optics16/p38.jpg"],"39":[51,57,"../optics16/p39.jpg"],"40":[50,56,"../optics16/p40.jpg"],"41":[49,55,"../optics16/p41.jpg"],"43":[36,42,"../optics16/p43.jpg"],"50":[143,42,"../optics16/p50.jpg"],"51":[121,20,"../optics16/p51.jpg"],"52":[122,21,"../optics16/p52.jpg"],"53":[140,39,"../optics16/p53.jpg"],"54":[136,35,"../optics16/p54.jpg"],"55":[133,32,"../optics16/p55.jpg"],"60":[0,0,"m60.jpg"],"61":[1,1,"m61.jpg"],"62":[2,2,"m62.jpg"],"63":[3,3,"m63.jpg"],"64":[4,4,"m64.jpg"],"65":[5,5,"m65.jpg"],"66":[6,6,"m66.jpg"],"67":[7,7,"m67.jpg"],"68":[8,8,"m68.jpg"],"69":[9,9,"m69.jpg"],"70":[10,10,"m70.jpg"],"71":[11,11,"m71.jpg"],"72":[12,12,"m72.jpg"],"73":[13,13,"m73.jpg"],"74":[14,14,"m74.jpg"],"75":[15,15,"m75.jpg"],"76":[16,16,"m76.jpg"],"77":[17,17,"m77.jpg"],"78":[18,18,"m78.jpg"],"79":[19,19,"m79.jpg"],"80":[20,20,"m80.jpg"],"81":[21,21,"m81.jpg"],"82":[22,22,"m82.jpg"],"83":[23,23,"m83.jpg"],"84":[24,24,"m84.jpg"],"85":[25,25,"m85.jpg"],"86":[25,26,"m86.jpg"],"87":[26,27,"m87.jpg"],"88":[26,28,"m88.jpg"],"89":[27,29,"m89.jpg"],"90":[27,30,"m90.jpg"],"91":[28,31,"m91.jpg"],"92":[28,32,"m92.jpg"],"93":[29,33,"m93.jpg"],"94":[29,34,"m94.jpg"],"95":[31,37,"m95.jpg"],"96":[32,38,"m96.jpg"],"97":[33,39,"m97.jpg"],"98":[34,40,"m98.jpg"],"99":[35,41,"m99.jpg"],"100":[37,43,"m100.jpg"],"101":[38,44,"m101.jpg"],"102":[39,45,"m102.jpg"],"103":[40,46,"m103.jpg"],"104":[41,47,"m104.jpg"],"105":[43,49,"m105.jpg"],"106":[44,50,"m106.jpg"],"107":[45,51,"m107.jpg"],"108":[46,52,"m108.jpg"],"109":[47,53,"m109.jpg"],"110":[48,54,"m110.jpg"],"111":[100,58,"m111.jpg"],"112":[101,59,"m112.jpg"],"113":[102,60,"m113.jpg"],"114":[103,61,"m114.jpg"],"115":[104,62,"m115.jpg"],"116":[105,63,"m116.jpg"],"117":[106,64,"m117.jpg"],"118":[107,65,"m118.jpg"],"119":[107,66,"m119.jpg"],"120":[108,67,"m120.jpg"],"121":[108,68,"m121.jpg"],"122":[109,69,"m122.jpg"],"123":[109,70,"m123.jpg"],"124":[110,71,"m124.jpg"],"125":[110,72,"m125.jpg"],"126":[111,73,"m126.jpg"],"127":[111,74,"m127.jpg"],"128":[112,75,"m128.jpg"],"129":[112,76,"m129.jpg"],"130":[113,77,"m130.jpg"],"131":[113,78,"m131.jpg"],"132":[114,79,"m132.jpg"],"133":[114,80,"m133.jpg"],"134":[115,81,"m134.jpg"],"135":[115,82,"m135.jpg"],"136":[116,83,"m136.jpg"],"137":[116,84,"m137.jpg"],"138":[117,85,"m138.jpg"],"139":[117,86,"m139.jpg"],"140":[118,87,"m140.jpg"],"141":[118,88,"m141.jpg"],"142":[119,89,"m142.jpg"],"143":[119,90,"m143.jpg"],"144":[120,91,"m144.jpg"],"145":[120,92,"m145.jpg"],"146":[121,98,"m146.jpg"],"147":[121,99,"m147.jpg"],"148":[121,100,"m148.jpg"],"149":[121,101,"m149.jpg"],"150":[121,102,"m150.jpg"],"151":[121,103,"m151.jpg"],"152":[121,104,"m152.jpg"],"153":[121,105,"m153.jpg"],"154":[123,111,"m154.jpg"],"155":[123,112,"m155.jpg"],"156":[124,113,"m156.jpg"],"157":[124,114,"m157.jpg"],"158":[125,115,"m158.jpg"],"159":[125,116,"m159.jpg"],"160":[126,117,"m160.jpg"],"161":[126,118,"m161.jpg"],"162":[127,119,"m162.jpg"],"163":[127,120,"m163.jpg"],"164":[128,121,"m164.jpg"],"165":[128,122,"m165.jpg"],"166":[129,123,"m166.jpg"],"167":[129,124,"m167.jpg"],"168":[130,125,"m168.jpg"],"169":[130,126,"m169.jpg"],"170":[131,127,"m170.jpg"],"171":[131,128,"m171.jpg"],"172":[134,131,"m172.jpg"],"173":[134,132,"m173.jpg"],"174":[135,133,"m174.jpg"],"175":[135,134,"m175.jpg"],"176":[137,137,"m176.jpg"],"177":[137,138,"m177.jpg"],"178":[138,139,"m178.jpg"],"179":[138,140,"m179.jpg"],"180":[139,141,"m180.jpg"],"181":[139,142,"m181.jpg"],"182":[141,145,"m182.jpg"],"183":[141,146,"m183.jpg"],"184":[142,147,"m184.jpg"],"185":[142,148,"m185.jpg"],"200":[25,0,"m200.jpg"],"201":[26,1,"m201.jpg"],"202":[27,2,"m202.jpg"],"203":[28,3,"m203.jpg"],"204":[29,4,"m204.jpg"],"205":[30,5,"m205.jpg"],"206":[107,6,"m206.jpg"],"207":[108,7,"m207.jpg"],"208":[109,8,"m208.jpg"],"209":[110,9,"m209.jpg"],"210":[111,10,"m210.jpg"],"211":[112,11,"m211.jpg"],"212":[113,12,"m212.jpg"],"213":[114,13,"m213.jpg"],"214":[115,14,"m214.jpg"],"215":[116,15,"m215.jpg"],"216":[117,16,"m216.jpg"],"217":[118,17,"m217.jpg"],"218":[119,18,"m218.jpg"],"219":[120,19,"m219.jpg"],"220":[123,22,"m220.jpg"],"221":[124,23,"m221.jpg"],"222":[125,24,"m222.jpg"],"223":[126,25,"m223.jpg"],"224":[127,26,"m224.jpg"],"225":[128,27,"m225.jpg"],"226":[129,28,"m226.jpg"],"227":[130,29,"m227.jpg"],"228":[131,30,"m228.jpg"],"229":[132,31,"m229.jpg"],"230":[134,33,"m230.jpg"],"231":[135,34,"m231.jpg"],"232":[137,36,"m232.jpg"],"233":[138,37,"m233.jpg"],"234":[139,38,"m234.jpg"],"235":[141,40,"m235.jpg"],"236":[142,41,"m236.jpg"]},"ref":{"0":["a0"],"1":["a1"],"2":["f2"],"3":["a3"],"4":["f46","f45","f44","f43","f42","f41"],"5":["a5"],"6":["a6"],"7":["a7"],"8":["a8"],"9":["v9"],"10":["a10"],"11":["v11"],"12":["a12"],"13":["v11"],"14":["a14"],"15":["v15"],"16":["a16"],"17":["v17"],"18":["a18"],"19":["a204"],"20":["a20"],"21":["a19"],"22":["a22"],"23":["a21"],"24":["a22"],"25":["a25"],"26":["a26"],"27":["a27"],"28":["a28"],"29":["a29","f290","f291","f292"],"31":["a31"],"32":["a32"],"33":["a33"],"34":["a34"],"35":["a35"],"37":["a37"],"38":["a38"],"39":["a39"],"40":["a40"],"41":["v41"],"43":["a43"],"44":["a44"],"45":["a45"],"46":["a46"],"47":["a47"],"48":["a48"],"100":["v100"],"101":["v101"],"102":["v102"],"103":["v103"],"104":["v104"],"105":["v105"],"106":["v106"],"107":["a107","v107o"],"108":["a108","f108"],"109":["v109g","v109d","v109o"],"110":["v110g","v110d","f110"],"111":["a107","v111o"],"112":["a108","v112o"],"113":["v113g","v113d","v113o"],"114":["v114g","v114d","v114o"],"115":["a115"],"116":["a116"],"117":["a117"],"118":["a118"],"119":["a119"],"120":["a120"],"123":["a123"],"124":["a124"],"125":["a125"],"126":["a126"],"127":["a127"],"128":["a128"],"129":["a129"],"130":["f130","a130","f1300"],"131":["a131"],"132":["g132"],"134":["a134","f134","f1340"],"135":["a135"],"137":["a137"],"138":["a138"],"139":["a139"],"141":["a141"],"142":["a142"]},"table":{"0":[60],"1":[61],"2":[62],"3":[63],"4":[64],"5":[65],"6":[66],"7":[67],"8":[68],"9":[69],"10":[70],"11":[71],"12":[72],"13":[73],"14":[74],"15":[75],"16":[76],"17":[77],"18":[78],"19":[79],"20":[80],"21":[81],"22":[82],"23":[83],"24":[84],"25":[85,86,200],"26":[87,88,201],"27":[89,90,202],"28":[91,92,203],"29":[93,94,204],"30":[26,27,205],"31":[95],"32":[96],"33":[97],"34":[98],"35":[99],"36":[43],"37":[100],"38":[101],"39":[102],"40":[103],"41":[104],"42":[28],"43":[105],"44":[106],"45":[107],"46":[108],"47":[109],"48":[110],"49":[41],"50":[40],"51":[39],"100":[111],"101":[112],"102":[113],"103":[114],"104":[115],"105":[116],"106":[117],"107":[118,119,206],"108":[120,121,207],"109":[122,123,208],"110":[124,125,209],"111":[126,127,210],"112":[128,129,211],"113":[130,131,212],"114":[132,133,213],"115":[134,135,214],"116":[136,137,215],"117":[138,139,216],"118":[140,141,217],"119":[142,143,218],"120":[144,145,219],"121":[51,29,30,31,32,33,146,147,148,149,150,151,152,153],"122":[52,34,35,36,37,38],"123":[154,155,220],"124":[156,157,221],"125":[158,159,222],"126":[160,161,223],"127":[162,163,224],"128":[164,165,225],"129":[166,167,226],"130":[168,169,227],"131":[170,171,228],"132":[229],"133":[24,25,55],"134":[172,173,230],"135":[174,175,231],"136":[22,23,54],"137":[176,177,232],"138":[178,179,233],"139":[180,181,234],"140":[20,21,53],"141":[182,183,235],"142":[184,185,236],"143":[50]}};const soundBank={"organ":"assets/organ-239dc824fa2d.wav","steps":"assets/steps-0eb1cf4090a5.wav"}; const closeups={"20":"assets/glass-20-a4496d27ed11.jpg","21":"assets/glass-21-907d5a5e2209.jpg","22":"assets/glass-22-6580ea6b12b7.jpg","23":"assets/glass-23-eef6546cb5af.jpg","24":"assets/glass-24-018738a983dc.jpg","25":"assets/glass-25-2acb84dc18c3.jpg","26":"assets/glass-26-f91021e72ab1.jpg","27":"assets/glass-27-3ebceb9e932d.jpg","28":"assets/glass-28-096c2a83b8ef.jpg","29":"assets/glass-29-064b86903745.jpg","30":"assets/glass-30-ba280f9acb1e.jpg","31":"assets/glass-31-db1a01f8ce21.jpg","32":"assets/glass-32-7cf6c539d8a4.jpg","33":"assets/glass-33-af40fd9f874d.jpg","34":"assets/glass-34-74b3beedc45d.jpg","35":"assets/glass-35-a39db0dbd8b0.jpg","36":"assets/glass-36-3f88a63e9606.jpg","37":"assets/glass-37-3df242814383.jpg","38":"assets/glass-38-9da92d6e1ea9.jpg","39":"assets/glass-39-644c7caa2d09.jpg","40":"assets/glass-40-346ae25f6ac4.jpg","41":"assets/glass-41-955ce94919f5.jpg","43":"assets/glass-43-80d9ba68638e.jpg","50":"assets/glass-50-98e611d393c6.jpg","51":"assets/glass-51-4bf6db217891.jpg","52":"assets/glass-52-bcc6f4b9324d.jpg","53":"assets/glass-53-c0941e3f1a0f.jpg","54":"assets/glass-54-436f5a5e1a18.jpg","55":"assets/glass-55-74dcbf8a6463.jpg","60":"assets/glass-60-297783410ba2.jpg","61":"assets/glass-61-a112b9234cd6.jpg","62":"assets/glass-62-e97bb73d2a3d.jpg","63":"assets/glass-63-5ca1a513446d.jpg","64":"assets/glass-64-0e91011dabe7.jpg","65":"assets/glass-65-df0655123eee.jpg","66":"assets/glass-66-6924744fc9c5.jpg","67":"assets/glass-67-61c122edad84.jpg","68":"assets/glass-68-c9eebfef560e.jpg","69":"assets/glass-69-484914dfc4e1.jpg","70":"assets/glass-70-ca5a21ae9a53.jpg","71":"assets/glass-71-a2561daaec41.jpg","72":"assets/glass-72-99074b4a7f64.jpg","73":"assets/glass-73-eb39b6ddeb1d.jpg","74":"assets/glass-74-fcdb7980173d.jpg","75":"assets/glass-75-3452352885a6.jpg","76":"assets/glass-76-8971beb8d02e.jpg","77":"assets/glass-77-a6231f5d4f92.jpg","78":"assets/glass-78-bb17295ebd1c.jpg","79":"assets/glass-79-14fa7acbda86.jpg","80":"assets/glass-80-0842f0930426.jpg","81":"assets/glass-81-2c2fdb5ab73e.jpg","82":"assets/glass-82-3866573138b9.jpg","83":"assets/glass-83-a7c4b6e1de7c.jpg","84":"assets/glass-84-9e3843864917.jpg","85":"assets/glass-85-91f6cfd8d516.jpg","86":"assets/glass-86-498375b06478.jpg","87":"assets/glass-87-31699307c3ac.jpg","88":"assets/glass-88-026d630a0e66.jpg","89":"assets/glass-89-6153798fe6c0.jpg","90":"assets/glass-90-a6f4661b38ad.jpg","91":"assets/glass-91-81525fa4dec8.jpg","92":"assets/glass-92-b7dd31852e8b.jpg","93":"assets/glass-93-f5cc3d0224df.jpg","94":"assets/glass-94-3e51ea4e45fe.jpg","95":"assets/glass-95-5ba360f56d90.jpg","96":"assets/glass-96-3e2c7c367fa6.jpg","97":"assets/glass-97-94a530ae3068.jpg","98":"assets/glass-98-9c4d3bbdfe89.jpg","99":"assets/glass-99-03317191c400.jpg","100":"assets/glass-100-5bd347f05fda.jpg","101":"assets/glass-101-f2f25b4d763b.jpg","102":"assets/glass-102-132f73fc041e.jpg","103":"assets/glass-103-36de21338379.jpg","104":"assets/glass-104-eebfb5c8670e.jpg","105":"assets/glass-105-35c21f8d9139.jpg","106":"assets/glass-106-054162560046.jpg","107":"assets/glass-107-839cb371f128.jpg","108":"assets/glass-108-e61d43cf32a0.jpg","109":"assets/glass-109-d2dda5653db9.jpg","110":"assets/glass-110-2c4d4cd81abd.jpg","111":"assets/glass-111-d38eedf4cfa2.jpg","112":"assets/glass-112-debe4dc247fa.jpg","113":"assets/glass-113-2f2383fa316a.jpg","114":"assets/glass-114-4e4c3092f38e.jpg","115":"assets/glass-115-94968f76e0da.jpg","116":"assets/glass-116-eeca7b4cb8fa.jpg","117":"assets/glass-117-375de4433e0d.jpg","118":"assets/glass-118-39315252a010.jpg","119":"assets/glass-119-b4eb9e45d5fd.jpg","120":"assets/glass-120-0e3a763a4a7f.jpg","121":"assets/glass-121-1af399cba7f3.jpg","122":"assets/glass-122-24c7df36b5fc.jpg","123":"assets/glass-123-cdda33b1de19.jpg","124":"assets/glass-124-5ce35fff381c.jpg","125":"assets/glass-125-1170567a6867.jpg","126":"assets/glass-126-10ca78812752.jpg","127":"assets/glass-127-6015a9bb3aa8.jpg","128":"assets/glass-128-1651ea4e91a1.jpg","129":"assets/glass-129-1d2bb5cfe07a.jpg","130":"assets/glass-130-e4c6f36b1641.jpg","131":"assets/glass-131-03cfa04ec6d3.jpg","132":"assets/glass-132-c7d604a1730b.jpg","133":"assets/glass-133-f710b5dfb88c.jpg","134":"assets/glass-134-217e0c94b424.jpg","135":"assets/glass-135-1077130b8205.jpg","136":"assets/glass-136-e384135cf1bd.jpg","137":"assets/glass-137-df622d90d30e.jpg","138":"assets/glass-138-f4c9903e722e.jpg","139":"assets/glass-139-aa94acef9a44.jpg","140":"assets/glass-140-a5675e66fa50.jpg","141":"assets/glass-141-0efe2924934f.jpg","142":"assets/glass-142-f1238c6d9a58.jpg","143":"assets/glass-143-c63e0ee68a76.jpg","144":"assets/glass-144-eb9e43d6ea83.jpg","145":"assets/glass-145-7e4125d3dfc7.jpg","146":"assets/glass-146-062590f9e028.jpg","147":"assets/glass-147-0ac24551e40a.jpg","148":"assets/glass-148-c0dca89c4a9f.jpg","149":"assets/glass-149-242f53bcb2ed.jpg","150":"assets/glass-150-cc83bc7ef2ff.jpg","151":"assets/glass-151-c740703b27f9.jpg","152":"assets/glass-152-abb868696b63.jpg","153":"assets/glass-153-039b305e8c6d.jpg","154":"assets/glass-154-c4bcb53cf7d8.jpg","155":"assets/glass-155-8090db3af25c.jpg","156":"assets/glass-156-574d17366286.jpg","157":"assets/glass-157-ff010ec56aad.jpg","158":"assets/glass-158-469e25ce7460.jpg","159":"assets/glass-159-419a366ad1dc.jpg","160":"assets/glass-160-35547285b25a.jpg","161":"assets/glass-161-3147ae342341.jpg","162":"assets/glass-162-4c2a785989b9.jpg","163":"assets/glass-163-d9de1f7ea33b.jpg","164":"assets/glass-164-caa342c841f1.jpg","165":"assets/glass-165-12873486b9b5.jpg","166":"assets/glass-166-64d0db39ffc0.jpg","167":"assets/glass-167-e2ddf48bc82b.jpg","168":"assets/glass-168-931f2f18ee9c.jpg","169":"assets/glass-169-c6ea6757d622.jpg","170":"assets/glass-170-a3b4ef4bd684.jpg","171":"assets/glass-171-c2e78e7b8973.jpg","172":"assets/glass-172-9b1930dc68e5.jpg","173":"assets/glass-173-4cf0cc4f5e0c.jpg","174":"assets/glass-174-079cebb29297.jpg","175":"assets/glass-175-b64048e85649.jpg","176":"assets/glass-176-0653dd061832.jpg","177":"assets/glass-177-1396b1475171.jpg","178":"assets/glass-178-c2b99c56f70c.jpg","179":"assets/glass-179-15fe343d7ada.jpg","180":"assets/glass-180-ced945d580f2.jpg","181":"assets/glass-181-ac9bff0f2e98.jpg","182":"assets/glass-182-c2e0548d9f7a.jpg","183":"assets/glass-183-5d2374383115.jpg","184":"assets/glass-184-b1215b73900b.jpg","185":"assets/glass-185-a1c13807d7e5.jpg","200":"assets/glass-200-44e6e10a3049.jpg","201":"assets/glass-201-b6f5fe9670f6.jpg","202":"assets/glass-202-d6e0822132fd.jpg","203":"assets/glass-203-f31c7368a16f.jpg","204":"assets/glass-204-b2c3dcf26f28.jpg","205":"assets/glass-205-69415029b516.jpg","206":"assets/glass-206-3ed2eea06a15.jpg","207":"assets/glass-207-31c62caeb101.jpg","208":"assets/glass-208-81c2ca1d4b57.jpg","209":"assets/glass-209-1124653cfa46.jpg","210":"assets/glass-210-4d1c78f6c49d.jpg","211":"assets/glass-211-b896c12db56e.jpg","212":"assets/glass-212-95c6ff73f6be.jpg","213":"assets/glass-213-bdb7223e885d.jpg","214":"assets/glass-214-1a4c9337d3be.jpg","215":"assets/glass-215-99d831baf01b.jpg","216":"assets/glass-216-d9cda7ccb0f1.jpg","217":"assets/glass-217-cd5c0fb4f946.jpg","218":"assets/glass-218-ebdb007f1d34.jpg","219":"assets/glass-219-c702f9924303.jpg","220":"assets/glass-220-2724d991ffef.jpg","221":"assets/glass-221-a293ff18f8ef.jpg","222":"assets/glass-222-64cabd9a8539.jpg","223":"assets/glass-223-a85cb83b097d.jpg","224":"assets/glass-224-2d1474188751.jpg","225":"assets/glass-225-096665cc175a.jpg","226":"assets/glass-226-043b2bce6e8f.jpg","227":"assets/glass-227-72229e4e1517.jpg","228":"assets/glass-228-60cf337de530.jpg","229":"assets/glass-229-ad39740a2d19.jpg","230":"assets/glass-230-40846abcc404.jpg","231":"assets/glass-231-8353b0cb3433.jpg","232":"assets/glass-232-f815e9376d35.jpg","233":"assets/glass-233-cbbc3fb2943f.jpg","234":"assets/glass-234-8e7c6eb238d6.jpg","235":"assets/glass-235-68b506003a46.jpg","236":"assets/glass-236-8f312414e44a.jpg"};const media={"ivory":"assets/ivory-1cd62d7e0e0d.png","glass":"assets/glass-cec4d6a91dc2.webp","detail":"assets/detail-7d1b5fb3b77d.jpg","hall":"assets/hall-f111e0e3878f.jpg","facade":"assets/facade-c27a0b51f768.png","lancets":"assets/lancets-4d486d7bd5d1.jpg","roses":"assets/roses-3dabee054056.jpg"};const mesh="assets/mesh-9f8648219048.d1.bin";
+<script>const GLASS={"atlas":{"20":[140,143,"../optics16/p20.jpg"],"21":[140,144,"../optics16/p21.jpg"],"22":[136,135,"../optics16/p22.jpg"],"23":[136,136,"../optics16/p23.jpg"],"24":[133,129,"../optics16/p24.jpg"],"25":[133,130,"../optics16/p25.jpg"],"26":[30,35,"../optics16/p26.jpg"],"27":[30,36,"../optics16/p27.jpg"],"28":[42,48,"../optics16/p28.jpg"],"29":[121,93,"../optics16/p29.jpg"],"30":[121,94,"../optics16/p30.jpg"],"31":[121,95,"../optics16/p31.jpg"],"32":[121,96,"../optics16/p32.jpg"],"33":[121,97,"../optics16/p33.jpg"],"34":[122,106,"../optics16/p34.jpg"],"35":[122,107,"../optics16/p35.jpg"],"36":[122,108,"../optics16/p36.jpg"],"37":[122,109,"../optics16/p37.jpg"],"38":[122,110,"../optics16/p38.jpg"],"39":[51,57,"../optics16/p39.jpg"],"40":[50,56,"../optics16/p40.jpg"],"41":[49,55,"../optics16/p41.jpg"],"43":[36,42,"../optics16/p43.jpg"],"50":[143,42,"../optics16/p50.jpg"],"51":[121,20,"../optics16/p51.jpg"],"52":[122,21,"../optics16/p52.jpg"],"53":[140,39,"../optics16/p53.jpg"],"54":[136,35,"../optics16/p54.jpg"],"55":[133,32,"../optics16/p55.jpg"],"60":[0,0,"m60.jpg"],"61":[1,1,"m61.jpg"],"62":[2,2,"m62.jpg"],"63":[3,3,"m63.jpg"],"64":[4,4,"m64.jpg"],"65":[5,5,"m65.jpg"],"66":[6,6,"m66.jpg"],"67":[7,7,"m67.jpg"],"68":[8,8,"m68.jpg"],"69":[9,9,"m69.jpg"],"70":[10,10,"m70.jpg"],"71":[11,11,"m71.jpg"],"72":[12,12,"m72.jpg"],"73":[13,13,"m73.jpg"],"74":[14,14,"m74.jpg"],"75":[15,15,"m75.jpg"],"76":[16,16,"m76.jpg"],"77":[17,17,"m77.jpg"],"78":[18,18,"m78.jpg"],"79":[19,19,"m79.jpg"],"80":[20,20,"m80.jpg"],"81":[21,21,"m81.jpg"],"82":[22,22,"m82.jpg"],"83":[23,23,"m83.jpg"],"84":[24,24,"m84.jpg"],"85":[25,25,"m85.jpg"],"86":[25,26,"m86.jpg"],"87":[26,27,"m87.jpg"],"88":[26,28,"m88.jpg"],"89":[27,29,"m89.jpg"],"90":[27,30,"m90.jpg"],"91":[28,31,"m91.jpg"],"92":[28,32,"m92.jpg"],"93":[29,33,"m93.jpg"],"94":[29,34,"m94.jpg"],"95":[31,37,"m95.jpg"],"96":[32,38,"m96.jpg"],"97":[33,39,"m97.jpg"],"98":[34,40,"m98.jpg"],"99":[35,41,"m99.jpg"],"100":[37,43,"m100.jpg"],"101":[38,44,"m101.jpg"],"102":[39,45,"m102.jpg"],"103":[40,46,"m103.jpg"],"104":[41,47,"m104.jpg"],"105":[43,49,"m105.jpg"],"106":[44,50,"m106.jpg"],"107":[45,51,"m107.jpg"],"108":[46,52,"m108.jpg"],"109":[47,53,"m109.jpg"],"110":[48,54,"m110.jpg"],"111":[100,58,"m111.jpg"],"112":[101,59,"m112.jpg"],"113":[102,60,"m113.jpg"],"114":[103,61,"m114.jpg"],"115":[104,62,"m115.jpg"],"116":[105,63,"m116.jpg"],"117":[106,64,"m117.jpg"],"118":[107,65,"m118.jpg"],"119":[107,66,"m119.jpg"],"120":[108,67,"m120.jpg"],"121":[108,68,"m121.jpg"],"122":[109,69,"m122.jpg"],"123":[109,70,"m123.jpg"],"124":[110,71,"m124.jpg"],"125":[110,72,"m125.jpg"],"126":[111,73,"m126.jpg"],"127":[111,74,"m127.jpg"],"128":[112,75,"m128.jpg"],"129":[112,76,"m129.jpg"],"130":[113,77,"m130.jpg"],"131":[113,78,"m131.jpg"],"132":[114,79,"m132.jpg"],"133":[114,80,"m133.jpg"],"134":[115,81,"m134.jpg"],"135":[115,82,"m135.jpg"],"136":[116,83,"m136.jpg"],"137":[116,84,"m137.jpg"],"138":[117,85,"m138.jpg"],"139":[117,86,"m139.jpg"],"140":[118,87,"m140.jpg"],"141":[118,88,"m141.jpg"],"142":[119,89,"m142.jpg"],"143":[119,90,"m143.jpg"],"144":[120,91,"m144.jpg"],"145":[120,92,"m145.jpg"],"146":[121,98,"m146.jpg"],"147":[121,99,"m147.jpg"],"148":[121,100,"m148.jpg"],"149":[121,101,"m149.jpg"],"150":[121,102,"m150.jpg"],"151":[121,103,"m151.jpg"],"152":[121,104,"m152.jpg"],"153":[121,105,"m153.jpg"],"154":[123,111,"m154.jpg"],"155":[123,112,"m155.jpg"],"156":[124,113,"m156.jpg"],"157":[124,114,"m157.jpg"],"158":[125,115,"m158.jpg"],"159":[125,116,"m159.jpg"],"160":[126,117,"m160.jpg"],"161":[126,118,"m161.jpg"],"162":[127,119,"m162.jpg"],"163":[127,120,"m163.jpg"],"164":[128,121,"m164.jpg"],"165":[128,122,"m165.jpg"],"166":[129,123,"m166.jpg"],"167":[129,124,"m167.jpg"],"168":[130,125,"m168.jpg"],"169":[130,126,"m169.jpg"],"170":[131,127,"m170.jpg"],"171":[131,128,"m171.jpg"],"172":[134,131,"m172.jpg"],"173":[134,132,"m173.jpg"],"174":[135,133,"m174.jpg"],"175":[135,134,"m175.jpg"],"176":[137,137,"m176.jpg"],"177":[137,138,"m177.jpg"],"178":[138,139,"m178.jpg"],"179":[138,140,"m179.jpg"],"180":[139,141,"m180.jpg"],"181":[139,142,"m181.jpg"],"182":[141,145,"m182.jpg"],"183":[141,146,"m183.jpg"],"184":[142,147,"m184.jpg"],"185":[142,148,"m185.jpg"],"200":[25,0,"m200.jpg"],"201":[26,1,"m201.jpg"],"202":[27,2,"m202.jpg"],"203":[28,3,"m203.jpg"],"204":[29,4,"m204.jpg"],"205":[30,5,"m205.jpg"],"206":[107,6,"m206.jpg"],"207":[108,7,"m207.jpg"],"208":[109,8,"m208.jpg"],"209":[110,9,"m209.jpg"],"210":[111,10,"m210.jpg"],"211":[112,11,"m211.jpg"],"212":[113,12,"m212.jpg"],"213":[114,13,"m213.jpg"],"214":[115,14,"m214.jpg"],"215":[116,15,"m215.jpg"],"216":[117,16,"m216.jpg"],"217":[118,17,"m217.jpg"],"218":[119,18,"m218.jpg"],"219":[120,19,"m219.jpg"],"220":[123,22,"m220.jpg"],"221":[124,23,"m221.jpg"],"222":[125,24,"m222.jpg"],"223":[126,25,"m223.jpg"],"224":[127,26,"m224.jpg"],"225":[128,27,"m225.jpg"],"226":[129,28,"m226.jpg"],"227":[130,29,"m227.jpg"],"228":[131,30,"m228.jpg"],"229":[132,31,"m229.jpg"],"230":[134,33,"m230.jpg"],"231":[135,34,"m231.jpg"],"232":[137,36,"m232.jpg"],"233":[138,37,"m233.jpg"],"234":[139,38,"m234.jpg"],"235":[141,40,"m235.jpg"],"236":[142,41,"m236.jpg"]},"ref":{"0":["a0"],"1":["a1"],"2":["f2"],"3":["a3"],"4":["f46","f45","f44","f43","f42","f41"],"5":["a5"],"6":["a6"],"7":["a7"],"8":["a8"],"9":["v9"],"10":["a10"],"11":["v11"],"12":["a12"],"13":["v11"],"14":["a14"],"15":["v15"],"16":["a16"],"17":["v17"],"18":["a18"],"19":["a204"],"20":["a20"],"21":["a19"],"22":["a22"],"23":["a21"],"24":["a22"],"25":["a25"],"26":["a26"],"27":["a27"],"28":["a28"],"29":["a29","f290","f291","f292"],"31":["a31"],"32":["a32"],"33":["a33"],"34":["a34"],"35":["a35"],"37":["a37"],"38":["a38"],"39":["a39"],"40":["a40"],"41":["v41"],"43":["a43"],"44":["a44"],"45":["a45"],"46":["a46"],"47":["a47"],"48":["a48"],"100":["v100"],"101":["v101"],"102":["v102"],"103":["v103"],"104":["v104"],"105":["v105"],"106":["v106"],"107":["a107","v107o"],"108":["a108","f108"],"109":["v109g","v109d","v109o"],"110":["v110g","v110d","f110"],"111":["a107","v111o"],"112":["a108","v112o"],"113":["v113g","v113d","v113o"],"114":["v114g","v114d","v114o"],"115":["a115"],"116":["a116"],"117":["a117"],"118":["a118"],"119":["a119"],"120":["a120"],"123":["a123"],"124":["a124"],"125":["a125"],"126":["a126"],"127":["a127"],"128":["a128"],"129":["a129"],"130":["f130","a130","f1300"],"131":["a131"],"132":["g132"],"134":["a134","f134","f1340"],"135":["a135"],"137":["a137"],"138":["a138"],"139":["a139"],"141":["a141"],"142":["a142"]},"table":{"0":[60],"1":[61],"2":[62],"3":[63],"4":[64],"5":[65],"6":[66],"7":[67],"8":[68],"9":[69],"10":[70],"11":[71],"12":[72],"13":[73],"14":[74],"15":[75],"16":[76],"17":[77],"18":[78],"19":[79],"20":[80],"21":[81],"22":[82],"23":[83],"24":[84],"25":[85,86,200],"26":[87,88,201],"27":[89,90,202],"28":[91,92,203],"29":[93,94,204],"30":[26,27,205],"31":[95],"32":[96],"33":[97],"34":[98],"35":[99],"36":[43],"37":[100],"38":[101],"39":[102],"40":[103],"41":[104],"42":[28],"43":[105],"44":[106],"45":[107],"46":[108],"47":[109],"48":[110],"49":[41],"50":[40],"51":[39],"100":[111],"101":[112],"102":[113],"103":[114],"104":[115],"105":[116],"106":[117],"107":[118,119,206],"108":[120,121,207],"109":[122,123,208],"110":[124,125,209],"111":[126,127,210],"112":[128,129,211],"113":[130,131,212],"114":[132,133,213],"115":[134,135,214],"116":[136,137,215],"117":[138,139,216],"118":[140,141,217],"119":[142,143,218],"120":[144,145,219],"121":[51,29,30,31,32,33,146,147,148,149,150,151,152,153],"122":[52,34,35,36,37,38],"123":[154,155,220],"124":[156,157,221],"125":[158,159,222],"126":[160,161,223],"127":[162,163,224],"128":[164,165,225],"129":[166,167,226],"130":[168,169,227],"131":[170,171,228],"132":[229],"133":[24,25,55],"134":[172,173,230],"135":[174,175,231],"136":[22,23,54],"137":[176,177,232],"138":[178,179,233],"139":[180,181,234],"140":[20,21,53],"141":[182,183,235],"142":[184,185,236],"143":[50]}};const soundBank={"organ":"assets/organ-239dc824fa2d.wav","steps":"assets/steps-0eb1cf4090a5.wav"}; const closeups={"20":"assets/glass-20-a4496d27ed11.jpg","21":"assets/glass-21-907d5a5e2209.jpg","22":"assets/glass-22-6580ea6b12b7.jpg","23":"assets/glass-23-eef6546cb5af.jpg","24":"assets/glass-24-018738a983dc.jpg","25":"assets/glass-25-2acb84dc18c3.jpg","26":"assets/glass-26-f91021e72ab1.jpg","27":"assets/glass-27-3ebceb9e932d.jpg","28":"assets/glass-28-096c2a83b8ef.jpg","29":"assets/glass-29-064b86903745.jpg","30":"assets/glass-30-ba280f9acb1e.jpg","31":"assets/glass-31-db1a01f8ce21.jpg","32":"assets/glass-32-7cf6c539d8a4.jpg","33":"assets/glass-33-af40fd9f874d.jpg","34":"assets/glass-34-74b3beedc45d.jpg","35":"assets/glass-35-a39db0dbd8b0.jpg","36":"assets/glass-36-3f88a63e9606.jpg","37":"assets/glass-37-3df242814383.jpg","38":"assets/glass-38-9da92d6e1ea9.jpg","39":"assets/glass-39-644c7caa2d09.jpg","40":"assets/glass-40-346ae25f6ac4.jpg","41":"assets/glass-41-955ce94919f5.jpg","43":"assets/glass-43-80d9ba68638e.jpg","50":"assets/glass-50-98e611d393c6.jpg","51":"assets/glass-51-4bf6db217891.jpg","52":"assets/glass-52-bcc6f4b9324d.jpg","53":"assets/glass-53-c0941e3f1a0f.jpg","54":"assets/glass-54-436f5a5e1a18.jpg","55":"assets/glass-55-74dcbf8a6463.jpg","60":"assets/glass-60-297783410ba2.jpg","61":"assets/glass-61-a112b9234cd6.jpg","62":"assets/glass-62-e97bb73d2a3d.jpg","63":"assets/glass-63-5ca1a513446d.jpg","64":"assets/glass-64-0e91011dabe7.jpg","65":"assets/glass-65-df0655123eee.jpg","66":"assets/glass-66-6924744fc9c5.jpg","67":"assets/glass-67-61c122edad84.jpg","68":"assets/glass-68-c9eebfef560e.jpg","69":"assets/glass-69-484914dfc4e1.jpg","70":"assets/glass-70-ca5a21ae9a53.jpg","71":"assets/glass-71-a2561daaec41.jpg","72":"assets/glass-72-99074b4a7f64.jpg","73":"assets/glass-73-eb39b6ddeb1d.jpg","74":"assets/glass-74-fcdb7980173d.jpg","75":"assets/glass-75-3452352885a6.jpg","76":"assets/glass-76-8971beb8d02e.jpg","77":"assets/glass-77-a6231f5d4f92.jpg","78":"assets/glass-78-bb17295ebd1c.jpg","79":"assets/glass-79-14fa7acbda86.jpg","80":"assets/glass-80-0842f0930426.jpg","81":"assets/glass-81-2c2fdb5ab73e.jpg","82":"assets/glass-82-3866573138b9.jpg","83":"assets/glass-83-a7c4b6e1de7c.jpg","84":"assets/glass-84-9e3843864917.jpg","85":"assets/glass-85-91f6cfd8d516.jpg","86":"assets/glass-86-498375b06478.jpg","87":"assets/glass-87-31699307c3ac.jpg","88":"assets/glass-88-026d630a0e66.jpg","89":"assets/glass-89-6153798fe6c0.jpg","90":"assets/glass-90-a6f4661b38ad.jpg","91":"assets/glass-91-81525fa4dec8.jpg","92":"assets/glass-92-b7dd31852e8b.jpg","93":"assets/glass-93-f5cc3d0224df.jpg","94":"assets/glass-94-3e51ea4e45fe.jpg","95":"assets/glass-95-5ba360f56d90.jpg","96":"assets/glass-96-3e2c7c367fa6.jpg","97":"assets/glass-97-94a530ae3068.jpg","98":"assets/glass-98-9c4d3bbdfe89.jpg","99":"assets/glass-99-03317191c400.jpg","100":"assets/glass-100-5bd347f05fda.jpg","101":"assets/glass-101-f2f25b4d763b.jpg","102":"assets/glass-102-132f73fc041e.jpg","103":"assets/glass-103-36de21338379.jpg","104":"assets/glass-104-eebfb5c8670e.jpg","105":"assets/glass-105-35c21f8d9139.jpg","106":"assets/glass-106-054162560046.jpg","107":"assets/glass-107-839cb371f128.jpg","108":"assets/glass-108-e61d43cf32a0.jpg","109":"assets/glass-109-d2dda5653db9.jpg","110":"assets/glass-110-2c4d4cd81abd.jpg","111":"assets/glass-111-d38eedf4cfa2.jpg","112":"assets/glass-112-debe4dc247fa.jpg","113":"assets/glass-113-2f2383fa316a.jpg","114":"assets/glass-114-4e4c3092f38e.jpg","115":"assets/glass-115-94968f76e0da.jpg","116":"assets/glass-116-eeca7b4cb8fa.jpg","117":"assets/glass-117-375de4433e0d.jpg","118":"assets/glass-118-39315252a010.jpg","119":"assets/glass-119-b4eb9e45d5fd.jpg","120":"assets/glass-120-0e3a763a4a7f.jpg","121":"assets/glass-121-1af399cba7f3.jpg","122":"assets/glass-122-24c7df36b5fc.jpg","123":"assets/glass-123-cdda33b1de19.jpg","124":"assets/glass-124-5ce35fff381c.jpg","125":"assets/glass-125-1170567a6867.jpg","126":"assets/glass-126-10ca78812752.jpg","127":"assets/glass-127-6015a9bb3aa8.jpg","128":"assets/glass-128-1651ea4e91a1.jpg","129":"assets/glass-129-1d2bb5cfe07a.jpg","130":"assets/glass-130-e4c6f36b1641.jpg","131":"assets/glass-131-03cfa04ec6d3.jpg","132":"assets/glass-132-c7d604a1730b.jpg","133":"assets/glass-133-f710b5dfb88c.jpg","134":"assets/glass-134-217e0c94b424.jpg","135":"assets/glass-135-1077130b8205.jpg","136":"assets/glass-136-e384135cf1bd.jpg","137":"assets/glass-137-df622d90d30e.jpg","138":"assets/glass-138-f4c9903e722e.jpg","139":"assets/glass-139-aa94acef9a44.jpg","140":"assets/glass-140-a5675e66fa50.jpg","141":"assets/glass-141-0efe2924934f.jpg","142":"assets/glass-142-f1238c6d9a58.jpg","143":"assets/glass-143-c63e0ee68a76.jpg","144":"assets/glass-144-eb9e43d6ea83.jpg","145":"assets/glass-145-7e4125d3dfc7.jpg","146":"assets/glass-146-062590f9e028.jpg","147":"assets/glass-147-0ac24551e40a.jpg","148":"assets/glass-148-c0dca89c4a9f.jpg","149":"assets/glass-149-242f53bcb2ed.jpg","150":"assets/glass-150-cc83bc7ef2ff.jpg","151":"assets/glass-151-c740703b27f9.jpg","152":"assets/glass-152-abb868696b63.jpg","153":"assets/glass-153-039b305e8c6d.jpg","154":"assets/glass-154-c4bcb53cf7d8.jpg","155":"assets/glass-155-8090db3af25c.jpg","156":"assets/glass-156-574d17366286.jpg","157":"assets/glass-157-ff010ec56aad.jpg","158":"assets/glass-158-469e25ce7460.jpg","159":"assets/glass-159-419a366ad1dc.jpg","160":"assets/glass-160-35547285b25a.jpg","161":"assets/glass-161-3147ae342341.jpg","162":"assets/glass-162-4c2a785989b9.jpg","163":"assets/glass-163-d9de1f7ea33b.jpg","164":"assets/glass-164-caa342c841f1.jpg","165":"assets/glass-165-12873486b9b5.jpg","166":"assets/glass-166-64d0db39ffc0.jpg","167":"assets/glass-167-e2ddf48bc82b.jpg","168":"assets/glass-168-931f2f18ee9c.jpg","169":"assets/glass-169-c6ea6757d622.jpg","170":"assets/glass-170-a3b4ef4bd684.jpg","171":"assets/glass-171-c2e78e7b8973.jpg","172":"assets/glass-172-9b1930dc68e5.jpg","173":"assets/glass-173-4cf0cc4f5e0c.jpg","174":"assets/glass-174-079cebb29297.jpg","175":"assets/glass-175-b64048e85649.jpg","176":"assets/glass-176-0653dd061832.jpg","177":"assets/glass-177-1396b1475171.jpg","178":"assets/glass-178-c2b99c56f70c.jpg","179":"assets/glass-179-15fe343d7ada.jpg","180":"assets/glass-180-ced945d580f2.jpg","181":"assets/glass-181-ac9bff0f2e98.jpg","182":"assets/glass-182-c2e0548d9f7a.jpg","183":"assets/glass-183-5d2374383115.jpg","184":"assets/glass-184-b1215b73900b.jpg","185":"assets/glass-185-a1c13807d7e5.jpg","200":"assets/glass-200-44e6e10a3049.jpg","201":"assets/glass-201-b6f5fe9670f6.jpg","202":"assets/glass-202-d6e0822132fd.jpg","203":"assets/glass-203-f31c7368a16f.jpg","204":"assets/glass-204-b2c3dcf26f28.jpg","205":"assets/glass-205-69415029b516.jpg","206":"assets/glass-206-3ed2eea06a15.jpg","207":"assets/glass-207-31c62caeb101.jpg","208":"assets/glass-208-81c2ca1d4b57.jpg","209":"assets/glass-209-1124653cfa46.jpg","210":"assets/glass-210-4d1c78f6c49d.jpg","211":"assets/glass-211-b896c12db56e.jpg","212":"assets/glass-212-95c6ff73f6be.jpg","213":"assets/glass-213-bdb7223e885d.jpg","214":"assets/glass-214-1a4c9337d3be.jpg","215":"assets/glass-215-99d831baf01b.jpg","216":"assets/glass-216-d9cda7ccb0f1.jpg","217":"assets/glass-217-cd5c0fb4f946.jpg","218":"assets/glass-218-ebdb007f1d34.jpg","219":"assets/glass-219-c702f9924303.jpg","220":"assets/glass-220-2724d991ffef.jpg","221":"assets/glass-221-a293ff18f8ef.jpg","222":"assets/glass-222-64cabd9a8539.jpg","223":"assets/glass-223-a85cb83b097d.jpg","224":"assets/glass-224-2d1474188751.jpg","225":"assets/glass-225-096665cc175a.jpg","226":"assets/glass-226-043b2bce6e8f.jpg","227":"assets/glass-227-72229e4e1517.jpg","228":"assets/glass-228-60cf337de530.jpg","229":"assets/glass-229-ad39740a2d19.jpg","230":"assets/glass-230-40846abcc404.jpg","231":"assets/glass-231-8353b0cb3433.jpg","232":"assets/glass-232-f815e9376d35.jpg","233":"assets/glass-233-cbbc3fb2943f.jpg","234":"assets/glass-234-8e7c6eb238d6.jpg","235":"assets/glass-235-68b506003a46.jpg","236":"assets/glass-236-8f312414e44a.jpg"};const media={"ivory":"assets/ivory-d3de23f88461.png","glass":"assets/glass-cec4d6a91dc2.webp","detail":"assets/detail-7d1b5fb3b77d.jpg","hall":"assets/hall-f111e0e3878f.jpg","facade":"assets/facade-b5e95cf86516.png","lancets":"assets/lancets-4d486d7bd5d1.jpg","roses":"assets/roses-3dabee054056.jpg"};const mesh="assets/mesh-9f8648219048.d1.bin";
 // Coordinates are measured on the same 512-unit diameter as the limestone mesh.
 const pi=Math.PI,tau=2*pi,D=pi/6,{sin,cos,hypot}=Math;
 const clip=x=>Math.max(0,Math.min(1,x)),blend=(a,b,t)=>{let x=clip((t-a)/(b-a));return x*x*(3-2*x)};
@@ -4613,7 +4632,7 @@ function paint(t){
  if(t<=20.75||t>=33.36){overlay=false;$('#trace').setAttribute('aria-pressed','false')}
 }
 
-const frameData={"span": 133.92976118279535, "rose": [0.3024326814677747, 0.6126164593896086], "north": [0.7362571081332523, 0.11151148390137111], "south": [0.8847452372226088, 0.08547370259033488], "port": [0.2750718392008442, 0.7994488869405326], "apex": [0.30233424384903185, 0.45402209158494095], "axis": [0.4631039446416442, 0.71141665627684], "r": [-0.752081036567688, -0.6590707898139954, -9.759177999058011e-08], "up": [0.29097968339920044, -0.3320438861846924, 0.8972612619400024], "base": [0.8532119322087046, 0.862349193057464]},architecture="assets/architecture-6ed64d3677ea.d1.bin";const workshop17="assets/workshop17-dc415e3599e7.d1.bin";
+const frameData={"span": 133.92976118279535, "rose": [0.3024326814677747, 0.6126164593896086], "north": [0.7362571081332523, 0.11151148390137111], "south": [0.8847452372226088, 0.08547370259033488], "port": [0.2750718392008442, 0.7994488869405326], "apex": [0.30233424384903185, 0.45402209158494095], "axis": [0.4631039446416442, 0.71141665627684], "r": [-0.752081036567688, -0.6590707898139954, -9.759177999058011e-08], "up": [0.29097968339920044, -0.3320438861846924, 0.8972612619400024], "base": [0.8532119322087046, 0.862349193057464]};
 // Blender exports the coordinates in the orthographic camera basis. Depth remains in metres.
 let cathedralGL=null;
 async function cathedralRenderer(facade){
@@ -8618,13 +8637,13 @@ function churchGL(el){
   G.activeTexture(G.TEXTURE0+slot);G.bindTexture(T,texture);
   G.texImage2D(T,0,G.RGBA,1,1,0,G.RGBA,G.UNSIGNED_BYTE,new Uint8Array(4));G.generateMipmap(T)
  }
- function photo(id){
+ function photo(id,priority='high'){
   const paths=[];
   if(masters.has(id))paths.push('assets/glass-hd/'+id+'.webp');
   if(detailedFiles.has(id))paths.push('assets/close34/'+id+'.webp');
   if(closeups[id])paths.push(closeups[id]);
   return new Promise(resolve=>{
-   const im=new Image();im.decoding='async';
+   const im=new Image();im.decoding='async';im.fetchPriority=priority;
    function next(){if(paths.length)im.src=paths.shift();else resolve(null)}
    im.onload=()=>resolve(im);im.onerror=next;next()
   })
@@ -8675,7 +8694,7 @@ function churchGL(el){
   const fail=()=>{if(valid())requested=''};
   if(detailId!==ids[0]){
    detailId=detailCount=fineMask=0;
-   Promise.all(ids.map(photo)).then(images=>{
+   render.detailReady=Promise.all(ids.map(id=>photo(id))).then(images=>{
     if(!valid())return;
     if(!bindDetail(images,detailSlot,inspection)){fail();return}
     fineMask=images.reduce((m,im,i)=>im?m|(1<<i):m,0);
@@ -8684,7 +8703,7 @@ function churchGL(el){
   }
   if(extra!==auxId){
    auxId=0;
-   if(extra)Promise.all((extra===146?parts.slice(6):[extra]).map(photo)).then(images=>{
+   if(extra)Promise.all((extra===146?parts.slice(6):[extra]).map(id=>photo(id,extra===146?'low':'high'))).then(images=>{
     if(!valid())return;
     if(!images.every(Boolean)||!bindDetail(images,auxSlot,auxTexture)){fail();return}
     auxId=extra;done()
@@ -10531,10 +10550,18 @@ function mark(fast){
   if(seq!==n)return;
   cam=direct||reduce?place(0):[-6.3,0,2.01,0,.062,1.09];goals=cam.slice();
   try{
-   fullGlass();
+   const link=direct&&new URLSearchParams(location.search).get('view')==='interior'&&new URLSearchParams(location.search).has('glass');
+   if(!link)fullGlass();
    if(!draw)draw=churchGL(screen);
    err.hidden=true;
-   if(direct&&new URLSearchParams(location.search).get('view')==='interior'&&gallery.openLinkedWindow()){urlMode('interior');paint(true);update();return}
+   if(link){
+    if(gallery.openLinkedWindow()){
+     // Give the selected pane a head start over the two large hall textures.
+     Promise.race([draw.detailReady,later(3500)]).then(fullGlass);
+     urlMode('interior');paint(true);update();return
+    }
+    fullGlass()
+   }
    if(requested==='interior'){
     urlMode('interior');
     if(!reduce){cam[0]-=3.5;cam[2]-=.52;cam[4]-=.052;go(0,true)}
@@ -10692,7 +10719,7 @@ function mark(fast){
 const slider=$('#time'),state=$('#stage'),playButton=$('#play'),icon=$('#icon'),clock=$('#clock'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cuts=[0,4.3,16.5,26,34,41.25,52.5,60.5,74],names=['Разметка','Переплёт','Камень','Витраж','Трансепт','Фасады','Колокольни','Весь собор','Осмотр 360°'];
 $('#points').innerHTML=cuts.slice(1,-1).map(t=>'<i class="'+(t===41.25?'major':'')+'" style="left:'+t*100/74+'%"></i>').join('');
-const newChapter=location.hash==='#cathedrale';const directScene=new URLSearchParams(location.search).get('view'),openInside=location.hash==='#inside'||['centuries','interior','passage','masons'].includes(directScene),liveModel=location.hash==='#orbit'||directScene==='360'||openInside;let t=liveModel?74:newChapter?(reduce?59.75:41.3):reduce?15.6:1.75,ready=false,playing=!reduce&&!liveModel,last=0,frame=0,segment=-1,drag,autoResume=false;
+const newChapter=location.hash==='#cathedrale';let t=liveModel?74:newChapter?(reduce?59.75:41.3):reduce?15.6:1.75,ready=false,playing=!reduce&&!liveModel,last=0,frame=0,segment=-1,drag,autoResume=false;
 
 // Direct scene links bypass the opening titles.
 const firstLook=(!location.hash||location.hash==='#top'&&directScene==='welcome')&&
@@ -10721,7 +10748,14 @@ function controls(){
   icon.setAttribute('fill',playing?'none':'currentColor');playButton.setAttribute('aria-label',transport)
  }
 }
-function redraw(){if(!frameAvailable(t))return;paint(t);controls();rig.sync(t);window.chartresUI?.film();if(cover&&!reduce)cover.draw(t)}
+function redraw(){
+ // A direct room visit owns the loading screen until the room canvas is ready.
+ if(t===74&&waitingTour&&!rig.active){paint(t);controls();return}
+ if(!frameAvailable(t))return;paint(t);controls();rig.sync(t);window.chartresUI?.film();if(cover&&!reduce)cover.draw(t)
+}
+function enterRoomFrame(){
+ roomHandoff=true;try{seek(74)}finally{roomHandoff=false}
+}
 function start(){
  cancelAnimationFrame(frame);last=0;
  if(ready&&playing&&!document.hidden)frame=requestAnimationFrame(loop)
@@ -10920,17 +10954,17 @@ const outsideAssets=sceneBatch(async()=>{
  const [drawing,engine]=await Promise.all([webResource('assets/tracery-37.bin').then(r=>r.arrayBuffer()),cathedralRenderer(facade),facade]);
  coords=new Uint16Array(drawing);cathedralGL=engine
 });
-const previews={lancets:'assets/mip-lancets-78aa8ab62b94.webp',roses:'assets/mip-roses-7aeb58ac2f38.webp'};
 let fullGlassJob=null;
 function fullGlass(){
  if(fullGlassJob)return fullGlassJob;
+ let failed=false;
  fullGlassJob=Promise.all(['lancets','roses'].map(async name=>{
   if(photos[name])return;
   try{
    await picture(name);
    tour.sharpen()
-  }catch(e){console.warn('Glass texture',e);fullGlassJob=null}
- }));
+  }catch(e){console.warn('Glass texture',e);failed=true}
+ })).then(()=>{if(failed)fullGlassJob=null});
  return fullGlassJob
 }
 async function initialGlass(name){
@@ -10939,7 +10973,7 @@ async function initialGlass(name){
 }
 const roomAssets=sceneBatch(async()=>{
  const archive=unpackAsset(workshop17).then(bytes=>{rig.remember(bytes);return makeWorksite()});
- const stories=webResource('assets/stories37.json').then(r=>r.json()).then(data=>glassStories.populate(data));
+ const stories=webResource(storyPath).then(r=>r.json()).then(data=>glassStories.populate(data));
  await Promise.all([makeNave(),archive,stories,initialGlass('lancets'),initialGlass('roses')])
 });
 function frameAvailable(time){
@@ -10950,7 +10984,8 @@ function frameAvailable(time){
  if(time>33.44&&time<43.35)need(hallFrame);
  if(time>40.65)need(time===74?modelAssets:outsideAssets);
  if(playing&&!firstPaintPending&&!waitingTour){
-  if(time>=.12&&time<16.5&&!roseAssets.ready)roseAssets.start();
+  // The relief is first visible at 16.5 s. Keep the titles clear on fast links.
+  if(time>=((limitTraffic||cautiousLink) ? .12 : 6)&&time<16.5&&!roseAssets.ready)roseAssets.start();
   if(time>=7&&time<25.15&&!glassFrame.ready)glassFrame.start();
   if(time>=13&&time<33.44&&!hallFrame.ready)hallFrame.start();
   if(time>=20&&time<=40.65&&!outsideAssets.ready)outsideAssets.start()
@@ -10986,27 +11021,22 @@ async function requestRoom(enter){
 }
 let firstPaintPending=true;
 function anticipateVisit(){
- if(document.hidden||limitTraffic||lowMemory||tour.active||waitingTour||!firstLook)return;
- makeNave();
- setTimeout(()=>{
-  if(!document.hidden&&!waitingTour&&!tour.active&&!limitTraffic){
-   if(cautiousLink&&!roseAssets.ready)roseAssets.start().then(()=>{if(!document.hidden&&!tour.active&&!waitingTour)warmRoom()});
-   else warmRoom()
-  }
- },430)
+ // Warm the two routes during the title, leaving slow connections to the film.
+ if(document.hidden||limitTraffic||cautiousLink||lowMemory||tour.active||waitingTour||!firstLook||!playing||t>=6)return;
+ warmRoom()
 }
 requestAnimationFrame(()=>requestAnimationFrame(()=>{
  firstPaintPending=false;
- if(playing&&t<16.5&&!waitingTour)roseAssets.start();
- if(firstLook)setTimeout(anticipateVisit,120)
+ if(firstLook)setTimeout(anticipateVisit,850)
 }));
-controls();layout();ready=true;redraw();if(!liveModel&&!newChapter)start();
+controls();layout();ready=true;
+if(openInside)requestRoom(()=>{if(!rig.active)enterRoomFrame();if(rig.active)tour.open(true)});
+redraw();if(!liveModel&&!newChapter)start();
 function refreshDrawingType(){
  document.fonts.ready.then(()=>{if(!playing&&!tour.active&&t<74)redraw()})
 }
 refreshDrawingType();
 document.addEventListener('chartresLanguage',refreshDrawingType);
-if(openInside)requestRoom(()=>{if(!rig.active)seek(74);if(rig.active)tour.open(true)});
 const detail=$('#folioDetail'),look=$('#zoomPaper');
 let zoom=1,aim=[.5,.5],pan=null,asDrawing=false;
 function sizeOfView(){return Math.min(look.clientWidth,look.clientHeight)*zoom}
@@ -11613,7 +11643,11 @@ function previewSection(p,v){
  rail.append($('#nextFace'),drawing,$('#nearer'),$('#homeView'),$('#further'));
  function visit(id,at){
   const cancelled=waitingTour;manualFilm();light(false);cancelTourRequest();
-  if(mode===id&&at===undefined){if(cancelled&&id==='film'&&!reduce)seek(t,true);return}
+  if(mode===id&&at===undefined){
+   if(cancelled&&id==='film'&&!reduce)seek(t,true);
+   if(cancelled&&id==='360'&&!rig.active){url(id);seek(74)}
+   return
+  }
   if(tour.active&&((mode==='centuries'&&id==='interior')||(mode==='interior'&&id==='centuries'))&&!reduce){
     passage22.switchTo(id,()=>{tour.navigate(id);tour.refreshFrame();sync()});return
   }
@@ -11624,12 +11658,12 @@ function previewSection(p,v){
    if(id==='film'){
     overlay=false;$('#trace').setAttribute('aria-pressed','false');
     seek(at??(reduce?15.6:0),!reduce)
-   }else if(t!==74)seek(74);
+   }else if(t!==74||!rig.active)seek(74);
   }else if(tour.active)tour.navigate(id);
   else{
    if(!modelAssets.ready||!roomAssets.ready){requestRoom(()=>visit(id,at));return}
    passage22.switchTo(id,()=>{
-   if(t!==74){roomHandoff=true;try{seek(74)}finally{roomHandoff=false}}
+   if(t!==74||!rig.active)enterRoomFrame();
    if(!rig.active){seek(74);if(!rig.active){const notice=node('div','modelIssue','Не удалось открыть 3D. Включи аппаратное ускорение в браузере и обнови страницу.',document.body);notice.setAttribute('role','alert');setTimeout(()=>notice.remove(),6500);return}}
    url(id);tour.open(true,id);
    if((id==='centuries'||id==='masons')&&!room.classList.contains('chronicle'))tour.navigate(id);
@@ -11641,8 +11675,8 @@ function previewSection(p,v){
  for(const b of document.querySelectorAll('#inside,#routes [data-visit="interior"],#routes [data-visit="centuries"]')){
   b.addEventListener('pointerdown',intentRoom,{once:true,passive:true});
   b.addEventListener('pointerenter',e=>{
-   if(e.pointerType!=='mouse'||navigator.connection?.saveData)return;
-   const timer=setTimeout(()=>{if(b.matches(':hover'))intentRoom()},115);
+   if(e.pointerType!=='mouse'||limitTraffic||cautiousLink)return;
+   const timer=setTimeout(()=>{if(b.matches(':hover'))warmRoom()},115);
    b.addEventListener('pointerleave',()=>clearTimeout(timer),{once:true})
   })
  }
