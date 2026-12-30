@@ -3861,6 +3861,12 @@ html.vitrail body #sanctuary #drawingTurn.passView .sectionDrawing [fill="#21394
 html.vitrail body #sanctuary #drawingTurn.passView .sectionDrawing text{fill:var(--blue-light)}
 html.vitrail body #sanctuary #drawingTurn.passView .sectionDrawing text.num{fill:var(--snow)}
 html.vitrail body #sanctuary.reading .glassLeaf{--coat:var(--veil);--rim:var(--night-rim)}
+@supports (backdrop-filter:blur(4px)) or (-webkit-backdrop-filter:blur(4px)){
+ @media not all and (prefers-reduced-transparency:reduce){
+  html.vitrail body #sanctuary.reading .glassLeaf{--veil:linear-gradient(132deg,#ffffff06,#fff0),rgb(9 11 15/.71)}
+ }
+}
+@media (forced-colors:active){html.vitrail body #sanctuary.reading .glassLeaf{--veil:#101317}}
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){
  html.vitrail body #folio.explore #orbitZoom,html.vitrail body #folio.explore #viewer:before,
  html.vitrail body:has(#folio.explore[aria-hidden="false"]) #mast :is(#routes,#tools){background:var(--night-glass)}
@@ -8601,7 +8607,7 @@ function churchGL(el){
  G.texParameteri(T,G.TEXTURE_MAG_FILTER,G.LINEAR);
  G.texParameteri(T,G.TEXTURE_MIN_FILTER,G.LINEAR_MIPMAP_LINEAR);refine();
  const detailedFiles=new Set([128,129,132,133,211,213,313]);
- const masters=new Set([21,22,23,24,25,26,53,54,55,60,61,62,65,66,67,68,76,77,79,80,81,84,85,86,87,88,89,90,91,96,97,98,99,100,101,102,104,106,107,108,109,110,111,115,116,117,122,123,124,125,130,131,142,143,145,148,149,152,153,154,155,157,159,160,161,162,163,164,165,166,167,168,169,170,171,172,174,175,176,177,178,179,180,181,182,183,184,185,201,203,205,206,208,209,218,219,221,222,223,224,225,226,227,228,230,231,232,233,234,235,236]);
+ const masters=new Set([21,22,23,24,25,26,50,51,52,53,54,55,60,61,62,65,66,67,68,69,73,76,77,79,80,81,84,85,86,87,88,89,90,91,96,97,98,99,100,101,102,103,104,106,107,108,109,110,111,112,113,114,115,116,117,122,123,124,125,130,131,134,138,139,142,143,145,148,149,152,153,154,155,157,159,160,161,162,163,164,165,166,167,168,169,170,171,172,174,175,176,177,178,179,180,181,182,183,184,185,201,203,204,205,206,207,208,209,210,212,214,216,218,219,221,222,223,224,225,226,227,228,230,231,232,233,234,235,236]);
  const auxSlot=15,auxTexture=tex(auxSlot),detailPart=G.getUniformLocation(geometry,'detailPart');
  G.texImage2D(T,0,G.RGBA,1,1,0,G.RGBA,G.UNSIGNED_BYTE,new Uint8Array(4));
  G.texParameteri(T,G.TEXTURE_MAG_FILTER,G.LINEAR);
@@ -9683,6 +9689,7 @@ const tour=(()=>{
   return ['Публикация','Publication','Publication','fr'];
  }
  const glassOriginals={"0":["Vitrail_Chartres-000.JPG"],"1":["Chartres-001_rectifié.jpg"],"2":["Chartres_Notre-Dame_Windows002_018_3001.jpg"],"3":["Baie_n°3_chapelle_des_apôtres_cathédrale_Notre-Dame_de_Chartres_Eure-et-Loir_France.jpg"],"4":["Chartres_04_-006.jpg","Chartres_04_-005.jpg","Chartres_04_-004.jpg","Chartres_04_-003.jpg","Chartres_04_-002.jpg","Chartres_04_-001.jpg"],"5":["Chartres-005_rectifié.jpg"],"6":["Chartres_06.jpg"],"7":["Chartres-007_rectifié.jpg"],"8":["Chartres-008_rectifié.JPG"],"9":["Baie_009_de_la_chapelle_des_martyrs_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"10":["Baie_10_chapelle_des_confesseurs_cathédrale_de_Chartres_Eure-et-Loir_France.jpg"],"11":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Choeur_-_Vitraux_15,_13,_11_(de_gauche_à_droite)_(46906805915).jpg"],"12":["Chartres_12_-_Color_adjusted.jpg"],"13":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Choeur_-_Vitraux_15,_13,_11_(de_gauche_à_droite)_(46906805915).jpg"],"14":["Chartres_14_-color_ajusted.jpg"],"15":["Baie_015_chapelle_des_martyrs_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"16":["Chartres_16_-Color_adjusted.jpg"],"17":["Baie_017_chapelle_des_Martyrs_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"18":["Chartres_18_-Corrected.JPG"],"19":["Cathedrale_nd_chartres_vitraux145.jpg"],"20":["Chartres_20_-Corrected.jpg"],"21":["Vitrail_Chartres-019_à_023.jpg"],"22":["Vitrail_Chartres-020_à_024.jpg"],"23":["PM_138474_F_Chartres.jpg"],"24":["Vitrail_Chartres-020_à_024.jpg"],"25":["Chartres_baie_025_cathédrale_Notre-Dame_Eure-et-Loir_France.jpg"],"26":["Chartres-026_corrigée.JPG"],"27":["Baie_27_déambulatoire_nord_cathédrale_de_Chartres_Eure-et-Loir_France.jpg"],"28":["Vitrail_Chartres-028.jpg"],"29":["Vitrail_Chartres-029.jpg","Chartres29_g_-001.jpg","Chartres_29_d_-002.jpg","Chartres_29_d_-001.jpg"],"30":["Chartres_-_cathédrale_-_ND_de_la_belle_verrière.JPG","Vitrail_Chartres-030.jpg"],"31":["Baie_031_Amis_allemands_1971_réconciliation_Dieu_et_hommes_cathédrale_Chartres_Eure-et-Loir_(France).jpg"],"32":["Baie_032_Architectes_américains_François_Lorin_1954_cathédrale_Chartres_Eure-et-Loir_(France).jpg"],"33":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Transept_-_Décor_végétal_(33)_(46892711855).jpg"],"34":["Baie_034_grisaille_Charles_Lorin_1924_fragments_Lazare_cathédrale_Chartres_Eure-et-Loir_(France).jpg"],"35":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Transept_-_Parabole_du_fils_prodigue_(35)_(32865508217).jpg"],"36":["Chartres_36_-Corrected.jpg"],"37":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Nef_-_Passion_typologique_(37)_(40835858543).jpg"],"38":["Vitrail_Chartres-038_rectifié.jpg"],"39":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Nef_-_Vie_de_Saint_Nicolas_(39)_(47012841574).jpg"],"40":["Vitrail_Chartres-040_rectifié.jpg"],"41":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Nef_-_Vie_de_Joseph_(41)_(47012842834).jpg"],"42":["Vitrail_Chartres-042_rectifié.JPG"],"43":["Baie_43_collatéral_nord_cathédrale_de_Chartres_Eure-et-Loir_France.jpg"],"44":["Vitrail_Chartres-044_rectifié.JPG"],"45":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Nef_-_Vie_de_Saint_Lubin_(45)_(47005277984).jpg"],"46":["Vitrail_Chartres-46_rectifié.JPG"],"47":["Chartres_(Eure-et-Loir)_-_Cathédrale_Notre-Dame_-_Nef_-_Vie_de_Noé_(47)_(46878110075).jpg"],"48":["Vitrail_Chartres-048_rectifié.JPG"],"49":["Vitrail_Chartres-049_rectifié.jpg"],"50":["Vitrail_Chartres-050_rectifié.jpg"],"51":["Vitrail_Chartres-051_rectifié.JPG"],"100":["Vitrail_Chartres-100_rectifié.jpg"],"101":["Vitrail_Chartres-101_rectifié.jpg"],"102":["Vitrail_Chartres-102_rectifié.jpg"],"103":["Vitrail_Chartres-103_rectifié.jpg"],"104":["Vitrail_Chartres-104_rectifié.jpg"],"105":["Vitrail_Chartres-105_rectifié.jpg"],"106":["Vitrail_Chartres-106_rectifié.jpg"],"107":["Baies_107_109_111_et_113_choeur_nord_cathédrale_Notre-Dame_de_Chartres,_Eure-et-Loir,_France.jpg","Chartres_107_O.jpg"],"108":["Baies_108_110_112_114_cathédrale_notre-Dame_de_Chartres_Eure-et-Loir_France.jpg","Chartres_108_O.jpg"],"109":["Vitrail_Chartres-109-g.jpg","Vitrail_Chartres-109-d.jpg","Chartres_109_O.jpg"],"110":["Vitrail_Chartres-110g.jpg","Vitrail_Chartres-110d.jpg","Chartres_110_O.jpg"],"111":["Baies_107_109_111_et_113_choeur_nord_cathédrale_Notre-Dame_de_Chartres,_Eure-et-Loir,_France.jpg","Chartres_111_o.jpg"],"113":["Vitrail_Chartres-113-g.jpg","Vitrail_Chartres-113-d.jpg","Chartres_113_O.jpg"],"115":["Baie_115_transept_nord_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"116":["Chartres_Bay_116_Clerestory_Window.jpg"],"117":["Baie_117_transept_nord_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"118":["Baie_118_transept_sud_mur_est_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"119":["Baie_119_transept_nord_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"120":["Baie_120_transept_sud_mur_est_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"121":["Vitrail_Chartres-121.jpg"],"122":["Vitrail_Chartres-122.jpg"],"123":["Baie_123_verrière_haute_transept_nord_partie_ouest_cathédrale_Chartres_(Eure-et-Loir,_France).jpg"],"124":["Vitrail_du_transept_sud_n°124_(ouest),_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"125":["Baie_125_verrière_haute_transept_nord_partie_ouest_cathédrale_Chartres_(Eure-et-Loir,_France).jpg"],"126":["Vitrail_du_transept_sud_n°_126_(ouest),_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"127":["Baie_127_verrière_haute_transept_nord_partie_ouest_cathédrale_Chartres_(Eure-et-Loir,_France).jpg"],"128":["Vitrail_du_transept_sud_n°_128_(ouest),_cathédrale_de_Chartres_(Eure-et-Loir,_France).jpg"],"129":["Vitrail_Chartres-129.jpg"],"130":["Chartres_(28)_Cathédrale_Notre-Dame_-_Intérieur_-_Baie_130_-_01.jpg","Vitrail_Chartres-130.jpg","Vitrail_Chartres-130-o.jpg"],"131":["Vitrail_Chartres-131.jpg"],"132":["Chartres_Cathédrale_Notre-Dame_de_Chartres_Innen_Langhaus_Orgel_3.jpg"],"133":["Vitrail_Chartres-133.jpg"],"134":["Vitrail_Chartres-134.jpg","Chartres_(28)_Cathédrale_Notre-Dame_-_Intérieur_-_Baie_134.jpg","Vitrail_Chartres-134-o.jpg"],"135":["Vitrail_Chartres-135.jpg"],"136":["Vitrail_Chartres-136.jpg"],"137":["Vitrail_Chartres-137.jpg"],"138":["Vitrail_Chartres-138.jpg"],"139":["Vitrail_Chartres-139.jpg"],"140":["Vitrail_Chartres-140.jpg"],"141":["Vitrail_Chartres-141.jpg"],"142":["Vitrail_Chartres-142.jpg"],"143":["Rose_Chartres_210209_03.jpg"]};
+ const rosePhotos={"50":["Chartres_Notre-Dame_Windows143_018_2885.jpg","Ludvig14"],"51":["Chartres_Notre-Dame_WindowsNR_018_2912.jpg","Ludvig14"],"52":["Chartres_Rosace_Sud_122_0.jpg","Vladimir Renard"]};
  function photoSources(item){
   article.querySelector('.photoByline')?.remove();
   if(item.bay!==112&&item.bay!==114){
@@ -9697,6 +9704,19 @@ const tour=(()=>{
     link.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file);
     link.target='_blank';link.rel='noopener noreferrer'
    });
+   const rose=rosePhotos[item.mat];
+   if(rose){
+    const original=create('a','',line);
+    original.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(rose[0]);
+    original.textContent='HD · '+rose[1];original.target='_blank';original.rel='noopener noreferrer';
+    const license=create('a','',line);
+    license.href='https://creativecommons.org/licenses/by-sa/4.0/';
+    license.textContent='CC BY-SA 4.0';license.target='_blank';license.rel='noopener noreferrer';
+    const note='Фото HD и текстура · кадрирование, коррекция перспективы и цвета';
+    english[note]='HD photo and texture · cropped, perspective and colour corrected';
+    french[note]='Photo HD et texture · recadrage, perspective et couleurs corrigées';
+    create('small','',line).textContent=note
+   }
    return
   }
   const line=create('div','photoByline',article);
@@ -9763,7 +9783,7 @@ const tour=(()=>{
   if(axis)space=Math.min(w*.51,space+(parseFloat(edges.paddingRight)||0));
   let frameW=axis?w-space:w,frameH=Math.max(85,axis?h-122-safeTop-safeBottom:h-space-110-safeTop);
   const pctW=rose?.90:.85,pctH=rose?.912:.91;
-  const span=Math.max(high*h/(frameH*pctH),wide*h/(frameW*pctW));
+  const span=Math.max(high*h/(frameH*pctH),wide*h/(frameW*pctW),bay===132?high*h/346:0);
   const dis=clamp(span*.625,6.14,16.9);
   let u,v,near=[];
   if(x<0){
@@ -10038,7 +10058,7 @@ const tour=(()=>{
   if(depth<=.1)return false;
   const px=h/(2*Math.tan(fov*.5)*(w/h<.82?1.14:1)*depth);
   gaze=[(-S(a)*dx+C(a)*dy)*px/view.width,(eye-xyz[2])*px/view.height];
-  mag=clamp(Math.min(view.frameH,view.frameW*.96)/(span*g.h*px),1.45,26);
+  mag=clamp(Math.min(view.frameH,view.frameW*.96)/(span*g.h*px),1.45,zoomLimit());
   return true
  }
  function inspectDetail(pin){
@@ -10059,10 +10079,11 @@ const tour=(()=>{
   return {p,shifts}
  }
  function centre(){return [(1+view.shifts[0])*w*.5,(1-view.shifts[1])*h*.5]}
+ function zoomLimit(){return focus.mat===229?2.1:26}
  function zoomIn(value,point){
   if(!read||closing||!leaf.classList.contains('landed')||value===miniZoom)return;
   clearTouch();markDetail(null);miniZoom=value??!miniZoom;zoomLabel();
-  mag=!miniZoom?1:focus.mat>=50&&focus.mat<53?2.72:focus.mat===26?3.5:focus.mat>=29&&focus.mat<=38?3.3:2.95;
+  mag=!miniZoom?1:focus.mat===229?1.52:focus.mat>=50&&focus.mat<53?2.72:focus.mat===26?3.5:focus.mat>=29&&focus.mat<=38?3.3:2.95;
   const [cx,cy]=centre();
   gaze=!miniZoom?[0,0]:point?[clamp((point[0]-cx)/view.width,-.49,.49),clamp((point[1]-cy)/view.height,-.49,.49)]
    :[0,entry.key==='blue'?-.265:focus.mat<29?-.14:entry.bay===130?-.18:0];
@@ -10078,7 +10099,7 @@ const tour=(()=>{
  function takeControl(){
   if(!read||closing||!leaf.classList.contains('landed'))return false;
   if(motion){
-   mag=clamp(Math.tan(view.dest[5]*.5)/Math.tan(cam[5]*.5),1,26);
+   mag=clamp(Math.tan(view.dest[5]*.5)/Math.tan(cam[5]*.5),1,zoomLimit());
    gaze=[(view.shifts[0]-ox)*w/(2*view.width*mag),(oy-view.shifts[1])*h/(2*view.height*mag)];
    motion=null;goals=cam.slice();miniZoom=mag>1.001;zoomLabel()
   }
@@ -10094,7 +10115,7 @@ const tour=(()=>{
  function manualZoom(factor,x,y){
   if(!takeControl())return;
   const [cx,cy]=centre(),start=mag;
-  mag=clamp(start*factor,1,26);
+  mag=clamp(start*factor,1,zoomLimit());
   if(start===mag)return;
   const delta=1/start-1/mag;
   gaze[0]+=((x??cx)-cx)*delta/view.width;
@@ -10122,7 +10143,7 @@ const tour=(()=>{
   if(!drag.moved&&Math.hypot(x-drag.x,y-drag.y)<6)return;
   drag.moved=true;
   if(!b&&!miniZoom)return;
-  if(b)mag=clamp(drag.mag*Math.hypot(a[0]-b[0],a[1]-b[1])/drag.d,1,26);
+  if(b)mag=clamp(drag.mag*Math.hypot(a[0]-b[0],a[1]-b[1])/drag.d,1,zoomLimit());
   const [cx,cy]=centre();
   if(chosen)markDetail(null);
   gaze=mag<=1?[0,0]:[clamp(drag.g[0]+((drag.x-cx)/drag.mag-(x-cx)/mag)/view.width,-.51,.51),
