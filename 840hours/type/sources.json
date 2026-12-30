@@ -1,0 +1,26 @@
+[
+  {
+    "package": "@fontsource-variable/big-shoulders",
+    "version": "6.0.2",
+    "source": "https://registry.npmjs.org/@fontsource-variable/big-shoulders/-/big-shoulders-6.0.2.tgz",
+    "license": "OFL-1.1",
+    "family": "Big Shoulders",
+    "integrity": "sha512-37HdOpBaTDYH/s+aiBtqkMx5MkhcYCghF4ZBW7S9iU0f7pvUdRCbhhWQcHpQkYDgBKL+u70AuWby9sjFJDTBEw=="
+  },
+  {
+    "package": "@fontsource-variable/inter-tight",
+    "version": "6.0.1",
+    "source": "https://registry.npmjs.org/@fontsource-variable/inter-tight/-/inter-tight-6.0.1.tgz",
+    "license": "OFL-1.1",
+    "family": "Inter Tight",
+    "integrity": "sha512-pSzeznKrY7K7MQMNXTEUMMZqNE1kUFRUn/ob4HOnmZ6/ni+LIUWenmbRiWPJsEzidNgzNUSM/2MulEL+bxrrrQ=="
+  },
+  {
+    "package": "@fontsource/ibm-plex-mono",
+    "version": "6.0.1",
+    "source": "https://registry.npmjs.org/@fontsource/ibm-plex-mono/-/ibm-plex-mono-6.0.1.tgz",
+    "license": "OFL-1.1",
+    "family": "Ibm Plex Mono",
+    "integrity": "sha512-toZqdB27XPNgxVFgI9Tb+plJW+bYpppIKFObbFZCG31Vf5RC3e5xvRK1n7vxTTVGf3Z7qfHvFmTZ/GaawWpY5w=="
+  }
+]

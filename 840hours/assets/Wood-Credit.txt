@@ -1,0 +1,7 @@
+Fine Grained Wood by Rob Tuytel, Poly Haven, CC0 1.0
+https://polyhaven.com/a/fine_grained_wood
+https://polyhaven.com/license
+
+wood.jpg – 2K Diffuse (sRGB), unmodified.
+wood-n.jpg – 2K Normal OpenGL (Non-Color, +Y), unmodified.
+Vertical grain, 60 × 60 cm per repeat.

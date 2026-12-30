@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dd0826">
+<title>840 Hours — A Pirot kilim</title>
+<meta name="description" content="A close look at a Serbian kilim, from its first thread to its 840th hour. An independent interactive study by Anna Demeshko.">
+<link rel="canonical" href="https://annademeshko.com/840hours/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="840 Hours">
+<meta property="og:description" content="The time it takes to weave a piece of Serbia. An interactive exhibition by Anna Demeshko.">
+<meta property="og:url" content="https://annademeshko.com/840hours/">
+<meta property="og:image" content="https://annademeshko.com/840hours/assets/cover.jpg">
+<link rel="icon" href="assets/pirot.svg" type="image/svg+xml">
+<link rel="stylesheet" href="type/fonts.css">
+<link rel="stylesheet" href="atelier.css?v=gallery">
+<script defer src="words.js?v=frula"></script>
+<script defer src="reel.js?v=frula"></script>
+<script defer src="depth.js?v=gallery"></script>
+<script defer src="portrait.js?v=gallery"></script>
+<script defer src="catalogue.js?v=frula"></script>
+<script defer src="assets/loom-cuts.js?v=frula"></script>
+<script defer src="atelier.js?v=frula"></script>
+<script defer src="lib/three.min.js"></script>
+<script defer src="selvedge.js?v=frula"></script>
+<script defer src="object.js?v=frula"></script>
+<script defer src="wool.js?v=gallery"></script>
+
+<script defer src="chart.js?v=gallery"></script>
+<script defer src="razboj.js?v=gallery"></script>
+<script defer src="workshop.js?v=frula"></script>
+<link rel="stylesheet" href="edition.css">
+<link rel="stylesheet" href="picks.css?v=gallery">
+<link rel="stylesheet" href="guide.css?v=gallery">
+<link rel="stylesheet" href="catalogue.css?v=frula">
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="dn" viewBox="0 0 24 24"><path d="M12 2v20M5 15l7 7 7-7"/></symbol>
+<symbol id="ar" viewBox="0 0 24 24"><path d="M2 12h20m-7-7 7 7-7 7"/></symbol>
+<symbol id="dnsm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4l16 16"/></symbol>
+<symbol id="icon-turn" viewBox="0 0 24 24"><path d="M12 3v18M6 17c-3-1-5-3-5-5 0-3 4-5 8-5.5m6 0c5 .4 8 3 8 5.5 0 2-2 4-6 5M4 13l2 4-4 1"/></symbol>
+<symbol id="look" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7m-3.5-3.5v7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="icon-fit" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="i-loom" viewBox="0 0 32 32"><path d="M4 28 6 4m20 0 2 24M2 7h28M3 24h26M10 7v17m4-17v17m4-17v17m4-17v17M3 15h26M7 28H2m28 0h-5"/></symbol>
+<symbol id="i-warp" viewBox="0 0 32 32"><path d="M3 6h26M3 26h26M6 3v26m5-26v26m5-26v26m5-26v26m5-26v26"/></symbol>
+<symbol id="i-yarn" viewBox="0 0 32 32"><path d="M2 16q5-7 14-7t14 7q-5 7-14 7T2 16Zm7-4 3 10m0-12 3 13m0-14 3 13m0-12 3 11m0-11 3 9M6 20c-4 1-4 6 2 6 3 0 6-1 9 2"/></symbol>
+<symbol id="i-comb" viewBox="0 0 32 32"><path d="M4 14V9h8l1-5h6l1 5h8v5H4Zm2 0v12m4-12v13m4-13v14m4-14v14m4-14v13m4-13v12"/></symbol>
+<symbol id="i-roll" viewBox="0 0 32 32"><path d="M6 10v12M2 16h4m20 0h4M7 9h18a2 7 0 0 1 0 14H7a2 7 0 0 1 0-14Zm1 0a2 7 0 0 0 0 14M12 9V5h10v4M12 23v4h10v-4m-7-8h8"/></symbol>
+<symbol id="i-fibres" viewBox="0 0 32 32"><path d="M3 21C9 21 9 8 16 8s7 13 13 13M3 17C9 17 9 4 16 4s7 13 13 13M3 13c6 0 6 14 13 14s7-14 13-14M3 9c6 0 6 14 13 14s7-14 13-14"/></symbol>
+<symbol id="i-motif" viewBox="0 0 32 32"><path d="M16 2l6 6h-3v4h4V9l7 7-7 7v-3h-4v4h3l-6 6-6-6h3v-4H9v3l-7-7 7-7v3h4V8h-3ZM12 16l4-4 4 4-4 4Z"/></symbol>
+<symbol id="i-kilim" viewBox="0 0 32 32"><path d="M6 5h20v22H6ZM9 2v3m5-3v3m4-3v3m5-3v3M9 27v3m5-3v3m4-3v3m5-3v3M10 9h12v14H10Zm2 7 4-4 4 4-4 4Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 32 32"><path d="M2 14 16 3l14 11M5 12v16h22V12m-5 16v-6a1.5 1.5 0 0 1 3 0M10 28v-6a1.5 1.5 0 0 0-3 0m3 2h12M9 20v-3h14v3"/></symbol>
+<symbol id="i-notes" viewBox="0 0 32 32"><path d="M6 3h14l6 6v20H6ZM19 3v7h7M11 15h10m-10 5h10m-10 5h6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 32 32"><path d="M2 8h6m5 0h17M2 16h17m5 0h6M2 24h11m5 0h12"/></symbol>
+<symbol id="i-restart" viewBox="0 0 32 32"><path d="M4 15a12 12 0 1 1 3 9M4 6v9h9"/></symbol>
+<symbol id="i-hand" viewBox="0 0 32 32"><path d="M10 16V9a2 2 0 0 1 4 0v5-9a2 2 0 0 1 4 0v9-7a2 2 0 0 1 4 0v8-4a2 2 0 0 1 4 0v8c0 3-2 6-4 9H12l-7-10c-1-2 1-4 3-2l3 3"/></symbol></defs></svg>
+<div id="show" data-hall="0">
+<div id="skyline" role="banner"><div id="brandGroup"><button id="wordmark" data-go="0" aria-label="840 Hours"><svg class="sigil" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M27 1h10v7h7v7h7v7h-8v-4h-7v9h10v-4h7v5h10v8H53v5h-7v-4H36v9h7v-4h8v7h-7v7h-7v7H27v-7h-7v-7h-7v-7h8v4h7v-9H18v4h-7v-5H1v-8h10v-5h7v4h10v-9h-7v4h-8v-7h7V8h7Zm5 25-6 6 6 6 6-6Z"/></svg><span id="brand">840 Hours</span><span id="kicker" data-x="coverTitle"></span></button><button id="byAnna" data-artist><span data-x="onCover"></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg></button></div>
+<div class="rightNav">
+<button id="sound" aria-pressed="false"><svg id="threadsound" viewBox="0 0 46 28" width="46" height="28" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M0 14C8 14 9 2 17 2S29 26 36 26Q41 26 46 14"/><path d="M0 14C8 14 9 8 17 8S29 20 36 20Q41 20 46 14"/><path d="M0 14C9 14 9 21 17 21S29 7 36 7Q41 7 46 14"/></svg><span id="sndLabel"></span></button>
+<div class="langsWrap"><button id="language" aria-controls="languages" aria-haspopup="menu" aria-expanded="false"><span>EN</span><svg width="11" height="8" viewBox="0 0 11 8" stroke="currentColor" stroke-width="1.55" fill="none" aria-hidden="true"><path d="m1 1.5 4.5 4.3L10 1.5"/></svg></button><div id="languages" role="menu" hidden><button type="button" lang="en" data-locale="en" tabindex="-1" role="menuitemradio"><span>English</span><svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m1 7 5.5 5.2L17 1.7"/></svg></button><button type="button" lang="sr-Latn" data-locale="sr" tabindex="-1" role="menuitemradio"><span>Srpski</span><svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m1 7 5.5 5.2L17 1.7"/></svg></button><button type="button" lang="ru" data-locale="ru" tabindex="-1" role="menuitemradio"><span>Русский</span><svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m1 7 5.5 5.2L17 1.7"/></svg></button></div></div>
+<button id="openIndex" aria-controls="listing" aria-expanded="false"><span id="indexLabel"></span><svg class="catalog" width="27" height="22" viewBox="0 0 27 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 4h6m3 0h18"/><path d="M0 11h18m3 0h6"/><path d="M0 18h6m3 0h18"/></svg></button></div></div>
+<div id="pathbar" role="navigation" hidden>
+<button id="prev" class="way"><span class="thinArrow prevArrow"></span><span id="previous"></span></button>
+<div id="track"><span id="counter"></span><div id="flightMeter" hidden aria-hidden="true"><div id="flightLabel"></div><div class="travelTrack"><b id="travelFill"></b></div></div><nav id="bars" aria-label="Gallery"><button data-go="1"><svg aria-hidden="true"><use href="#i-loom"/></svg></button><button data-go="2"><svg aria-hidden="true"><use href="#i-fibres"/></svg></button><button data-go="3"><svg aria-hidden="true"><use href="#i-motif"/></svg></button><button data-go="4"><svg aria-hidden="true"><use href="#i-kilim"/></svg></button><button data-go="5"><svg aria-hidden="true"><use href="#i-home"/></svg></button><button data-go="6"><svg aria-hidden="true"><use href="#i-notes"/></svg></button></nav><span>06</span></div>
+<button id="next" class="way"><span id="nextLabel"></span><span class="thinArrow"></span></button>
+</div>
+<div id="listing" role="navigation" inert><div id="insideMenu"><div id="contents"></div>
+<div id="aside"><img id="thumbnail" decoding="async" alt=""><span class="cap" id="menuCap"></span></div></div>
+<div id="menuFoot"><button id="authorBtn" class="paperLink" data-artist><span data-x="authorLink"></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg></button><button id="creditsBtn" class="paperLink"><span class="tinyPlus"></span><span data-x="source"></span></button></div></div><section id="creator" aria-labelledby="creatorTitle" hidden inert><div id="creatorSpread">
+ <figure class="portraitStudy">
+  <img hidden decoding="async" id="annaPhoto" alt="" width="600" height="600">
+  <canvas id="annaThread" role="img" width="1000" height="1344"></canvas>
+ </figure>
+ <div class="artistText">
+  <div id="creatorRole" data-x="authorRole"></div>
+  <h1 id="creatorTitle" tabindex="-1"></h1>
+  <p data-x="bio1"></p>
+  <p data-x="bio2"></p>
+  <div class="artistLinks"><a href="mailto:annademeshko.v@gmail.com"><span data-x="email"></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg></a><a href="https://www.linkedin.com/in/anna-demeshko-534755238/" target="_blank" rel="noopener noreferrer"><span data-x="linkedin"></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg></a></div>
+ </div>
+ <button id="returnExhibit" class="paperLink"><span class="thinArrow prevArrow"></span><span data-x="backTo"></span></button>
+ </div></section>
+</div>
+<main id="start">
+<div id="journey">
+<div id="entry">
+  <canvas id="fibreGate" width="2" height="2" aria-hidden="true"></canvas>
+  <div id="cover"><canvas id="cloth" aria-hidden="true"></canvas></div>
+  <div class="opening"><h1 aria-label="840 Hours"><span class="timeType" aria-hidden="true"><b>8</b><b>4</b><b>0</b></span><em aria-hidden="true">HOURS</em></h1>
+   <p data-i="intro">The time it takes to weave a piece of Serbia.</p>
+  </div>
+  <div class="bottom">
+   <div id="watch"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3V28M7 19L16 28L25 19"/></svg><span data-i="scroll"></span></div>
+   <button id="reviewTime"><span class="scale"></span><span>840 <span data-i="unit">h</span></span></button>
+  </div>
+</div>
+
+
+<section id="apparatus" aria-label="Pirotski razboj">
+  <div class="loft">
+   <div id="playfield"><canvas id="shuttle" tabindex="0" aria-label="Pirotski razboj"></canvas>
+    <div id="loadingFrame"><i></i></div>
+   </div>
+   <div class="processText">
+    <div class="label" id="loomLabel"></div>
+    <h2 id="loomTitle"></h2>
+    <p id="loomExplain"></p>
+    <button id="sequence"><span></span><svg><use href="#ar"/></svg></button>
+   </div>
+   <div class="views" role="group"><button data-camera="0" aria-pressed="true"><span></span><svg aria-hidden="true"><use href="#i-loom"/></svg></button>
+<button data-camera="1" aria-pressed="false"><span></span><svg aria-hidden="true"><use href="#i-warp"/></svg></button>
+<button data-camera="2" aria-pressed="false"><span></span><svg aria-hidden="true"><use href="#i-yarn"/></svg></button>
+<button data-camera="3" aria-pressed="false"><span></span><svg aria-hidden="true"><use href="#i-comb"/></svg></button>
+<button data-camera="4" aria-pressed="false"><span></span><svg aria-hidden="true"><use href="#i-roll"/></svg></button></div>
+   <div class="console"><div id="rigZoom">
+    <button id="pullBack" data-title="out"><svg><use href="#minus"/></svg></button>
+    <button id="nearer" data-title="in"><svg><use href="#plus"/></svg></button>
+    <button id="zeroView"><svg viewBox="0 0 24 24"><path d="M5 5v5h5M5 10a7.5 7.5 0 1 1 .6 6"/></svg></button>
+   </div>
+   <output id="currentPick" aria-live="off"></output>
+   <div class="reel"><label class="runTime"><span id="elapsed">0</span><input type="range" min="0" max="1000" step="1" value="0" id="hours"/><span>840 <span data-i="unit">h</span></span></label></div>
+    </div><span id="rotateHint"><svg aria-hidden="true"><use href="#i-hand"/></svg><span></span></span>
+  </div>
+</section>
+</div>
+<section id="story">
+ <article class="stage" id="threads"><div class="screen" id="spool"><canvas id="action" aria-hidden="true"></canvas></div>
+  <div class="copyBlock" id="threadCopy"><h2 data-i="pass"></h2><p data-i="passText"></p>
+  <button id="fibreLook" aria-controls="fibre" data-title="zoom"><svg><use href="#look"/></svg><span data-i="zoom"></span></button>
+  </div><div class="media"><input id="seek0" type="range" min="0" max="47" step="0.1" value="0"></div>
+ </article>
+ <article class="stage" id="ornament"><div class="screen" id="field"><canvas id="pattern" aria-hidden="true"></canvas></div>
+  <div class="copyBlock" id="patternCopy"><h2 data-i="memory"></h2><p data-i="memoryText"></p><button id="seePatterns" data-page="4"><span data-i="motifs"></span><svg><use href="#ar"/></svg></button></div><div class="media"><input id="seek1" type="range" min="0" max="100" step="0.1" value="0"></div>
+ </article>
+</section>
+<section id="kilim">
+ <div class="gallery">
+  <section class="description">
+   <div class="label" data-i="kLabel"></div>
+   <h2 data-i="both"></h2>
+   <p data-i="bothText"></p>
+   <div class="rules"><button id="details"><svg><use href="#look"/></svg><span data-i="zoom"></span></button>
+    <button id="flip"><svg><use href="#icon-turn"/></svg><span data-i="flip"></span></button>
+   </div>
+  </section>
+  <div id="pedestal"><div id="art"></div><span class="side" data-i="face"></span></div>
+  <section class="motifs">
+   <div class="label" data-i="motifs"></div>
+   <div class="choices"><button data-m="0"><span>Kuveri</span><svg aria-hidden="true" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M1 7h30v18H1zM3 9v14h26V9zM5 11h22v10H5zM7 16l3 3 3-3-3-3zM13 16l3 3 3-3-3-3zM19 16l3 3 3-3-3-3z"/></svg></button>
+    <button data-m="1"><span>Sovra</span><svg aria-hidden="true" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M14 0h4v4h4v4h4v4h4v3h2v2h-2v3h-4v4h-4v4h-4v4h-4v-4h-4v-4H6v-4H2v-3H0v-2h2v-3h4V8h4V4h4zM16 6l-9 10 9 10 9-10zM16 10l5 6-5 6-5-6z"/></svg></button>
+    <button data-m="2"><span>Bombe</span><svg aria-hidden="true" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M10 1h12v4h3v5h3v4h2v4h-2v4h-3v5h-3v4H10v-4H7v-5H4v-4H2v-4h2v-4h3V5h3ZM12 4v4H9v5H7v6h2v5h3v4h8v-4h3v-5h2v-6h-2V8h-3V4zM12 9h8v3h-2v2h4v4h-4v2h2v3h-8v-3h2v-2h-4v-4h4v-2h-2z"/></svg></button></div>
+   <div class="measures">142 × 223 <span data-i="cm"></span> &nbsp; / &nbsp; 4 <span data-i="kg"></span></div>
+  </section>
+  
+ </div>
+</section>
+<section id="room">
+ <div class="roomPhoto"><img loading="lazy" decoding="async" src="assets/day.jpg?v=gallery" alt=""><img loading="lazy" decoding="async" src="assets/evening.jpg?v=gallery" alt=""><div id="parquet"><img src="assets/floor-day.jpg" alt="" decoding="async"><img src="assets/floor-evening.jpg" alt="" decoding="async"><i id="cast"></i></div></div>
+ <div class="lighting"><button data-light="0" data-i="day" aria-pressed="true"></button><button data-light="1" data-i="night" aria-pressed="false"></button></div>
+ <div class="caption"><div class="label" data-i="actual"></div><h2 data-i="home"></h2><p data-i="measureText"></p></div>
+ 
+</section>
+<section id="object">
+ <button class="portrait" data-detail=""><img src="assets/full.jpg" alt="Pirotski ćilim, 2021" loading="lazy"><svg><use href="#look"/></svg></button>
+ <div class="colophon">
+  <span class="label" data-i="id"></span>
+  <h2 lang="sr-Latn">Kuveri,<br>Damsko srce,<br><em>sovre i bombe</em></h2>
+  <p data-i="story"></p>
+  <dl><div><dt data-i="made"></dt><dd data-i="fibre"></dd></div><div><dt data-i="dimensions"></dt><dd>142 × 223 <span data-i="cm"></span></dd></div><div><dt data-i="weight"></dt><dd>4 <span data-i="kg"></span></dd></div><div><dt data-i="duration"></dt><dd data-i="days"></dd></div><div><dt data-i="cost"></dt><dd data-i="price"></dd></div></dl>
+  <a class="ask" id="inquiry" target="_blank" rel="noopener" href="https://kilim.rs/en/product/chests-ladys-heart-tables-and-bombs-2021/"><span data-i="ask"></span><svg><use href="#ne"/></svg></a>
+  <button id="write" class="under" data-i="write"></button>
+ </div>
+</section>
+</main>
+<canvas id="warpDive" hidden aria-hidden="true"></canvas>
+
+
+<dialog id="study" aria-labelledby="insHead">
+ <div id="stage3"></div>
+ <button class="close" data-close data-title="close"><svg><use href="#cross"/></svg></button>
+ <div class="read"><span class="label" id="insLabel"></span><h2 id="insHead"></h2><p id="insDesc" aria-live="polite" aria-atomic="true"></p></div>
+ <div class="picker"><button data-tab="-1" data-i="timeLabel"></button><button data-tab="0">Kuveri</button><button data-tab="1">Sovra</button><button data-tab="2">Bombe</button></div>
+ <div class="toolbelt"><button id="out" data-title="out"><svg><use href="#minus"/></svg></button><button id="fit" data-title="fit"><svg><use href="#icon-fit"/></svg></button><button id="in" data-title="in"><svg><use href="#plus"/></svg></button><button id="turn" data-title="flip"><svg><use href="#icon-turn"/></svg></button></div>
+</dialog>
+<dialog id="about" class="exhibitNotes" aria-labelledby="aTit"><article>
+<button id="dismiss" data-close data-title="close"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+<div class="overline">840 Hours</div><h2 id="aTit" data-x="source"></h2>
+<h3 data-i="historyHead"></h3><p data-i="about1"></p><p data-i="heritage"></p>
+<h3 data-i="studyHead"></h3><p data-i="about2"></p>
+<h3 data-i="visualHead"></h3><p data-i="about3"></p>
+<h3 data-i="refsHead"></h3>
+<ol id="sources"><li><a href="https://kilim.rs/proizvod/kuveri-damsko-srce-sovre-i-bombe-2021/" target="_blank" rel="noopener noreferrer"><img src="assets/full.jpg" loading="lazy" alt=""><div><strong>Kilim Arts & Crafts</strong><p data-x="ref1"></p></div><svg aria-hidden="true"><use href="#ne"/></svg></a></li>
+<li><a href="https://www.damskosrce.com/izrada_cilima.html" target="_blank" rel="noopener noreferrer"><img src="assets/pattern.jpg" loading="lazy" alt=""><div><strong>Damsko srce</strong><p data-x="ref2"></p></div><svg aria-hidden="true"><use href="#ne"/></svg></a></li>
+<li><a href="https://nkns.etnografskimuzej.rs/en/popis-nkns/rug-making-pirot" target="_blank" rel="noopener noreferrer"><img src="assets/loom-menu.jpg" loading="lazy" alt=""><div><strong data-x="museumName"></strong><p data-x="ref3"></p></div><svg aria-hidden="true"><use href="#ne"/></svg></a></li>
+<li><a href="https://ich.unesco.org/en/RL/pirot-kilim-making-the-knowledge-and-skills-of-weaving-02421?RL=02421" target="_blank" rel="noopener noreferrer"><img src="assets/close.jpg" loading="lazy" alt=""><div><strong>UNESCO</strong><p data-x="ref4"></p></div><svg aria-hidden="true"><use href="#ne"/></svg></a></li><li><a href="https://www.damskosrce.com/o_nama.html" target="_blank" rel="noopener noreferrer"><img src="assets/day.jpg" alt="" loading="lazy"><div><strong>Damsko srce</strong><p data-x="ref5"></p></div><svg aria-hidden="true"><use href="#ne"/></svg></a></li>
+<li><a href="https://kilim.rs/blog/pirotski-cilim-sare-znacenje-i-simbolika-tradicionalnih-motiva/" target="_blank" rel="noopener noreferrer"><img src="assets/carpet.webp" alt="" loading="lazy"><div><strong>Kilim Arts & Crafts</strong><p data-x="ref6"></p></div><svg aria-hidden="true"><use href="#ne"/></svg></a></li>
+<li><a href="https://www.wipo.int/en/web/wipo-magazine/articles/securing-serbias-cultural-heritage-the-case-of-kilim-of-pirot-42807" target="_blank" rel="noopener noreferrer"><img src="assets/field.jpg" alt="" loading="lazy"><div><strong>WIPO Magazine</strong><p data-x="ref7"></p></div><svg aria-hidden="true"><use href="#ne"/></svg></a></li>
+<li><a href="https://museumns.rs/wp-content/uploads/2019/01/govor_sara_cilimi_0.pdf#page=79" target="_blank" rel="noopener noreferrer"><img src="assets/pattern.jpg" alt="" loading="lazy"><div><strong data-x="nsName"></strong><p data-x="ref8"></p></div><svg aria-hidden="true"><use href="#ne"/></svg></a></li></ol></article></dialog>
+<dialog id="letter" class="sheet" aria-labelledby="ltitle"><button class="close" data-close data-title="close"><svg><use href="#cross"/></svg></button>
+ <span class="label">Kilim Arts &amp; Crafts</span><h2 id="ltitle" data-i="write"></h2><p data-i="draft"></p>
+ <div class="address">hello@kilim.rs</div>
+ <textarea id="msg" rows="7" aria-label="Message"></textarea>
+ <div class="mail"><a id="mail"><span data-i="send"></span><svg><use href="#ne"/></svg></a><button id="copy" data-i="copy"></button></div>
+</dialog>
+<dialog id="fibre" aria-label="Pirotski ćilim">
+ <div id="macroSurface"><img id="woolPhoto" draggable="false" alt="" src="assets/close.jpg?v=gallery"></div>
+ <button class="close" data-close data-title="close"><svg><use href="#cross"/></svg></button>
+ <div class="toolbelt"><button id="woolOut" data-title="out"><svg><use href="#minus"/></svg></button><button id="woolFit" data-title="fit"><svg><use href="#icon-fit"/></svg></button><button id="woolIn" data-title="in"><svg><use href="#plus"/></svg></button></div>
+</dialog>
+</body></html>
