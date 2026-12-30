@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://annademeshko.com/creative-technologist/">
 <meta property="og:url" content="https://annademeshko.com/creative-technologist/">
 <meta property="og:title" content="Anna Demeshko — Creative Technologist">
-<meta property="og:description" content="Four interactive works about art and history, with notes from the studio.">
+<meta property="og:description" content="Five interactive works about art and history, with notes from the studio.">
 <meta property="og:image" content="https://annademeshko.com/creative-technologist/bp-jacquard.jpeg">
 <meta property="og:type" content="website">
 <link rel="preload" href="./bp-jacquard.jpeg" as="image">
@@ -13,7 +13,7 @@
 <link rel="preload" href="./ortical.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./apfel.woff2" as="font" type="font/woff2" crossorigin>
 <title>Anna Demeshko — Creative Technologist</title>
-<meta name="description" content="Anna Demeshko is a creative technologist who makes interactive exhibitions about art and history. Explore a woven portrait, a rose window, an unsent letter and a thousand years of faces.">
+<meta name="description" content="Anna Demeshko is a creative technologist who makes interactive exhibitions about art and history. Explore a woven portrait, a rose window, an unsent letter, a thousand years of faces and a Pirot kilim.">
 <link rel="icon" href="./favicon.ico?v=maker-1" sizes="16x16 32x32 48x48">
 <link rel="icon" href="./maker-32.png" sizes="32x32" type="image/png">
 <link rel="icon" type="image/svg+xml" href="./maker.svg" sizes="any">
@@ -1059,6 +1059,45 @@ html:lang(ru) #invitationText{font-size:min(6.6cqw,7.15svh)}
  #blender .altAction:not(.busy) #time15{display:none}
 }
 
+/* 840 Hours. The title uses the exhibition's type and woven mark. */
+@font-face{font-family:Pirot;src:url(../840hours/type/big-shoulders-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:PirotText;src:url(../840hours/type/inter-tight-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:PirotText;src:url(../840hours/type/inter-tight-cyrillic-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0400-052F}
+.line .pirot{width:1.915em;background:#831f19}
+#film5 .screen{background:#f3f1ea;color:#131310;text-align:left;font-family:PirotText,Arial,sans-serif}
+#pirotDrape{position:absolute;height:100%;width:100%;inset:0;object-fit:cover;object-position:55% 50%}
+#pirotDrape:not([src]),#pirotDrape:not([src])~*{display:none}
+.pirot-mark,.pirot-title{position:absolute;left:4.2cqw}
+.pirot-mark{top:5cqh;display:flex;align-items:center;font:620 1.86cqw/1 PirotText,Arial,sans-serif;gap:.45em;letter-spacing:-.04em}
+.pirot-mark .sigil{width:1.46em;height:1.46em;color:#d9301e}
+.pirot-title{top:48.5%;transform:translateY(-50%)}
+.pirot-title>div{display:flex;align-items:flex-end;font:840 26.6cqw/.91 Pirot,Impact,sans-serif;letter-spacing:-.045em;margin-left:-.03em;overflow:hidden;padding:.04em}
+.pirot-title b{font:inherit}
+.pirot-title em{font:730 7.24cqw/.95 Pirot,Impact,sans-serif;letter-spacing:-.045em;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 0 .11em .13em}
+.pirot-title p{font:490 2.58cqw/1.055 PirotText,Arial,sans-serif;text-wrap:balance;max-width:14em;letter-spacing:-.032em;margin:2.55cqh 0 0}
+@media (prefers-reduced-motion:no-preference){
+ #film5.live .pirot-title b{animation:hoursIn .95s cubic-bezier(.16,.88,.25,1) .18s backwards}
+ #film5.live .pirot-title b:nth-child(2){animation-delay:.26s}
+ #film5.live .pirot-title b:nth-child(3){animation-delay:.34s}
+ #film5.live .pirot-title p{animation:capIn .68s .48s backwards}
+}
+@keyframes hoursIn{from{transform:translateY(112%)}}
+#kilimStage{aspect-ratio:8/5;background:#f3f1ea}
+#kilimStage img:not([src]){visibility:hidden}
+#kilimStage img{object-position:center 62%}
+#kilimStage :is(.recto,.verso){transform:none}
+#kilimStage:not(.compare) .seam15{display:none}
+#kilimStage:not(.rendering):not(.compare) img+img{visibility:hidden}
+#kilimStage.compare img+img{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#kilimShadow{position:absolute;left:50%;top:62%;width:max(100cqw,160cqh);aspect-ratio:8/5;translate:-50% -62%;transform-origin:50.5% 67%;opacity:0}
+#kilimShadow::before{content:"";position:absolute;inset:0;background:#1a0804;clip-path:polygon(25% 57.4%,72.7% 54.9%,83.4% 79.4%,20% 84%)}
+#kilimStage:not(.rendering) :is(#kilimMesh,#kilimShadow){visibility:hidden}
+#kilimPlay{color:var(--spot);width:44px;justify-content:center;margin-left:-10px;margin-right:-7px}
+#kilimPlay svg{width:21px;height:21px;fill:currentColor}
+#kilimPlay:not(.playing) .pauseGlyph,#kilimPlay.playing .playGlyph{display:none}
+#kilim-note .sharedAction{gap:clamp(7px,1.3vw,26px)}
+@media(max-width:370px){#kilim-note figcaption{font-size:12px}#kilim-note .sharedAction{gap:5px}}
+
 </style><script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.ink='hold';
 </script>
@@ -1236,11 +1275,12 @@ html[data-ink="hold"] #art .atelier-mark path{animation-play-state:paused!import
 </svg>
  <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V21M3.5 12.5 12 21l8.5-8.5"/></svg></a>
 </header>
-<section class="poem" aria-label="Four interactive works">
+<section class="poem" aria-label="Five interactive works">
 <button data-idx="0" aria-label="Preview Before Pixels" aria-expanded="false" aria-controls="film1"><span class="line"><span class="part"><em>Before</em><span class="sample blue"><img data-piece="bp-jacquard" alt=""><canvas aria-hidden="true"></canvas></span><b>Pixels</b></span></span></button>
 <button data-idx="1" aria-label="Preview The Geometry of Faith" aria-expanded="false" aria-controls="film2"><span class="line"><span class="part"><b>The Ge<span class="sample circle"><img data-piece="glass" alt=""><canvas aria-hidden="true"></canvas></span>metry</b></span><span class="part"><em>of Faith</em></span></span></button>
 <button data-idx="2" aria-label="Preview The Things We Never Said" aria-expanded="false" aria-controls="film3"><span class="line"><span class="part"><em>The Things</em><span class="sample arc"><img data-piece="nave" alt=""><canvas aria-hidden="true"></canvas></span></span><span class="part"><b>We Never Said</b></span></span></button>
 <button data-idx="3" aria-label="Preview A Thousand Years of Faces" aria-expanded="false" aria-controls="film4"><span class="line"><span class="part"><b>A Thousand</b></span><span class="part"><em>Years of</em><span class="sample gaze"><img data-piece="christus" alt=""><canvas aria-hidden="true"></canvas></span><b>Faces</b></span></span></button>
+<button data-idx="4" aria-label="Preview 840 Hours" aria-expanded="false" aria-controls="film5"><span class="line"><span class="part"><em>840</em><span class="sample pirot"><img data-piece="pirot" alt=""><canvas aria-hidden="true"></canvas></span><b>Hours</b></span></span></button>
 </section>
 <button type="button" id="allWorks" aria-haspopup="dialog" aria-controls="workDirectory" hidden><span>All works</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V21M3.5 12.5 12 21l8.5-8.5"/></svg></button>
 <div class="shelf">
@@ -1372,7 +1412,15 @@ html[data-ink="hold"] #art .atelier-mark path{animation-play-state:paused!import
 </div>
  </a>
  </article>
-
+<article class="film" id="film5" aria-label="840 Hours preview" aria-hidden="true" inert>
+ <a href="https://annademeshko.com/840hours/" target="_blank" rel="noopener" class="visit" tabindex="-1" aria-label="Open 840 Hours in a new tab">
+  <div class="screen" aria-hidden="true">
+   <img id="pirotDrape" alt="" width="1540" height="963" decoding="async">
+   <div class="pirot-mark"><svg class="sigil" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M27 1h10v7h7v7h7v7h-8v-4h-7v9h10v-4h7v5h10v8H53v5h-7v-4H36v9h7v-4h8v7h-7v7h-7v7H27v-7h-7v-7h-7v-7h8v4h7v-9H18v4h-7v-5H1v-8h10v-5h7v4h10v-9h-7v4h-8v-7h7V8h7Zm5 25-6 6 6 6 6-6Z"/></svg>840 Hours</div>
+   <div class="pirot-title"><div><b>8</b><b>4</b><b>0</b><em>HOURS</em></div><p>The time it takes to weave a piece of Serbia.</p></div>
+  </div>
+ </a>
+</article>
 
  </div>
 
@@ -1539,6 +1587,29 @@ html[data-ink="hold"] #art .atelier-mark path{animation-play-state:paused!import
     <dl><dt>My role</dt><dd>Geometric drawing, interaction design</dd><dt>Tools</dt><dd>JavaScript, Canvas, WebGL 2</dd></dl>
     <a class="open15" target="_blank" rel="noopener" href="https://annademeshko.com/chartres/">The Geometry of Faith <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
    </div>
+   <div id="kilim-note" role="tabpanel" data-subject="Motion" aria-hidden="true" inert>
+    <h3>What gives a kilim <em>its weight?</em></h3>
+    <figure>
+     <div class="stage15" id="kilimStage">
+      <div class="recto"><img data-plate="day" alt=""><img data-plate="parquet" alt=""></div>
+      <div class="verso" id="kilimDusk" aria-hidden="true" inert><img data-plate="evening" alt=""><img data-plate="dusk" alt=""></div>
+      <div id="kilimShadow" aria-hidden="true"></div>
+      <canvas id="kilimMesh" aria-hidden="true"></canvas>
+       <span class="seam15" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 20" fill="none" stroke="#fff" stroke-width="1.75"><path d="M14 3 7 10l7 7"/><path d="M34 3l7 7-7 7"/></svg></span>
+      <input id="kilimPosition" type="range" min="0" max="100" step="0.5" value="60" aria-label="Drag to lower the kilim onto the parquet">
+     </div>
+     <figcaption>
+      <div class="sharedAction">
+       <button type="button" id="kilimPlay" aria-controls="kilimPosition" aria-label="Play the landing" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path class="playGlyph" d="M5 3.75 20 12 5 20.25Z"/><path class="pauseGlyph" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+       <span class="gesture"><svg class="icon" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 10H34M10 2L2 10l8 8M26 2l8 8-8 8"/></svg> Drag to scrub</span>
+      </div>
+      <button class="turn15" aria-controls="kilimDusk" aria-expanded="false" data-text="Evening"><span>Evening</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10H22M14 2l8 8-8 8"/></svg></button>
+     </figcaption>
+    </figure>
+    <p class="decision">I started with the last frame. I set a camera with a 40 mm lens in the doorway and rendered the room twice in Blender Cycles, once with the kilim and once without. In Three.js, I held the near edge up for a fraction of a second. The far edge lands by the sofa. A ripple travels towards you. The fringe settles last.</p>
+    <dl><dt>My role</dt><dd>3D modelling, motion design</dd><dt>Tools</dt><dd>Blender, Cycles, Three.js</dd></dl>
+    <a class="open15" target="_blank" rel="noopener" href="https://annademeshko.com/840hours/#kilim">840 Hours <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3.3 16.7 16 4M4.6 3.8h11.65v11.6"/></svg></a>
+   </div>
   </div>
  </section>
  <footer id="contact" aria-labelledby="contact-title">
@@ -1596,21 +1667,31 @@ html[data-ink="hold"] #art .atelier-mark path{animation-play-state:paused!import
  </div>
 </dialog>
 
-<!-- Additional works go here as anchors. The four live previews are included automatically. -->
+<!-- Additional works go here as anchors. The live previews are included automatically. -->
 <template id="moreWorks"></template>
 <dialog id="workDirectory" aria-labelledby="worksHeading">
  <div class="works-head"><h2 id="worksHeading">All works</h2><button type="button" id="closeWorks" class="index-end" autofocus>Close <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V21M3.5 12.5 12 21l8.5-8.5"/></svg></button></div>
  <ol class="directory" id="worksList"></ol>
 </dialog>
-<noscript><style>#art{display:none}</style><p>Anna Demeshko</p><p><a href="https://annademeshko.com/beforepixels/">Before Pixels</a><br><a href="https://annademeshko.com/chartres/">The Geometry of Faith</a><br><a href="https://annademeshko.com/thethingsweneversaid/">The Things We Never Said</a><br><a href="https://annademeshko.com/athousandyearsoffaces/">A Thousand Years of Faces</a></p></noscript>
+<noscript><style>#art{display:none}</style><p>Anna Demeshko</p><p><a href="https://annademeshko.com/beforepixels/">Before Pixels</a><br><a href="https://annademeshko.com/chartres/">The Geometry of Faith</a><br><a href="https://annademeshko.com/thethingsweneversaid/">The Things We Never Said</a><br><a href="https://annademeshko.com/athousandyearsoffaces/">A Thousand Years of Faces</a><br><a href="https://annademeshko.com/840hours/">840 Hours</a></p></noscript>
 <script>
 'use strict';
-const assets={"1936":"./1936.webp","anna":"./anna.webp","christus":"./christus.webp","durer":"./durer.jpeg","bp-jacquard":"./bp-jacquard.jpeg","cathedral":"./cathedral.webp","nave":"./nave.webp","glass":"./glass.webp","ivory":"./ivory.webp","orig4":"./orig4.webp","orig5":"./orig5.webp","fc-wall":"./fc-wall.webp","fc-frame":"./fc-frame.webp"};
+const assets={"pirot":"./pirot-swatch.webp","1936":"./1936.webp","anna":"./anna.webp","christus":"./christus.webp","durer":"./durer.jpeg","bp-jacquard":"./bp-jacquard.jpeg","cathedral":"./cathedral.webp","nave":"./nave.webp","glass":"./glass.webp","ivory":"./ivory.webp","orig4":"./orig4.webp","orig5":"./orig5.webp","fc-wall":"./fc-wall.webp","fc-frame":"./fc-frame.webp"};
 const $=id=>document.getElementById(id);
 const root=document.documentElement;
 // The unmodified English text remains in the markup for indexing and no-JS readers.
 const artCodes=['en','ru','fr','de','es'],artLanguageKey='anna:creative-lang';
 const artStrings={
+ q4:[null,"Как передать|вес ковра?","D’où vient le poids|du tapis ?","Wie bekommt ein|Kelim Gewicht?","¿Cómo se siente|el peso del kilim?"],
+ d4:[null,"Начала с последнего кадра. В Blender поставила у входа камеру с объективом 40 мм и дважды отрендерила комнату в Cycles — с килимом и без. В Three.js на долю секунды задержала ближний край. Дальний уже лежит у дивана, а по шерсти ещё идёт волна. Последней опускается бахрома.","J’ai commencé par la dernière image. Dans Blender, j’ai placé une caméra équipée d’un 40 mm à l’entrée et rendu la pièce deux fois avec Cycles, avec et sans le kilim. Dans Three.js, j’ai retardé la chute du bord le plus proche. L’autre touche déjà le parquet près du canapé. Une ondulation parcourt la laine, puis les franges se posent.","Angefangen habe ich mit dem letzten Bild. In Blender stand die Kamera mit einem 40-mm-Objektiv an der Tür. Mit Cycles habe ich den Raum zweimal gerendert, mit und ohne Kelim. In Three.js landet zuerst die Kante am Sofa. Die vordere schwebt noch einen Moment in der Luft. Zuletzt legen sich die Fransen aufs Parkett.","Empecé por el último fotograma. En Blender coloqué una cámara con un objetivo de 40 mm en la entrada y con Cycles rendericé la habitación dos veces, con el kilim y sin él. En Three.js hice que el borde junto al sofá tocara el suelo mientras el otro seguía en el aire. Los flecos caen al final."],
+ hoursLine:["The time it takes to weave a piece of Serbia.","Столько времени нужно, чтобы соткать частицу Сербии.","Le temps qu’il faut pour tisser un morceau de Serbie.","So lange dauert es, ein Stück Serbien zu weben.","Lo que se tarda en tejer un pedacito de Serbia."],
+ showDusk:["Evening","Вечер","Le soir","Abends","Atardecer"],
+ showDay:["Daylight","День","Le jour","Tagsüber","De día"],
+ moveKilim:["Drag to scrub","Проведи по кадру","Faire glisser","Ziehen","Arrastra"],
+ lowerSlider:["Drag to lower the kilim onto the parquet","Опустить килим на паркет","Faire descendre le kilim sur le parquet","Kelim auf das Parkett legen","Posar el kilim en el parqué"],
+ rooms:["Compare renders","Сравни рендеры","Comparer les rendus","Bilder vergleichen","Comparar imágenes"],
+ playKilim:["Play the landing","Показать, как ложится килим","Voir le kilim se poser","Kelim ablegen","Ver caer el kilim"],
+ pauseKilim:["Pause the landing","Приостановить движение","Suspendre le mouvement","Bewegung anhalten","Pausar el movimiento"],
  language:["Language","Язык","Langue","Sprache","Idioma"],
  about:["About","Обо мне","À propos","Über mich","Sobre mí"],
  notes:["Studio notes","Заметки","Carnet","Notizen","Cuaderno"],
@@ -1628,9 +1709,9 @@ const artStrings={
  closeMail:["Close contact details","Закрыть контакты","Fermer les coordonnées","Kontaktdaten schließen","Cerrar los datos de contacto"],
  copied:["Copied","Скопировано","Copié","Kopiert","Copiado"],
  selected:["Selected","Выделено","Sélectionné","Markiert","Seleccionado"],
- tabs:["Research|3D studies|Interaction|Geometry","Архивы|3D-этюды|Интерактив|Геометрия","Recherche|Études 3D|Interaction|Géométrie","Recherche|3D-Studien|Interaktion|Geometrie","Estudio|Pruebas 3D|Interacción|Geometría"],
+ tabs:["Research|3D studies|Interaction|Geometry|Motion","Архивы|3D-этюды|Интерактив|Геометрия|Движение","Recherche|Études 3D|Interaction|Géométrie|Mouvement","Recherche|3D-Studien|Interaktion|Geometrie|Bewegung","Estudio|Pruebas 3D|Interacción|Geometría|Movimiento"],
  authorRole:["I research each story, design the interactions and build the exhibition for the web.","Для каждой выставки я изучаю источники, продумываю, как зритель будет взаимодействовать с экспонатами, и разрабатываю сайт.","Pour chaque exposition, je mène les recherches, je conçois les interactions et je développe le site.","Für jede Ausstellung recherchiere ich die Geschichte, entwerfe die Interaktionen und setze alles im Web um.","Investigo cada historia, diseño las interacciones y desarrollo la exposición para la web."],
- shortSubjects:["Research|3D|Code|Geometry","Архивы|3D|Код|Геометрия","Recherche|3D|Code|Géométrie","Archiv|3D|Code|Geometrie","Estudio|3D|Código|Geometría"],
+ shortSubjects:["Research|3D|Code|Geometry|Motion","Архивы|3D|Код|Геометрия|Движение","Recherche|3D|Code|Géométrie|Mouvement","Archiv|3D|Code|Geometrie|Bewegung","Estudio|3D|Código|Geometría|Movimiento"],
  q3:[null,"Зачем поворачивать|лепестки на 15°?","Pourquoi décaler|les pétales de 15° ?","Warum die Blätter|um 15° drehen?","¿Por qué girar|los pétalos 15°?"],
  d3:[null,"В северной розе Шартрского собора каждый лепесток направлен точно между двумя ромбами. Чтобы передать этот ритм, я построила лепесток из двух дуг, повторила его 12 раз с шагом в 30° и повернула весь ряд на полшага.","Dans la rose nord de Chartres, chaque pétale pointe entre deux losanges. Pour retrouver ce rythme, j’ai tracé un pétale avec deux arcs de cercle, puis je l’ai répété douze fois, tous les 30°. J’ai ensuite décalé la couronne d’un demi-pas.","In der Nordrose von Chartres zeigt jedes Blütenblatt zwischen zwei Rauten. Ich zeichnete ein Blatt aus zwei Kreisbögen und wiederholte es zwölfmal im Abstand von 30°. Dann drehte ich den ganzen Kranz um einen halben Schritt weiter.","En el rosetón norte de Chartres, cada pétalo apunta al hueco entre dos rombos. Dibujé un pétalo con dos arcos y lo repetí doce veces, cada 30°. Después giré el anillo medio paso para reproducir ese ritmo."],
  rotateRose:["Drag to rotate","Повернуть","Faire pivoter","Drehen","Girar"],
@@ -1652,7 +1733,7 @@ const artStrings={
  d2:[null,"При смене портретов мой взгляд всё время перескакивал. Я отметила глаза на каждом портрете и с помощью Codex проверила разные варианты кадрирования в браузере. Если выровнять глаза на 42,6 % высоты кадра сверху, лица меняются, а взгляд остаётся на месте.","Mon regard sautait d’un portrait à l’autre. J’ai repéré les yeux de chaque modèle et testé plusieurs cadrages dans le navigateur avec Codex. En alignant les yeux à 42,6 % du haut du cadre, les visages défilent sans que le regard bouge.","Bei jedem Bildwechsel sprang mein Blick. Ich markierte die Augen in jedem Porträt und testete mit Codex verschiedene Ausschnitte im Browser. Liegen die Augen bei 42,6 % der Bildhöhe von oben, bleibt der Blick ruhig.","Al cambiar de retrato, se me desviaba la mirada. Marqué los ojos de cada persona y usé Codex para probar encuadres en el navegador. Con los ojos al 42,6 % de la altura desde arriba, los rostros cambian y tu mirada se queda fija."],
  role:["My role","Моя роль","Mon rôle","Meine Rolle","Mi papel"],
  tools:["Tools","Инструменты","Outils","Werkzeuge","Herramientas"],
- roles:[null,"Архивный поиск, арт-дирекшн|3D-моделирование, материалы|Дизайн взаимодействия, прототипы|Геометрическое построение, интерактив","Recherche en archives, direction artistique|Modélisation 3D, étude des matières|Design d’interaction, prototypage|Tracé géométrique, design d’interaction","Archivrecherche, Art Direction|3D-Modellierung, Materialstudien|Interaktionsdesign, Prototyping|Geometrische Konstruktion, Interaktionsdesign","Investigación de archivo, dirección de arte|Modelado 3D, estudio de materiales|Diseño de interacción, prototipado|Dibujo geométrico, diseño de interacción"],
+ roles:[null,"Архивный поиск, арт-дирекшн|3D-моделирование, материалы|Дизайн взаимодействия, прототипы|Геометрическое построение, интерактив|3D-моделирование, анимация","Recherche en archives, direction artistique|Modélisation 3D, étude des matières|Design d’interaction, prototypage|Tracé géométrique, design d’interaction|Modélisation 3D, animation","Archivrecherche, Art Direction|3D-Modellierung, Materialstudien|Interaktionsdesign, Prototyping|Geometrische Konstruktion, Interaktionsdesign|3D-Modellierung, Animation","Investigación de archivo, dirección de arte|Modelado 3D, estudio de materiales|Diseño de interacción, prototipado|Dibujo geométrico, diseño de interacción|Modelado 3D, animación"],
  quote:[null,"Существует прекрасный тканый портрет Жаккара, для изготовления которого понадобилось |24 000 карт|.","Il existe un magnifique portrait tissé de Jacquard, dont la réalisation a nécessité |24 000 cartes|.","Es gibt ein wunderschönes gewebtes Porträt von Jacquard, für dessen Herstellung |24.000 Karten| erforderlich waren.","Existe un hermoso retrato tejido de Jacquard para cuya elaboración se necesitaron |24 000 tarjetas|."],
  sources:["Sources","Источники","Sources","Quellen","Fuentes"],
  sourceCount:["Three sources","Три источника","Trois sources","Drei Quellen","Tres fuentes"],
@@ -1677,7 +1758,7 @@ const artStrings={
  all:["All works","Все проекты","Tous les projets","Alle Projekte","Todos los proyectos"],
  close:["Close","Закрыть","Fermer","Schließen","Cerrar"],
  more:["More about Anna","Подробнее об Ане","En savoir plus sur Anna","Mehr über Anna","Más sobre Anna"],
- projects:["Four interactive works","Четыре интерактивных проекта","Quatre œuvres interactives","Vier interaktive Arbeiten","Cuatro obras interactivas"],
+ projects:["Five interactive works","Пять интерактивных проектов","Cinq œuvres interactives","Fünf interaktive Arbeiten","Cinco obras interactivas"],
  previews:["Project previews","Превью проектов","Aperçus des projets","Projektvorschau","Vistas previas"],
  preview:["Preview ","Посмотреть проект ","Aperçu de ","Vorschau für ","Vista previa de "],
  visit:["Open | in a new tab","Открыть | в новой вкладке","Ouvrir | dans un nouvel onglet","| in einem neuen Tab öffnen","Abrir | en otra pestaña"],
@@ -2537,6 +2618,7 @@ function project(i,previous){
  if(previous===2)light.stop();
  if(i===2){light.start();light.draw(0,reduce.matches)}
  if(i===3)gallery(0,reduce.matches);
+ if(i===4&&!$('pirotDrape').hasAttribute('src'))$('pirotDrape').src='./pirot-drape.webp';
  if(i===1){prepareChapel();if(chapel)chapel(0,reduce.matches)}
  if(i===0&&loom)loom.begin();
 
@@ -2558,7 +2640,7 @@ function projectFrame(ms){
  }else if(chosen===2){
   light.draw(t,fixed)
  }
- if(!fixed&&chosen>=0&&(chosen!==0||t<3||aim||Math.abs(sx-.5)+Math.abs(sy-.5)>.002))runProject()
+ if(!fixed&&chosen>=0&&chosen!==4&&(chosen!==0||t<3||aim||Math.abs(sx-.5)+Math.abs(sy-.5)>.002))runProject()
 }
 
 
@@ -2668,6 +2750,7 @@ function thumbnail(i,p=1){
    }
    if(p>=.997)g.drawImage(bitmaps.glass,0,0,w,h)
  }else if(i===2){drawPaper()}
+ else if(i===4){if(bitmaps.pirot.naturalWidth)g.drawImage(bitmaps.pirot,0,0,w,h)}
  else{
    face(g,sitters[0],w,h,1+.47*(1-p)**3);
    eyeFrame=-1
@@ -2683,7 +2766,7 @@ function resizeSamples(){
 }
 function settleAll(){
  cancelAnimationFrame(inkRAF);inkRAF=0;
- if(pictured)for(let i=0;i<4;i++)thumbnail(i)
+ if(pictured)for(let i=0;i<tiles.length;i++)thumbnail(i)
 }
 function loadSamples(){
  pictured=true;
@@ -2714,7 +2797,8 @@ const lines=[
  ['<em>Before</em>','<b>Pixels</b>'],
  ['<b>The Geometry</b>','<em>of Faith</em>'],
  ['<em>The Things</em>','<b>We Never Said</b>'],
- ['<b>A Thousand</b>','<em>Years of</em> <b>Faces</b>']
+ ['<b>A Thousand</b>','<em>Years of</em> <b>Faces</b>'],
+ ['<em>840</em>','<b>Hours</b>']
 ];
 const northEast='<svg viewBox="0 0 20 20" aria-hidden="true" class="corner"><path d="M3 17 17 3M4 3H17v13"/></svg>';
 const folio=buttons.map((button,i)=>[...lines[i],lines[i].join(' ')].map((html,j)=>{
@@ -2737,14 +2821,15 @@ function measureFilms(w,h,roof,phone){
  const upper=roof+Math.max(8,h*.020),lower=h-Math.max(13,h*.037);
  const centrePrint=!phone;
  art.classList.toggle('folio',centrePrint);
- const start=rect(buttons[0]),end=rect(buttons[3]);
+ const start=rect(buttons[0]),end=rect(buttons[buttons.length-1]);
  const near=rect(note).top-a.top;
  const bottom=Math.min(near-Math.min(18,h*.019),lower);
- const stripe=Math.max(44,Math.min(w*.161,h*.067,90));
- const free=Math.max(100,bottom-upper-4*stripe-2*gap);
+ const stripe=Math.max(40,Math.min(w*.155,h*.065,(bottom-upper-2*gap-110)/buttons.length,90));
+ const free=Math.max(100,bottom-upper-buttons.length*stripe-2*gap);
  const stripWidth=Math.min(w-pad*2,free*1.63);
- const stripHeight=Math.min(free,stripWidth*.885);
- const stripY=(upper+bottom-stripHeight)/2;
+ const stripHeight=Math.min(free,stripWidth/1.6);
+ const beforeCount=Math.floor(buttons.length/2);
+ const stripY=(upper+bottom-stripHeight-stripe*(buttons.length-2*beforeCount))/2;
  for(const [i,f] of films.entries()){
   const b=rect(buttons[i]),s=rect(swatches[i]);
   const cx=s.left+s.width/2-a.left,cy=s.top+s.height/2-a.top;
@@ -2758,7 +2843,7 @@ function measureFilms(w,h,roof,phone){
    sizeFolio(i,w,x,b);
   }else{
    width=stripWidth;height=stripHeight;x=(w-width)/2;y=stripY;
-   const slip=folio[i][2],top=i<2?stripY-gap+(i-2)*stripe:stripY+stripHeight+gap+(i-2)*stripe;
+   const slip=folio[i][2],top=(i<beforeCount?stripY-gap:stripY+stripHeight+gap)+(i-beforeCount)*stripe;
    Object.assign(slip.style,{top:(top-b.top+a.top)+'px',left:(pad-b.left)+'px',width:(w-2*pad)+'px',fontSize:Math.min((w-2*pad)/12.92,stripe*.59)+'px',height:stripe+'px'});
    for(const [k,v] of Object.entries({width,height,x,y}))f.style.setProperty('--'+k,v+'px')
   }
@@ -2774,26 +2859,26 @@ function arrange(){
  const top=roof+Math.max(14,h*(land?.042:phone?.055:.061));
  const area=phone?w*.904:w*.926;
  const x0=(w-area)*.5;
- const left=phone?[.5,1,0,1]:[0,.219,0,.078];
- const widths=phone?[1,.97,.99,.986]:[.64,.78,.9,.922];
+ const left=phone?[.5,1,0,1,.5]:[0,.219,0,.078,0];
+ const widths=phone?[1,.97,.99,.986,1]:[.64,.78,.9,.922,.64];
  const bandHeight=rect(note).top-rect(headline).bottom;
- const free=h-top,space=land?bandHeight*.78:Math.min(bandHeight*.82,free*(phone?.67:.576));
+ const free=h-top,space=land?bandHeight*.78:Math.min(bandHeight*.82,free*(phone?.735:.695));
  const normal=Math.min(phone?w*.124:area*.092,space*(phone?.132:.246));
  buttons.forEach(el=>{el.style.fontSize='100px';el.style.transform='none'});
  const rows=buttons.map((el,i)=>{
   const box=rect(el);const sz=Math.min(normal,100*widths[i]*area/box.width);
   return {sz,w:box.width*sz/100,h:box.height*sz/100}
  });
- let gap=Math.min(normal*(phone?.88:.118),space*(phone?.084:.069));
+ let gap=Math.min(normal*(phone?.55:.118),space*(phone?.047:.06));
  const total=rows.reduce((s,b)=>s+b.h,0);
- const correction=Math.min(1,(space-3*gap)/total);
+ const correction=Math.min(1,(space-(rows.length-1)*gap)/total);
  for(const b of rows){b.w*=correction;b.h*=correction;b.sz*=correction}
- const blockH=total*correction+3*gap;
+ const blockH=total*correction+(rows.length-1)*gap;
  // Centre the titles between the signature and the visible strip of the portrait.
  const headroom=Math.max(0,bandHeight-blockH);
  let y=roof+headroom*(land?.5:phone?.45:.438);
  buttons.forEach((el,i)=>{
-  const b=rows[i],x=x0+(i===0?(area-b.w)/2:phone?(area-b.w)*left[i]:area*left[i]);
+  const b=rows[i],x=x0+(i===0||i===4?(area-b.w)/2:phone?(area-b.w)*left[i]:area*left[i]);
   el.style.fontSize=b.sz+'px';el.style.transform='translate3d('+x+'px,'+y+'px,0)';
   el.style.setProperty('--pad',-Math.min(gap*.47,Math.max(0,(44-b.h)/2))+'px');y+=b.h+gap
  });
@@ -2983,7 +3068,7 @@ $('previewBack').addEventListener('click',e=>{
 });
 function closePreview(){
  cancelIntent();
- // Restoring the four titles can synthesize pointerenter under a parked mouse.
+ // Restoring the titles can synthesize pointerenter under a parked mouse.
  quiet=true;
  if(chosen>=0)show(-1);
 }
@@ -3033,7 +3118,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&(chosen>=0||intent>=0)){e.preventDefault();closePreview();quiet=true;return}
  if(e.key==='Tab'&&mode==='mouse')closePreview();
  if(n<0||!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;
- e.preventDefault();buttons[(n+(['ArrowDown','ArrowRight'].includes(e.key)?1:3))%4].focus({preventScroll:true})
+ e.preventDefault();buttons[(n+(['ArrowDown','ArrowRight'].includes(e.key)?1:buttons.length-1))%buttons.length].focus({preventScroll:true})
 });
 document.addEventListener('focusin',e=>{if(chosen>=0&&!e.target.closest('.poem button,#player,#previewBack'))closePreview()});
 deck.addEventListener('pointerdown',e=>{
@@ -3046,7 +3131,7 @@ deck.addEventListener('pointerup',e=>{
  if(!d||e.pointerId!==d.id||d.i!==chosen)return;
  const dx=e.clientX-d.x,dy=e.clientY-d.y;
  if(Math.abs(dx)>10||Math.abs(dy)>10)ignoreClick=performance.now()+445;
- if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.25)show((chosen+(dx<0?1:3))%4,'tap')
+ if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.25)show((chosen+(dx<0?1:buttons.length-1))%buttons.length,'tap')
 });
 deck.addEventListener('click',e=>{if(e.detail&&performance.now()<ignoreClick){e.preventDefault();e.stopPropagation()}else if(e.target.closest('a'))setTimeout(closePreview,0)},true);
 
@@ -3148,7 +3233,7 @@ if(window.self!==window.top||document.URL.startsWith('about:srcdoc')){
   });
 }
 
-// The four live previews are the selection. Add simple project links inside
+// The live previews are the selection. Add simple project links inside
 // #moreWorks for the rest. No new films, layouts or hover handlers required.
 function catalogEntry(list,tag,i,title){
  const li=document.createElement('li'),entry=document.createElement(tag);
@@ -3212,7 +3297,7 @@ Promise.all([first,ready]).then(()=>{
  loaded=true;loadSamples();loom=mountLoom($('pieces'));epoch=performance.now();
  if(chosen===1)prepareChapel();
  else Promise.allSettled(overture.map(a=>a.finished)).then(()=>{
-  // Let the first four titles finish before preparing the compass drawing.
+  // Let the titles finish before preparing the compass drawing.
   if(window.requestIdleCallback)requestIdleCallback(prepareChapel,{timeout:2100});
   else setTimeout(prepareChapel,250)
  });
@@ -3687,12 +3772,93 @@ function touchRange(input){
  pad.addEventListener('lostpointercapture',clear);
  pad.addEventListener('pointercancel',clear)
 }
-for(const input of [weave,mesh,seek,align,roseAngle])touchRange(input);
+// The same two camera views work as a direct comparison without WebGL.
+const kilimStage=$('kilimStage'),position=$('kilimPosition'),play=$('kilimPlay'),surface=$('kilimMesh');
+const plates=[...kilimStage.querySelectorAll('img[data-plate]')],parquet=plates.filter((img,i)=>i%2);
+let preparing=false,renderKilim=null,tick=0,autoplay=true,seen=false,lost=false;
+function captionKilim(){
+ const live=!!renderKilim&&!lost;
+ play.hidden=!live;
+ play.classList.toggle('playing',!!tick);
+ play.setAttribute('aria-label',trArt(tick?'pauseKilim':'playKilim'));
+ position.setAttribute('aria-label',trArt(live?'lowerSlider':'rooms'));
+ $('kilim-note').querySelector('.gesture').lastChild.nodeValue=' '+trArt(live?'moveKilim':'rooms')
+}
+function stopKilim(){
+ if(tick)cancelAnimationFrame(tick);
+ tick=0;captionKilim()
+}
+function visibleKilim(){return active===4&&!studies.hidden&&!document.hidden&&seen}
+function displayKilim(){
+ const w=kilimStage.clientWidth,h=kilimStage.clientHeight;
+ if(!w||!h||active!==4)return;
+ const t=position.valueAsNumber/100;
+ if(!renderKilim||lost){
+  kilimStage.style.setProperty('--cut',position.value+'%');
+  return
+ }
+ renderKilim(t,pairs[4].getAttribute('aria-expanded')==='true',w,h,parquet);
+ kilimStage.classList.remove('compare');kilimStage.classList.add('rendering')
+}
+function runKilim(){
+ if(!renderKilim||lost||tick||!visibleKilim())return;
+ const initial=position.valueAsNumber>=99?0:position.valueAsNumber;
+ let start;
+ function advance(now){
+  if(!visibleKilim()){stopKilim();return}
+  start??=now;
+  position.valueAsNumber=Math.min(100,initial+(now-start)/38);
+  displayKilim();
+  if(position.valueAsNumber>=100)stopKilim();
+  else tick=requestAnimationFrame(advance)
+ }
+ tick=requestAnimationFrame(advance);captionKilim()
+}
+function cueKilim(){
+ if(!renderKilim||!visibleKilim())return;
+ if(autoplay&&!calm()){
+  autoplay=false;position.value=0;runKilim()
+ }
+ displayKilim()
+}
+function prepareKilim(){
+ if(preparing)return;
+ preparing=true;
+ const script=src=>new Promise((resolve,reject)=>{
+  const tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=reject;document.head.append(tag)
+ });
+ const photo=new Image();photo.src='./pirot-cloth.webp';
+ for(const plate of plates)plate.src='./pirot-'+plate.dataset.plate+'.webp';
+ Promise.all([window.THREE||script('../840hours/lib/three.min.js'),script('./kilim-landing.js'),photo.decode(),...plates.slice(0,2).map(p=>p.decode())]).then(()=>{
+  renderKilim=window.createKilimStudy(surface,photo);
+  captionKilim();cueKilim()
+ }).catch(()=>{renderKilim=null;kilimStage.classList.add('compare');captionKilim();displayKilim()})
+}
+surface.addEventListener('webglcontextlost',e=>{
+ e.preventDefault();lost=true;stopKilim();kilimStage.classList.remove('rendering');kilimStage.classList.add('compare');
+ for(const img of parquet)img.style.opacity='';displayKilim()
+});
+surface.addEventListener('webglcontextrestored',()=>{lost=false;captionKilim();displayKilim()});
+play.addEventListener('click',()=>tick?stopKilim():runKilim());
+kilimStage.addEventListener('pointerdown',()=>{autoplay=false;stopKilim()});
+position.addEventListener('input',()=>{autoplay=false;stopKilim();queuePaint()});
+reduce.addEventListener('change',()=>{if(calm())stopKilim()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopKilim();else cueKilim()});
+window.addEventListener('studio-language',captionKilim);
+if('IntersectionObserver'in window){
+ new IntersectionObserver(([entry])=>{
+  seen=entry.isIntersecting;
+  if(seen)cueKilim();else stopKilim()
+ }).observe(kilimStage)
+}else seen=true;
+captionKilim();
+for(const input of [weave,mesh,seek,align,roseAngle,position])touchRange(input);
 $('roseReference').addEventListener('click',()=>pairs[3].click());
 
 function picture(){
  flight=0;
  if(active===3)rotateDrawing();
+ if(active===4){prepareKilim();displayKilim()}
  if(active===0&&closeBy&&(bitmaps['bp-jacquard'].naturalWidth||studyFrames[0].silk)){
   canvasPage($('scan15'),window15,false);canvasPage($('weave15'),window15,true)
  }
@@ -3762,8 +3928,9 @@ function flip(i,expanded){
   side.inert=hide;if(hide)side.setAttribute('aria-hidden','true');else side.removeAttribute('aria-hidden')
  });
  button.setAttribute('aria-expanded',String(expanded));
- button.firstElementChild.textContent=expanded?trArt(i===3?'showGlass':'back'):button.dataset.text;
+ button.firstElementChild.textContent=expanded?trArt(i===3?'showGlass':i===4?'showDay':'back'):button.dataset.text;
  if(i===1){if(expanded)showClip();else stopClip()}
+ if(i===4)queuePaint()
 }
 pairs.forEach((b,i)=>b.addEventListener('click',e=>{
  const open=b.getAttribute('aria-expanded')!=='true';
@@ -3813,7 +3980,7 @@ const entries=panes.map((pane,i)=>{
  return btn
 });
 function indexState(open){
- if(open)stopClip();
+ if(open){stopClip();stopKilim()}
  toggle.setAttribute('aria-expanded',String(open));
  toggle.firstElementChild.textContent=open?trArt('closeIndex'):trArt('index');
  book.classList.toggle('indexing',open);
@@ -3847,9 +4014,10 @@ function selectTab(i){
 function changePage(i){
  if(!tabs[i]||i===active)return;
  if(active===1)stopClip();
+ if(active===4)stopKilim()
  active=i;
  selectTab(i);
- if(location.hash==='#chartres-note'&&panes[i].id!=='chartres-note'){
+ if(isStudyLink()&&location.hash!=='#'+panes[i].id){
   history.replaceState(history.state,'','#process')
  }
  if(pairs[i]?.getAttribute('aria-expanded')==='true')flip(i,false);
@@ -3862,15 +4030,16 @@ function changePage(i){
  queuePaint()
 }
 selectTab(active);
-function readRoseLink(){
- if(location.hash!=='#chartres-note')return;
+function isStudyLink(){return ['#chartres-note','#kilim-note'].includes(location.hash)}
+function readStudyLink(){
+ if(!isStudyLink())return;
  if(!directory.hidden)indexState(false);
- changePage(panes.indexOf($('chartres-note')));
+ changePage(panes.indexOf($(location.hash.slice(1))));
  book.scrollIntoView({behavior:'instant',block:'start'})
 }
-window.addEventListener('hashchange',readRoseLink);
+window.addEventListener('hashchange',readStudyLink);
 window.addEventListener('load',()=>{
- if(location.hash==='#chartres-note')document.fonts.ready.then(()=>requestAnimationFrame(readRoseLink))
+ if(isStudyLink())document.fonts.ready.then(()=>requestAnimationFrame(readStudyLink))
 },{once:true});
 const step=(i,d)=>(i+tabs.length+d)%tabs.length;
 $('earlierNote').addEventListener('click',()=>changePage(step(active,-1)));
@@ -4082,7 +4251,7 @@ function drawScript(el,word){
  const compactNotes=matchMedia('(max-width:600px), (max-width:850px) and (max-height:500px)');
  compactNotes.addEventListener('change',()=>{
   const text=artParts(compactNotes.matches?'shortSubjects':'tabs');
-  ['tab-research','tab-blender','tab-code','tab-chartres'].forEach((id,i)=>put($(id).childNodes[1],text[i]))
+  ['tab-research','tab-blender','tab-code','tab-chartres','tab-kilim-note'].forEach((id,i)=>put($(id).childNodes[1],text[i]))
  });
  function update(code){
   const index=artCodes.indexOf(code);
@@ -4139,10 +4308,13 @@ function drawScript(el,word){
   first('.ch-detail',drawing+'　　 '+trArt('detail'));first('.ch-panel>span',trArt('view3d'));
   first('.ch-stage span','II　'+artParts('stages')[0]);
   many('.fc-question>*').forEach((el,i)=>put(el.firstChild,artParts('question')[i]));
+  first('.pirot-title p',trArt('hoursLine'));
+  const hoursPath='https://annademeshko.com/840hours/'+(code==='ru'?'?lang=ru':'');
+  visits[4].href=hoursPath;one('#kilim-note .open15').href=hoursPath+'#kilim';
   first('.fc-skip',trArt('skip')+' ');first('.fc-about',trArt('about'));first('.fc-detail',trArt('work'));
   // Keep the live studies and their current position while changing copy.
   const entries=many('#indexNotes .entry');
-  ['research','blender','code','chartres-note'].forEach((id,i)=>{
+  ['research','blender','code','chartres-note','kilim-note'].forEach((id,i)=>{
    const pane=$(id);
    if(!pane)return;
    const entry=entries[[...pane.parentNode.children].filter(n=>n.matches('[role=tabpanel]')).indexOf(pane)];
@@ -4153,8 +4325,8 @@ function drawScript(el,word){
    put(pane.querySelector('.decision').firstChild,trArt('d'+i));
    put(pane.querySelector('dd').firstChild,trArt('roles')?.split('|')[i]);
    const action=pane.querySelector('.turn15');
-   action.dataset.text=trArt(['sources','film','code','showStone'][i]);
-   action.firstElementChild.textContent=action.getAttribute('aria-expanded')==='true'?trArt(i===3?'showGlass':'back'):action.dataset.text;
+   action.dataset.text=trArt(['sources','film','code','showStone','showDusk'][i]);
+   action.firstElementChild.textContent=action.getAttribute('aria-expanded')==='true'?trArt(i===3?'showGlass':i===4?'showDay':'back'):action.dataset.text;
    entry.querySelector('.entry-title').textContent=h.textContent.trim();
    entry.querySelector('.entry-medium').textContent=artParts('tabs')[i]
   });
