@@ -289,3 +289,19 @@ img[data-src]:not([src]){visibility:hidden}
  #start #apparatus .loft .console .reel{order:3}
  #start #apparatus .loft #rigZoom{order:2}
 }
+
+/* Keep the motif title stationary as the story changes. */
+@media (orientation:landscape) and (max-height:540px){
+ #study .read{
+  --story-top:clamp(10px,calc(50dvh - 150px),90px);
+  top:var(--story-top);bottom:auto;transform:none;translate:none;
+  max-height:calc(100dvh - var(--story-top) - 48px - max(4px,env(safe-area-inset-bottom)));
+ }
+ #study .picker{bottom:max(4px,env(safe-area-inset-bottom))}
+ #study .read p{font-size:14px;line-height:1.32}
+}
+@media (orientation:landscape) and (max-height:350px){
+ #study .read p{line-height:1.25}
+ #study #insDesc span+span{margin-top:.5em}
+ #study .read h2,#study .read h2:lang(ru){margin:.1em 0 .18em}
+}
