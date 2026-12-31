@@ -299,8 +299,22 @@ viewer=(()=>{
   const easeOut=Math.min(a.log,b.log,Math.hypot(a.v-b.v,a.u-b.u)*1.12);
   return {u:mix('u'),v:mix('v'),log:mix('log')-easeOut*16*t*t*(1-t)*(1-t),crop:mix('crop'),trim:mix('trim')}
  }
+ function describeChoice(){
+  const panel=$('#kilim .description'), active=selected>=0;
+  panel.querySelector('.label').innerHTML=active?T.motif+' / 0'+(selected+1):T.kLabel;
+  panel.querySelector('h2').innerHTML=active?'<em>'+names[selected]+'</em>':T.both;
+  const body=panel.querySelector('p');
+  if(!active){body.innerHTML=T.bothText;return}
+  body.replaceChildren(...T.tales[selected].split('\n\n').map((line,i)=>{
+   const part=document.createElement('span');
+   part.style.display='block';
+   if(i)part.style.marginTop='.6em';
+   part.textContent=line;
+   return part
+  }))
+ }
  function showChoice(n){
-  selected=n;
+  selected=n;describeChoice();
   choices.forEach((b,i)=>{
    if(wide.matches)b.setAttribute('aria-pressed',String(n===i));
    else b.removeAttribute('aria-pressed')
@@ -411,6 +425,7 @@ viewer=(()=>{
   $('#flip').setAttribute('aria-pressed',String(!face));$('#turn').setAttribute('aria-pressed',String(!face));
  }
  function setLang(){
+  describeChoice();
   label.textContent=wasFront?T.face:T.back;
   if(canvas)canvas.setAttribute('aria-label','Kuveri, Damsko srce, sovre i bombe, 2021 · '+(shown?T.move:T.zoom));
   frame.dataset.caption='≈ '+T.hour;
